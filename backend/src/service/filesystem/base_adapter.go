@@ -156,6 +156,22 @@ func IsMissingFilesystemToolError(err error) bool {
 		strings.Contains(msg, "not found in $path")
 }
 
+// IsDeviceAccessFilesystemError reports whether err indicates the filesystem
+// helper could not access the target device/path. This is intentionally narrow:
+// it covers permission and path-access failures that can occur for unmounted or
+// protection-mode-managed devices, while leaving other execution failures intact.
+func IsDeviceAccessFilesystemError(err error) bool {
+	if err == nil {
+		return false
+	}
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "permission denied") ||
+		strings.Contains(msg, "operation not permitted") ||
+		strings.Contains(msg, "no such file or directory") ||
+		strings.Contains(msg, "cannot find the file") ||
+		strings.Contains(msg, "device not found")
+}
+
 // commandExists checks if a command is available in the system PATH
 func (b *baseAdapter) commandExists(command string) bool {
 	executor := b.resolveCommandExecutor()

@@ -92,3 +92,18 @@ func TestGetPartitionState_MissingToolReturnsUnknown(t *testing.T) {
 	require.NotNil(t, state)
 	assert.Equal(t, "Unknown", state.StateDescription)
 }
+
+func TestGetPartitionState_DeviceAccessErrorReturnsUnknown(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	fsService := newMissingToolFilesystemService(ctx, cancel)
+
+	reset := filesystem.SetDefaultCommandRunner(&missingToolExecutor{err: errors.New("permission denied")})
+	defer reset()
+
+	state, err := fsService.GetPartitionState(ctx, "/dev/protected-mode-partition", "ext4")
+	require.NoError(t, err)
+	require.NotNil(t, state)
+	assert.Equal(t, "Unknown", state.StateDescription)
+	assert.Equal(t, "device inaccessible", state.AdditionalInfo["reason"])
+}
