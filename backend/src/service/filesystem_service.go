@@ -982,6 +982,14 @@ func (s *FilesystemService) GetPartitionState(ctx context.Context, devicePath, f
 			}
 			return &unknown, nil
 		}
+		if filesystem.IsDeviceAccessFilesystemError(stateErr) {
+			slog.DebugContext(ctx, "Filesystem device inaccessible, returning unknown state", "device", devicePath, "fsType", fsType, "error", stateErr)
+			unknown := dto.FilesystemState{
+				StateDescription: "Unknown",
+				AdditionalInfo:   map[string]any{"reason": "device inaccessible"},
+			}
+			return &unknown, nil
+		}
 		return nil, errors.Wrapf(stateErr, "failed to get partition state for device: %s", devicePath)
 	}
 

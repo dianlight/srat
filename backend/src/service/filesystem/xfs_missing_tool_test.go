@@ -33,6 +33,17 @@ func TestIsMissingFilesystemToolError(t *testing.T) {
 	assert.False(t, IsMissingFilesystemToolError(errors.New("tune2fs failed with exit code 1")))
 }
 
+func TestIsDeviceAccessFilesystemError(t *testing.T) {
+	assert.False(t, IsDeviceAccessFilesystemError(nil))
+	assert.True(t, IsDeviceAccessFilesystemError(errors.New("permission denied")))
+	assert.True(t, IsDeviceAccessFilesystemError(errors.New("operation not permitted")))
+	assert.True(t, IsDeviceAccessFilesystemError(errors.New("no such file or directory")))
+	assert.True(t, IsDeviceAccessFilesystemError(errors.New("cannot find the file")))
+	assert.True(t, IsDeviceAccessFilesystemError(errors.New("Device not found")))
+	assert.False(t, IsDeviceAccessFilesystemError(errors.New(`exec: "tune2fs": executable file not found in $PATH`)))
+	assert.False(t, IsDeviceAccessFilesystemError(errors.New("tune2fs failed with exit code 1")))
+}
+
 func (suite *XfsMissingToolTestSuite) TestGetLabel_MissingBinaryReturnsUnknown() {
 	adapter := NewXfsAdapter().(*XfsAdapter)
 	resetExec := adapter.SetExecOpsForTesting(func(cmd string) (string, error) {
