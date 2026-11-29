@@ -146,6 +146,23 @@ This manifest drives Steps 1–8. Each case is executed sequentially following i
 
 ---
 
+## Execution Profiles & Safety Preflight (recommended)
+
+Before Step 0 confirmation, classify the run profile to avoid unsafe/shared-env disruption:
+
+| Profile | Scope | Typical skips |
+|---|---|---|
+| `read-only` | GET/health/capabilities/volumes/shares/users/settings read checks, UI smoke | Any POST/PUT/DELETE/PATCH, mount/share/user mutation, addon restart |
+| `api-safe` | Non-destructive API checks + reversible setting/user/share ops with explicit rollback | Factory reset/install, protection-mode toggles, mDNS/secure-mode toggles, mount provisioning |
+| `ui-smoke` | Frontend load + key tabs read-only + a few safe interactions via Playwright | Mutating flows, destructive dialogs, restart-dependent cases |
+| `full` | All cases, with per-case safety gates | Only where preconditions impossible |
+
+**Preflight matrix (record per case before execution):** `safe | unsafe | env-blocked | unknown`. For `unsafe`/`env-blocked`, do not execute; mark `skip` with reason unless user explicitly confirms risk.
+
+**WS/auth preflight:** if WS cases are in scope, verify RFC6455 handshake with required Origin/session/ingress context. A raw 403/400 means treat WS cases as `env-blocked` until an authenticated path is available (ingress/session token or HA proxy path), not as product failure.
+
+**Manifest persistence:** write run manifest to `docs/test/runs/<YYYY-MM-DDTHHMMSSZ>-remote.json` (and keep `/tmp` copy for scratch). Include profile, preflight classification, skip taxonomy, and evidence paths.
+
 ## Procedure
 
 ### Step 1 — Build and deploy the backend
@@ -480,7 +497,7 @@ After all cases in the manifest have been attempted, produce a comprehensive sum
 
 #### 9.1 Per-case results and timing
 
-Record elapsed time using the suite timestamps (`suite_start_time` → `suite_end_time` = `date -u +%Y-%m-%dT%H:%M:%SZ` and `duration = end - start` in seconds/minutes). For each case, report:
+Record elapsed time using the suite timestamps (`suite_start_time` → `suite_end_time` = `date -u +%Y-%m-%dT%H:%M:%SZ` and `duration = end - start` in seconds/minutes). Persist the manifest/evidence summary to `docs/test/runs/<timestamp>-remote.json` and reference it in the report. For each case, report:
 
 | # | Test Case | Layer | Result | Duration | Evidence / Notes |
 |---|---|---|---|---|---|
@@ -740,11 +757,12 @@ User: yes → delegate to test-plan
 
 This skill returns a comprehensive test report including:
 
-- **Test manifest**: selected cases and any cases created via `test-plan` during Step 0
+- **Profile & preflight**: execution profile, per-case `safe/unsafe/env-blocked/unknown`, and skip taxonomy
+- **Test manifest**: selected cases and any cases created via `test-plan` during Step 0; persisted to `docs/test/runs/<timestamp>-remote.json`
 - **Build status**: success/failure and any errors encountered
 - **Addon health**: start status, logs analysis, and any runtime issues
 - **Custom component status** (if deployed): deployment success, runtime errors
-- **Per-case results** (if frontend started): pass/fail/skip, duration, evidence, deviations
+- **Per-case results**: pass/fail/skip, duration, evidence, deviations
 - **Timing**: per-case and total suite time (started/ended timestamps, avg per case)
 - **Cache consistency** (if state-mutating tests ran): verified data freshness across endpoints after cache-sensitive operations
 - **Coverage suggestions**: untested func-ids / functional areas and proposed new cases (with `test-plan` follow-up)
