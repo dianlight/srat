@@ -1,6 +1,6 @@
 ---
 name: test-remote-environment
-description: Test on the Homeassitant Dev remote envoronment (test-case driven)
+description: Test on the Home Assistant Dev remote environment (test-case driven, batch-ordered when multiple cases are selected)
 argument-hint: "Describe what to test and whether custom component interaction
   is needed (e.g., 'test share creation flow, include custom component: yes').
   Selected test cases will be proposed before execution."
@@ -11,6 +11,8 @@ argument-hint: "Describe what to test and whether custom component interaction
 Test the SRAT project against the live Home Assistant test environment. Deploys the backend binary via `mise //backend:build:remote`, starts the frontend dev server with `mise run //frontend:dev:remote`, controls the `local_sambanas2` addon (start/stop/restart) via the Home Assistant MCP, reads addon logs, and browses/validates the UI with Playwright at `http://localhost:3080/`.
 
 This skill is **test-case driven**: every remote run is anchored to one or more test cases in `docs/test/{backend,frontend}/<func-id>.<test-id>_<description>.md` (see `test-plan` skill for the 3-phase format). A prepare phase proposes the cases to follow, allows creation of missing cases, tracks deviations during execution, and produces a timed summary with coverage suggestions.
+
+When several cases are selected, read the `Batch Execution Order` section of `docs/test/README.md` and execute by batch whenever the selected safety profile allows. Batching keeps shared preparation, addon mode changes, and browser sessions together instead of repeating them per case.
 
 ## When to Use
 
@@ -72,7 +74,7 @@ Example inventory (from current repo):
 | `docs/test/frontend/001.002_edit-a-share-ui.md` | 001 | frontend | Verify share edit via UI |
 | `docs/test/backend/002.001_check-disk-health.md` | 002 | backend | Verify disk health + SMART via API |
 
-If `docs/test/README.md` exists, also read it for naming conventions and func-id registry.
+Read `docs/test/README.md` for naming conventions, the func-id registry, and the authoritative `Batch Execution Order`. Classify each discovered case into a batch before proposing the manifest.
 
 #### 0.2 Propose via multi-select
 
@@ -118,7 +120,8 @@ Use this shape:
      ```
 
   2. Delegate to `test-plan` skill to scaffold the files in the correct `docs/test/backend/` or `docs/test/frontend/` directory.
-  3. Re-discover and confirm the updated manifest (selected old cases + newly created cases) before continuing.
+  3. Assign every new case to a batch in `docs/test/README.md` before continuing.
+  4. Re-discover and confirm the updated manifest (selected old cases + newly created cases) before continuing.
 
 - **If the user selects only existing cases**, that selection becomes the execution manifest.
 
@@ -142,7 +145,18 @@ Use this shape:
 
 - Record global `suite_start_time` (e.g., `date -u +%Y-%m-%dT%H:%M:%SZ` or `date +%s` for elapsed seconds) for the final summary.
 
-This manifest drives Steps 1–8. Each case is executed sequentially following its own 3-phase (Preparation → Execution → Validation) with the shared remote environment prepared once (Steps 1–5) and per-case UI/log checks (Steps 6–7).
+#### 0.5 Build the batch plan
+
+Use the `Batch Execution Order` section of `docs/test/README.md` as the authoritative map. Order the confirmed manifest by batch, then by the documented intra-batch rules, instead of file order.
+
+- Record `batch_id` for every case in the manifest.
+- Group cases from the same batch so they share one run-level deploy, one frontend server for the UI phase, and one settings baseline, listener, and log cursor per batch where possible.
+- Keep B9 credential/database cases and B8 addon-options cases isolated from ordinary batches.
+- If a selected case has no batch, or its prerequisites no longer match its assigned batch, ask the user whether to update the case and batch map before execution.
+
+Completion criterion: every selected case has a `batch_id`, and the manifest order matches the batch order in `docs/test/README.md`.
+
+This manifest drives Steps 1–8. Execute batch by batch; within each batch, follow each case's 3-phase (Preparation → Execution → Validation) flow. Prepare shared setup once per batch and perform per-case UI/log checks with timestamps that attribute evidence to the right case.
 
 ---
 
@@ -161,7 +175,9 @@ Before Step 0 confirmation, classify the run profile to avoid unsafe/shared-env 
 
 **WS/auth preflight:** if WS cases are in scope, verify RFC6455 handshake with required Origin/session/ingress context. A raw 403/400 means treat WS cases as `env-blocked` until an authenticated path is available (ingress/session token or HA proxy path), not as product failure.
 
-**Manifest persistence:** write run manifest to `docs/test/runs/<YYYY-MM-DDTHHMMSSZ>-remote.json` (and keep `/tmp` copy for scratch). Include profile, preflight classification, skip taxonomy, and evidence paths.
+**Batch compatibility:** a batch may contain only cases with compatible safety profiles and global state. If one case needs a protection, lab, component, mDNS, door, or database transition that the others do not need, split the batch at that boundary.
+
+**Manifest persistence:** write run manifest to `docs/test/runs/<YYYY-MM-DDTHHMMSSZ>-remote.json` (and keep `/tmp` copy for scratch). Include profile, `batch_id`, preflight classification, skip taxonomy, and evidence paths.
 
 ## Procedure
 
@@ -344,9 +360,9 @@ mise run //frontend:dev:remote
 - Keep the terminal visible — TypeScript type errors and HMR output appear in stdout.
 - Wait for the line `Bun.serve listening on :3080` before opening the browser.
 
-### Step 6 — Browse and validate the UI with Playwright (per test case)
+### Step 6 — Browse and validate the UI with Playwright (per batch and case)
 
-For each test case in the manifest, execute its **Execution** (and **Validation**) steps using Playwright when the case is frontend-layer, or via API/SSH when backend-layer. Navigate to the app:
+Execute the manifest batch by batch. Within each batch, run cases in the order defined by `docs/test/README.md`; reuse the browser session and frontend server across adjacent frontend cases. For each case, execute its **Execution** (and **Validation**) steps using Playwright when the case is frontend-layer, or via API/SSH when backend-layer. Navigate to the app:
 
 ```
 mcp_playwright_browser_navigate  →  url: "http://localhost:3080/"
@@ -388,9 +404,9 @@ Then use Playwright tools as needed to interact with the UI:
 **Settings restore rule (proven 2026-10-13, twice):**
 - `PUT /api/settings` REPLACES the whole object — any restore from a mid-run `GET` snapshot re-applies that run's mutations. Always save a pristine `ORIG` JSON at case start and restore exclusively from it. Never chain restores (`GET` → tweak → `PUT`) across cases; re-fetch ORIG per case.
 
-### Step 7 — Read logs again after UI interaction (core first, then addon) — per test case
+### Step 7 — Read logs again after UI interaction (core first, then addon) — per batch with per-case attribution
 
-After each test case's actions, re-read logs to catch backend and integration errors:
+At batch start, record a core and addon log tail marker. After each case, note its action window in the manifest; at batch end, read core and addon logs once and attribute new `ERROR` or `WARN` lines to those windows. Keep an immediate log read after a failed case. Read the logs with:
 
 ```
 mcp_home-assistant_ha_core_logs
@@ -483,6 +499,7 @@ If during Steps 6–7 you discover that the test case spec is incomplete, inaccu
    - `Yes, update case` → edit the corresponding `docs/test/**/*.md` file to reflect the corrected Preparation/Execution/Validation, note the change in the manifest `deviations`, then continue.
    - `No, deviate only` → execute the deviated step, record the deviation in evidence, but leave the file unchanged.
    - `Skip case` → mark `skip`, record reason, proceed to next case.
+4. If the change adds or removes a case, or changes global prerequisites, update the `Batch Execution Order` in `docs/test/README.md` in the same change. Record any batch reassignment in the manifest `deviations`.
 
 Record every deviation in the final summary.
 
@@ -507,6 +524,10 @@ Record elapsed time using the suite timestamps (`suite_start_time` → `suite_en
 
 Result legend: `✅ pass` / `❌ fail` / `⏭️ skip`.
 
+#### 9.2 Batch timing
+
+Report `batch_id`, start/end, duration, and shared preparation used for each batch. Note any case moved between batches and why.
+
 Include total suite time:
 
 ```
@@ -514,7 +535,7 @@ Suite time: 3 cases, 2 pass / 1 fail / 0 skip, total 1m 45s (avg 35s/case)
 Started: 2026-08-27T10:00:00Z — Ended: 2026-08-27T10:01:45Z
 ```
 
-#### 9.2 Coverage gap analysis and suggestions
+#### 9.3 Coverage gap analysis and suggestions
 
 Check whether all functions are tested:
 
@@ -537,11 +558,12 @@ Check whether all functions are tested:
 
 4. If the user accepts, delegate to `test-plan` to scaffold the suggested cases. Offer to run them in a follow-up remote session.
 
-#### 9.3 Deliverable
+#### 9.4 Deliverable
 
 The skill returns a comprehensive test report including:
 
 - **Test manifest**: selected cases and any cases created via `test-plan` during Step 0
+- **Batch plan**: executed batch order, shared preparation, and any batch reassignment
 - **Build status**: success/failure and any errors encountered
 - **Addon health**: start status, logs analysis, and any runtime issues
 - **Custom component status** (if deployed): deployment success, runtime errors
@@ -556,27 +578,29 @@ The skill returns a comprehensive test report including:
 ```
 Prepare Phase (Step 0) — MANDATORY
 ├── Discover docs/test/** cases
+├── Read docs/test/README.md Batch Execution Order
 ├── Present multi-select (existing cases + "Add new test case(s)")
 ├── No cases found OR user selected "Add new"
-│   └── Invoke test-plan skill → create cases → re-discover → re-confirm manifest
-└── Manifest confirmed → record suite_start_time
+│   └── Invoke test-plan skill → create cases → assign batches → re-discover → re-confirm manifest
+└── Manifest confirmed → build batch plan → record suite_start_time
 
 Build successful? (Step 1)
 ├── No  → Check Go errors, fix, retry Step 1
 └── Yes → Addon start OK? (Steps 2-3)
                      ├── No  → Read logs (Step 3), stop/start, check again
                      └── Yes → Custom component included?
-                                            ├── Yes → Run Step 4 (deploy/reload/check)
+                                            ├── Yes → Run Step 4 in the custom-component batch (deploy/reload/check)
                                             └── No  → Continue
                                                                 ↓
                                                             UI test needed? (Step 5)
-                                                            ├── No  → For each case: run Execution (API/SSH) → Logs (Step 7)
-                                                            └── Yes → Start frontend (Step 5) → For each case: Playwright (Step 6) → Logs (Step 7) → Handle deviations (ask user)
+                                                            ├── No  → For each batch/case: run Execution (API/SSH) → batched Logs (Step 7)
+                                                            └── Yes → Start frontend once (Step 5) → For each batch/case: Playwright (Step 6) → batched Logs (Step 7) → Handle deviations (ask user)
 
-Per-case handling:
-- Preparation fails → mark skip → next case
-- Execution deviates from spec → ask user (update file / deviate only / skip) → record deviation
-- After each case → record case_end_time and evidence
+Batch/case handling:
+- Execute batches in the order from docs/test/README.md; split when global state conflicts
+- Preparation fails → mark skip → next case in the same batch
+- Execution deviates from spec → ask user (update file and batch map / deviate only / skip) → record deviation
+- After each case → record case_end_time and evidence; after each batch → record shared preparation and log window
 
 Pre-check (Phase 0) before any mount/HA-mount-related case (func-id `003` volumes, `002` disks):
 - Record which mount paths are HA-owned before choosing a detection strategy: `GET /api/volumes` `is_ha_mounted` flags + `ha mounts info` (Supervisor-managed paths under `/media/`, `/share/`, `/backup/`).

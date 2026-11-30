@@ -50,6 +50,10 @@ Example: `001.001_create-a-share.md` - first share creation test
 - `docs/test/backend/` - Backend test cases (API, service, GORM helpers)
 - `docs/test/frontend/` - Frontend test cases (UI, components, RTK queries)
 
+### Batch Registration
+
+`docs/test/README.md` is the authoritative batch map. When creating, renaming, removing, or changing a case, update its batch assignment there in the same change. Choose the batch whose shared setup and addon mode already satisfies the case Preparation section; if no batch fits, add or split a batch in the same change. Keep destructive or global-option cases isolated from ordinary batches.
+
 ### 3-Phase Format
 
 Every test case must contain exactly 3 phases:
