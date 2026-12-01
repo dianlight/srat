@@ -308,7 +308,9 @@ jobs:
         id: test_backend
         run: |
           set -o pipefail
-          sudo -E $(which mise) run --skip-tools //backend:test 2>&1 | tee backend/backend_test_output.txt
+          # Preserve the runner PATH through sudo so mise resolves the Go toolchain
+          # installed by actions/setup-go instead of sudo's secure_path.
+          sudo env "PATH=$PATH" "$(command -v mise)" run --skip-tools //backend:test 2>&1 | tee backend/backend_test_output.txt
 
       - name: Extract Backend Coverage
         id: extract_coverage
