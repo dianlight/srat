@@ -8,11 +8,33 @@
 
 ### 🐛 Bug Fixes
 
+### 🏗 Chore
+
+## 2026.12.0
+
+### ✨ Features
+
+### 🐛 Bug Fixes
+
 - **NTFS and exFAT partitions detected without udev data**: the hardware→DTO converter now resolves the filesystem type through the adapter signature table (NTFS/exFAT boot sector OEM ID), which the kernel magic table does not cover. USB partitions whose Supervisor device entry carries no `ID_FS_TYPE` no longer show an empty filesystem type with `canMount: false`. ([srat#1513](https://github.com/dianlight/srat/issues/1513), [srat#1514](https://github.com/dianlight/srat/pull/1514))
+- **HA mount ownership changes**: share usage is now derived from Supervisor, the stale `ha-mounted` flag is cleared after unmount, and remounting unmounted HA-usage paths is allowed. ([srat#1652](https://github.com/dianlight/srat/issues/1652), [srat#1659](https://github.com/dianlight/srat/pull/1659), [srat#1660](https://github.com/dianlight/srat/pull/1660))
+- **Multi-mount partitions**: per-mount actions are exposed on each mount point, and addon or stale mount points are hidden when the partition is host-mounted. ([srat#1674](https://github.com/dianlight/srat/issues/1674), [srat#1650](https://github.com/dianlight/srat/pull/1650))
+- **HA-managed chip**: the Mount Point card now shows when a share is managed by Home Assistant. ([srat#1680](https://github.com/dianlight/srat/pull/1680))
+- **Inaccessible filesystem state**: hardware enumeration no longer fails when a filesystem state cannot be read.
+- **Notification UI**: corrected user, settings, and problem notifications.
+- **SMART backend visibility**: the enabled toggle shows the active SMART backend as a tooltip. ([srat#1651](https://github.com/dianlight/srat/pull/1651))
+- **Stale mount rows**: a mount event is emitted after clearing stale HA mount rows.
+- **SMART warning noise**: repeated warnings are demoted to debug and logged at a low rate with `tlog`.
+
+### 🔧 Maintenance
+
+- **Dependency and toolchain updates**: BackEnd v2.9.0, FrontEnd v5.1.1, goose v3.30.2, and refreshed wrangler, mise, ruff, vale, redocly, gh, hk, eslint, msw, and React types.
+- **CI upkeep**: migrated the Renovate configuration, skipped CodeRabbit review and mise tool installs on Renovate PRs, and restored the Bun canary toolchain. ([srat#1700](https://github.com/dianlight/srat/pull/1700))
 
 ### 🏗 Chore
 
-- **Bun canary toolchain**: Tracks the Bun canary channel because stable Bun 1.4.5 lacks the built-in `bun lint`, which made `mise run //frontend:lint` recurse and blocked `mise run //backend:build`.
+- **Remote testing**: added suite profiles, safety preflight, and a batch execution plan, and corrected the remote verification setup guidance.
+- **Agent guidance**: refreshed issue-resolution snippets, QA and HA testing agent checks, and skills.
 
 ## 2026.11.0
 
