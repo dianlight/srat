@@ -161,7 +161,7 @@ Before Step 0 confirmation, classify the run profile to avoid unsafe/shared-env 
 
 **WS/auth preflight:** if WS cases are in scope, verify RFC6455 handshake with required Origin/session/ingress context. A raw 403/400 means treat WS cases as `env-blocked` until an authenticated path is available (ingress/session token or HA proxy path), not as product failure.
 
-**Manifest persistence:** write run manifest to `docs/test/runs/<YYYY-MM-DDTHHMMSSZ>-remote.json` (and keep `/tmp` copy for scratch). Include profile, preflight classification, skip taxonomy, and evidence paths.
+**Manifest persistence:** write the run manifest to exactly one durable location: `docs/test/runs/<YYYY-MM-DDTHHMMSSZ>-remote.json`. Do **not** keep a `/tmp` copy or any other scratch copy. All failures, notes, warnings, deviations, evidence references, and skip reasons must be registered in that JSON file (and summarized in the final report). Evidence files (screenshots, logs, command output) must use repo-relative paths under `docs/test/runs/<timestamp>-evidence/` (or another repo-relative evidence directory), never `/tmp`.
 
 ## Procedure
 
@@ -448,12 +448,12 @@ For the "all supported filesystems on share use" scenario (format → mount → 
 
 ```bash
 # Deploy (from local machine):
-ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'mkdir -p /tmp/scratchpad'
-ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'cat > /tmp/scratchpad/test_fs.sh' < docs/test/helpers/test_fs.sh
-ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'chmod +x /tmp/scratchpad/test_fs.sh'
+ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'mkdir -p /mnt/data/supervisor/app_configs/local_sambanas2/scratchpad'
+ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'cat > /mnt/data/supervisor/app_configs/local_sambanas2/scratchpad/test_fs.sh' < docs/test/helpers/test_fs.sh
+ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'chmod +x /mnt/data/supervisor/app_configs/local_sambanas2/scratchpad/test_fs.sh'
 
 # Run for each filesystem type:
-ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'bash /tmp/scratchpad/test_fs.sh <fs> <partition_id> <LABEL>'
+ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'bash /mnt/data/supervisor/app_configs/local_sambanas2/scratchpad/test_fs.sh <fs> <partition_id> <LABEL>'
 ```
 
 The helper (stored at `docs/test/helpers/test_fs.sh`) performs: format (force), 20s wait, mount with default flags, share creation (admin/fsuser1/fsuser2 rw, fsuser3 ro, guest_ok=false), 10s Samba regen wait, smbclient verification (guest denied, admin rw, user1 rw, user2 rw, user3 ro), and cleanup (test dirs, share, unmount). Supported fs types that pass: ext4, vfat, ntfs, exfat, btrfs, f2fs. Known failures: xfs (mkfs.xfs 7.x incompatibility, false success — see issue #1517). Skip: apfs (no volume), gfs2/hfsplus/reiserfs/zfs (not supported).
@@ -497,7 +497,7 @@ After all cases in the manifest have been attempted, produce a comprehensive sum
 
 #### 9.1 Per-case results and timing
 
-Record elapsed time using the suite timestamps (`suite_start_time` → `suite_end_time` = `date -u +%Y-%m-%dT%H:%M:%SZ` and `duration = end - start` in seconds/minutes). Persist the manifest/evidence summary to `docs/test/runs/<timestamp>-remote.json` and reference it in the report. For each case, report:
+Record elapsed time using the suite timestamps (`suite_start_time` → `suite_end_time` = `date -u +%Y-%m-%dT%H:%M:%SZ` and `duration = end - start` in seconds/minutes). Persist the manifest/evidence summary to `docs/test/runs/<timestamp>-remote.json` (the only durable run record; do not create a `/tmp` copy) and reference it in the report. For each case, report:
 
 | # | Test Case | Layer | Result | Duration | Evidence / Notes |
 |---|---|---|---|---|---|
@@ -632,7 +632,7 @@ All cases done → Step 9 Summary
 | `POST /api/filesystem/format` 422 `expected required property filesystemType` | Field is `filesystemType` (not `fstype`); id field is `partitionId` | Send `{"partitionId":"...","filesystemType":"...","label":"...","force":false,"verbose":true}` |
 | `PATCH /api/volume/settings` 422 `expected required property is_mounted/type` | `PatchMountPointData` embeds full `dto.MountPointData` — required fields must be present at top level too, not just inside `mountPointData` | Merge: copy `mountPointData` fields to top level alongside `path`/`root`/`mountPointData` (fetch current object from `GET /api/volumes`, flip the flag, merge, send) |
 | After any addon (re)start, share/user/settings mutations hang but mount/format/label/check/GETs work | First RESTART timer cycle wedges the dirty tracker (srat#1279: AfterFunc holds `timerMutex` across sync RESTART emit → self-deadlock via CLEAN → `stopTimer`); only the boot-first-cycle smb.conf write lands | Until #1279 is fixed: perform share/user/settings mutations only if strictly needed and verify each via GET; prefer mount/format/label/check flows and unit-level verification for smb.conf logic; note the limitation in the case evidence instead of re-running wedged calls |
-| Where to keep Playwright screenshots | No repo convention; worktree root pollutes the diff | Save with case-scoped names (`<case-id>_<desc>.png`, e.g. `003-007-mounted-live-refresh.png`) and record the worktree-relative path in the manifest evidence column; leave files untracked as run evidence |
+| Where to keep Playwright screenshots | No repo convention; worktree root pollutes the diff | Save under `docs/test/runs/<timestamp>-evidence/` with case-scoped names (`<case-id>_<desc>.png`, e.g. `003-007-mounted-live-refresh.png`), record the repo-relative path in the manifest evidence column, and leave files untracked as run evidence. Never save screenshots or other evidence under `/tmp` |
 
 ## Increase Custom Component Verbosity
 
