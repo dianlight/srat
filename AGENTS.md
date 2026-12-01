@@ -112,6 +112,10 @@ The SRAT back-end uses several linked services for lifecycle and state managemen
 
 **Key principle**: When migrating features from legacy (Repair API) to modern (Problem Service), new service mirrors legacy operations but failures are best-effort. The legacy operation semantics (success/failure) remain unchanged.
 
+## Releases
+
+- Releases **must** go through the corrected GitHub Action: `mise run release` (or `gh workflow run release.yaml`). Never create release tags or push release commits manually — `build.yaml` keys off the `chore(release): <version>` commit that `release.yaml` produces. See `docs/RELEASE_PROCESS.md`.
+
 ## Docs & quality gates
 
 - Docs: `mise run docs-validate` (and `mise run docs-fix` when needed).
