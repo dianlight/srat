@@ -277,11 +277,14 @@ jobs:
           go-version-file: "backend/src/go.mod"
           cache-dependency-path: "**/*.sum"
 
+      # Backend tests use the Go toolchain from actions/setup-go and git only.
+      # Installing every configured mise tool makes this job depend on unrelated
+      # dev-tool downloads (for example, air checksum failures).
       - name: Setup mise
         uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: "2026.11.14"
-          install: true
+          install: false
           experimental: true
 
       - name: Install Ubuntu Packages for Tests
@@ -305,7 +308,7 @@ jobs:
         id: test_backend
         run: |
           set -o pipefail
-          sudo -E $(which mise) run //backend:test 2>&1 | tee backend/backend_test_output.txt
+          sudo -E $(which mise) run --skip-tools //backend:test 2>&1 | tee backend/backend_test_output.txt
 
       - name: Extract Backend Coverage
         id: extract_coverage
