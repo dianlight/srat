@@ -394,8 +394,38 @@ func normalizeShareSubfolder(share *dto.SharedResource) errors.E {
 	return nil
 }
 
+// activeShareFolders lists the subfolders exposed by the enabled shares on
+// mountPath other than excludeName (issue #184). A NULL disabled column is an
+// enabled share. A disabled share does not reserve its folder; enabling it
+// checks the folder again (checkShareFolderFree).
+func (s *ShareService) activeShareFolders(mountPath, excludeName string) ([]string, errors.E) {
+	var others []string
+	if err := s.db.WithContext(s.ctx).Model(&dbom.ExportedShare{}).
+		Where("mount_point_data_path = ? AND name <> ? AND (disabled IS NULL OR disabled = ?)", mountPath, excludeName, false).
+		Pluck("subfolder", &others).Error; err != nil {
+		return nil, errors.Wrap(err, "failed to check whether the share folder is in use")
+	}
+	return others, nil
+}
+
+// checkShareFolderFree refuses to enable a share whose folder another enabled
+// share exposed while it was disabled. It never creates folders.
+func (s *ShareService) checkShareFolderFree(name string, mountPath *string, subfolder string, usage dto.HAMountUsage) errors.E {
+	if usage == dto.UsageAsInternal || mountPath == nil || *mountPath == "" {
+		return nil
+	}
+	others, err := s.activeShareFolders(*mountPath, name)
+	if err != nil {
+		return err
+	}
+	if slices.Contains(others, subfolder) || sameDirectoryAsAny(*mountPath, subfolder, others) {
+		return errors.WithDetails(dto.ErrorShareFolderInUse, "Path", dto.ShareDirectory(*mountPath, subfolder))
+	}
+	return nil
+}
+
 // validateShareFolder checks the directory share `name` is about to expose
-// (issue #184): no other active share may expose the same folder, also
+// (issue #184): no other enabled share may expose the same folder, also
 // through a symlink inside the volume, and a subfolder must resolve inside its
 // mounted volume (it is created when missing). excludeName is the share's
 // stored name. Internal and standard-named shares keep their fixed directory:
@@ -408,11 +438,9 @@ func (s *ShareService) validateShareFolder(name, excludeName, mountPath, subfold
 	if usage == dto.UsageAsInternal {
 		return nil
 	}
-	var others []string
-	if err := s.db.WithContext(s.ctx).Model(&dbom.ExportedShare{}).
-		Where("mount_point_data_path = ? AND name <> ?", mountPath, excludeName).
-		Pluck("subfolder", &others).Error; err != nil {
-		return errors.Wrap(err, "failed to check whether the share folder is in use")
+	others, errQ := s.activeShareFolders(mountPath, excludeName)
+	if errQ != nil {
+		return errQ
 	}
 	inUse := errors.WithDetails(dto.ErrorShareFolderInUse, "Path", dto.ShareDirectory(mountPath, subfolder))
 	if slices.Contains(others, subfolder) {
@@ -540,6 +568,7 @@ func (s *ShareService) UpdateShare(name string, share dto.SharedResource) (*dto.
 	if dbShare.MountPointDataPath != nil {
 		originalPath = *dbShare.MountPointDataPath
 	}
+	wasDisabled := dbShare.Disabled != nil && *dbShare.Disabled
 
 	var conv converter.DtoToDbomConverterImpl
 	err = conv.SharedResourceToExportedShare(share, &dbShare)
@@ -561,6 +590,11 @@ func (s *ShareService) UpdateShare(name string, share dto.SharedResource) (*dto.
 	_, standardName := standardShareDir(updatedName)
 	if folderChanged || (dbShare.Subfolder != "" && (dbShare.Usage == dto.UsageAsInternal || standardName)) {
 		if err := s.validateShareFolder(updatedName, originalName, updatedPath, dbShare.Subfolder, dbShare.Usage); err != nil {
+			return nil, err
+		}
+	} else if wasDisabled && (dbShare.Disabled == nil || !*dbShare.Disabled) {
+		// Enabled again by this update: its folder may have been taken meanwhile.
+		if err := s.checkShareFolderFree(originalName, dbShare.MountPointDataPath, dbShare.Subfolder, dbShare.Usage); err != nil {
 			return nil, err
 		}
 	}
@@ -928,6 +962,13 @@ func (s *ShareService) setShareEnabled(name string, enabled bool) (*dto.SharedRe
 			return nil, errors.WithStack(dto.ErrorShareNotFound)
 		}
 		return nil, errors.Wrap(err, "failed to get share")
+	}
+	// A disabled share does not reserve its folder (issue #184): another
+	// share may have taken it meanwhile.
+	if enabled && share.Disabled != nil && *share.Disabled {
+		if err := s.checkShareFolderFree(share.Name, share.MountPointDataPath, share.Subfolder, share.Usage); err != nil {
+			return nil, err
+		}
 	}
 	disabled := !enabled
 	share.Disabled = &disabled

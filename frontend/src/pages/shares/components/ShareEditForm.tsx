@@ -93,8 +93,13 @@ export function ShareEditForm({
   const subfoldersAvailable = isLabFeatureAvailable("share_subfolders");
   const storedSubfolder = normalizeSubfolder(shareData?.subfolder);
   const [pickerOpen, setPickerOpen] = useState(false);
+  // Disabled shares do not reserve their folder (the server re-checks the
+  // folder when one is enabled again).
   const otherShares = useMemo(
-    () => (shares ? Object.values(shares) : []),
+    () =>
+      shares
+        ? Object.values(shares).filter((share) => share.disabled !== true)
+        : [],
     [shares],
   );
   const [editName, setEditName] = useState(shareData?.org_name === undefined);

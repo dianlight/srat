@@ -311,3 +311,56 @@ func (suite *ShareServiceSuite) TestMountEventReassociatesStrandedSibling() {
 	}
 	suite.Equal(map[string]int{"sib-moved": 1, "sib-stuck": 1}, counts, "each share notified once")
 }
+
+// TestDisabledSharesDoNotReserveTheirFolder: only enabled shares block a
+// folder, a NULL disabled column included. A disabled share's folder can be
+// used by another share, and enabling the disabled share again is refused
+// while that share exposes it.
+func (suite *ShareServiceSuite) TestDisabledSharesDoNotReserveTheirFolder() {
+	volume := suite.subfolderVolume("sub-disabled")
+	create := func(name, subfolder string, disabled *bool) error {
+		share := subfolderShare(name, subfolder, volume)
+		share.Disabled = disabled
+		_, err := suite.shareService.CreateShare(share)
+		return err
+	}
+	inUse := func(err error) bool { return errors.Is(err, dto.ErrorShareFolderInUse) }
+
+	// Enabled shares block their folder, also when disabled is stored as NULL.
+	suite.Require().NoError(create("dis-root", "", nil))
+	root, err := suite.shareService.GetShare("dis-root")
+	suite.Require().NoError(err)
+	suite.Require().Nil(root.Disabled, "stored as NULL")
+	suite.Require().NoError(create("dis-emperor", "emperor", new(false)))
+	suite.Require().NoError(create("dis-pavel", "pavel", nil))
+	suite.True(inUse(create("dis-root-2", "", new(false))), "enabled whole-volume share")
+	suite.True(inUse(create("dis-emperor-2", "emperor", nil)), "enabled subfolder share")
+	_, err = suite.shareService.UpdateShare("dis-pavel", subfolderShare("dis-pavel", "emperor", volume))
+	suite.True(inUse(err), "update into an enabled share's folder, got %v", err)
+
+	// Disabled shares block neither create nor update.
+	_, err = suite.shareService.DisableShare("dis-root")
+	suite.Require().NoError(err)
+	_, err = suite.shareService.DisableShare("dis-emperor")
+	suite.Require().NoError(err)
+	suite.NoError(create("dis-root-2", "", new(false)), "the whole-volume share is disabled")
+	_, err = suite.shareService.UpdateShare("dis-pavel", subfolderShare("dis-pavel", "emperor", volume))
+	suite.NoError(err, "the emperor share is disabled")
+
+	// Enabling a share whose folder was taken meanwhile is refused, through
+	// the enable action and through an update.
+	_, err = suite.shareService.EnableShare("dis-root")
+	suite.True(inUse(err), "enable over dis-root-2, got %v", err)
+	_, err = suite.shareService.UpdateShare("dis-emperor", subfolderShare("dis-emperor", "emperor", volume))
+	suite.True(inUse(err), "enable through an update, got %v", err)
+	stored, err := suite.shareService.GetShare("dis-emperor")
+	suite.Require().NoError(err)
+	suite.Require().NotNil(stored.Disabled)
+	suite.True(*stored.Disabled, "a refused enable leaves the share disabled")
+
+	// Once the folder is free again, the share can be enabled.
+	_, err = suite.shareService.DisableShare("dis-pavel")
+	suite.Require().NoError(err)
+	_, err = suite.shareService.EnableShare("dis-emperor")
+	suite.NoError(err)
+}

@@ -105,4 +105,17 @@ describe("shares utils", () => {
 		expect(foldersInUse(shares, "/mnt/DATA1", "EMPEROR")).toEqual(new Set([""]));
 		expect(foldersInUse(shares, "/mnt/NONE")).toEqual(new Set());
 	});
+
+	it("does not count disabled shares as using a folder", async () => {
+		const { foldersInUse } = await import("../utils");
+		const shares = [
+			{ name: "OLDROOT", disabled: true, mount_point_data: { path: "/mnt/DATA1" } },
+			{ name: "OLD", subfolder: "old", disabled: true, mount_point_data: { path: "/mnt/DATA1" } },
+			{ name: "EMPEROR", subfolder: "emperor", disabled: false, mount_point_data: { path: "/mnt/DATA1" } },
+			{ name: "ROOT", mount_point_data: { path: "/mnt/DATA2" } },
+		];
+
+		expect(foldersInUse(shares, "/mnt/DATA1")).toEqual(new Set(["emperor"]));
+		expect(foldersInUse(shares, "/mnt/DATA2")).toEqual(new Set([""]));
+	});
 });

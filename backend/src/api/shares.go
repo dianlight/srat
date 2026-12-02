@@ -323,6 +323,9 @@ func (self *ShareHandler) EnableShare(ctx context.Context, input *struct {
 		if errors.Is(err, dto.ErrorShareNotFound) {
 			return nil, huma.Error404NotFound(err.Error())
 		}
+		if errors.Is(err, dto.ErrorShareFolderInUse) {
+			return nil, huma.Error409Conflict(shareErrorMessage(err))
+		}
 		return nil, errors.Wrapf(err, "failed to enable share %s", input.ShareName)
 	}
 

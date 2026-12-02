@@ -495,6 +495,59 @@ describe("ShareEditForm component", () => {
     expect(submission?.mount_point_data?.path).toBe("/mnt/free");
   }, 60000);
 
+  it("does not count disabled shares as using a folder", async () => {
+    const React = await import("react");
+    const { render, screen, waitFor } = await import("@testing-library/react");
+    const userEvent = (await import("@testing-library/user-event")).default;
+    const { Usage } = await import("../../../../store/sratApi");
+    const { ShareEditForm } =
+      // @ts-expect-error - Query param fetches isolated module instance
+      await import("../ShareEditForm?share-edit-form-subfolder-disabled");
+
+    const handleSubmit = vi.fn(() => {});
+    render(
+      React.createElement(ShareEditForm as any, {
+        shareData: {
+          name: "EMPEROR",
+          usage: Usage.None,
+          mount_point_data: { path: "/mnt/free", is_mounted: true, is_write_supported: true },
+        },
+        shares: {
+          OLD: { name: "OLD", disabled: true, mount_point_data: { path: "/mnt/free" } },
+          OLDEMP: { name: "OLDEMP", subfolder: "emperor", disabled: true, mount_point_data: { path: "/mnt/free" } },
+          PAVEL: { name: "PAVEL", subfolder: "pavel", disabled: false, mount_point_data: { path: "/mnt/free" } },
+        },
+        onSubmit: handleSubmit,
+        testOverrides: withSubfolders(true),
+      }),
+    );
+
+    const user = userEvent.setup();
+    const submitButton = await screen.findByRole("button", { name: /create/i });
+    const subfolder = await screen.findByLabelText(/Subfolder/i);
+
+    // An enabled share still blocks its folder.
+    await user.type(subfolder, "pavel");
+    await user.click(submitButton);
+    await waitFor(() =>
+      expect(screen.getByText(/already exposes this folder/i)).toBeTruthy(),
+    );
+    expect(handleSubmit).not.toHaveBeenCalled();
+
+    // The folder of a disabled share is free.
+    await user.clear(subfolder);
+    await user.type(subfolder, "emperor");
+    await user.click(submitButton);
+    await waitFor(() => expect(handleSubmit).toHaveBeenCalledTimes(1));
+    expect((handleSubmit.mock.calls as any[])[0]?.[0]?.subfolder).toBe("emperor");
+
+    // So is the root of a volume whose whole-volume share is disabled.
+    await user.clear(subfolder);
+    await user.click(submitButton);
+    await waitFor(() => expect(handleSubmit).toHaveBeenCalledTimes(2));
+    expect(screen.queryByText(/already exposes this whole volume/i)).toBeNull();
+  }, 60000);
+
   it("shows a stored subfolder read-only when Lab Mode is off", async () => {
     const React = await import("react");
     const { render, screen } = await import("@testing-library/react");

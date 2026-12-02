@@ -50,6 +50,13 @@ The system SHALL allow several shares on one volume, each exposing a different f
 - **WHEN** a share would expose a folder that another active share already exposes, including the volume root
 - **THEN** the configuration is rejected with a conflict
 
+#### Scenario: Disabled share on the folder
+
+- **WHEN** a share would expose a folder whose only other share is disabled
+- **THEN** the configuration is accepted
+- **AND WHEN** the disabled share is enabled while another active share exposes its folder
+- **THEN** enabling it is rejected with a conflict and the share stays disabled
+
 #### Scenario: Mount state
 
 - **WHEN** a volume carrying several shares is mounted or unmounted

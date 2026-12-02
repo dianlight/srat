@@ -637,6 +637,21 @@ func (suite *ShareHandlerSuite) TestEnableShareNotFound() {
 	suite.Require().Equal(http.StatusNotFound, resp.Code)
 }
 
+// TestEnableShareFolderInUse: a disabled share whose folder another share
+// exposed meanwhile cannot be enabled (issue #184).
+func (suite *ShareHandlerSuite) TestEnableShareFolderInUse() {
+	shareName := "disabled-share"
+	mock.When(suite.mockShareService.EnableShare(shareName)).ThenReturn(nil,
+		errors.WithDetails(dto.ErrorShareFolderInUse, "Path", "/mnt/DATA1/emperor"))
+
+	_, api := humatest.New(suite.T())
+	suite.handler.RegisterShareHandler(api)
+
+	resp := api.Put("/share/"+shareName+"/enable", struct{}{})
+	suite.Require().Equal(http.StatusConflict, resp.Code)
+	suite.Contains(resp.Body.String(), "/mnt/DATA1/emperor")
+}
+
 // TestListSharesWithVolumeMountedRW tests shares with mounted volumes that are read-write
 func (suite *ShareHandlerSuite) TestListSharesWithVolumeMountedRW() {
 	isWriteSupported := true

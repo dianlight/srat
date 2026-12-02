@@ -42,10 +42,11 @@ cannot give it them, the new folder is removed again and the share is refused.
   Symlinks that stay inside the volume are followed. Folders are looked up and
   created relative to the open volume, so a symlink swapped in meanwhile
   cannot redirect them.
-- Two shares cannot expose the same folder, also under two names through a
-  symlink. The volume root counts as a folder too: once a share exposes the
-  whole volume, other shares on it need a subfolder. A disabled share keeps its
-  folder, so enabling it again never creates a duplicate.
+- Two enabled shares cannot expose the same folder, also under two names
+  through a symlink. The volume root counts as a folder too: once a share
+  exposes the whole volume, other shares on it need a subfolder. A disabled
+  share does not reserve its folder, so another share can use it; enabling the
+  disabled share again is then refused until the folder is free.
 - A folder is only created on a mounted volume, never in the empty mount point
   directory.
 - When the folder of a share disappears, the share is reported invalid and left
@@ -101,6 +102,8 @@ Errors:
 - `403` — a new or changed subfolder, or a folder listing, while Lab Mode is
   off.
 - `404` — the folder listing names a volume that is not mounted.
-- `409` — another share already exposes the folder.
+- `409` — another enabled share already exposes the folder, also when enabling
+  a disabled share (`PUT /api/share/{share_name}/enable`, or an update that
+  enables it).
 - `422` — the subfolder is invalid, points outside the volume, or cannot be
   created; the message explains why.

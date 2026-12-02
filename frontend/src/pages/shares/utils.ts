@@ -127,15 +127,23 @@ export function subfolderProblem(subfolder?: string | null): string | undefined 
   return undefined;
 }
 
-// foldersInUse lists the folders of a volume already exposed by shares other
-// than `exceptShare` ("" is the volume root).
+// foldersInUse lists the folders of a volume already exposed by enabled shares
+// other than `exceptShare` ("" is the volume root). A disabled share does not
+// reserve its folder: the server refuses to enable it while another share
+// exposes that folder.
 export function foldersInUse(
-  shares: Iterable<{ name?: string; subfolder?: string; mount_point_data?: { path?: string } }>,
+  shares: Iterable<{
+    name?: string;
+    subfolder?: string;
+    disabled?: boolean;
+    mount_point_data?: { path?: string };
+  }>,
   volumePath: string,
   exceptShare?: string,
 ): Set<string> {
   const folders = new Set<string>();
   for (const share of shares) {
+    if (share.disabled === true) continue;
     if (share.mount_point_data?.path !== volumePath) continue;
     if (exceptShare !== undefined && share.name === exceptShare) continue;
     folders.add(normalizeSubfolder(share.subfolder));

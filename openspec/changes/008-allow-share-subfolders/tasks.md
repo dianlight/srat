@@ -11,6 +11,7 @@
 - [x] 2.2 Resolve the share directory segment by segment, refuse symlinks leaving the volume, create missing folders only on mounted volumes with the volume root's mode and owner — verified via `share_directory_test.go`
 - [x] 2.3 Reject two active shares on the same folder (409) and invalidate shares whose folder disappeared — verified via service and API tests
 - [x] 2.4 Mount events update every share of a volume; the volume reports its root share — verified via service, repository and disk map tests
+- [x] 2.5 Disabled shares do not reserve their folder (a NULL `disabled` counts as enabled); enabling one re-checks its folder (409) — verified via service, API, helper and component tests
 
 ## 3. Samba, NFS, Lab Gating and Frontend
 
