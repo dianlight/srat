@@ -283,7 +283,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          version: "2026.11.14"
+          version: "2026.11.16"
           install: false
           experimental: true
 
@@ -354,7 +354,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          version: "2026.11.14"
+          version: "2026.11.16"
           install: true
           experimental: true
 
@@ -417,7 +417,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          version: "2026.11.14"
+          version: "2026.11.16"
           install: true
           experimental: true
 
@@ -528,7 +528,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          version: "2026.11.14"
+          version: "2026.11.16"
           install: true
           experimental: true
 
@@ -883,7 +883,7 @@ jobs:
 
       - name: Create Release and Upload Assets
         if: github.event_name != 'release' || github.event.action != 'published' || !github.event.release.prerelease
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ needs.setversion.outputs.version }}
           name: Release ${{ needs.setversion.outputs.version }}
