@@ -45,7 +45,7 @@ require (
 	github.com/thoas/go-funk v0.9.3
 	github.com/u-root/u-root v0.16.0
 	github.com/vvair/selfupdate v0.0.0-20251221113910-176caa7ce89e
-	gitlab.com/tozd/go/errors v0.11.1
+	gitlab.com/tozd/go/errors v0.12.0
 	go.uber.org/fx v1.24.0
 	golang.org/x/sync v0.25.0
 	golang.org/x/sys v0.50.0
