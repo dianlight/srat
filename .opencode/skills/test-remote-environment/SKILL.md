@@ -177,6 +177,7 @@ mise //backend:build:remote --variant musl
 - This cross-compiles for `amd64`, then `rsync`s the binaries into `/addon_configs/local_sambanas2/upgrade/` on the HA host.
 - Wait for the message `Remote build and deployment completed.` before proceeding.
 - If `HOMEASSISTANT_IP` is not set, ask the user or check `.env`/shell profile.
+- **`srat_update_channel` preflight (mandatory before any dev-binary deploy):** the fsnotify upgrade watcher only runs on the `develop` channel. With `none` there is no watcher process, so rsync alone leaves the old binary running however many times the staged files are rewritten. Read the full original options object with `ha_addon_info`, set the whole object with `srat_update_channel: "develop"` via `ha_set_addon_options` (the options call REPLACES the object — send every field), restart the add-on, confirm `srat` runs with `-update-channel develop`, and restore the recorded original options object after the run. Build a newer version than the running one, otherwise the develop updater skips installation as older/same.
 - Pre-deploy checks (fail fast before building):
   - Running binary version (ground truth is the `telemetry configured ... version=` boot line, NOT `ha apps info` which shows the addon package version). The develop updater refuses builds that semver-compare older — rebuild with a newer `-dev` version when needed.
   - `leave_front_door_open` addon option: when `true` the `-addon` flag is omitted so SecureMode is off (CORS/WS stay permissive, HA middleware skipped) — know which mode you are smoke-testing.
@@ -198,6 +199,8 @@ ssh root@$HOMEASSISTANT_IP 'ha addons logs local_sambanas2' | grep -a 'telemetry
 ```
 
 If the process predates the transfer, the endpoint still 404s, or the version line is stale: deploy the missing variant too (musl via `build --zig`, which the launcher prefers) and/or rebuild with a version that compares newer than the running one (core bump, e.g. `2026.8.1-dev.1` over `2026.8.0-rc13`; `-dev` alone still classifies `development` via `EnvironmentFromVersion`). Only proceed to Step 2 when all three checks agree.
+
+If no watcher process exists inside the container (`ps aux | grep srat` shows only `srat-server`), the update channel is almost certainly `none`: switch it to `develop` and restart first, then retry. The staged upgrade directory survives container restarts.
 
 Triggering the watcher on an already-staged file: the develop fsnotify watcher seeds mtimes at startup and only reacts to Write/Create events, so `touch` (ATTRIB-only) never fires it. Force a content rewrite using a temp file in the SAME directory (never host `/tmp` — large binaries can fill the temp filesystem — and never rewrite in place without a backup): `cp staged /addon_configs/local_sambanas2/upgrade/staged.tmp && cat staged.tmp > staged && rm staged.tmp`, then watch for `Detected updated files in develop channel`. Same-dir temp names are ignored by the watcher allowlist; the `cat >` rewrite emits the Write events that retrigger installation, and the temp copy survives for retry if interrupted.
 
@@ -373,6 +376,10 @@ Then use Playwright tools as needed to interact with the UI:
 - Then follow **Execution** steps exactly, asserting expected outcomes. Capture evidence (API status, `testparm` output, screenshots, console messages).
 - Then run **Validation** steps.
 
+**API payload note (mount/share cases):** `POST /api/volume/mount` and share create/update validate the flat `dto.MountPointData`. Never hand-craft a `{path}`-only object — it fails with 422 `expected required property is_mounted to be present` (and a duplicate-folder probe then returns generic 422 instead of the expected 409). Take the full object from `GET /api/volumes` (the mount row's `mount_point_data` value) and pass it as `mount_point_data` / the mount request body. Re-read it after mounting so `is_mounted:true` is included.
+
+**smb.conf verification note:** SRAT sanitizes share names for Samba: hyphens become underscores, so a share named `sfam-123` appears as `[SFAM_123]`. Match the underscore form and use `grep -A12` (the `path =` line sits ~9 lines below the section header), e.g. `docker exec app_local_sambanas2 grep -iE -A12 '^\\[SFAM_123\\]' /etc/samba/smb.conf | grep -E '^\\[|^[[:space:]]*path ='`. A case that greps the hyphenated name will wrongly report a failure.
+
 **Common validation checks:**
 - WebSocket status indicator in the NavBar is green (connected)
 - No red error banners on page load
@@ -522,7 +529,7 @@ Check whether all functions are tested:
    - `001` share operations → cases: `001.001`, `001.002` ...
    - `002` disk operations → cases: `002.001` ...
 2. Compare against known SRAT functional areas (from `docs/test/README.md`, `docs/` and recent code). At minimum, check these buckets:
-   - 001 shares (create/edit/delete/list)
+   - 001 shares (create/edit/delete/list) — include `001.013_share-subfolders-api` (several shares/one volume) and `001.014_share-subfolder-lab-gating-api` (Lab gating, partial-update preservation, disabled-share folder reuse and re-enable 409)
    - 002 disks/health/SMART
    - volumes/mounts, users, settings, hardware/HDIdle, WebSocket, HA integration, Samba service, addon config
 

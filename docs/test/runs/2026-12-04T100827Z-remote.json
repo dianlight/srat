@@ -1,0 +1,113 @@
+{
+  "suite_start_time": "2026-12-04T10:08:27Z",
+  "suite_end_time": "2026-12-04T10:19:07Z",
+  "host": "192.168.0.68",
+  "profile": "api-safe + ui-smoke",
+  "deploy": {
+    "source": "main @ eda6594c8",
+    "version": "2026.11.1-dev.1",
+    "variant": "musl",
+    "verified": "strings /usr/local/bin/srat-server-musl -> v2026.11.1-dev.1; GET /api/lab_features contains share_subfolders; /api/health 200; exactly one :3000 socat forward",
+    "addon_option_change": "srat_update_channel none -> develop -> none (baseline restored)"
+  },
+  "preconditions": {
+    "lab_mode_baseline": false,
+    "lab_mode_during_run": true,
+    "test_volume": "/mnt/FSTESTF2FS (f2fs, addon mount, not HA-managed), mounted for the run and unmounted afterwards",
+    "samba_users_found": ["admin", "_ha_mount_user_"],
+    "smbclient_privacy_case": "not executable with only one real user; folder isolation verified via API + smb.conf paths instead"
+  },
+  "cases": [
+    {
+      "id": "001.013_share-subfolders-api",
+      "layer": "backend",
+      "result": "pass",
+      "duration": "~7m",
+      "evidence_dir": "docs/test/runs/2026-12-04T100827Z-evidence",
+      "evidence": [
+        "create-sfam-1796378943.json / create-sroot-1796378943.json / create-sbob-1796378943.json: HTTP 201",
+        "folder-metadata.txt: created folders 755 root:root, matching volume root",
+        "dup-folder-full.json / dup-root-full.json: HTTP 409 with the exposed folder path",
+        "invalid-full-*.json: HTTP 422 with the specific reason (../, /etc, empty segment)",
+        "folder-listing (inline): folders [alice,bob], truncated=false",
+        "smbconf-sections.txt: [SFAM_…] -> /family/alice, [SBOB_…] -> /family/bob, [SROOT_…] -> /mnt/FSTESTF2FS"
+      ],
+      "deviations": [
+        "Case doc initially used a {path}-only mount payload; the API requires the full flat mount object. Doc corrected.",
+        "smb.conf sanitizes '-' to '_' in section names and path is ~9 lines after the header; grep updated to underscore names with -A12. Doc corrected.",
+        "Known environment noise: Supervisor mount_activation_error 400 for each share (documented in the remote test skill); not a product failure."
+      ]
+    },
+    {
+      "id": "001.014_share-subfolder-lab-gating-api",
+      "layer": "backend",
+      "result": "pass",
+      "duration": "~2m",
+      "evidence": [
+        "laboff-create.json / laboff-folders.json / laboff-change.json: HTTP 403 with Lab Mode message",
+        "laboff-keep.json: HTTP 200 and subfolder family/alice retained",
+        "labon-omit.json: HTTP 200, subfolder retained after omission",
+        "reuse-create.json: HTTP 201 on a folder of a disabled share; reenable.json: HTTP 409 and share remains disabled"
+      ],
+      "deviations": [
+        "Case doc mount payloads corrected to the full flat object; unmount URL now URL-encoded."
+      ]
+    },
+    {
+      "id": "001.013_share-subfolders-ui",
+      "layer": "frontend",
+      "result": "pass",
+      "duration": "~4m",
+      "evidence": [
+        "001-013-ui-load.png: Shares tab loaded, console 0 errors",
+        "001-013-ui-created.png: success toast, live tree update (new 'none Shares (1)' group)",
+        "001-013-ui-shared-folder.png: Shared folder row shows /mnt/FSTESTF2FS/family/ui-1796379271122",
+        "Inline validation: '..' refused client-side; folder already exposed by an active share refused client-side; no POST for either",
+        "Network: GET /api/shares/folders 200 for root/family/family/alice; POST /api/share 201; all addon API calls 2xx",
+        "smbconf-ui-share.txt: [SFAMUI_…] path = /mnt/FSTESTF2FS/family/ui-1796379271122"
+      ],
+      "deviations": [
+        "The new share uses Usage 'none', so it appears in its own 'none Shares (1)' group rather than 'share Shares'."
+      ]
+    }
+  ],
+  "local_tests": {
+    "backend": {
+      "new_tests": [
+        "backend/src/converter/subfolder_roundtrip_test.go",
+        "backend/src/dto/share_subfolder_payload_test.go",
+        "backend/src/dbom/migrations/00020_add_share_subfolder_realdb_test.go"
+      ],
+      "result": "all new tests pass",
+      "pre_existing_failure": "TestResolveShareDirectoryCreatesFoldersLikeVolumeRoot fails on macOS/APFS (setgid mode not preserved); merged-PR test, not introduced by this work"
+    },
+    "frontend": {
+      "new_tests": [
+        "frontend/src/pages/shares/__tests__/ShareDetailsPanelSubfolder.test.tsx"
+      ],
+      "result": "2 passed"
+    }
+  },
+  "cleanup": {
+    "shares_deleted": [
+      "sfam-1796378943",
+      "sroot-1796378943",
+      "sbob-1796378943",
+      "sother-1796378943",
+      "sfamui-1796379271122"
+    ],
+    "folders_removed": ["/mnt/FSTESTF2FS/family"],
+    "volume_unmounted": "/mnt/FSTESTF2FS",
+    "settings_restored": true,
+    "addon_options_restored": true,
+    "browser_closed": true,
+    "frontend_dev_server_stopped": true,
+    "generated_files_restored": [
+      "frontend/package.json",
+      "frontend/src/store/sratApi.ts"
+    ],
+    "final_health": 200,
+    "final_shares": "9 baseline internal shares only",
+    "lab_feature_after_restore": "share_subfolders available=false"
+  }
+}
