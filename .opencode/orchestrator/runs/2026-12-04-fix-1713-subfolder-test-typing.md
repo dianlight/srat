@@ -1,10 +1,10 @@
-# run: fix-1713-subfolder-test-typing   status: active
+# run: fix-1713-subfolder-test-typing   status: done
 
 request: Fix SRAT CI issue #1713 (build #7466 Test Frontend `tsc` failure on `ShareDetailsPanelSubfolder.test.tsx`) — acceptance: `mise run //frontend:test:ci` green; only `frontend/src/pages/shares/__tests__/ShareDetailsPanelSubfolder.test.tsx` changed; no component change; no test-semantic change
 base: fix/1713-subfolder-test-typing @ 2e54159ce6ec78d1866b77f2bdddcbd3f77132d2
 | id | kind | status | complexity | model | session | worktree/branch | validated_commit | rounds | depends_on |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| fix-subfolder-test-typing | implementation | ready | normal | session-default | - | - | - | 0 | - |
+| fix-subfolder-test-typing | implementation | validated | normal | session-default | ses_dbcbd7f79ffeEMUUdJOw36qtIP | /Users/ltarantino/.local/share/opencode/worktree/b8cab8da09f72eaeef8e46904c6d2bb008d25ec9/fix-subfolder-test-typing (branch fix-subfolder-test-typing) | 2692dab011d05ce80e43604cc9e1cd4770c688d5 | 1 | - |
 | verify-frontend-ci | verification | pending | normal | session-default | - | - | - | 0 | fix-subfolder-test-typing |
 
 ## Decisions
