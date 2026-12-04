@@ -1,0 +1,31 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/Settings.json",
+  "hostname": "homeassistant2",
+  "workgroup": "WORKGROUP",
+  "allow_hosts": [
+    "10.0.0.0/8",
+    "100.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16",
+    "169.254.0.0/16",
+    "fe80::/10",
+    "fc00::/7"
+  ],
+  "bind_all_interfaces": true,
+  "multi_channel": true,
+  "allow_guest": false,
+  "telemetry_mode": "Errors",
+  "local_master": true,
+  "export_stats_to_ha": false,
+  "ha_use_nfs": false,
+  "smb_over_quic": false,
+  "smart_on": false,
+  "experimental_lab_mode": true,
+  "mdns_registration": false,
+  "use_component_mdns_proxy": true,
+  "enable_ha_discovery": false,
+  "standard_share_names": "both",
+  "alert_protected_mode": true,
+  "alert_addon_config_changed": true,
+  "alert_custom_component": true
+}

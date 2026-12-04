@@ -1,0 +1,56 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/SharedResource.json",
+  "name": "sfam-1796378943",
+  "users": [
+    {
+      "username": "admin",
+      "password": null,
+      "is_admin": true,
+      "is_valid": true
+    }
+  ],
+  "timemachine": false,
+  "recycle_bin_enabled": false,
+  "guest_ok": false,
+  "timemachine_max_size": "",
+  "usage": "share",
+  "subfolder": "family/alice",
+  "mount_point_data": {
+    "disk_label": "FSTESTF2FS",
+    "disk_size": 207618048,
+    "path": "/mnt/FSTESTF2FS",
+    "root": "/",
+    "type": "ADDON",
+    "fstype": "f2fs",
+    "flags": [{ "name": "relatime" }, { "name": "rw" }],
+    "custom_flags": [
+      { "name": "alloc_mode", "needsValue": true, "value": "reuse" },
+      { "name": "checkpoint_merge" },
+      { "name": "memory", "needsValue": true, "value": "normal" },
+      { "name": "background_gc", "needsValue": true, "value": "on" },
+      { "name": "nodiscard" },
+      { "name": "extent_cache" },
+      { "name": "mode", "needsValue": true, "value": "adaptive" },
+      { "name": "lookup_mode", "needsValue": true, "value": "perf" },
+      { "name": "lazytime" },
+      { "name": "nogc_merge" },
+      { "name": "fsync_mode", "needsValue": true, "value": "posix" },
+      { "name": "errors", "needsValue": true, "value": "continue" },
+      { "name": "inline_xattr" },
+      { "name": "acl" },
+      { "name": "inline_data" },
+      { "name": "inline_dentry" },
+      { "name": "barrier" },
+      { "name": "active_logs", "needsValue": true, "value": "6" },
+      { "name": "rw" },
+      { "name": "user_xattr" },
+      { "name": "flush_merge" }
+    ],
+    "device_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+    "is_mounted": true,
+    "is_to_mount_at_startup": false,
+    "is_write_supported": true,
+    "time_machine_support": "unknown"
+  },
+  "status": { "is_valid": true, "is_hidden": false }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/ErrorModel.json",
+  "title": "Conflict",
+  "status": 409,
+  "detail": "Another share already exposes this folder (/mnt/FSTESTF2FS)"
+}

@@ -1,0 +1,4 @@
+755 root:root /mnt/FSTESTF2FS
+755 root:root /mnt/FSTESTF2FS/family
+755 root:root /mnt/FSTESTF2FS/family/alice
+755 root:root /mnt/FSTESTF2FS/family/bob

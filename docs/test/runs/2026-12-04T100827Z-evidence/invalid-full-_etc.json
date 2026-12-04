@@ -1,0 +1,6 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/ErrorModel.json",
+  "title": "Unprocessable Entity",
+  "status": 422,
+  "detail": "Invalid share configuration: subfolder must be relative to the volume"
+}

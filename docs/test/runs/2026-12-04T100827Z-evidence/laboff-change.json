@@ -1,0 +1,7 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/ErrorModel.json",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "Share subfolders require Lab Mode (set experimental_lab_mode=true in settings)",
+  "errors": [{ "message": "Lab Mode is required for this operation" }]
+}

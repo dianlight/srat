@@ -1,0 +1,3 @@
+[SFAMUI_1796379271122]
+   path = /mnt/FSTESTF2FS/family/ui-1796379271122
+   valid users =_ha_mount_user_ admin

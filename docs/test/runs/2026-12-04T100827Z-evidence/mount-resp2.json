@@ -1,0 +1,14 @@
+{
+  "disk_label": "FSTESTF2FS",
+  "disk_size": 207618048,
+  "path": "/mnt/FSTESTF2FS",
+  "root": "/",
+  "type": "ADDON",
+  "fstype": "f2fs",
+  "flags": [],
+  "device_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+  "is_mounted": true,
+  "is_to_mount_at_startup": false,
+  "is_write_supported": true,
+  "time_machine_support": "unknown"
+}

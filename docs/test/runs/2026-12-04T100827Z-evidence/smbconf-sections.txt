@@ -1,0 +1,9 @@
+[SBOB_1796378943]
+   path = /mnt/FSTESTF2FS/family/bob
+   valid users =_ha_mount_user_ admin
+[SFAM_1796378943]
+   path = /mnt/FSTESTF2FS/family/alice
+   valid users =_ha_mount_user_ admin
+[SROOT_1796378943]
+   path = /mnt/FSTESTF2FS
+   valid users =_ha_mount_user_ admin
