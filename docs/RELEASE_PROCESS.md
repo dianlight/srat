@@ -27,7 +27,7 @@ This document explains how to create a release using the automated GitHub Action
 
 The release process automates version tagging, changelog management, building, and publishing. All running server-side in GitHub Actions. No local polling or waiting required.
 
-## ⚠️ Mandatory rule: Never release manually
+## Mandatory rule: Never release manually
 
 Releases **must** be performed exclusively through the corrected GitHub Action (`release.yaml`, invoked via `mise run release` or `gh workflow run release.yaml`).
 
