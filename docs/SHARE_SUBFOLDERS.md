@@ -38,6 +38,8 @@ cannot give it them, the new folder is removed again and the share is refused.
   characters and folder names that start or end with a space are refused.
   Names are never trimmed or otherwise changed, and each name can have 255
   bytes at most.
+- One trailing `/` is removed before the name is checked and stored: `alice/`
+  is accepted and stored as `alice`.
 - A subfolder can never point outside its volume, also through a symlink.
   Symlinks that stay inside the volume are followed. Folders are looked up and
   created relative to the open volume, so a symlink swapped in meanwhile
@@ -49,8 +51,10 @@ cannot give it them, the new folder is removed again and the share is refused.
   disabled share again is then refused until the folder is free.
 - A folder is only created on a mounted volume, never in the empty mount point
   directory.
-- When the folder of a share disappears, the share is reported invalid and left
-  out of `smb.conf`. It never falls back to exposing the whole volume.
+- When the folder of a share disappears, the share is reported invalid on its next read.
+  It is left out of `smb.conf` when the configuration is next regenerated, which a
+  folder removal does not trigger by itself. It never falls back to exposing the whole
+  volume.
 - Internal (system) shares and shares with a standard share name (such as
   `addons`) cannot use a subfolder.
 
@@ -87,7 +91,12 @@ root when there is one.
 {
   "name": "ALICE",
   "subfolder": "alice",
-  "mount_point_data": { "path": "/mnt/DATA1" }
+  "mount_point_data": {
+    "path": "/mnt/DATA1",
+    "type": "ADDON",
+    "device_id": "dev123",
+    "is_mounted": true
+  }
 }
 ```
 

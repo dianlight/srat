@@ -114,6 +114,7 @@ type ShareService struct {
 	//mount_repo          repository.MountPointPathRepositoryInterface
 	eventBus         events.EventBusInterface
 	sharesQueueMutex *sync.RWMutex
+	shareFolderMu    *sync.RWMutex
 	dbomConv         converter.DtoToDbomConverterImpl
 	settingService   SettingServiceInterface
 	// stdShareNamesMode caches the standard_share_names setting so ListShares
@@ -150,6 +151,7 @@ func NewShareService(lc fx.Lifecycle, in ShareServiceParams) ShareServiceInterfa
 		eventBus: in.EventBus,
 		//defaultConfig:    in.DefaultConfig,
 		sharesQueueMutex: &sync.RWMutex{},
+		shareFolderMu:    &sync.RWMutex{},
 		dbomConv:         converter.DtoToDbomConverterImpl{},
 		settingService:   in.SettingService,
 	}
@@ -468,6 +470,10 @@ func (s *ShareService) CreateShare(share dto.SharedResource) (*dto.SharedResourc
 	if err := normalizeShareSubfolder(&share); err != nil {
 		return nil, err
 	}
+	// Hold the shared folder lock so a concurrent enable cannot take this
+	// folder between the validation check and the insert (issue #184).
+	s.shareFolderMu.Lock()
+	defer s.shareFolderMu.Unlock()
 	if err := s.validateShareFolder(share.Name, share.Name, share.MountPointData.Path, share.SubfolderOrRoot(), share.Usage); err != nil {
 		return nil, err
 	}
@@ -963,6 +969,12 @@ func (s *ShareService) setShareEnabled(name string, enabled bool) (*dto.SharedRe
 		}
 		return nil, errors.Wrap(err, "failed to get share")
 	}
+
+	// Serialize the folder check and the enabling write so a concurrent
+	// create or enable cannot take the folder in between (issue #184).
+	s.shareFolderMu.Lock()
+	defer s.shareFolderMu.Unlock()
+
 	// A disabled share does not reserve its folder (issue #184): another
 	// share may have taken it meanwhile.
 	if enabled && share.Disabled != nil && *share.Disabled {

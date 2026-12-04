@@ -41,7 +41,6 @@ import {
   type User,
 } from "../../../store/sratApi";
 import type { ShareEditProps } from "../types";
-import { SubfolderPicker } from "./SubfolderPicker";
 import {
   casingCycleOrder,
   foldersInUse,
@@ -54,6 +53,7 @@ import {
   toCamelCase,
   toKebabCase,
 } from "../utils";
+import { SubfolderPicker } from "./SubfolderPicker";
 
 interface ShareEditFormProps {
   shareData?: ShareEditProps;
@@ -196,7 +196,11 @@ export function ShareEditForm({
       !currentShareName ||
       currentShareName.trim() === "" ||
       currentShareName === lastSuggestedName.current;
-    if (nameIsSuggestion && selectedMountPointData && selectedMountPointData.path) {
+    if (
+      nameIsSuggestion &&
+      selectedMountPointData &&
+      selectedMountPointData.path
+    ) {
       const baseName = getPathBaseName(
         currentSubfolder || selectedMountPointData.path,
       );
@@ -346,6 +350,7 @@ export function ShareEditForm({
                       const currentEditingShareName = shareData?.org_name;
 
                       for (const existingShare of Object.values(shares)) {
+                        if (existingShare.disabled === true) continue;
                         if (
                           existingShare.mount_point_data?.path === option.path
                         ) {
