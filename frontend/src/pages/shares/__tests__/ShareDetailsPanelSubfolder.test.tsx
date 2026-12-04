@@ -25,8 +25,8 @@ describe("ShareDetailsPanel shared folder", () => {
     const React = await import("react");
     const { render, screen } = await import("@testing-library/react");
     const userEvent = (await import("@testing-library/user-event")).default;
-    // @ts-expect-error - Query param ensures a fresh module instance
     const { ShareDetailsPanel } =
+      // @ts-expect-error - Query param ensures a fresh module instance
       await import("../components/ShareDetailsPanel?share-details-subfolder-display");
 
     render(
@@ -46,8 +46,8 @@ describe("ShareDetailsPanel shared folder", () => {
     const React = await import("react");
     const { render, screen } = await import("@testing-library/react");
     const userEvent = (await import("@testing-library/user-event")).default;
-    // @ts-expect-error - Query param ensures a fresh module instance
     const { ShareDetailsPanel } =
+      // @ts-expect-error - Query param ensures a fresh module instance
       await import("../components/ShareDetailsPanel?share-details-subfolder-none");
 
     render(
