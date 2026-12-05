@@ -32,6 +32,7 @@ func (f *fakeBroadcaster) BroadcastGuaranteedMessage(msg any) any {
 	return msg
 }
 func (f *fakeBroadcaster) ProcessWebSocketChannel(send ws.Sender) {}
+func (f *fakeBroadcaster) GetWelcomeMessage() dto.Welcome         { return dto.Welcome{} }
 
 // minimal fakes for other services
 type fakeSamba struct{}

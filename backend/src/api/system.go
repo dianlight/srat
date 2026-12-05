@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/danielgtaylor/huma/v2"
+	"github.com/dianlight/srat/config"
 	"github.com/dianlight/srat/dto"
 	"github.com/dianlight/srat/internal/commandexec"
 	"github.com/dianlight/srat/internal/osutil"
@@ -19,13 +20,15 @@ type SystemHanlerParams struct {
 	fx.In
 	HostService     service.HostServiceInterface
 	CommandExecutor commandexec.Executor
-	ApiCtx          *dto.ContextState `optional:"true"`
+	ApiCtx          *dto.ContextState                   `optional:"true"`
+	Broadcaster     service.BroadcasterServiceInterface `optional:"true"`
 }
 
 type SystemHanler struct {
 	host_service     service.HostServiceInterface
 	command_executor commandexec.Executor
 	apiCtx           *dto.ContextState
+	broadcaster      service.BroadcasterServiceInterface
 }
 
 func NewSystemHanler(in SystemHanlerParams) *SystemHanler {
@@ -33,6 +36,7 @@ func NewSystemHanler(in SystemHanlerParams) *SystemHanler {
 	p.host_service = in.HostService
 	p.command_executor = in.CommandExecutor
 	p.apiCtx = in.ApiCtx
+	p.broadcaster = in.Broadcaster
 	return p
 }
 
@@ -48,7 +52,10 @@ func (self *SystemHanler) RegisterSystemHanler(api huma.API) {
 }
 
 func (self *SystemHanler) HandleWelcome(ctx context.Context, input *struct{}) (*struct{ Body dto.Welcome }, error) {
-	return nil, huma.Error500InternalServerError("You are not welcome!", nil)
+	if self.broadcaster == nil {
+		return &struct{ Body dto.Welcome }{Body: dto.Welcome{BuildVersion: config.BuildVersion()}}, nil
+	}
+	return &struct{ Body dto.Welcome }{Body: self.broadcaster.GetWelcomeMessage()}, nil
 }
 
 func (self *SystemHanler) HandleAppConfig(ctx context.Context, input *struct{}) (*struct {

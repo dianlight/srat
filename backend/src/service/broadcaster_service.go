@@ -26,6 +26,10 @@ type BroadcasterServiceInterface interface {
 	BroadcastMessage(msg any) any
 	BroadcastGuaranteedMessage(msg any) any
 	ProcessWebSocketChannel(send ws.Sender)
+	// GetWelcomeMessage returns the same payload sent in the WebSocket hello
+	// frame. It backs GET /api/welcome so REST and WS expose identical
+	// build_version and mode metadata (issue #1699).
+	GetWelcomeMessage() dto.Welcome
 }
 
 type BroadcasterService struct {
@@ -424,6 +428,12 @@ func (broker *BroadcasterService) createWelcomeMessage() dto.Welcome {
 		}
 	}
 	return welcomeMsg
+}
+
+// GetWelcomeMessage returns the same payload that is sent in the WS hello
+// frame, so REST /api/welcome mirrors WS metadata (issue #1699).
+func (broker *BroadcasterService) GetWelcomeMessage() dto.Welcome {
+	return broker.createWelcomeMessage()
 }
 
 func hashDirtyTracker(tracker dto.DataDirtyTracker) string {

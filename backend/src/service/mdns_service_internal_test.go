@@ -124,6 +124,7 @@ func (b *internalStubBroadcaster) BroadcastGuaranteedMessage(msg any) any {
 	return nil
 }
 func (b *internalStubBroadcaster) ProcessWebSocketChannel(send ws.Sender) {}
+func (b *internalStubBroadcaster) GetWelcomeMessage() dto.Welcome         { return dto.Welcome{} }
 
 func (b *internalStubBroadcaster) broadcastCount() int {
 	b.mu.Lock()

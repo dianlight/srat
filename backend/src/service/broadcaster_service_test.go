@@ -75,6 +75,13 @@ func (suite *BroadcasterServiceTestSuite) TearDownTest() {
 	}
 }
 
+func (suite *BroadcasterServiceTestSuite) TestGetWelcomeMessage_MatchesWebSocketHello() {
+	welcome := suite.broadcasterService.GetWelcomeMessage()
+	suite.NotEmpty(welcome.BuildVersion)
+	suite.Equal("Welcome to SRAT WebSocket", welcome.Message)
+	suite.NotNil(welcome.SupportedEvents)
+}
+
 func (suite *BroadcasterServiceTestSuite) TestProcessWebSocketChannelAfterStop_DoesNotPanic() {
 	suite.app.RequireStop()
 	suite.app = nil

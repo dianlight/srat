@@ -31,29 +31,25 @@ const MAX_NEWS_AGE_MONTHS = 3;
 const MAX_ABSTRACT_LENGTH = 200;
 
 /**
- * Extract a release version from a discussion title or body.
- * Titles look like "Release 2026.8.0-rc12"; release-created discussions
- * also carry a footer link to `/releases/tag/<version>`.
+ * Extract a release version from a discussion title.
+ * Only titles like "Release 2026.8.0-rc12" count as releases: a body link to
+ * `/releases/tag/<version>` in an announcement (e.g. "SambaNas2 2026.10.1 —
+ * First stable release ...") must not reclassify it as an older release and
+ * hide it behind the version gate (issue #1699).
  */
 export function extractReleaseVersion(
   title: string,
-  body?: string,
+  _body?: string,
 ): string | undefined {
   const fromTitle = /^Release\s+(\S+)/i.exec(title.trim());
   if (fromTitle?.[1]) {
     return fromTitle[1].replace(/[),.\]]+$/, "");
   }
-  if (body) {
-    const fromBody = /releases\/tag\/([^\s"'<>)]+)/.exec(body);
-    if (fromBody?.[1]) {
-      return fromBody[1].replace(/[),.\]]+$/, "");
-    }
-  }
   return undefined;
 }
 
-export function detectNewsType(title: string, body?: string): NewsType {
-  return extractReleaseVersion(title, body) !== undefined
+export function detectNewsType(title: string, _body?: string): NewsType {
+  return extractReleaseVersion(title) !== undefined
     ? "release"
     : "announcement";
 }
@@ -114,11 +110,9 @@ export const githubRestApi = createApi({
                 new Date(a.created_at).getTime(),
             )
             .map((d) => {
-              const type = detectNewsType(d.title, d.body);
+              const type = detectNewsType(d.title);
               const version =
-                type === "release"
-                  ? extractReleaseVersion(d.title, d.body)
-                  : undefined;
+                type === "release" ? extractReleaseVersion(d.title) : undefined;
               return {
                 id: d.id,
                 title: d.title,
