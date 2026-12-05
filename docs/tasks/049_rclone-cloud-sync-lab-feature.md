@@ -25,7 +25,7 @@ Implement a **Lab feature** (gated behind `experimental_lab_mode`) that lets the
 
 ### Architecture (as shipped)
 
-```
+```text
 backend/src/service/rclone_service.go   // RcloneService: link CRUD, OAuth flows,
                                         // diff, async sync jobs (fx-wired in appsetup.go)
 backend/src/service/rclone/
@@ -94,6 +94,7 @@ Third auth mode — **“Reuse Dropbox integration auth”** — is implemented 
 ## 📝 Task List
 
 ### Phase 1 — Core (Dropbox, volumes, manual sync)
+
 - [x] Task 1: Add librclone dependency (vendored v1.75.0); introduce `rpc.go` seam interface with `rclonelib` build-tag implementations (lib + CGO-free stub)
 - [x] Task 2: goose migration + `dbom.RcloneLink` + generated query helpers + goverter converters
 - [x] Task 3: Provider Driver interface + registry + Dropbox driver (`AuthStart`/`ExchangeCode`, offline refresh tokens against managed rclone.conf)
@@ -108,6 +109,7 @@ Third auth mode — **“Reuse Dropbox integration auth”** — is implemented 
 - [x] Task 12: CHANGELOG.md entry + task-doc finalization
 
 ### Phase 2 — Follow-ups (tracked, out of scope here unless pulled forward)
+
 - [x] Task 13: Scheduled auto-sync worker (hdidle-style ticker) + conflict policy
 - [x] Task 18: Dual-mode OAuth core (custom-app flow; `broker_available`/`SRAT_OAUTH_BROKER_URL` plumbing) — full broker server implementation moved to **issue #1002**
 - [ ] Task 14: Second provider driver (GDrive) proving modularity end-to-end
@@ -119,7 +121,7 @@ Third auth mode — **“Reuse Dropbox integration auth”** — is implemented 
 
 ### A. Volume details — unlinked (Lab mode ON)
 
-```
+```text
 ┌─ Volumes › MyUSB-Disk ───────────────────────────────────────────┐
 │  Tabs: [Overview] [Shares] [☁ Cloud Link]                        │
 │ ┌──────────────────────────────────────────────────────────────┐ │
@@ -133,7 +135,7 @@ Third auth mode — **“Reuse Dropbox integration auth”** — is implemented 
 
 ### B. Link wizard (modal, 3 steps)
 
-```
+```text
 ┌─ Link “MyUSB-Disk” to cloud ──────────────────── ✕ ─┐
 │ ① Provider                                          │
 │    ┌──────────────┐  ┌──────────────┐                │
@@ -152,7 +154,7 @@ Third auth mode — **“Reuse Dropbox integration auth”** — is implemented 
 
 ### C. Linked volume — Cloud Sync tab (the new panel)
 
-```
+```text
 ┌─ Volumes › MyUSB-Disk ───────────────────────────────────────────┐
 │  Tabs: [Overview] [Shares] [☁ Cloud Sync]                        │
 │ ┌─────────────────────┐ ┌──────────────────────────────────────┐ │
