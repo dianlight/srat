@@ -10,6 +10,8 @@
 
 ### 🐛 Bug Fixes
 
+- **Compatibility mode enables the nbt transport**: on Samba 4.23+, enabling compatibility mode now renders `server smb transports = tcp, nbt` (plus `, quic` when SMB over QUIC is on), re-enabling NetBIOS on port 139 for legacy clients. ([#1724](https://github.com/dianlight/srat/issues/1724))
+
 ### 🏗 Chore
 
 ## 2026.12.0

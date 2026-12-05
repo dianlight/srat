@@ -548,6 +548,15 @@ func readTargetConfVariant(variants []string, version semver.Version) ([]byte, e
 	}
 	filteredContent := strings.Join(filteredLines, "\n")
 
+	// srat#1724: on Samba 4.23+ compatibility mode re-enables the nbt transport,
+	// so the expected `server smb transports = tcp` line becomes `tcp, nbt`.
+	// (The fixture metalanguage cannot express "version AND NOT variant", hence
+	// the rewrite here instead of a second fixture line. No-op below 4.23 where
+	// the transports line is absent, and QUIC is never enabled in this matrix.)
+	if slices.Contains(variants, "cmp_mode") {
+		filteredContent = strings.ReplaceAll(filteredContent, "server smb transports = tcp", "server smb transports = tcp, nbt")
+	}
+
 	return []byte(filteredContent), err
 }
 
@@ -1001,6 +1010,105 @@ func (suite *ServerProcessServiceSuite) TestCreateConfigStream_Samba421_QUICEnab
 	configStr := string(*stream)
 	suite.NotContains(configStr, "tls enabled = yes", "Samba 4.21 should NOT include TLS/QUIC settings")
 	suite.Contains(configStr, "WARNING: SMB over QUIC requires Samba 4.23.0+", "Samba 4.21 should emit version warning when QUIC is requested")
+}
+
+// TestCreateConfigStream_CompatNBTTransport covers srat#1724: on Samba 4.23+
+// compatibility mode re-enables the nbt transport (port 139) via
+// `server smb transports`, while Samba < 4.23 keeps its default (nbt already
+// included, no transports line emitted).
+func (suite *ServerProcessServiceSuite) TestCreateConfigStream_CompatNBTTransport() {
+	testCases := []struct {
+		name              string
+		sambaVersion      string
+		compatibilityMode bool
+		smbOverQUIC       *bool
+		expectedContains  []string
+		expectedAbsent    []string
+		expectedLineRegex string
+	}{
+		{
+			name:              "Samba423_CompatOn_QuicNil",
+			sambaVersion:      "4.23.0",
+			compatibilityMode: true,
+			smbOverQUIC:       nil,
+			expectedContains:  []string{"server smb transports = tcp, nbt"},
+			expectedAbsent:    []string{"quic"},
+		},
+		{
+			name:              "Samba423_CompatOn_QuicOn",
+			sambaVersion:      "4.23.0",
+			compatibilityMode: true,
+			smbOverQUIC:       new(true),
+			expectedContains:  []string{"server smb transports = tcp, nbt, quic"},
+		},
+		{
+			name:              "Samba423_CompatOff_QuicOn",
+			sambaVersion:      "4.23.0",
+			compatibilityMode: false,
+			smbOverQUIC:       new(true),
+			expectedContains:  []string{"server smb transports = tcp, quic"},
+			expectedAbsent:    []string{"nbt"},
+		},
+		{
+			name:              "Samba423_CompatOff_QuicOff",
+			sambaVersion:      "4.23.0",
+			compatibilityMode: false,
+			smbOverQUIC:       new(false),
+			expectedAbsent:    []string{"nbt", "quic"},
+			expectedLineRegex: `(?m)^\s*server smb transports = tcp\s*$`,
+		},
+		{
+			name:              "Samba422_CompatOn",
+			sambaVersion:      "4.22.0",
+			compatibilityMode: true,
+			smbOverQUIC:       nil,
+			expectedAbsent:    []string{"server smb transports"},
+		},
+		{
+			name:              "Samba424_CompatOn_QuicNil",
+			sambaVersion:      "4.24.0",
+			compatibilityMode: true,
+			smbOverQUIC:       nil,
+			expectedContains:  []string{"server smb transports = tcp, nbt"},
+			expectedAbsent:    []string{"quic"},
+		},
+	}
+
+	for _, tc := range testCases {
+		suite.Run(tc.name, func() {
+			defer unixsamba.MockSambaVersion(tc.sambaVersion)()
+
+			mock.When(suite.setting_service.Load()).ThenReturn(&dto.Settings{
+				Hostname:          "test-host",
+				Workgroup:         "WORKGROUP",
+				AllowHost:         []string{"10.0.0.0/8", "100.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16", "fe80::/10", "fc00::/7"},
+				Interfaces:        []string{"wlan0", "end0"},
+				BindAllInterfaces: false,
+				CompatibilityMode: tc.compatibilityMode,
+				LocalMaster:       new(true),
+				HAUseNFS:          new(true),
+				AllowGuest:        new(false),
+				SMBoverQUIC:       tc.smbOverQUIC,
+			}, nil)
+
+			mock.When(suite.share_service.ListShares()).ThenReturn([]dto.SharedResource{}, nil)
+
+			stream, errE := suite.serverService.CreateSambaConfigStream()
+			suite.Require().NoError(errE)
+			suite.Require().NotNil(stream)
+
+			configStr := string(*stream)
+			for _, expected := range tc.expectedContains {
+				suite.Contains(configStr, expected, "Test: %s - expected %q in config", tc.name, expected)
+			}
+			for _, absent := range tc.expectedAbsent {
+				suite.NotContains(configStr, absent, "Test: %s - expected %q absent from config", tc.name, absent)
+			}
+			if tc.expectedLineRegex != "" {
+				suite.Regexp(tc.expectedLineRegex, configStr, "Test: %s - expected exact transports line", tc.name)
+			}
+		})
+	}
 }
 
 // TestGetSambaProcess_ReturnsProcessStatus tests that GetSambaProcess returns process status
