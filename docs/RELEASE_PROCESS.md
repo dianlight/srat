@@ -5,6 +5,7 @@
 
 - [Release process (GitHub Actions)](#release-process-github-actions)
   - [Purpose](#purpose)
+  - [Mandatory rule: Never release manually](#mandatory-rule-never-release-manually)
   - [How it works](#how-it-works)
   - [Usage](#usage)
     - [From the command line (via mise)](#from-the-command-line-via-mise)
