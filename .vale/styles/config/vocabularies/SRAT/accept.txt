@@ -452,3 +452,12 @@ HTTPS
 https
 librclone
 SRAT_OAUTH_BROKER_URL
+rclonelib
+GDrive
+affordance
+cgo
+lsjson
+Wireframes
+Nabu
+cloudhook
+HA's
