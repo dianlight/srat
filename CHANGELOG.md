@@ -10,6 +10,8 @@
 
 ### 🐛 Bug Fixes
 
+- **Compatibility mode opens port 139 on Samba 4.23+**: with Compatibility mode enabled, `server smb transports` now includes `nbt` (SMB over NetBIOS) next to `tcp`, so legacy clients that cannot use port 445, such as older TVs, can connect. Without Compatibility mode the transports are unchanged. ([srat#1724](https://github.com/dianlight/srat/issues/1724))
+
 ### 🏗 Chore
 
 ## 2026.12.0

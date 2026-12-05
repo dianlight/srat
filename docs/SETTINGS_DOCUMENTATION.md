@@ -72,7 +72,7 @@ This document provides detailed information about all SRAT settings available in
 
 - **Type**: Boolean
 - **Default**: `false`
-- **Description**: When enabled, allows older SMB/CIFS clients (NT1 protocol) to connect. Useful for legacy devices
+- **Description**: When enabled, allows older SMB/CIFS clients (NT1 protocol) to connect and, on Samba 4.23+, also enables the `nbt` transport (SMB over NetBIOS, TCP port 139). Useful for legacy devices
 - **Impact**: Security - disabling this is more secure as NT1 is deprecated
 
 ### Allow Guest
