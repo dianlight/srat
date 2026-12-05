@@ -5,7 +5,7 @@
    local master = yes
    {{- end }}
    {{if versionAtLeast .samba_version 4 23 -}}
-   server smb transports = tcp{{if .smb_over_quic -}}, quic{{- end }}
+   server smb transports = tcp{{if .compatibility_mode -}}, nbt{{- end }}{{if .smb_over_quic -}}, quic{{- end }}
    {{- end }}
    {{ if .compatibility_mode -}}
    client min protocol = NT1
