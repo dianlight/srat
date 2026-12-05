@@ -69,6 +69,16 @@ func (suite *SystemHandlerSuite) TearDownTest() {
 	suite.app.RequireStop()
 }
 
+func (suite *SystemHandlerSuite) TestWelcomeHandler_BuildVersion() {
+	resp := suite.testAPI.Get("/welcome")
+	suite.Equal(http.StatusOK, resp.Code)
+
+	var result dto.Welcome
+	err := json.Unmarshal(resp.Body.Bytes(), &result)
+	suite.Require().NoError(err)
+	suite.NotEmpty(result.BuildVersion)
+}
+
 func (suite *SystemHandlerSuite) TestGetHostnameHandler_Success() {
 	expectedHostname := "test-host"
 	mock.When(suite.mockHostService.GetHostName()).ThenReturn(expectedHostname, nil).Verify(matchers.Times(1))

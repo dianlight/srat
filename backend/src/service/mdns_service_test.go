@@ -495,6 +495,7 @@ type stubBroadcaster struct{}
 func (b *stubBroadcaster) BroadcastMessage(msg any) any           { return nil }
 func (b *stubBroadcaster) BroadcastGuaranteedMessage(msg any) any { return nil }
 func (b *stubBroadcaster) ProcessWebSocketChannel(send ws.Sender) {}
+func (b *stubBroadcaster) GetWelcomeMessage() dto.Welcome         { return dto.Welcome{} }
 
 // TestAppStart_RegistersDirectMDNSOnStart verifies that a plain server start
 // (fx.OnStart, no settings event) registers the direct mDNS entry. This guards
