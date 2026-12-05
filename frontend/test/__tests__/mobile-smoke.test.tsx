@@ -10,8 +10,7 @@ import { renderWithTestStore } from "/test/testing";
  *  3. No RTK Query PARSING_ERROR-style console errors during the walk.
  *
  * Data comes from the shared MSW handlers (generated + custom + streaming),
- * so no live backend is required. The wrapper mirrors src/index.tsx (minus
- * DevInspector, which only connects to the local dev MCP server). The theme
+ * so no live backend is required. The wrapper mirrors src/index.tsx. The theme
  * must include `cssVariables` + `colorSchemes` — NavBar renders nothing when
  * `useColorScheme()` has no mode (it returns null).
  *

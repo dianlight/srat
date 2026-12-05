@@ -43,7 +43,7 @@
     // Bundler mode (not from HA)
     "moduleResolution": "bundler",
     "paths": {
-      "/test/*": ["./test/*"],
+      "/test/*": ["./test/*"]
     },
     "allowImportingTsExtensions": true,
     "allowArbitraryExtensions": true,
@@ -52,12 +52,7 @@
     "skipLibCheck": true,
     // Prevent implicit inclusion of Node.js types
     // Default in TS 7.0 for better build performance (20-50% faster)
-    "types": [
-      "bun",
-      "react",
-      "react-dom",
-      "@mcpc-tech/unplugin-dev-inspector-mcp/client",
-    ],
+    "types": ["bun", "react", "react-dom"]
   },
-  "exclude": ["node_modules", "out", "tmp", "vendor", ".git", "dist"],
+  "exclude": ["node_modules", "out", "tmp", "vendor", ".git", "dist"]
 }
