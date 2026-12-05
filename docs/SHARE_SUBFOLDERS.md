@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+**Table of Contents** _generated with [DocToc](https://github.com/thlorenz/doctoc)_
+
+- [Share Subfolders](#share-subfolders)
+  - [Overview](#overview)
+  - [Using Subfolders](#using-subfolders)
+  - [Rules](#rules)
+  - [Lab Mode and Existing Shares](#lab-mode-and-existing-shares)
+  - [Samba, NFS and Home Assistant](#samba-nfs-and-home-assistant)
+  - [API](#api)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Share Subfolders
 
 ## Overview
