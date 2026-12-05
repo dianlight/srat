@@ -8,18 +8,15 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { ConfirmProvider } from "material-ui-confirm";
 import { StrictMode } from "react";
 import * as ReactDOM from "react-dom/client";
+
 import { App } from "./App.tsx";
 import "./css/style.css";
 import "./img/favicon.ico";
-// DevInspector from the `/next` export is a plain `useEffect`-based React component
-// that works in any React 19 app regardless of bundler. Only loaded in dev/remote
-// modes to avoid any runtime cost in production bundles. It is mounted at the
-// bottom of this file with the same dev/remote gating.
-import { DevInspector } from "@mcpc-tech/unplugin-dev-inspector-mcp/next";
 import { TourProvider } from "@reactour/tour";
 import * as Sentry from "@sentry/react";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router";
+
 import { ConsoleErrorToSentry } from "./components/ConsoleErrorToSentry";
 import { ErrorBoundaryWrapper } from "./components/ErrorBoundaryWrapper";
 import {
@@ -164,18 +161,6 @@ root.render(
                 }}
               >
                 <App />
-                {/* DevInspector connects to the in-process MCP server (port 6137 by default).
-                    Mounted in development and remote modes to guarantee zero overhead in
-                    production. The MCP server binds to localhost, so remote mode is safe:
-                    the inspector still connects to the local 6137 endpoint. */}
-                {(getCurrentEnv() === "development" ||
-                  getCurrentEnv() === "remote") && (
-                  <DevInspector
-                    host="localhost"
-                    port={6137}
-                    disableChrome={true}
-                  />
-                )}
               </TourProvider>
             </BrowserRouter>
           </StrictMode>
