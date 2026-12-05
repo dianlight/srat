@@ -974,6 +974,63 @@ func (suite *ServerProcessServiceSuite) TestCreateConfigStream_Samba423_QUICEnab
 	suite.NotContains(configStr, "WARNING: SMB over QUIC requires Samba 4.23.0+", "Samba 4.23+ should not emit version warning for QUIC")
 }
 
+// TestCreateConfigStream_Samba423_CompatibilityModeEnablesNBT tests that the NetBIOS
+// transport (port 139) is enabled together with the NT1 protocol in compatibility mode.
+func (suite *ServerProcessServiceSuite) TestCreateConfigStream_Samba423_CompatibilityModeEnablesNBT() {
+	defer unixsamba.MockSambaVersion("4.23.0")()
+
+	mock.When(suite.setting_service.Load()).ThenReturn(&dto.Settings{
+		Hostname:          "test-host",
+		Workgroup:         "WORKGROUP",
+		AllowHost:         []string{"10.0.0.0/8", "100.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16", "fe80::/10", "fc00::/7"},
+		Interfaces:        []string{"wlan0", "end0"},
+		BindAllInterfaces: false,
+		CompatibilityMode: true,
+		LocalMaster:       new(true),
+		HAUseNFS:          new(true),
+		AllowGuest:        new(false),
+	}, nil)
+
+	mock.When(suite.share_service.ListShares()).ThenReturn([]dto.SharedResource{}, nil)
+
+	stream, errE := suite.serverService.CreateSambaConfigStream()
+	suite.Require().NoError(errE)
+	suite.Require().NotNil(stream)
+
+	configStr := string(*stream)
+	suite.Contains(configStr, "server smb transports = tcp, nbt", "Samba 4.23+ in compatibility mode should enable the nbt transport")
+	suite.Contains(configStr, "server min protocol = NT1", "Compatibility mode should allow NT1")
+}
+
+// TestCreateConfigStream_Samba423_NBTDisabledByDefault tests that the NetBIOS transport
+// stays disabled when compatibility mode is off.
+func (suite *ServerProcessServiceSuite) TestCreateConfigStream_Samba423_NBTDisabledByDefault() {
+	defer unixsamba.MockSambaVersion("4.23.0")()
+
+	mock.When(suite.setting_service.Load()).ThenReturn(&dto.Settings{
+		Hostname:          "test-host",
+		Workgroup:         "WORKGROUP",
+		AllowHost:         []string{"10.0.0.0/8", "100.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16", "fe80::/10", "fc00::/7"},
+		Interfaces:        []string{"wlan0", "end0"},
+		BindAllInterfaces: false,
+		CompatibilityMode: false,
+		LocalMaster:       new(true),
+		HAUseNFS:          new(true),
+		AllowGuest:        new(false),
+		SMBoverQUIC:       new(true),
+	}, nil)
+
+	mock.When(suite.share_service.ListShares()).ThenReturn([]dto.SharedResource{}, nil)
+
+	stream, errE := suite.serverService.CreateSambaConfigStream()
+	suite.Require().NoError(errE)
+	suite.Require().NotNil(stream)
+
+	configStr := string(*stream)
+	suite.Contains(configStr, "server smb transports = tcp, quic", "nbt should not be added outside compatibility mode")
+	suite.NotContains(configStr, "nbt", "nbt should not be added outside compatibility mode")
+}
+
 // TestCreateConfigStream_Samba421_QUICEnabled tests that QUIC is NOT activated on
 // Samba versions below 4.23 even when SMBoverQUIC is enabled, and a warning is emitted.
 func (suite *ServerProcessServiceSuite) TestCreateConfigStream_Samba421_QUICEnabled() {
