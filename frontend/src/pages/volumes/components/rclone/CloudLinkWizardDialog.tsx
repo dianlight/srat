@@ -19,6 +19,7 @@ import {
   TextFieldElement,
 } from "react-hook-form-mui";
 import { toast } from "react-toastify";
+
 import {
   Auth_mode,
   type RcloneConfigField,
@@ -304,35 +305,42 @@ export function CloudLinkWizardDialog({
                     label: p.display_name,
                   }))}
                 />
-                <SelectElement
-                  name="auth_mode"
-                  label="Authorization"
-                  fullWidth
-                  options={[
-                    {
-                      id: "custom_app",
-                      label: "Custom app (App key / secret)",
-                    },
-                    {
-                      id: "broker",
-                      label: "Hosted SRAT OAuth (shared app)",
-                      disabled: !brokerAvailable,
-                    },
-                    {
-                      id: "ha_dropbox",
-                      label: "Reuse Dropbox integration auth",
-                      disabled:
-                        !haDropboxAvailable ||
-                        selectedProviderName !== "dropbox",
-                    },
-                  ]}
-                />
-                {!brokerAvailable && !haDropboxAvailable && (
-                  <Typography variant="caption" color="text.secondary">
-                    Hosted SRAT OAuth is unavailable: no OAuth broker is
-                    configured on this server (SRAT_OAUTH_BROKER_URL unset).
-                  </Typography>
+                {/* Authorization depends on the chosen provider (modes and
+                    credential fields are per-provider), so it only appears
+                    once a provider is selected. */}
+                {selectedProviderName && (
+                  <SelectElement
+                    name="auth_mode"
+                    label="Authorization"
+                    fullWidth
+                    options={[
+                      {
+                        id: "custom_app",
+                        label: "Custom app (App key / secret)",
+                      },
+                      {
+                        id: "broker",
+                        label: "Hosted SRAT OAuth (shared app)",
+                        disabled: !brokerAvailable,
+                      },
+                      {
+                        id: "ha_dropbox",
+                        label: "Reuse Dropbox integration auth",
+                        disabled:
+                          !haDropboxAvailable ||
+                          selectedProviderName !== "dropbox",
+                      },
+                    ]}
+                  />
                 )}
+                {selectedProviderName &&
+                  !brokerAvailable &&
+                  !haDropboxAvailable && (
+                    <Typography variant="caption" color="text.secondary">
+                      Hosted SRAT OAuth is unavailable: no OAuth broker is
+                      configured on this server (SRAT_OAUTH_BROKER_URL unset).
+                    </Typography>
+                  )}
                 {!haDropboxAvailable && selectedProviderName === "dropbox" && (
                   <Typography variant="caption" color="text.secondary">
                     Reuse Dropbox integration auth is unavailable: no HA Dropbox
@@ -340,7 +348,8 @@ export function CloudLinkWizardDialog({
                     integration is configured).
                   </Typography>
                 )}
-                {authMode === Auth_mode.CustomApp &&
+                {selectedProviderName &&
+                  authMode === Auth_mode.CustomApp &&
                   configFields.length > 0 && (
                     <Alert severity="info" sx={{ width: "100%" }}>
                       <Typography variant="body2">
@@ -362,16 +371,17 @@ export function CloudLinkWizardDialog({
                       </Typography>
                     </Alert>
                   )}
-                {(authMode as string) === Auth_mode.Broker && (
-                  <Alert severity="info" sx={{ width: "100%" }}>
-                    <Typography variant="body2">
-                      Credentials are optional: authorization runs through
-                      SRAT&apos;s hosted shared app, so you can leave the fields
-                      empty and just sign in to your account.
-                    </Typography>
-                  </Alert>
-                )}
-                {isHaDropboxMode && (
+                {selectedProviderName &&
+                  (authMode as string) === Auth_mode.Broker && (
+                    <Alert severity="info" sx={{ width: "100%" }}>
+                      <Typography variant="body2">
+                        Credentials are optional: authorization runs through
+                        SRAT&apos;s hosted shared app, so you can leave the
+                        fields empty and just sign in to your account.
+                      </Typography>
+                    </Alert>
+                  )}
+                {selectedProviderName && isHaDropboxMode && (
                   <Alert severity="info" sx={{ width: "100%" }}>
                     <Typography variant="body2">
                       Reuses the OAuth token already held by Home Assistant
@@ -384,35 +394,37 @@ export function CloudLinkWizardDialog({
                     </Typography>
                   </Alert>
                 )}
-                {configFields.map((field) =>
-                  field.secret ? (
-                    <PasswordElement
-                      key={field.name}
-                      name={`settings.${field.name}`}
-                      label={field.label}
-                      rules={
-                        fieldRequired(field)
-                          ? { required: `${field.label} is required` }
-                          : undefined
-                      }
-                      fullWidth
-                      autoComplete="off"
-                    />
-                  ) : (
-                    <TextFieldElement
-                      key={field.name}
-                      name={`settings.${field.name}`}
-                      label={field.label}
-                      rules={
-                        fieldRequired(field)
-                          ? { required: `${field.label} is required` }
-                          : undefined
-                      }
-                      fullWidth
-                      helperText={field.description}
-                    />
-                  ),
-                )}
+                {selectedProviderName &&
+                  configFields.map((field) =>
+                    field.secret ? (
+                      <PasswordElement
+                        key={field.name}
+                        name={`settings.${field.name}`}
+                        label={field.label}
+                        rules={
+                          fieldRequired(field)
+                            ? { required: `${field.label} is required` }
+                            : undefined
+                        }
+                        fullWidth
+                        autoComplete="off"
+                      />
+                    ) : (
+                      <TextFieldElement
+                        key={field.name}
+                        name={`settings.${field.name}`}
+                        label={field.label}
+                        rules={
+                          fieldRequired(field)
+                            ? { required: `${field.label} is required` }
+                            : undefined
+                        }
+                        fullWidth
+                        helperText={field.description}
+                      />
+                    ),
+                  )}
+                )
               </>
             )}
 

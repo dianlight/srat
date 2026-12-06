@@ -49,8 +49,11 @@ func NewRcloneHandler(params RcloneHandlerParams) *RcloneHandler {
 // browsers follow by downgrading POST/PUT to GET — breaking every wizard
 // call. Query parameters are percent-encoded by every HTTP client and proxy.
 //
-// OperationIDs are pinned to the legacy auto-generated values so the
-// OpenAPI→RTK-Query codegen keeps producing identical hook names.
+// OperationIDs use the short stable names the frontend codegen expects
+// (get-api-rclone-link, put-api-rclone-link, ...): the query identity
+// (target_kind/target_id) travels as query parameters, and the generated
+// RTK Query hook names derive from these IDs, so they must stay in sync
+// with frontend/src/pages/volumes/components/rclone/*.tsx imports.
 //
 //   - GET    /rclone/providers           — registered providers + library availability
 //   - GET    /rclone/links               — all configured links
@@ -66,13 +69,13 @@ func (h *RcloneHandler) RegisterRcloneHandler(api huma.API) {
 	tags := huma.OperationTags("volume", "rclone")
 	registerRcloneRoute(api, tags, huma.Operation{OperationID: "get-api-rclone-providers", Method: http.MethodGet, Path: "/rclone/providers", Summary: "Get rclone providers"}, h.getProviders)
 	registerRcloneRoute(api, tags, huma.Operation{OperationID: "get-api-rclone-links", Method: http.MethodGet, Path: "/rclone/links", Summary: "Get rclone links"}, h.listLinks)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "get-api-rclone-link-by-target-kind-by-target-id", Method: http.MethodGet, Path: "/rclone/link", Summary: "Get a rclone link"}, h.getLink)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "put-api-rclone-link-by-target-kind-by-target-id", Method: http.MethodPut, Path: "/rclone/link", Summary: "Put a rclone link"}, h.putLink)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "delete-api-rclone-link-by-target-kind-by-target-id", Method: http.MethodDelete, Path: "/rclone/link", Summary: "Delete a rclone link"}, h.deleteLink)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-by-target-kind-by-target-id-auth-start", Method: http.MethodPost, Path: "/rclone/link/auth/start", Summary: "Start rclone authorization"}, h.startAuth)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-by-target-kind-by-target-id-diff", Method: http.MethodPost, Path: "/rclone/link/diff", Summary: "Diff a rclone link"}, h.diff)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-by-target-kind-by-target-id-sync", Method: http.MethodPost, Path: "/rclone/link/sync", Summary: "Sync a rclone link"}, h.sync)
-	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-by-target-kind-by-target-id-abort", Method: http.MethodPost, Path: "/rclone/link/abort", Summary: "Abort rclone synchronization"}, h.abortSync)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "get-api-rclone-link", Method: http.MethodGet, Path: "/rclone/link", Summary: "Get a rclone link"}, h.getLink)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "put-api-rclone-link", Method: http.MethodPut, Path: "/rclone/link", Summary: "Put a rclone link"}, h.putLink)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "delete-api-rclone-link", Method: http.MethodDelete, Path: "/rclone/link", Summary: "Delete a rclone link"}, h.deleteLink)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-auth-start", Method: http.MethodPost, Path: "/rclone/link/auth/start", Summary: "Start rclone authorization"}, h.startAuth)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-diff", Method: http.MethodPost, Path: "/rclone/link/diff", Summary: "Diff a rclone link"}, h.diff)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-sync", Method: http.MethodPost, Path: "/rclone/link/sync", Summary: "Sync a rclone link"}, h.sync)
+	registerRcloneRoute(api, tags, huma.Operation{OperationID: "post-api-rclone-link-abort", Method: http.MethodPost, Path: "/rclone/link/abort", Summary: "Abort rclone synchronization"}, h.abortSync)
 
 	// The OAuth callback returns a tiny HTML auto-close page rendered inside
 	// the popup the wizard opened. It is NOT lab-gated: the provider browser

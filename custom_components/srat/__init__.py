@@ -174,9 +174,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: SRATConfigEntry) -> bool
     # "Reuse Dropbox integration auth" without a second OAuth flow.
     async def _push_ha_dropbox_token_soon() -> None:
         # Wait for the WebSocket to be connected (with a short timeout) then
-        # forward the token once. Subsequent pushes happen on demand when the
-        # WS reconnects or the user opens the wizard (backend is single-use
-        # per authorization, so a fresh push is needed each time).
+        # forward the token. Retry for a while: during HA startup the dropbox
+        # integration can finish setting up after the SRAT websocket connects,
+        # so a single-shot push may run before the token is visible.
         for _ in range(10):
             if ws_client.connected:
                 break
@@ -184,7 +184,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: SRATConfigEntry) -> bool
         try:
             from .ha_dropbox import async_push_ha_dropbox_token
 
-            await async_push_ha_dropbox_token(hass, ws_client)
+            for _ in range(24):  # ~2 minutes at 5s intervals
+                if await async_push_ha_dropbox_token(hass, ws_client):
+                    break
+                await asyncio.sleep(5)
         except Exception:
             _LOGGER.debug("Failed to push HA Dropbox token on startup", exc_info=True)
 

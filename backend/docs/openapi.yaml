@@ -877,6 +877,7 @@ components:
           type: integer
         power_condition:
           format: int32
+          maximum: 255
           minimum: 0
           type: integer
         recommended_command:
@@ -3220,8 +3221,8 @@ paths:
           schema:
             description: The disk ID (not the device path)
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -3270,8 +3271,8 @@ paths:
           schema:
             description: The disk ID (not the device path)
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       requestBody:
         content:
           application/json-patch+json:
@@ -3315,6 +3316,7 @@ paths:
                   type: integer
                 power_condition:
                   format: int32
+                  maximum: 255
                   minimum: 0
                   type: integer
                 recommended_command:
@@ -3362,6 +3364,7 @@ paths:
                   type: integer
                 power_condition:
                   format: int32
+                  maximum: 255
                   minimum: 0
                   type: integer
                 recommended_command:
@@ -3423,8 +3426,8 @@ paths:
           schema:
             description: The disk ID (not the device path)
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       requestBody:
         content:
           application/json:
@@ -3530,8 +3533,8 @@ paths:
           schema:
             description: The disk ID (not the device path)
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -3630,8 +3633,8 @@ paths:
           schema:
             description: The disk ID or device path
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -4370,8 +4373,8 @@ paths:
           schema:
             description: Unique partition identifier
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -4463,8 +4466,8 @@ paths:
     get:
       operationId: get-api-filesystem-task
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -4866,8 +4869,8 @@ paths:
     get:
       operationId: get-problems
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -5080,8 +5083,21 @@ paths:
                   readOnly: true
                   type: string
                 actions:
-                  items: {}
-                  type: array
+                  items:
+                    additionalProperties: false
+                    properties:
+                      is_default:
+                        type: boolean
+                      key:
+                        type: string
+                      label:
+                        type: string
+                      url:
+                        type: string
+                    type: object
+                  type:
+                    - array
+                    - "null"
                 created_at:
                   format: date-time
                   type: string
@@ -5155,8 +5171,21 @@ paths:
                   readOnly: true
                   type: string
                 actions:
-                  items: {}
-                  type: array
+                  items:
+                    additionalProperties: false
+                    properties:
+                      is_default:
+                        type: boolean
+                      key:
+                        type: string
+                      label:
+                        type: string
+                      url:
+                        type: string
+                    type: object
+                  type:
+                    - array
+                    - "null"
                 created_at:
                   format: date-time
                   type: string
@@ -5364,7 +5393,7 @@ paths:
         - Problems
   /api/rclone/link:
     delete:
-      operationId: delete-api-rclone-link-by-target-kind-by-target-id
+      operationId: delete-api-rclone-link
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5419,7 +5448,7 @@ paths:
         - volume
         - rclone
     get:
-      operationId: get-api-rclone-link-by-target-kind-by-target-id
+      operationId: get-api-rclone-link
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5479,7 +5508,7 @@ paths:
         - rclone
     patch:
       description: Partial update operation supporting both JSON Merge Patch & JSON Patch updates.
-      operationId: patch-api-rclone-link-by-target-kind-by-target-id
+      operationId: patch-api-rclone-link
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5601,12 +5630,12 @@ paths:
               $ref: "#/components/headers/X-Span-Id"
             X-Trace-Id:
               $ref: "#/components/headers/X-Trace-Id"
-      summary: Patch api-rclone-link-by-target-kind-by-target-id
+      summary: Patch api-rclone-link
       tags:
         - volume
         - rclone
     put:
-      operationId: put-api-rclone-link-by-target-kind-by-target-id
+      operationId: put-api-rclone-link
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5672,7 +5701,7 @@ paths:
         - rclone
   /api/rclone/link/abort:
     post:
-      operationId: post-api-rclone-link-by-target-kind-by-target-id-abort
+      operationId: post-api-rclone-link-abort
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5728,7 +5757,7 @@ paths:
         - rclone
   /api/rclone/link/auth/start:
     post:
-      operationId: post-api-rclone-link-by-target-kind-by-target-id-auth-start
+      operationId: post-api-rclone-link-auth-start
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5794,7 +5823,7 @@ paths:
         - rclone
   /api/rclone/link/diff:
     post:
-      operationId: post-api-rclone-link-by-target-kind-by-target-id-diff
+      operationId: post-api-rclone-link-diff
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5854,7 +5883,7 @@ paths:
         - rclone
   /api/rclone/link/sync:
     post:
-      operationId: post-api-rclone-link-by-target-kind-by-target-id-sync
+      operationId: post-api-rclone-link-sync
       parameters:
         - description: Link target kind (volume or hassos_data)
           explode: false
@@ -5872,8 +5901,8 @@ paths:
           schema:
             description: Link target id (volume path or hassos-data); may contain slashes
             type: string
-        - $ref: "#/components/parameters/X-Span-Id"
         - $ref: "#/components/parameters/X-Trace-Id"
+        - $ref: "#/components/parameters/X-Span-Id"
       requestBody:
         content:
           application/json:
@@ -5983,8 +6012,8 @@ paths:
           schema:
             description: Provider-reported denial reason
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           description: OK
@@ -6111,8 +6140,8 @@ paths:
     trace:
       operationId: repair
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -6237,8 +6266,8 @@ paths:
     get:
       operationId: get-api-samba-config
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -6323,8 +6352,8 @@ paths:
     get:
       operationId: get-api-settings
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -6958,8 +6987,8 @@ paths:
     get:
       operationId: get-api-settings-homeassistant-custom-component-status
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -7087,8 +7116,8 @@ paths:
     post:
       operationId: post-api-share
       parameters:
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       requestBody:
         content:
           application/json:
@@ -7279,9 +7308,66 @@ paths:
                 recycle_bin_enabled:
                   type: boolean
                 ro_users:
-                  items: {}
-                  type: array
-                status: {}
+                  items:
+                    additionalProperties: true
+                    properties:
+                      $schema:
+                        description: A URL to the JSON Schema for this object.
+                        examples:
+                          - https://example.com/schemas/User.json
+                        format: uri
+                        readOnly: true
+                        type: string
+                      has_default_password:
+                        readOnly: true
+                        type: boolean
+                      is_admin:
+                        default: false
+                        type: boolean
+                      is_valid:
+                        default: true
+                        type: boolean
+                      password:
+                        format: password
+                        type: string
+                        writeOnly: true
+                      ro_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      rw_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      username:
+                        maxLength: 30
+                        pattern: "[a-zA-Z0-9 _-]+"
+                        type: string
+                    type: object
+                  type:
+                    - array
+                    - "null"
+                status:
+                  additionalProperties: false
+                  properties:
+                    is_ha_mounted:
+                      default: false
+                      type: boolean
+                    is_hidden:
+                      default: false
+                      type: boolean
+                    is_valid:
+                      default: false
+                      type: boolean
+                  type: object
+                subfolder:
+                  description: Folder inside the volume exposed by the share, relative to the mount point. Empty means the volume root. Omit on update to keep the current value.
+                  maxLength: 1024
+                  type: string
                 timemachine:
                   type: boolean
                 timemachine_max_size:
@@ -7295,8 +7381,49 @@ paths:
                     - internal
                   type: string
                 users:
-                  items: {}
-                  type: array
+                  items:
+                    additionalProperties: true
+                    properties:
+                      $schema:
+                        description: A URL to the JSON Schema for this object.
+                        examples:
+                          - https://example.com/schemas/User.json
+                        format: uri
+                        readOnly: true
+                        type: string
+                      has_default_password:
+                        readOnly: true
+                        type: boolean
+                      is_admin:
+                        default: false
+                        type: boolean
+                      is_valid:
+                        default: true
+                        type: boolean
+                      password:
+                        format: password
+                        type: string
+                        writeOnly: true
+                      ro_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      rw_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      username:
+                        maxLength: 30
+                        pattern: "[a-zA-Z0-9 _-]+"
+                        type: string
+                    type: object
+                  type:
+                    - array
+                    - "null"
                 veto_files:
                   items:
                     type: string
@@ -7323,9 +7450,66 @@ paths:
                 recycle_bin_enabled:
                   type: boolean
                 ro_users:
-                  items: {}
-                  type: array
-                status: {}
+                  items:
+                    additionalProperties: true
+                    properties:
+                      $schema:
+                        description: A URL to the JSON Schema for this object.
+                        examples:
+                          - https://example.com/schemas/User.json
+                        format: uri
+                        readOnly: true
+                        type: string
+                      has_default_password:
+                        readOnly: true
+                        type: boolean
+                      is_admin:
+                        default: false
+                        type: boolean
+                      is_valid:
+                        default: true
+                        type: boolean
+                      password:
+                        format: password
+                        type: string
+                        writeOnly: true
+                      ro_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      rw_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      username:
+                        maxLength: 30
+                        pattern: "[a-zA-Z0-9 _-]+"
+                        type: string
+                    type: object
+                  type:
+                    - array
+                    - "null"
+                status:
+                  additionalProperties: false
+                  properties:
+                    is_ha_mounted:
+                      default: false
+                      type: boolean
+                    is_hidden:
+                      default: false
+                      type: boolean
+                    is_valid:
+                      default: false
+                      type: boolean
+                  type: object
+                subfolder:
+                  description: Folder inside the volume exposed by the share, relative to the mount point. Empty means the volume root. Omit on update to keep the current value.
+                  maxLength: 1024
+                  type: string
                 timemachine:
                   type: boolean
                 timemachine_max_size:
@@ -7339,8 +7523,49 @@ paths:
                     - internal
                   type: string
                 users:
-                  items: {}
-                  type: array
+                  items:
+                    additionalProperties: true
+                    properties:
+                      $schema:
+                        description: A URL to the JSON Schema for this object.
+                        examples:
+                          - https://example.com/schemas/User.json
+                        format: uri
+                        readOnly: true
+                        type: string
+                      has_default_password:
+                        readOnly: true
+                        type: boolean
+                      is_admin:
+                        default: false
+                        type: boolean
+                      is_valid:
+                        default: true
+                        type: boolean
+                      password:
+                        format: password
+                        type: string
+                        writeOnly: true
+                      ro_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      rw_shares:
+                        items:
+                          type: string
+                        type:
+                          - array
+                          - "null"
+                      username:
+                        maxLength: 30
+                        pattern: "[a-zA-Z0-9 _-]+"
+                        type: string
+                    type: object
+                  type:
+                    - array
+                    - "null"
                 veto_files:
                   items:
                     type: string
@@ -7611,8 +7836,8 @@ paths:
             description: Folder to list, relative to the mount point; empty is the volume root
             maxLength: 1024
             type: string
-        - $ref: "#/components/parameters/X-Trace-Id"
         - $ref: "#/components/parameters/X-Span-Id"
+        - $ref: "#/components/parameters/X-Trace-Id"
       responses:
         "200":
           content:
@@ -7919,8 +8144,8 @@ paths:
     post:
       operationId: post-api-user
       parameters:
-        - $ref: "#/components/parameters/X-Span-Id"
         - $ref: "#/components/parameters/X-Trace-Id"
+        - $ref: "#/components/parameters/X-Span-Id"
       requestBody:
         content:
           application/json:
@@ -8226,8 +8451,8 @@ paths:
     post:
       operationId: post-api-volume-mount
       parameters:
-        - $ref: "#/components/parameters/X-Span-Id"
         - $ref: "#/components/parameters/X-Trace-Id"
+        - $ref: "#/components/parameters/X-Span-Id"
       requestBody:
         content:
           application/json:

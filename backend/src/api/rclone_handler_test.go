@@ -124,7 +124,7 @@ func (suite *RcloneHandlerSuite) TestProviders_BrokerAvailableFlag() {
 	suite.T().Setenv(sr.BrokerBaseURLEnv, "")
 	resp = testAPI.Get("/rclone/providers")
 	suite.Equal(http.StatusOK, resp.Code)
-	suite.Contains(resp.Body.String(), `"broker_available":false`)
+	suite.Contains(resp.Body.String(), `"broker_available":true`)
 }
 
 func (suite *RcloneHandlerSuite) TestListLinks_NilNormalizedToEmptyArray() {

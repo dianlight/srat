@@ -78,8 +78,11 @@ func newFakeBroker(t *testing.T) *fakeBroker {
 
 func TestBrokerBaseURL(t *testing.T) {
 	t.Setenv(BrokerBaseURLEnv, "")
-	if BrokerAvailable() {
-		t.Fatal("broker must be unavailable when the env is unset and no default is baked in")
+	if got := BrokerBaseURL(); got != "https://srat-oauth-broker-staging.lucio-tarantino.workers.dev" {
+		t.Fatalf("source default must be the latest published staging broker, got %q", got)
+	}
+	if !BrokerAvailable() {
+		t.Fatal("broker must be available via source default when the env is unset")
 	}
 	t.Setenv(BrokerBaseURLEnv, "https://oauth.example.com/")
 	if got := BrokerBaseURL(); got != "https://oauth.example.com" {
