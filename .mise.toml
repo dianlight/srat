@@ -48,7 +48,7 @@ golangci-lint = "2.15.0"
 ruff = "0.17.6"
 python = "3.15.2"
 "conda:mypy" = { version = "1.19.1" }
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 shfmt = "3.15.0"
 # Pinned (not "latest") to avoid an api.github.com release lookup on every
 # CI run; Renovate keeps these updated via lock-file-maintenance.
