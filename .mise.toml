@@ -37,7 +37,7 @@ act = "0.2.99"
 vale = "3.29.0"
 markdownlint-cli2 = "0.24.2"
 "npm:doctoc" = "2.5.0"
-"npm:@fission-ai/openspec" = "1.17.0"
+"npm:@fission-ai/openspec" = "2.3.0"
 # Stable 1.4.5 does not ship the built-in `bun lint`; keep the canary channel until it does.
 bun = "canary"
 jq = "1.8.2"
