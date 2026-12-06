@@ -421,3 +421,61 @@ func (suite *BroadcasterServiceEventMappingTestSuite) TestAppConfigEvent_Broadca
 		suite.Fail("app config event should produce a broadcast")
 	}
 }
+
+func TestProcessWebSocketChannel_SendsSharesAndDirtyTrackerSnapshotOnConnect(t *testing.T) {
+	wg := &sync.WaitGroup{}
+	var (
+		broadcasterService service.BroadcasterServiceInterface
+		mockShareService   service.ShareServiceInterface
+		mockDirtyData      service.DirtyDataServiceInterface
+		ctx                context.Context
+		cancel             context.CancelFunc
+	)
+	app := fxtest.New(t,
+		fx.Provide(
+			func() *matchers.MockController { return mock.NewMockController(t) },
+			func() (context.Context, context.CancelFunc) {
+				c := context.WithValue(context.Background(), ctxkeys.WaitGroup, wg)
+				return context.WithCancel(c)
+			},
+			func() *dto.ContextState { return &dto.ContextState{} },
+			func(ctx context.Context) events.EventBusInterface { return events.NewEventBus(ctx) },
+			service.NewBroadcasterService,
+			mock.Mock[service.HomeAssistantServiceInterface],
+			mock.Mock[service.HaRootServiceInterface],
+			func() *dto.DiskMap { return dto.NewDiskMap() },
+			mock.Mock[service.ShareServiceInterface],
+			mock.Mock[service.DirtyDataServiceInterface],
+		),
+		fx.Populate(&ctx, &cancel, &mockShareService, &mockDirtyData, &broadcasterService),
+	)
+	app.RequireStart()
+	defer func() { cancel(); wg.Wait(); app.RequireStop() }()
+
+	mock.When(mockShareService.ListShares()).ThenReturn([]dto.SharedResource{{Name: "docs"}}, nil)
+	mock.When(mockDirtyData.GetDirtyDataTracker()).ThenReturn(dto.DataDirtyTracker{Shares: true})
+
+	messages := make(chan ws.Message, 8)
+	go broadcasterService.ProcessWebSocketChannel(func(msg ws.Message) errors.E {
+		messages <- msg
+		return nil
+	})
+
+	var gotWelcome, gotShares, gotDirty bool
+	deadline := time.After(2 * time.Second)
+	for !(gotWelcome && gotShares && gotDirty) {
+		select {
+		case msg := <-messages:
+			switch v := msg.Data.(type) {
+			case dto.Welcome:
+				gotWelcome = true
+			case []dto.SharedResource:
+				gotShares = len(v) == 1 && v[0].Name == "docs"
+			case dto.DataDirtyTracker:
+				gotDirty = v.Shares
+			}
+		case <-deadline:
+			t.Fatalf("missing snapshots: welcome=%v shares=%v dirty=%v", gotWelcome, gotShares, gotDirty)
+		}
+	}
+}

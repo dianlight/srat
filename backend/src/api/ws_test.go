@@ -2,8 +2,10 @@ package api_test
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http/httptest"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -630,4 +632,186 @@ func (suite *WsHandlerSuite) TestWebSocketAcceptsValidatedInboundProblemLifecycl
 		mock.Exact(dto.ProblemLifecycleStatuses.PROBLEMLIFECYCLESTATUSFIXED),
 		mock.Exact(noProblemError),
 	)
+}
+
+func (suite *WsHandlerSuite) TestWebSocketV2Negotiation_SendsJSONEnvelopeHello() {
+	h := api.NewWebSocketBroker(api.WebSocketHandlerParams{Ctx: suite.ctx, Broadcaster: suite.mockBroadcaster, RepairService: suite.repairService, State: suite.state})
+	r := mux.NewRouter()
+	h.RegisterWs(r)
+
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	url := "ws" + srv.URL[len("http"):] + "/ws"
+	conn, resp, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		suite.Failf("Dial failed", "err=%v resp=%v", err, resp)
+		return
+	}
+	defer conn.Close()
+
+	// Negotiate v2 before reading hello (server waits briefly for negotiation).
+	err = conn.WriteJSON(dto.HeloMessage{
+		Type:            dto.ClientEventTypes.CLIENTEVENTTYPEHELO.String(),
+		Component:       dto.HomeAssistantComponentSRAT,
+		Version:         "2026.03.1",
+		ProtocolVersion: dto.WSProtocolVersionV2,
+	})
+	suite.Require().NoError(err)
+
+	suite.Require().NoError(conn.SetReadDeadline(time.Now().Add(1 * time.Second)))
+	_, msg1, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+	suite.False(strings.Contains(string(msg1), "event: hello\n"), "v2 message should not use SSE framing")
+
+	var envelope dto.WebSocketEnvelopeV2
+	suite.Require().NoError(json.Unmarshal(msg1, &envelope))
+	suite.Equal(dto.WSProtocolVersionV2, envelope.V)
+	suite.Equal("hello", envelope.Event)
+	suite.Equal(uint64(1), envelope.Seq)
+	suite.Require().NotNil(envelope.ID)
+	suite.Equal(uint64(0), *envelope.ID)
+}
+
+func (suite *WsHandlerSuite) TestWebSocketV2Negotiation_CapabilitySendsJSONEnvelope() {
+	h := api.NewWebSocketBroker(api.WebSocketHandlerParams{Ctx: suite.ctx, Broadcaster: suite.mockBroadcaster, RepairService: suite.repairService, State: suite.state})
+	r := mux.NewRouter()
+	h.RegisterWs(r)
+
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	url := "ws" + srv.URL[len("http"):] + "/ws"
+	conn, resp, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		suite.Failf("Dial failed", "err=%v resp=%v", err, resp)
+		return
+	}
+	defer conn.Close()
+
+	err = conn.WriteJSON(dto.HeloMessage{
+		Type:         dto.ClientEventTypes.CLIENTEVENTTYPEHELO.String(),
+		Component:    dto.HomeAssistantComponentSRAT,
+		Version:      "2026.03.1",
+		Capabilities: []string{"ws_v2"},
+	})
+	suite.Require().NoError(err)
+
+	suite.Require().NoError(conn.SetReadDeadline(time.Now().Add(1 * time.Second)))
+	_, msg1, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+
+	var envelope dto.WebSocketEnvelopeV2
+	suite.Require().NoError(json.Unmarshal(msg1, &envelope))
+	suite.Equal(dto.WSProtocolVersionV2, envelope.V)
+	suite.Equal("hello", envelope.Event)
+}
+
+func (suite *WsHandlerSuite) TestWebSocketV2_SeqIncrementsPerConnection() {
+	h := api.NewWebSocketBroker(api.WebSocketHandlerParams{Ctx: suite.ctx, Broadcaster: suite.mockBroadcaster, RepairService: suite.repairService, State: suite.state})
+	r := mux.NewRouter()
+	h.RegisterWs(r)
+
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	url := "ws" + srv.URL[len("http"):] + "/ws"
+	conn, resp, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		suite.Failf("Dial failed", "err=%v resp=%v", err, resp)
+		return
+	}
+	defer conn.Close()
+
+	err = conn.WriteJSON(dto.HeloMessage{
+		Type:            dto.ClientEventTypes.CLIENTEVENTTYPEHELO.String(),
+		Component:       dto.HomeAssistantComponentSRAT,
+		Version:         "2026.03.1",
+		ProtocolVersion: dto.WSProtocolVersionV2,
+	})
+	suite.Require().NoError(err)
+
+	suite.Require().NoError(conn.SetReadDeadline(time.Now().Add(1 * time.Second)))
+	_, msg1, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+	var hello dto.WebSocketEnvelopeV2
+	suite.Require().NoError(json.Unmarshal(msg1, &hello))
+	suite.Equal(uint64(1), hello.Seq)
+
+	suite.mockBroadcaster.BroadcastMessage(dto.UpdateProgress{Progress: 42})
+	_, msg2, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+	var update dto.WebSocketEnvelopeV2
+	suite.Require().NoError(json.Unmarshal(msg2, &update))
+	suite.Equal("updating", update.Event)
+	suite.Equal(uint64(2), update.Seq)
+	suite.Greater(update.TS, int64(0))
+}
+
+func (suite *WsHandlerSuite) TestWebSocketV1_DefaultStillUsesSSEFraming() {
+	h := api.NewWebSocketBroker(api.WebSocketHandlerParams{Ctx: suite.ctx, Broadcaster: suite.mockBroadcaster, RepairService: suite.repairService, State: suite.state})
+	r := mux.NewRouter()
+	h.RegisterWs(r)
+
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	url := "ws" + srv.URL[len("http"):] + "/ws"
+	conn, resp, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		suite.Failf("Dial failed", "err=%v resp=%v", err, resp)
+		return
+	}
+	defer conn.Close()
+
+	// No helo -> v1 default.
+	suite.Require().NoError(conn.SetReadDeadline(time.Now().Add(1 * time.Second)))
+	_, msg1, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+	suite.Contains(string(msg1), "id: 0")
+	suite.Contains(string(msg1), "event: hello")
+	suite.Contains(string(msg1), "data: ")
+}
+
+func (suite *WsHandlerSuite) TestWebSocketV2HeloAfterTimeoutDefault_DoesNotSwitchProtocol() {
+	h := api.NewWebSocketBroker(api.WebSocketHandlerParams{Ctx: suite.ctx, Broadcaster: suite.mockBroadcaster, RepairService: suite.repairService, State: suite.state})
+	r := mux.NewRouter()
+	h.RegisterWs(r)
+
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	url := "ws" + srv.URL[len("http"):] + "/ws"
+	conn, resp, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		suite.Failf("Dial failed", "err=%v resp=%v", err, resp)
+		return
+	}
+	defer conn.Close()
+
+	// No helo within negotiation window -> server defaults to v1 and sends hello.
+	suite.Require().NoError(conn.SetReadDeadline(time.Now().Add(1 * time.Second)))
+	_, msg1, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+	suite.Contains(string(msg1), "event: hello")
+	suite.Contains(string(msg1), "id: 0")
+
+	// Late v2 helo must NOT switch an already-negotiated v1 connection (would corrupt stream).
+	err = conn.WriteJSON(dto.HeloMessage{
+		Type:            dto.ClientEventTypes.CLIENTEVENTTYPEHELO.String(),
+		Component:       dto.HomeAssistantComponentSRAT,
+		Version:         "2026.03.1",
+		ProtocolVersion: dto.WSProtocolVersionV2,
+	})
+	suite.Require().NoError(err)
+	suite.Eventually(func() bool {
+		return suite.state.HAWsComponent != nil && suite.state.HAWsComponent.Version == "2026.03.1"
+	}, time.Second, 10*time.Millisecond)
+
+	suite.mockBroadcaster.BroadcastMessage(dto.UpdateProgress{Progress: 77})
+	_, msg2, err := conn.ReadMessage()
+	suite.Require().NoError(err)
+	suite.Contains(string(msg2), "event: updating")
+	suite.Contains(string(msg2), "\"progress\":77")
+	suite.False(strings.HasPrefix(strings.TrimSpace(string(msg2)), "{"), "late v2 helo must not switch v1 stream to JSON envelope")
 }

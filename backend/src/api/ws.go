@@ -97,6 +97,16 @@ type WsMessageSender struct {
 	Connection *websocket.Conn
 	ObjectMap  map[string]string
 	Mutex      sync.Mutex
+	seq        uint64
+	v2         bool
+}
+
+// SetProtocolV2 sets the outbound protocol for this connection.
+// Negotiation is resolved by the handler before the broadcaster starts sending.
+func (self *WsMessageSender) SetProtocolV2(v2 bool) {
+	self.Mutex.Lock()
+	self.v2 = v2
+	self.Mutex.Unlock()
 }
 
 func (self *WsMessageSender) writeMessage(messageType int, data []byte) errors.E {
@@ -127,18 +137,47 @@ func (self *WsMessageSender) SendFunc(msg ws.Message) (retErr errors.E) {
 	}()
 
 	safeData := dto.SanitizeWebEventData(msg.Data)
-	eventData, err := json.Marshal(safeData)
-	if err != nil {
-		return errors.WithDetails(err, "message", "Failed to marshal event data", "event_type", fmt.Sprintf("%T", msg.Data))
-	}
-
 	typeName, ok := self.ObjectMap[reflect.TypeOf(msg.Data).String()]
 	if !ok {
 		return errors.Errorf("unknown event type for WebSocket: %T", msg.Data)
 	}
 
-	err = self.writeMessage(websocket.TextMessage, fmt.Appendf(nil, "id: %d\nevent: %s\ndata: %s\n\n", msg.ID, typeName, eventData))
-	if err != nil {
+	self.Mutex.Lock()
+	defer self.Mutex.Unlock()
+
+	if self.Connection == nil {
+		return errors.New("WebSocket connection is nil")
+	}
+
+	self.seq++
+	seq := self.seq
+	v2 := self.v2
+
+	var payload []byte
+	var err error
+	if v2 {
+		id := uint64(msg.ID)
+		envelope := dto.WebSocketEnvelopeV2{
+			V:     dto.WSProtocolVersionV2,
+			Event: typeName,
+			Seq:   seq,
+			ID:    &id,
+			TS:    time.Now().UnixMilli(),
+			Data:  safeData,
+		}
+		payload, err = json.Marshal(envelope)
+		if err != nil {
+			return errors.WithDetails(err, "message", "Failed to marshal v2 websocket envelope", "event_type", typeName)
+		}
+	} else {
+		eventData, err := json.Marshal(safeData)
+		if err != nil {
+			return errors.WithDetails(err, "message", "Failed to marshal event data", "event_type", fmt.Sprintf("%T", msg.Data))
+		}
+		payload = fmt.Appendf(nil, "id: %d\nevent: %s\ndata: %s\n\n", msg.ID, typeName, eventData)
+	}
+
+	if err := self.Connection.WriteMessage(websocket.TextMessage, payload); err != nil {
 		return errors.WithDetails(err, "message", "Failed to write message to WebSocket", "event", msg)
 	}
 	return nil
@@ -192,7 +231,7 @@ func (self *WebSocketHandler) setHomeAssistantComponentConnection(message dto.He
 	}
 }
 
-func (self *WebSocketHandler) handleInboundMessage(messageType int, payload []byte) {
+func (self *WebSocketHandler) handleInboundMessage(messageType int, payload []byte, sender *WsMessageSender) {
 	if messageType != websocket.TextMessage {
 		return
 	}
@@ -215,7 +254,7 @@ func (self *WebSocketHandler) handleInboundMessage(messageType int, payload []by
 			return
 		}
 		self.setHomeAssistantComponentConnection(message)
-		slog.InfoContext(self.ctx, "Home Assistant WebSocket handshake accepted", "component", message.Component, "version", message.Version, "entry_id", message.EntryID)
+		slog.InfoContext(self.ctx, "Home Assistant WebSocket handshake accepted", "component", message.Component, "version", message.Version, "entry_id", message.EntryID, "proto_v2", message.WantsV2())
 	case dto.ClientEventTypes.CLIENTEVENTTYPEREPAIRLIFECYCLE.String():
 		var message dto.RepairLifecycleMessage
 		if err := json.Unmarshal(payload, &message); err != nil {
@@ -276,21 +315,55 @@ func (self *WebSocketHandler) handleInboundMessage(messageType int, payload []by
 	}
 }
 
-func (self *WebSocketHandler) readInboundMessages(conn *websocket.Conn, readErr chan<- error) {
+func (self *WebSocketHandler) readInboundMessages(
+	conn *websocket.Conn,
+	readErr chan<- error,
+	sender *WsMessageSender,
+	resolveNegotiation func(v2 bool),
+	markFirstMessageReceived func() bool,
+) {
 	defer close(readErr)
+	first := true
 
 	for {
 		messageType, payload, err := conn.ReadMessage()
 		if err != nil {
+			if first && resolveNegotiation != nil {
+				resolveNegotiation(false)
+			}
 			readErr <- err
 			return
 		}
 
 		if err := conn.SetReadDeadline(time.Now().Add(60 * time.Second)); err != nil {
+			if first && resolveNegotiation != nil {
+				resolveNegotiation(false)
+			}
 			readErr <- err
 			return
 		}
-		self.handleInboundMessage(messageType, payload)
+
+		if first {
+			first = false
+			if markFirstMessageReceived != nil {
+				markFirstMessageReceived()
+			}
+			v2 := false
+			if messageType == websocket.TextMessage {
+				var envelope dto.ClientMessageEnvelope
+				if err := json.Unmarshal(payload, &envelope); err == nil && envelope.Type == dto.ClientEventTypes.CLIENTEVENTTYPEHELO.String() {
+					var helo dto.HeloMessage
+					if err := json.Unmarshal(payload, &helo); err == nil && helo.Validate() == nil {
+						v2 = helo.WantsV2()
+					}
+				}
+			}
+			if resolveNegotiation != nil {
+				resolveNegotiation(v2)
+			}
+		}
+
+		self.handleInboundMessage(messageType, payload, sender)
 	}
 }
 
@@ -351,9 +424,60 @@ func (self *WebSocketHandler) HandleWebSocket(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	go self.broadcaster.ProcessWebSocketChannel(wsMessageSender.SendFunc)
+	negotiationResolved := make(chan struct{})
+	var negotiationMu sync.Mutex
+	negotiationDone := false
+	var firstMessageReceived bool
+	resolveNegotiation := func(v2 bool) {
+		negotiationMu.Lock()
+		defer negotiationMu.Unlock()
+		if negotiationDone {
+			return
+		}
+		negotiationDone = true
+		wsMessageSender.SetProtocolV2(v2)
+		close(negotiationResolved)
+	}
+	markFirstMessageReceived := func() bool {
+		negotiationMu.Lock()
+		defer negotiationMu.Unlock()
+		if firstMessageReceived {
+			return false
+		}
+		firstMessageReceived = true
+		return true
+	}
+
 	readErr := make(chan error, 1)
-	go self.readInboundMessages(conn, readErr)
+	go self.readInboundMessages(conn, readErr, wsMessageSender, resolveNegotiation, markFirstMessageReceived)
+
+	// Resolve protocol negotiation before starting the broadcaster so v2 clients cannot
+	// nondeterministically receive an initial v1 frame (and so seq stays per-connection).
+	select {
+	case <-negotiationResolved:
+	case <-time.After(200 * time.Millisecond):
+		negotiationMu.Lock()
+		if !negotiationDone && !firstMessageReceived {
+			negotiationDone = true
+			wsMessageSender.SetProtocolV2(false)
+			close(negotiationResolved)
+		}
+		waitForReadLoop := !negotiationDone && firstMessageReceived
+		negotiationMu.Unlock()
+		if waitForReadLoop {
+			select {
+			case <-negotiationResolved:
+			case <-self.ctx.Done():
+				resolveNegotiation(false)
+				return
+			}
+		}
+	case <-self.ctx.Done():
+		resolveNegotiation(false)
+		return
+	}
+
+	go self.broadcaster.ProcessWebSocketChannel(wsMessageSender.SendFunc)
 
 	// Start ping ticker
 	pingTicker := time.NewTicker(30 * time.Second)

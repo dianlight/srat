@@ -45,8 +45,22 @@ type BroadcasterService struct {
 	eventBus              events.EventBusInterface
 	disks                 *dto.DiskMap
 	shareService          ShareServiceInterface
+	dirtyDataService      DirtyDataServiceInterface
 	lastDirtyHash         atomic.Value
 	haWg                  sync.WaitGroup
+}
+
+type BroadcasterServiceParams struct {
+	fx.In
+	Lc               fx.Lifecycle
+	Ctx              context.Context
+	HAService        HomeAssistantServiceInterface
+	HARootService    HaRootServiceInterface
+	State            *dto.ContextState
+	EventBus         events.EventBusInterface
+	Disks            *dto.DiskMap
+	ShareService     ShareServiceInterface
+	DirtyDataService DirtyDataServiceInterface `optional:"true"`
 }
 
 type broadcastEvent struct {
@@ -54,34 +68,26 @@ type broadcastEvent struct {
 	Message any
 }
 
-func NewBroadcasterService(
-	lc fx.Lifecycle,
-	ctx context.Context,
-	haService HomeAssistantServiceInterface,
-	haRootService HaRootServiceInterface,
-	state *dto.ContextState,
-	eventBus events.EventBusInterface,
-	disks *dto.DiskMap,
-	shareService ShareServiceInterface,
-) (broker BroadcasterServiceInterface) {
+func NewBroadcasterService(p BroadcasterServiceParams) (broker BroadcasterServiceInterface) {
 	// Instantiate a broker
 	b := &BroadcasterService{
-		ctx:                   ctx,
+		ctx:                   p.Ctx,
 		relay:                 broadcast.NewRelay[broadcastEvent](),
 		guaranteedRelay:       broadcast.NewRelay[broadcastEvent](),
-		haService:             haService,
-		state:                 state,
+		haService:             p.HAService,
+		state:                 p.State,
 		SentCounter:           atomic.Uint64{},
 		GuaranteedSentCounter: atomic.Uint64{},
-		haRootService:         haRootService,
-		eventBus:              eventBus,
-		disks:                 disks,
-		shareService:          shareService,
+		haRootService:         p.HARootService,
+		eventBus:              p.EventBus,
+		disks:                 p.Disks,
+		shareService:          p.ShareService,
+		dirtyDataService:      p.DirtyDataService,
 	}
 
 	unsubscribe := b.setupEventListeners()
 
-	lc.Append(fx.Hook{
+	p.Lc.Append(fx.Hook{
 		OnStart: func(ctx context.Context) error {
 			tlog.TraceContext(ctx, "Starting BroadcasterService")
 			return nil
@@ -357,6 +363,21 @@ func (broker *BroadcasterService) ProcessWebSocketChannel(send ws.Sender) {
 	// waiting for a mount/unmount transition (issue #1263).
 	if disks := broker.disks.All(); len(disks) > 0 {
 		broker.dispatchEvent(send, broadcastEvent{Message: disks})
+	}
+
+	// Send current shares snapshot on connect so clients don't wait for a share mutation.
+	if broker.shareService != nil {
+		shares, shareErr := broker.shareService.ListShares()
+		if shareErr != nil {
+			slog.WarnContext(broker.ctx, "Error listing shares for websocket connect snapshot", "err", shareErr)
+		} else if shares != nil {
+			broker.dispatchEvent(send, broadcastEvent{Message: shares})
+		}
+	}
+
+	// Send dirty tracker snapshot on connect if available.
+	if broker.dirtyDataService != nil {
+		broker.dispatchEvent(send, broadcastEvent{Message: broker.dirtyDataService.GetDirtyDataTracker()})
 	}
 
 	for {

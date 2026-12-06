@@ -76,7 +76,8 @@ async def test_listen_loop_sends_helo_on_connect(hass: HomeAssistant) -> None:
             "version": "2026.03.1",
             "ha_version": None,
             "entry_id": None,
-            "capabilities": [],
+            "capabilities": ["ws_v2"],
+            "protocol_version": 2,
         }
     )
 
@@ -123,7 +124,8 @@ async def test_listen_loop_resends_helo_after_reconnect(
         "version": "2026.03.1",
         "ha_version": None,
         "entry_id": None,
-        "capabilities": [],
+        "capabilities": ["ws_v2"],
+        "protocol_version": 2,
     }
     first_ws.send_json.assert_awaited_once_with(expected_payload)
     second_ws.send_json.assert_awaited_once_with(expected_payload)
@@ -176,7 +178,8 @@ async def test_listen_loop_tries_loopback_gateway_then_hostname(
             "version": "2026.03.1",
             "ha_version": None,
             "entry_id": None,
-            "capabilities": [],
+            "capabilities": ["ws_v2"],
+            "protocol_version": 2,
             "addon_slug": "local_sambanas2",
         }
     )
@@ -579,3 +582,116 @@ async def test_listen_loop_cancel_during_flap_sleep_stops(
 
     assert client._should_reconnect is False
     assert session.ws_connect.call_count == 1
+
+
+def test_parse_ws_message_v2_envelope_dispatches_payload() -> None:
+    """v2 JSON envelope frames are parsed and dispatched."""
+    client = SRATWebSocketClient(hass=MagicMock(), host="h", port=1)
+    received: list[Any] = []
+    client.register_listener("volumes", received.append)
+
+    client._parse_ws_message(
+        '{"v":2,"event":"volumes","seq":1,"id":0,"ts":1730000000000,"data":[{"name":"disk1"}]}'
+    )
+
+    assert received == [[{"name": "disk1"}]]
+
+
+def test_parse_ws_message_v1_sse_fallback() -> None:
+    """v1 SSE-style frames still parse during transition."""
+    client = SRATWebSocketClient(hass=MagicMock(), host="h", port=1)
+    received: list[Any] = []
+    client.register_listener("heartbeat", received.append)
+
+    client._parse_ws_message('id: 1\nevent: heartbeat\ndata: {"alive": true}\n\n')
+
+    assert received == [{"alive": True}]
+
+
+def test_parse_ws_message_v2_drops_stale_and_duplicate_seq() -> None:
+    """Stale/duplicate v2 seq frames are ignored."""
+    client = SRATWebSocketClient(hass=MagicMock(), host="h", port=1)
+    received: list[Any] = []
+    client.register_listener("volumes", received.append)
+
+    client._parse_ws_message('{"v":2,"event":"volumes","seq":1,"data":[1]}')
+    client._parse_ws_message(
+        '{"v":2,"event":"volumes","seq":1,"data":[2]}'
+    )  # duplicate
+    client._parse_ws_message('{"v":2,"event":"volumes","seq":0,"data":[0]}')  # stale
+    client._parse_ws_message('{"v":2,"event":"volumes","seq":2,"data":[3]}')  # next
+
+    assert received == [[1], [3]]
+
+
+def test_parse_ws_message_v2_accepts_seq_gap() -> None:
+    """Sequence gaps are accepted (no replay/resume)."""
+    client = SRATWebSocketClient(hass=MagicMock(), host="h", port=1)
+    received: list[Any] = []
+    client.register_listener("volumes", received.append)
+
+    client._parse_ws_message('{"v":2,"event":"volumes","seq":1,"data":[1]}')
+    client._parse_ws_message('{"v":2,"event":"volumes","seq":5,"data":[5]}')
+
+    assert received == [[1], [5]]
+
+
+def test_parse_ws_message_v2_missing_data_defaults_empty() -> None:
+    """v2 frames without data are tolerated."""
+    client = SRATWebSocketClient(hass=MagicMock(), host="h", port=1)
+    received: list[Any] = []
+    client.register_listener("hello", received.append)
+
+    client._parse_ws_message('{"v":2,"event":"hello","seq":1,"id":0}')
+
+    assert received == [{}]
+
+
+async def test_listen_loop_resets_v2_seq_on_reconnect(hass: HomeAssistant) -> None:
+    """Seq dedup state resets per new WebSocket connection."""
+    client = SRATWebSocketClient(
+        hass=hass,
+        host="192.168.1.100",
+        port=8099,
+        reconnect_interval=0,
+        integration_version="2026.03.1",
+    )
+    client._should_reconnect = True
+    received: list[Any] = []
+    client.register_listener("volumes", received.append)
+
+    first_ws = AsyncMock(spec=aiohttp.ClientWebSocketResponse)
+    first_ws.__aiter__.return_value = [
+        MagicMock(
+            type=aiohttp.WSMsgType.TEXT,
+            data='{"v":2,"event":"volumes","seq":2,"id":1,"ts":1,"data":[1]}',
+        )
+    ]
+
+    second_ws = AsyncMock(spec=aiohttp.ClientWebSocketResponse)
+    second_ws.__aiter__.return_value = [
+        MagicMock(
+            type=aiohttp.WSMsgType.TEXT,
+            data='{"v":2,"event":"volumes","seq":1,"id":2,"ts":2,"data":[2]}',
+        )
+    ]
+
+    session = MagicMock(spec=aiohttp.ClientSession)
+    session.ws_connect = MagicMock(
+        side_effect=[
+            _WebSocketContextManager(first_ws, lambda: None),
+            _WebSocketContextManager(
+                second_ws,
+                lambda: setattr(client, "_should_reconnect", False),
+            ),
+        ]
+    )
+
+    with patch(
+        "custom_components.srat.websocket_client.async_get_clientsession",
+        return_value=session,
+    ):
+        await client._listen_loop()
+
+    # seq=1 on new connection must NOT be dropped as stale (reset happened)
+    assert received == [[1], [2]]
