@@ -70,7 +70,7 @@ class SRATConfigFlow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
 
         return self.async_show_form(
             step_id="user",
-            data_schema=USER_DATA_SCHEMA,
+            data_schema=USER_DATA_SCHEMA,  # type: ignore[arg-type]  # HA 2026.9+ stubs expect probatio.Schema
             errors=errors,
         )
 
