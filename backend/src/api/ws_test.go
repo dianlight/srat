@@ -71,6 +71,21 @@ func (suite *WsHandlerSuite) SetupTest() {
 	suite.app.RequireStart()
 }
 
+// readUntilEvent reads messages until the wanted SSE event arrives, skipping
+// connect-time snapshots such as the shares snapshot.
+func (suite *WsHandlerSuite) readUntilEvent(conn *websocket.Conn, event string) []byte {
+	suite.T().Helper()
+	deadline := time.Now().Add(2 * time.Second)
+	for {
+		suite.Require().NoError(conn.SetReadDeadline(deadline))
+		_, msg, err := conn.ReadMessage()
+		suite.Require().NoError(err)
+		if strings.Contains(string(msg), "event: "+event+"\n") {
+			return msg
+		}
+	}
+}
+
 func (suite *WsHandlerSuite) TestWebSocketUpgrade() {
 
 	// Create handler
@@ -151,8 +166,7 @@ func (suite *WsHandlerSuite) TestWebSocketReceivesMessagesFromBroadcaster() {
 		},
 	}, ProgressStatus: dto.UpdateProcessStates.UPDATESTATUSCHECKING})
 
-	_, msg2, err := conn.ReadMessage()
-	suite.Require().NoError(err)
+	msg2 := suite.readUntilEvent(conn, "updating")
 	suite.Contains(string(msg2), "event: updating")
 	suite.Contains(string(msg2), "v1.2.3")
 }
@@ -191,8 +205,7 @@ func (suite *WsHandlerSuite) TestWebSocketAcceptsValidatedInboundHelo() {
 	suite.Equal(dto.HomeAssistantComponentSRAT, suite.state.HAWsComponent.Component)
 
 	suite.mockBroadcaster.BroadcastMessage(dto.UpdateProgress{Progress: 7})
-	_, msg2, err := conn.ReadMessage()
-	suite.Require().NoError(err)
+	msg2 := suite.readUntilEvent(conn, "updating")
 	suite.Contains(string(msg2), "event: updating")
 	suite.Contains(string(msg2), "\"progress\":7")
 
@@ -281,8 +294,7 @@ func (suite *WsHandlerSuite) TestWebSocketIgnoresMalformedInboundPayload() {
 	suite.Nil(suite.state.HAWsComponent)
 
 	suite.mockBroadcaster.BroadcastMessage(dto.UpdateProgress{Progress: 11})
-	_, msg2, err := conn.ReadMessage()
-	suite.Require().NoError(err)
+	msg2 := suite.readUntilEvent(conn, "updating")
 	suite.Contains(string(msg2), "event: updating")
 	suite.Contains(string(msg2), fmt.Sprintf("\"progress\":%d", 11))
 }
@@ -500,9 +512,53 @@ func (suite *WsHandlerSuite) TestWebSocketFlushesQueuedRepairCommandsAfterHelo()
 	})
 	suite.Require().NoError(err)
 
-	_, flushedMsg, err := conn.ReadMessage()
-	suite.Require().NoError(err)
+	flushedMsg := suite.readUntilEvent(conn, "repair_command")
 	suite.Contains(string(flushedMsg), "event: repair_command")
+	suite.Contains(string(flushedMsg), "\"repair_id\":\"disk_space_low\"")
+	suite.Equal(0, suite.repairService.QueueSize())
+}
+
+// TestWebSocketDeliversQueuedRepairCommandsWithoutBroadcasterListener pins the fix
+// for the negotiation window: the helo flush must deliver queued commands even
+// though the broadcaster's relay listeners are not registered yet.
+func (suite *WsHandlerSuite) TestWebSocketDeliversQueuedRepairCommandsWithoutBroadcasterListener() {
+	err := suite.repairService.EnqueueCommand(dto.RepairCommandMessage{
+		CommandID:      "cmd-queued-direct",
+		RepairID:       "disk_space_low",
+		Action:         dto.RepairCommandActionUpsert,
+		TranslationKey: "disk_space_low",
+		Severity:       dto.RepairIssueSeverityWarning,
+		IsPersistent:   true,
+	})
+	suite.Require().NoError(err)
+
+	// A broadcaster that never registers a relay listener: a broadcast would be dropped.
+	ctrl := mock.NewMockController(suite.T())
+	mockBroadcaster := mock.Mock[service.BroadcasterServiceInterface](ctrl)
+
+	h := api.NewWebSocketBroker(api.WebSocketHandlerParams{Ctx: suite.ctx, Broadcaster: mockBroadcaster, RepairService: suite.repairService, State: suite.state})
+	r := mux.NewRouter()
+	h.RegisterWs(r)
+
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+
+	url := "ws" + srv.URL[len("http"):] + "/ws"
+	conn, resp, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		suite.Failf("Dial failed", "err=%v resp=%v", err, resp)
+		return
+	}
+	defer conn.Close()
+
+	err = conn.WriteJSON(dto.HeloMessage{
+		Type:      dto.ClientEventTypes.CLIENTEVENTTYPEHELO.String(),
+		Component: dto.HomeAssistantComponentSRAT,
+		Version:   "2026.03.1",
+	})
+	suite.Require().NoError(err)
+
+	flushedMsg := suite.readUntilEvent(conn, "repair_command")
 	suite.Contains(string(flushedMsg), "\"repair_id\":\"disk_space_low\"")
 	suite.Equal(0, suite.repairService.QueueSize())
 }
@@ -662,7 +718,7 @@ func (suite *WsHandlerSuite) TestWebSocketV2Negotiation_SendsJSONEnvelopeHello()
 	suite.Require().NoError(conn.SetReadDeadline(time.Now().Add(1 * time.Second)))
 	_, msg1, err := conn.ReadMessage()
 	suite.Require().NoError(err)
-	suite.False(strings.Contains(string(msg1), "event: hello\n"), "v2 message should not use SSE framing")
+	suite.NotContains(string(msg1), "event: hello\n", "v2 message should not use SSE framing")
 
 	var envelope dto.WebSocketEnvelopeV2
 	suite.Require().NoError(json.Unmarshal(msg1, &envelope))
@@ -739,13 +795,16 @@ func (suite *WsHandlerSuite) TestWebSocketV2_SeqIncrementsPerConnection() {
 	suite.Equal(uint64(1), hello.Seq)
 
 	suite.mockBroadcaster.BroadcastMessage(dto.UpdateProgress{Progress: 42})
-	_, msg2, err := conn.ReadMessage()
-	suite.Require().NoError(err)
 	var update dto.WebSocketEnvelopeV2
-	suite.Require().NoError(json.Unmarshal(msg2, &update))
+	for update.Event != "updating" {
+		_, msg2, err := conn.ReadMessage()
+		suite.Require().NoError(err)
+		suite.Require().NoError(json.Unmarshal(msg2, &update))
+	}
+	// hello = seq 1, shares snapshot = seq 2, updating = seq 3.
 	suite.Equal("updating", update.Event)
-	suite.Equal(uint64(2), update.Seq)
-	suite.Greater(update.TS, int64(0))
+	suite.Equal(uint64(3), update.Seq)
+	suite.Positive(update.TS)
 }
 
 func (suite *WsHandlerSuite) TestWebSocketV1_DefaultStillUsesSSEFraming() {
@@ -809,8 +868,7 @@ func (suite *WsHandlerSuite) TestWebSocketV2HeloAfterTimeoutDefault_DoesNotSwitc
 	}, time.Second, 10*time.Millisecond)
 
 	suite.mockBroadcaster.BroadcastMessage(dto.UpdateProgress{Progress: 77})
-	_, msg2, err := conn.ReadMessage()
-	suite.Require().NoError(err)
+	msg2 := suite.readUntilEvent(conn, "updating")
 	suite.Contains(string(msg2), "event: updating")
 	suite.Contains(string(msg2), "\"progress\":77")
 	suite.False(strings.HasPrefix(strings.TrimSpace(string(msg2)), "{"), "late v2 helo must not switch v1 stream to JSON envelope")

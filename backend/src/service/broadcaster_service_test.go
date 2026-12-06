@@ -479,3 +479,63 @@ func TestProcessWebSocketChannel_SendsSharesAndDirtyTrackerSnapshotOnConnect(t *
 		}
 	}
 }
+
+func TestProcessWebSocketChannel_SendsEmptySharesSnapshotOnConnect(t *testing.T) {
+	wg := &sync.WaitGroup{}
+	var (
+		broadcasterService service.BroadcasterServiceInterface
+		mockShareService   service.ShareServiceInterface
+		ctx                context.Context
+		cancel             context.CancelFunc
+	)
+	app := fxtest.New(t,
+		fx.Provide(
+			func() *matchers.MockController { return mock.NewMockController(t) },
+			func() (context.Context, context.CancelFunc) {
+				c := context.WithValue(context.Background(), ctxkeys.WaitGroup, wg)
+				return context.WithCancel(c)
+			},
+			func() *dto.ContextState { return &dto.ContextState{} },
+			func(ctx context.Context) events.EventBusInterface { return events.NewEventBus(ctx) },
+			service.NewBroadcasterService,
+			mock.Mock[service.HomeAssistantServiceInterface],
+			mock.Mock[service.HaRootServiceInterface],
+			func() *dto.DiskMap { return dto.NewDiskMap() },
+			mock.Mock[service.ShareServiceInterface],
+			mock.Mock[service.DirtyDataServiceInterface],
+		),
+		fx.Populate(&ctx, &cancel, &mockShareService, &broadcasterService),
+	)
+	app.RequireStart()
+	defer func() { cancel(); wg.Wait(); app.RequireStop() }()
+
+	// ListShares returns a nil slice when no shares exist: the empty snapshot must
+	// still be sent so clients do not keep stale share state from a previous connection.
+	mock.When(mockShareService.ListShares()).ThenReturn([]dto.SharedResource(nil), nil)
+
+	messages := make(chan ws.Message, 8)
+	go broadcasterService.ProcessWebSocketChannel(func(msg ws.Message) errors.E {
+		messages <- msg
+		return nil
+	})
+
+	deadline := time.After(2 * time.Second)
+	for {
+		select {
+		case msg := <-messages:
+			shares, ok := msg.Data.([]dto.SharedResource)
+			if !ok {
+				continue
+			}
+			if shares == nil {
+				t.Fatal("expected normalized empty shares snapshot, got nil slice")
+			}
+			if len(shares) != 0 {
+				t.Fatalf("expected empty shares snapshot, got %d entries", len(shares))
+			}
+			return
+		case <-deadline:
+			t.Fatal("missing empty shares snapshot on connect")
+		}
+	}
+}

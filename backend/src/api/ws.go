@@ -198,7 +198,7 @@ func (self *WebSocketHandler) clearHomeAssistantComponentConnection() {
 	}
 }
 
-func (self *WebSocketHandler) setHomeAssistantComponentConnection(message dto.HeloMessage) {
+func (self *WebSocketHandler) setHomeAssistantComponentConnection(message dto.HeloMessage, sender *WsMessageSender) {
 	if self.state == nil {
 		return
 	}
@@ -222,12 +222,22 @@ func (self *WebSocketHandler) setHomeAssistantComponentConnection(message dto.He
 	}
 
 	if self.repairService != nil {
-		for _, queued := range self.repairService.FlushQueuedCommands() {
-			self.broadcaster.BroadcastMessage(queued)
-		}
+		self.flushQueuedRepairCommands(sender)
 	}
 	if self.mdnsService != nil {
 		self.mdnsService.OnComponentConnected(message)
+	}
+}
+
+// flushQueuedRepairCommands delivers repair commands queued while no Home Assistant
+// component was connected on the helo connection itself: the broadcaster's relay
+// listeners are registered only after negotiation resolves, so broadcasting here can
+// silently drop them.
+func (self *WebSocketHandler) flushQueuedRepairCommands(sender *WsMessageSender) {
+	for _, queued := range self.repairService.FlushQueuedCommands() {
+		if err := sender.SendFunc(ws.Message{Data: queued}); err != nil {
+			slog.WarnContext(self.ctx, "Failed to send queued repair command", "repair_id", queued.RepairID, "error", err)
+		}
 	}
 }
 
@@ -253,7 +263,7 @@ func (self *WebSocketHandler) handleInboundMessage(messageType int, payload []by
 			slog.WarnContext(self.ctx, "Ignoring invalid helo message", "error", err)
 			return
 		}
-		self.setHomeAssistantComponentConnection(message)
+		self.setHomeAssistantComponentConnection(message, sender)
 		slog.InfoContext(self.ctx, "Home Assistant WebSocket handshake accepted", "component", message.Component, "version", message.Version, "entry_id", message.EntryID, "proto_v2", message.WantsV2())
 	case dto.ClientEventTypes.CLIENTEVENTTYPEREPAIRLIFECYCLE.String():
 		var message dto.RepairLifecycleMessage

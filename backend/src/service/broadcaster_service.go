@@ -370,7 +370,12 @@ func (broker *BroadcasterService) ProcessWebSocketChannel(send ws.Sender) {
 		shares, shareErr := broker.shareService.ListShares()
 		if shareErr != nil {
 			slog.WarnContext(broker.ctx, "Error listing shares for websocket connect snapshot", "err", shareErr)
-		} else if shares != nil {
+		} else {
+			// ListShares returns a nil slice when there are no shares; normalize it so
+			// clients still receive the (empty) snapshot instead of holding stale state.
+			if shares == nil {
+				shares = []dto.SharedResource{}
+			}
 			broker.dispatchEvent(send, broadcastEvent{Message: shares})
 		}
 	}
