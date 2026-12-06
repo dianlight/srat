@@ -11,7 +11,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 
 try:
-    from homeassistant.components.repairs.models import RepairsFlowResult
+    from homeassistant.components.repairs.models import (  # type: ignore[attr-defined]
+        RepairsFlowResult,
+    )
 except ImportError:  # HA < 2026.9 without typed repair results
     from homeassistant.data_entry_flow import (  # type: ignore[assignment]
         FlowResult as RepairsFlowResult,

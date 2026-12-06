@@ -37,19 +37,21 @@ func TestResolveShareDirectoryVolumeRoot(t *testing.T) {
 func TestResolveShareDirectoryCreatesFoldersLikeVolumeRoot(t *testing.T) {
 	mockMountedVolume(t, true, nil)
 	volume := t.TempDir()
-	require.NoError(t, os.Chmod(volume, 0o775|fs.ModeSetgid))
+	require.NoError(t, os.Chmod(volume, 0o775))
+
+	rootInfo, errS := os.Stat(volume)
+	require.NoError(t, errS)
+	expectedMode := rootInfo.Mode() & (fs.ModePerm | fs.ModeSetgid)
 
 	dir, err := resolveShareDirectory(volume, "photos/2024", true)
 	require.NoError(t, err)
 	assert.Equal(t, filepath.Join(volume, "photos", "2024"), dir)
 
-	rootInfo, errS := os.Stat(volume)
-	require.NoError(t, errS)
 	for _, created := range []string{filepath.Join(volume, "photos"), dir} {
 		info, errS := os.Stat(created)
 		require.NoError(t, errS)
 		assert.True(t, info.IsDir())
-		assert.Equal(t, rootInfo.Mode()&(fs.ModePerm|fs.ModeSetgid), info.Mode()&(fs.ModePerm|fs.ModeSetgid), created)
+		assert.Equal(t, expectedMode, info.Mode()&(fs.ModePerm|fs.ModeSetgid), created)
 	}
 
 	// Resolving again finds the existing folders.
