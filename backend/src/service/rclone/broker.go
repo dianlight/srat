@@ -79,9 +79,12 @@ const addonBrokerOptionsKey = "srat_oauth_broker_url"
 //
 //	-ldflags "-X github.com/dianlight/srat/service/rclone.defaultBrokerURL=https://…"
 //
-// The source-level default is empty; addon deployments normally resolve the
-// URL at runtime from their own options file instead (see below).
-var defaultBrokerURL = ""
+// The source-level default is the latest published hosted OAuth broker (the
+// Cloudflare Workers deployment); release binaries override it with the
+// production broker via ldflags, while pre-release builds fall back to the
+// staging broker. Addon deployments normally resolve the URL at runtime from
+// their own options file instead (see below).
+var defaultBrokerURL = "https://srat-oauth-broker-staging.lucio-tarantino.workers.dev"
 
 // brokerHTTPClient bounds broker round-trips; a var so tests can swap it.
 var brokerHTTPClient = &http.Client{Timeout: 15 * time.Second}
