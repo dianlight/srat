@@ -86,6 +86,7 @@ class SRATWebSocketClient:
         self._send_lock = asyncio.Lock()
         self._endpoint_resolver = endpoint_resolver
         self._connection_start_time: float | None = None
+        self._last_seq: int | None = None
 
     async def _refresh_connection_endpoint(self) -> None:
         """Refresh host/port when a dynamic endpoint resolver is configured."""
@@ -207,6 +208,7 @@ class SRATWebSocketClient:
                         was_connected = True
                         self._ws = ws
                         self._connection_start_time = self._hass.loop.time()
+                        self._last_seq = None
                         _LOGGER.info("Connected to SRAT WebSocket at %s", url)
                         await self._send_helo(ws)
 
@@ -310,7 +312,8 @@ class SRATWebSocketClient:
             "version": self._integration_version,
             "ha_version": None,
             "entry_id": None,
-            "capabilities": [],
+            "capabilities": ["ws_v2"],
+            "protocol_version": 2,
         }
         if self._addon_slug:
             payload["addon_slug"] = self._addon_slug
@@ -324,17 +327,62 @@ class SRATWebSocketClient:
             await ws.send_json(message)
 
     def _parse_ws_message(self, data: str) -> None:
-        """Parse a WebSocket message via the shared SSE parser with safe fan-out."""
-        frame = parse_sse_frame(data)
-        if frame is None:
-            return
-        event = frame["event"]
-        data_str = frame["data"]
+        """Parse a WebSocket message (v2 JSON envelope or v1 SSE frame)."""
+        event: str | None = None
+        payload: Any = None
+
+        # v2 JSON envelope: {"v":2,"event":"...","seq":...,"id":...,"ts":...,"data":...}
+        parsed: Any = None
         try:
-            payload = json.loads(data_str) if data_str else {}
-        except json.JSONDecodeError as err:
-            _LOGGER.debug("Failed to parse WS message: %s", err)
-            return
+            parsed = json.loads(data)
+        except (json.JSONDecodeError, TypeError, ValueError):
+            parsed = None
+
+        if isinstance(parsed, dict) and parsed.get("v") == 2 and "event" in parsed:
+            event = parsed.get("event")
+            if not isinstance(event, str) or not event:
+                _LOGGER.debug("Malformed SRAT WS v2 frame: missing event")
+                return
+
+            seq = parsed.get("seq")
+            if isinstance(seq, int) and not isinstance(seq, bool):
+                last_seq = self._last_seq
+                if last_seq is not None and seq <= last_seq:
+                    _LOGGER.debug(
+                        "Dropping stale/duplicate SRAT WS v2 frame: event=%s seq=%s last_seq=%s",
+                        event,
+                        seq,
+                        last_seq,
+                    )
+                    return
+                if last_seq is not None and seq > last_seq + 1:
+                    _LOGGER.debug(
+                        "SRAT WS v2 sequence gap: event=%s seq=%s last_seq=%s",
+                        event,
+                        seq,
+                        last_seq,
+                    )
+                self._last_seq = seq
+            elif seq is not None:
+                _LOGGER.debug(
+                    "Malformed SRAT WS v2 frame: invalid seq type %s",
+                    type(seq).__name__,
+                )
+
+            payload = parsed.get("data", {})
+            if payload is None:
+                payload = {}
+        else:
+            frame = parse_sse_frame(data)
+            if frame is None:
+                return
+            event = frame["event"]
+            data_str = frame["data"]
+            try:
+                payload = json.loads(data_str) if data_str else {}
+            except json.JSONDecodeError as err:
+                _LOGGER.debug("Failed to parse WS message: %s", err)
+                return
 
         for listener in list(self._listeners.get(event, [])):
             try:
