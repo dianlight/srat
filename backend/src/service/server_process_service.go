@@ -136,6 +136,7 @@ type ServerService struct {
 	internalServices []ServerProcessStatus
 	disks            *dto.DiskMap
 	fs_service       MountFlagProber
+	dirty_data       DirtyDataServiceInterface
 }
 
 type ServerServiceParams struct {
@@ -155,6 +156,7 @@ type ServerServiceParams struct {
 	InternalProcesses []ServerProcessStatus `group:"internal_services"`
 	Disks             *dto.DiskMap          `optional:"true"`
 	Fs_service        MountFlagProber
+	Dirty_data        DirtyDataServiceInterface
 }
 
 // MountFlagProber is the narrow capability ServerService needs from the
@@ -178,14 +180,20 @@ type serviceConfig struct {
 var (
 	sambaUsersMapFile = "/etc/samba/smbusers"
 
+	// serviceConfigMap defines the supervised services SRAT manages.
+	//
+	// Every `s6-svc -w*` command carries `-T <ms>`: without it the readiness
+	// wait is unbounded, so a Samba service that never becomes ready blocks
+	// the restart pipeline until its outer context expires and Samba is
+	// restarted in an endless loop (hassio-addons#840).
 	serviceConfigMap = map[string]serviceConfig{
 		"smbd": {
 			Name:                 "smbd",
 			SoftResetServiceMask: dto.DataDirtyTracker{Users: true, Settings: false, Shares: true},
 			HardResetServiceMask: dto.DataDirtyTracker{Users: false, Settings: true, Shares: false},
-			StartCommand:         []string{"s6-svc", "-uwU", "/run/s6-rc/servicedirs/smbd"},
+			StartCommand:         []string{"s6-svc", "-T", "15000", "-uwU", "/run/s6-rc/servicedirs/smbd"},
 			SoftResetCommand:     []string{"smbcontrol", "smbd", "reload-config"},
-			HardResetCommand:     []string{"s6-svc", "-rwR", "/run/s6-rc/servicedirs/smbd"},
+			HardResetCommand:     []string{"s6-svc", "-T", "20000", "-rwR", "/run/s6-rc/servicedirs/smbd"},
 			StopCommand:          []string{"s6-svc", "-dwd", "/run/s6-rc/servicedirs/smbd"},
 			Managed:              true,
 		},
@@ -193,9 +201,9 @@ var (
 			Name:                 "nmbd",
 			SoftResetServiceMask: dto.DataDirtyTracker{Users: true, Settings: false, Shares: true},
 			HardResetServiceMask: dto.DataDirtyTracker{Users: false, Settings: true, Shares: false},
-			StartCommand:         []string{"s6-svc", "-uwU", "/run/s6-rc/servicedirs/nmbd"},
+			StartCommand:         []string{"s6-svc", "-T", "15000", "-uwU", "/run/s6-rc/servicedirs/nmbd"},
 			SoftResetCommand:     []string{"smbcontrol", "nmbd", "reload-config"},
-			HardResetCommand:     []string{"s6-svc", "-rwR", "/run/s6-rc/servicedirs/nmbd"},
+			HardResetCommand:     []string{"s6-svc", "-T", "20000", "-rwR", "/run/s6-rc/servicedirs/nmbd"},
 			StopCommand:          []string{"s6-svc", "-dwd", "/run/s6-rc/servicedirs/nmbd"},
 			Managed:              true,
 		},
@@ -213,9 +221,9 @@ var (
 			Name:                 "nfsd",
 			SoftResetServiceMask: dto.DataDirtyTracker{Users: false, Settings: false, Shares: true},
 			HardResetServiceMask: dto.DataDirtyTracker{Users: false, Settings: true, Shares: false},
-			StartCommand:         []string{"s6-svc", "-uwu", "/run/s6-rc/servicedirs/nfsd"},
+			StartCommand:         []string{"s6-svc", "-T", "10000", "-uwu", "/run/s6-rc/servicedirs/nfsd"},
 			SoftResetCommand:     []string{"exportfs", "-rav"},
-			HardResetCommand:     []string{"s6-svc", "-rwr", "/run/s6-rc/servicedirs/nfsd"},
+			HardResetCommand:     []string{"s6-svc", "-T", "10000", "-rwr", "/run/s6-rc/servicedirs/nfsd"},
 			StopCommand:          []string{"s6-svc", "-dwd", "/run/s6-rc/servicedirs/nfsd"},
 			Managed:              false,
 		},
@@ -266,30 +274,13 @@ func NewServerProcessesService(lc fx.Lifecycle, in ServerServiceParams) ServerSe
 
 	p.disks = in.Disks
 	p.fs_service = in.Fs_service
+	p.dirty_data = in.Dirty_data
 
 	var unsubscribe [1]func()
 	unsubscribe[0] = p.eventBus.OnDirtyData(func(ctx context.Context, event events.DirtyDataEvent) errors.E {
 		if event.Type == events.EventTypes.RESTART {
 			slog.InfoContext(ctx, "ServerProcesses received RESTART event, writing and restarting Samba configuration...")
-			if event.DataDirtyTracker.Settings {
-				if setting, err2 := p.setting_service.Load(); err2 != nil {
-					slog.ErrorContext(ctx, "Error getting HAUseNFS setting", "error", err2)
-					return err2
-
-				} else {
-					nfsdConfig, ok := serviceConfigMap["nfsd"]
-					if !ok {
-						slog.ErrorContext(ctx, "nfsd service config not found", "service_config_map", serviceConfigMap)
-						return errors.New("nfsd service config not found")
-					}
-					nfsdConfig.Managed = *setting.HAUseNFS
-					serviceConfigMap["nfsd"] = nfsdConfig
-				}
-			}
-			if err := p.writeConfigsAndRestartServers(ctx, event.DataDirtyTracker); err != nil {
-				slog.ErrorContext(ctx, "Error writing and restarting Samba configuration", "error", err)
-				return err
-			}
+			return p.restartFromDirtyEvent(ctx, event.DataDirtyTracker)
 		}
 		return nil
 	})
@@ -333,6 +324,44 @@ func NewServerProcessesService(lc fx.Lifecycle, in ServerServiceParams) ServerSe
 	})
 
 	return p
+}
+
+// restartFromDirtyEvent runs the restart pipeline for one RESTART event and
+// always reports the outcome to DirtyDataService. Without that handshake a
+// failed restart leaves the tracker dirty forever, and every health tick or
+// dirty event restarts Samba again (#840). On success the tracker is cleared;
+// on failure it backs off and eventually stops retrying.
+func (p *ServerService) restartFromDirtyEvent(ctx context.Context, dirty dto.DataDirtyTracker) (errE errors.E) {
+	if p.dirty_data != nil {
+		defer func() {
+			if r := recover(); r != nil {
+				p.dirty_data.RestartFinished(fmt.Errorf("panic during Samba restart: %v", r))
+				panic(r)
+			}
+			p.dirty_data.RestartFinished(errE)
+		}()
+	}
+
+	if dirty.Settings {
+		if setting, err2 := p.setting_service.Load(); err2 != nil {
+			slog.ErrorContext(ctx, "Error getting HAUseNFS setting", "error", err2)
+			return err2
+
+		} else {
+			nfsdConfig, ok := serviceConfigMap["nfsd"]
+			if !ok {
+				slog.ErrorContext(ctx, "nfsd service config not found", "service_config_map", serviceConfigMap)
+				return errors.New("nfsd service config not found")
+			}
+			nfsdConfig.Managed = *setting.HAUseNFS
+			serviceConfigMap["nfsd"] = nfsdConfig
+		}
+	}
+	if err := p.writeConfigsAndRestartServers(ctx, dirty); err != nil {
+		slog.ErrorContext(ctx, "Error writing and restarting Samba configuration", "error", err)
+		return err
+	}
+	return nil
 }
 
 func (self *ServerService) commandOutputFromSnapshot(snapshot dto.CommandExecutionSnapshot) string {

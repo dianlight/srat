@@ -65,6 +65,7 @@ func (f *fakeDirty) GetDirtyDataTracker() dto.DataDirtyTracker { return dto.Data
 func (f *fakeDirty) IsTimerRunning() bool   { return false }
 func (f *fakeDirty) ResetDirtyDataTracker() {}
 func (f *fakeDirty) IsClean() bool          { return true }
+func (f *fakeDirty) RestartFinished(error)  {}
 
 type fakeAddons struct{}
 

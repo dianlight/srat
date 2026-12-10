@@ -15,24 +15,67 @@ import (
 	"go.uber.org/fx"
 )
 
+const (
+	// dirtyRestartDebounce coalesces a burst of dirty events into one
+	// Samba restart attempt.
+	dirtyRestartDebounce = 5 * time.Second
+	// dirtyRestartMaxAttempts bounds consecutive failed restart attempts.
+	// After this many failures the service stops retrying and leaves the
+	// tracker dirty and visible instead of restarting Samba forever
+	// (hassio-addons#840).
+	dirtyRestartMaxAttempts = 3
+	// dirtyRestartWatchdog force-finishes an attempt whose handler never
+	// reports completion, so the loop can never stay locked.
+	dirtyRestartWatchdog = 150 * time.Second
+)
+
+// dirtyRestartBackoff returns the delay before retry number `failures`
+// (1-based): 30s, 60s, 120s, capped at 120s.
+func dirtyRestartBackoff(failures int) time.Duration {
+	delay := 30 * time.Second
+	for i := 1; i < failures && delay < 120*time.Second; i++ {
+		delay *= 2
+	}
+	if delay > 120*time.Second {
+		delay = 120 * time.Second
+	}
+	return delay
+}
+
 type DirtyDataServiceInterface interface {
 	GetDirtyDataTracker() dto.DataDirtyTracker
 	ResetDirtyDataTracker()
 	IsTimerRunning() bool
 	IsClean() bool
+	// RestartFinished reports the outcome of the Samba restart attempt
+	// started by a RESTART dirty-data event. It must be called exactly once
+	// per attempt; repeated calls are no-ops.
+	RestartFinished(err error)
 }
 
 type DirtyDataService struct {
-	ctx              context.Context
+	ctx      context.Context
+	eventBus events.EventBusInterface
+
+	// mu guards the dirty tracker and the restart-attempt state. It is
+	// never held together with timerMutex: timer state is snapshotted,
+	// the locks released, and only then are events emitted (#1275).
+	mu               sync.Mutex
 	dataDirtyTracker dto.DataDirtyTracker
-	timer            *time.Timer
-	eventBus         events.EventBusInterface
-	timerMutex       sync.Mutex
-	// trackerMu guards dataDirtyTracker: event callbacks arrive on
-	// arbitrary emitter goroutines while the timer callback and HTTP
-	// handlers read it concurrently. Never hold trackerMu and timerMutex
-	// at the same time — snapshot across the boundary instead.
-	trackerMu sync.Mutex
+	// generation increments on every share/user/setting event so an
+	// attempt can tell whether new dirty data arrived while it ran.
+	generation uint64
+	// attemptRunning reports a restart attempt in flight: the timer must
+	// not start a second one concurrently (#840).
+	attemptRunning  bool
+	attemptGen      uint64
+	attemptFailures int
+	attemptStopped  bool
+	nextAttemptAt   time.Time
+	watchdog        *time.Timer
+
+	timer      *time.Timer
+	timerMutex sync.Mutex
 }
 
 func NewDirtyDataService(lc fx.Lifecycle, ctx context.Context, eventBus events.EventBusInterface) DirtyDataServiceInterface {
@@ -71,7 +114,13 @@ func NewDirtyDataService(lc fx.Lifecycle, ctx context.Context, eventBus events.E
 		unsubscribe[4] = eventBus.OnServerProccess(func(ctx context.Context, event events.ServerProcessEvent) errors.E {
 			slog.DebugContext(ctx, "DirtyDataService received Samba event", "tracker", event.DataDirtyTracker)
 			if event.Type == events.EventTypes.CLEAN {
-				p.resetDirtyStatus()
+				// Outside a tracked attempt (e.g. a manual apply) CLEAN
+				// resets the tracker. During an attempt the completion
+				// handshake in RestartFinished decides instead (#840).
+				if p.resetIfIdle() {
+					p.stopTimer()
+					p.emitDirtyState(events.EventTypes.CLEAN, dto.DataDirtyTracker{})
+				}
 			}
 			return nil
 		})
@@ -88,6 +137,13 @@ func NewDirtyDataService(lc fx.Lifecycle, ctx context.Context, eventBus events.E
 			for _, unsub := range unsubscribe {
 				unsub()
 			}
+			p.stopTimer()
+			p.mu.Lock()
+			if p.watchdog != nil {
+				p.watchdog.Stop()
+				p.watchdog = nil
+			}
+			p.mu.Unlock()
 			return nil
 		},
 	})
@@ -107,12 +163,34 @@ func appConfigOptionKeys(config *dto.AppConfigUpdateRequest) []string {
 
 // snapshot returns a copy of the dirty tracker for lock-free use.
 func (p *DirtyDataService) snapshot() dto.DataDirtyTracker {
-	p.trackerMu.Lock()
-	defer p.trackerMu.Unlock()
+	p.mu.Lock()
+	defer p.mu.Unlock()
 	return p.dataDirtyTracker
 }
 
-// start or reset timer for 5 seconds.
+// trackerDirtyLocked reports whether managed data is dirty. p.mu must be held.
+func (p *DirtyDataService) trackerDirtyLocked() bool {
+	t := p.dataDirtyTracker
+	return t.Shares || t.Users || t.Settings
+}
+
+// emitDirtyState publishes a dirty-data event carrying tracker.
+func (p *DirtyDataService) emitDirtyState(eventType events.EventType, tracker dto.DataDirtyTracker) {
+	if p.eventBus == nil {
+		return
+	}
+	p.eventBus.EmitDirtyData(events.DirtyDataEvent{
+		Type:             eventType,
+		DataDirtyTracker: tracker,
+	})
+}
+
+// start arms the debounce timer for the default delay.
+func (p *DirtyDataService) startTimer() {
+	p.startTimerAfter(dirtyRestartDebounce)
+}
+
+// startTimerAfter arms the timer for delay.
 //
 // The synchronous event bus dispatches listeners inline (SyncSignal), and
 // the RESTART listener writes Samba configs and restarts services, which
@@ -122,28 +200,25 @@ func (p *DirtyDataService) snapshot() dto.DataDirtyTracker {
 // callers block until the slow handler returns (#1275). So timer state is
 // updated under lock, the lock is released, and only then is the event
 // emitted.
-func (p *DirtyDataService) startTimer() {
+func (p *DirtyDataService) startTimerAfter(delay time.Duration) {
 	snapshot := p.snapshot()
 
 	p.timerMutex.Lock()
 	if p.timer != nil {
 		p.timer.Stop()
 	}
-	p.timer = time.AfterFunc(5*time.Second, func() {
+	p.timer = time.AfterFunc(delay, func() {
 		p.fireTimer()
 	})
 	p.timerMutex.Unlock()
 
-	if p.eventBus != nil {
-		p.eventBus.EmitDirtyData(events.DirtyDataEvent{
-			Type:             events.EventTypes.START,
-			DataDirtyTracker: snapshot,
-		})
-	}
+	p.emitDirtyState(events.EventTypes.START, snapshot)
 }
 
-// fireTimer clears timer state under lock, then emits the RESTART event
-// without holding any lock (see startTimer for why).
+// fireTimer runs when the debounce elapses. It starts at most one restart
+// attempt: firing while an attempt runs, while the service is stopped after
+// repeated failures, or during a backoff window is dropped, since the
+// completion handshake re-arms the timer when needed (#840).
 func (p *DirtyDataService) fireTimer() {
 	p.timerMutex.Lock()
 	p.timer = nil
@@ -152,13 +227,142 @@ func (p *DirtyDataService) fireTimer() {
 	if p.eventBus == nil {
 		return
 	}
-	p.eventBus.EmitDirtyData(events.DirtyDataEvent{
-		Type:             events.EventTypes.RESTART,
-		DataDirtyTracker: p.snapshot(),
+
+	p.mu.Lock()
+	if p.attemptRunning || p.attemptStopped || time.Now().Before(p.nextAttemptAt) || !p.trackerDirtyLocked() {
+		p.mu.Unlock()
+		return
+	}
+	p.attemptRunning = true
+	p.attemptGen = p.generation
+	gen := p.generation
+	if p.watchdog != nil {
+		p.watchdog.Stop()
+	}
+	p.watchdog = time.AfterFunc(dirtyRestartWatchdog, func() {
+		p.watchdogFire(gen)
+	})
+	p.mu.Unlock()
+
+	p.emitDirtyState(events.EventTypes.RESTART, p.snapshot())
+
+	// The RESTART listener is synchronous and reports completion through
+	// RestartFinished before the emit returns. If it did not (no listener
+	// registered), release the attempt instead of keeping it wedged.
+	p.releaseUnclaimedAttempt(gen)
+}
+
+// releaseUnclaimedAttempt clears an attempt nobody claimed, leaving the
+// tracker untouched.
+func (p *DirtyDataService) releaseUnclaimedAttempt(gen uint64) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if !p.attemptRunning || p.attemptGen != gen {
+		return
+	}
+	p.attemptRunning = false
+	if p.watchdog != nil {
+		p.watchdog.Stop()
+		p.watchdog = nil
+	}
+}
+
+// RestartFinished is the completion handshake of a restart attempt. It
+// decides what happens next from the attempt outcome and whether new dirty
+// data arrived meanwhile:
+//   - success and no new data: clear the tracker;
+//   - success but new data: keep it and debounce one more attempt;
+//   - failure: keep the tracker, retry with backoff, and after
+//     dirtyRestartMaxAttempts give up (the tracker stays dirty and visible).
+func (p *DirtyDataService) RestartFinished(err error) {
+	var (
+		clear   bool
+		retryIn time.Duration
+		giveUp  bool
+	)
+
+	p.mu.Lock()
+	if !p.attemptRunning {
+		p.mu.Unlock()
+		return
+	}
+	p.attemptRunning = false
+	if p.watchdog != nil {
+		p.watchdog.Stop()
+		p.watchdog = nil
+	}
+	newDirty := p.generation != p.attemptGen
+
+	switch {
+	case err == nil && !newDirty:
+		p.attemptFailures = 0
+		p.nextAttemptAt = time.Time{}
+		p.dataDirtyTracker = dto.DataDirtyTracker{}
+		clear = true
+	case err == nil:
+		// New dirty data landed while the attempt ran: keep it and let
+		// the normal debounce coalesce one more restart.
+		p.attemptFailures = 0
+		p.nextAttemptAt = time.Time{}
+		retryIn = dirtyRestartDebounce
+	default:
+		p.attemptFailures++
+		if p.attemptFailures >= dirtyRestartMaxAttempts {
+			p.attemptStopped = true
+			giveUp = true
+		} else {
+			retryIn = dirtyRestartBackoff(p.attemptFailures)
+			p.nextAttemptAt = time.Now().Add(retryIn)
+		}
+	}
+	p.mu.Unlock()
+
+	switch {
+	case clear:
+		// No event arrived during the attempt, so no timer can be armed
+		// here: the attempt's own timer was consumed when it fired.
+		p.emitDirtyState(events.EventTypes.CLEAN, dto.DataDirtyTracker{})
+	case retryIn > 0:
+		p.startTimerAfter(retryIn)
+	case giveUp:
+		p.reportRestartGiveUp(err)
+	}
+}
+
+// watchdogFire force-finishes an attempt that never reported completion and
+// stops further retries.
+func (p *DirtyDataService) watchdogFire(gen uint64) {
+	p.mu.Lock()
+	if !p.attemptRunning || p.attemptGen != gen {
+		p.mu.Unlock()
+		return
+	}
+	p.attemptRunning = false
+	p.watchdog = nil
+	p.attemptStopped = true
+	p.mu.Unlock()
+
+	p.reportRestartGiveUp(errors.New("restart attempt did not complete within " + dirtyRestartWatchdog.String()))
+}
+
+// reportRestartGiveUp surfaces a permanent restart failure: the tracker
+// stays dirty and a Home Assistant error event informs the user.
+func (p *DirtyDataService) reportRestartGiveUp(cause error) {
+	slog.ErrorContext(p.ctx, "Giving up restarting Samba after repeated failures; dirty data stays tracked",
+		"attempts", dirtyRestartMaxAttempts, "err", cause)
+	if p.eventBus == nil {
+		return
+	}
+	p.eventBus.EmitHomeAssistant(events.HomeAssistantEvent{
+		Type: events.EventTypes.ERROR,
+		Error: &dto.ErrorDataModel{
+			Title:  "Samba restart failed",
+			Detail: "SRAT could not restart Samba after repeated attempts. The pending configuration stays unsaved until Samba can be restarted; check the add-on logs.",
+		},
 	})
 }
 
-// stop the timer
+// stopTimer stops the debounce timer, if armed.
 func (p *DirtyDataService) stopTimer() {
 	p.timerMutex.Lock()
 	defer p.timerMutex.Unlock()
@@ -168,65 +372,76 @@ func (p *DirtyDataService) stopTimer() {
 	}
 }
 
-func (p *DirtyDataService) setDirtyShares() {
-	p.trackerMu.Lock()
-	p.dataDirtyTracker.Shares = true
-	p.trackerMu.Unlock()
+// markDirty applies mutate to the tracker, records a new generation and
+// re-arms the debounce timer. A fresh change also re-arms a service that
+// gave up after repeated failures: it gets one more bounded attempt.
+func (p *DirtyDataService) markDirty(mutate func(*dto.DataDirtyTracker)) {
+	p.mu.Lock()
+	mutate(&p.dataDirtyTracker)
+	p.generation++
+	p.attemptStopped = false
+	p.mu.Unlock()
 	p.startTimer()
+}
+
+func (p *DirtyDataService) setDirtyShares() {
+	p.markDirty(func(t *dto.DataDirtyTracker) { t.Shares = true })
 }
 
 func (p *DirtyDataService) setDirtyUsers() {
-	p.trackerMu.Lock()
-	p.dataDirtyTracker.Users = true
-	snapshot := p.dataDirtyTracker
-	p.trackerMu.Unlock()
-	slog.DebugContext(p.ctx, "DirtyDataService setDirtyUsers triggered", "tracker", snapshot)
-	p.startTimer()
+	p.markDirty(func(t *dto.DataDirtyTracker) { t.Users = true })
+	slog.DebugContext(p.ctx, "DirtyDataService setDirtyUsers triggered", "tracker", p.snapshot())
 }
 
 func (p *DirtyDataService) setDirtySettings() {
-	p.trackerMu.Lock()
-	p.dataDirtyTracker.Settings = true
-	p.trackerMu.Unlock()
-	p.startTimer()
+	p.markDirty(func(t *dto.DataDirtyTracker) { t.Settings = true })
 }
 
+// setDirtyAppConfig only records the tracker: AppConfig is broadcast but
+// never triggers a Samba restart.
 func (p *DirtyDataService) setDirtyAppConfig() {
-	p.trackerMu.Lock()
-	defer p.trackerMu.Unlock()
+	p.mu.Lock()
 	p.dataDirtyTracker.AppConfig = true
+	p.mu.Unlock()
 }
 
-func (p *DirtyDataService) hasManagedDirtyData() bool {
-	snapshot := p.snapshot()
-	return snapshot.Shares || snapshot.Users || snapshot.Settings
-}
-
-// GetDirtyDataTracker returns the dirty data tracker
+// GetDirtyDataTracker returns the dirty data tracker. While a restart attempt
+// is in flight or the service gave up after repeated failures it does not
+// re-arm the timer (#840).
 func (p *DirtyDataService) GetDirtyDataTracker() dto.DataDirtyTracker {
-	if p.hasManagedDirtyData() && !p.IsTimerRunning() {
+	p.mu.Lock()
+	canArm := !p.attemptRunning && !p.attemptStopped && p.trackerDirtyLocked()
+	tracker := p.dataDirtyTracker
+	p.mu.Unlock()
+	if canArm && !p.IsTimerRunning() {
 		p.startTimer()
 	}
-	return p.snapshot()
+	return tracker
+}
+
+// resetIfIdle clears the tracker unless a restart attempt is in flight,
+// reporting whether it did. p.mu is taken inside.
+func (p *DirtyDataService) resetIfIdle() bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.attemptRunning {
+		return false
+	}
+	p.dataDirtyTracker = dto.DataDirtyTracker{}
+	return true
 }
 
 // Reset all dirty status to false
 func (p *DirtyDataService) resetDirtyStatus() {
-	p.trackerMu.Lock()
+	p.mu.Lock()
 	p.dataDirtyTracker = dto.DataDirtyTracker{}
-	snapshot := p.dataDirtyTracker
-	p.trackerMu.Unlock()
+	p.mu.Unlock()
 	p.stopTimer()
 	// Emit clean tracker so Broadcaster can update its deduplication hash
 	// and heartbeat correctly reflects clean state. Without this, the next
 	// dirty with same hash (e.g. users:true) would be deduplicated and
 	// never broadcast (see #1011).
-	if p.eventBus != nil {
-		p.eventBus.EmitDirtyData(events.DirtyDataEvent{
-			Type:             events.EventTypes.CLEAN,
-			DataDirtyTracker: snapshot,
-		})
-	}
+	p.emitDirtyState(events.EventTypes.CLEAN, dto.DataDirtyTracker{})
 }
 
 func (p *DirtyDataService) ResetDirtyDataTracker() {
@@ -241,6 +456,8 @@ func (p *DirtyDataService) IsTimerRunning() bool {
 }
 
 func (p *DirtyDataService) IsClean() bool {
-	snapshot := p.snapshot()
-	return !snapshot.Shares && !snapshot.Users && !snapshot.Settings && !snapshot.AppConfig && !p.IsTimerRunning()
+	p.mu.Lock()
+	t := p.dataDirtyTracker
+	p.mu.Unlock()
+	return !t.Shares && !t.Users && !t.Settings && !t.AppConfig && !p.IsTimerRunning()
 }

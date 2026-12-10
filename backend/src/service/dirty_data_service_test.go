@@ -303,3 +303,184 @@ func (suite *DirtyDataServiceTestSuite) TestTimerCallback_EmitDoesNotHoldTimerMu
 		suite.Fail("fireTimer did not return after RESTART handler released")
 	}
 }
+
+func TestDirtyRestartBackoff(t *testing.T) {
+	tests := []struct {
+		failures int
+		expected time.Duration
+	}{
+		{1, 30 * time.Second},
+		{2, 60 * time.Second},
+		{3, 120 * time.Second},
+		{4, 120 * time.Second},
+	}
+	for _, tt := range tests {
+		assert.Equal(t, tt.expected, dirtyRestartBackoff(tt.failures), "failures=%d", tt.failures)
+	}
+}
+
+// TestRestartFinished_SuccessClearsTracker: a restart attempt that reports
+// success clears the tracker and leaves no timer armed.
+func (suite *DirtyDataServiceTestSuite) TestRestartFinished_SuccessClearsTracker() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+	suite.dirtyDataService.ResetDirtyDataTracker()
+
+	attempts := 0
+	unsub := suite.eventBus.OnDirtyData(func(_ context.Context, e events.DirtyDataEvent) errors.E {
+		if e.Type == events.EventTypes.RESTART {
+			attempts++
+			svc.RestartFinished(nil)
+		}
+		return nil
+	})
+	defer unsub()
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "s"}})
+	svc.stopTimer()
+	svc.fireTimer()
+
+	suite.Equal(1, attempts)
+	suite.Equal(dto.DataDirtyTracker{}, svc.snapshot())
+	suite.False(svc.IsTimerRunning())
+}
+
+// TestRestartFinished_FailureBacksOff: a failed attempt keeps the tracker
+// dirty, arms a backoff timer and is not retried immediately.
+func (suite *DirtyDataServiceTestSuite) TestRestartFinished_FailureBacksOff() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+	suite.dirtyDataService.ResetDirtyDataTracker()
+
+	attempts := 0
+	unsub := suite.eventBus.OnDirtyData(func(_ context.Context, e events.DirtyDataEvent) errors.E {
+		if e.Type == events.EventTypes.RESTART {
+			attempts++
+			svc.RestartFinished(errors.New("smbd restart failed"))
+		}
+		return nil
+	})
+	defer unsub()
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "s"}})
+	svc.stopTimer()
+	svc.fireTimer()
+
+	suite.Equal(1, attempts)
+	suite.True(svc.snapshot().Shares, "tracker must stay dirty after a failed attempt")
+	suite.True(svc.IsTimerRunning(), "a backoff timer must be armed")
+	suite.Equal(1, svc.attemptFailures)
+
+	// Firing during the backoff window must not start another attempt.
+	svc.fireTimer()
+	suite.Equal(1, attempts)
+}
+
+// TestRestartFinished_GivesUpAfterMaxAttempts: after the configured failures
+// the tracker stays dirty and no further attempt is armed.
+func (suite *DirtyDataServiceTestSuite) TestRestartFinished_GivesUpAfterMaxAttempts() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+	suite.dirtyDataService.ResetDirtyDataTracker()
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "s"}})
+	svc.stopTimer()
+
+	for i := 0; i < dirtyRestartMaxAttempts; i++ {
+		svc.mu.Lock()
+		svc.attemptRunning = true
+		svc.attemptGen = svc.generation
+		svc.mu.Unlock()
+		svc.RestartFinished(errors.New("smbd restart failed"))
+	}
+
+	suite.True(svc.attemptStopped)
+	suite.True(svc.snapshot().Shares, "tracker stays dirty and visible after giving up")
+
+	svc.stopTimer()
+	suite.dirtyDataService.GetDirtyDataTracker()
+	suite.False(svc.IsTimerRunning(), "a stopped service must not re-arm on health ticks")
+}
+
+// TestRestartFinished_NewDirtyDataDuringAttemptIsKept: dirty data that landed
+// while the attempt ran must not be cleared by its success.
+func (suite *DirtyDataServiceTestSuite) TestRestartFinished_NewDirtyDataDuringAttemptIsKept() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+	suite.dirtyDataService.ResetDirtyDataTracker()
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "first"}})
+	svc.stopTimer()
+
+	svc.mu.Lock()
+	svc.attemptRunning = true
+	svc.attemptGen = svc.generation
+	svc.mu.Unlock()
+
+	// A second change arrives while the attempt is still running.
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "second"}})
+
+	svc.RestartFinished(nil)
+
+	suite.True(svc.snapshot().Shares, "dirty data arrived during the attempt must be kept")
+	suite.True(svc.IsTimerRunning(), "a debounced follow-up attempt must be armed")
+}
+
+// TestFireTimer_DoesNotStartSecondAttempt: firing while an attempt is in
+// flight is dropped instead of starting a concurrent restart (#840).
+func (suite *DirtyDataServiceTestSuite) TestFireTimer_DoesNotStartSecondAttempt() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+	suite.dirtyDataService.ResetDirtyDataTracker()
+
+	attempts := 0
+	unsub := suite.eventBus.OnDirtyData(func(_ context.Context, e events.DirtyDataEvent) errors.E {
+		if e.Type == events.EventTypes.RESTART {
+			attempts++
+		}
+		return nil
+	})
+	defer unsub()
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "s"}})
+	svc.stopTimer()
+
+	svc.mu.Lock()
+	svc.attemptRunning = true
+	svc.mu.Unlock()
+
+	svc.fireTimer()
+	suite.Equal(0, attempts)
+}
+
+// TestWatchdogFire_StopsWedgedAttempt: an attempt that never reports
+// completion is force-finished and stops further retries.
+func (suite *DirtyDataServiceTestSuite) TestWatchdogFire_StopsWedgedAttempt() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+
+	svc.mu.Lock()
+	svc.attemptRunning = true
+	svc.attemptGen = 7
+	svc.mu.Unlock()
+
+	// A stale watchdog for another attempt must not touch this one.
+	svc.watchdogFire(6)
+	suite.True(svc.attemptRunning)
+
+	svc.watchdogFire(7)
+	suite.False(svc.attemptRunning)
+	suite.True(svc.attemptStopped)
+}
+
+// TestResetIfIdle: a CLEAN-driven reset clears the tracker when idle but
+// leaves it alone while a restart attempt is in flight.
+func (suite *DirtyDataServiceTestSuite) TestResetIfIdle() {
+	svc := suite.dirtyDataService.(*DirtyDataService)
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "s"}})
+	suite.True(svc.resetIfIdle())
+	suite.Equal(dto.DataDirtyTracker{}, svc.snapshot())
+
+	_ = suite.eventBus.EmitShare(events.ShareEvent{Share: &dto.SharedResource{Name: "s"}})
+	svc.mu.Lock()
+	svc.attemptRunning = true
+	svc.mu.Unlock()
+
+	suite.False(svc.resetIfIdle())
+	suite.True(svc.snapshot().Shares)
+}
