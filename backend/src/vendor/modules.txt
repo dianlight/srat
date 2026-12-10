@@ -1,6 +1,7 @@
-# aead.dev/minisign v0.3.0
+# aead.dev/minisign v0.4.0
 ## explicit; go 1.21
 aead.dev/minisign
+aead.dev/minisign/internal/slhdsa
 # charm.land/bubbles/v2 v2.0.0
 ## explicit; go 1.24.2
 charm.land/bubbles/v2/cursor

@@ -5,6 +5,7 @@
 package minisign
 
 import (
+	"bytes"
 	"crypto/ed25519"
 	"encoding/base64"
 	"encoding/binary"
@@ -13,17 +14,19 @@ import (
 	"os"
 	"strconv"
 	"strings"
+
+	"aead.dev/minisign/internal/slhdsa"
 )
 
 // SignatureFromFile reads a Signature from the given file.
 func SignatureFromFile(filename string) (Signature, error) {
-	bytes, err := os.ReadFile(filename)
+	data, err := os.ReadFile(filename)
 	if err != nil {
 		return Signature{}, err
 	}
 
 	var signature Signature
-	if err = signature.UnmarshalText(bytes); err != nil {
+	if err = signature.UnmarshalText(data); err != nil {
 		return Signature{}, err
 	}
 	return signature, nil
@@ -47,7 +50,8 @@ func SignatureFromFile(filename string) (Signature, error) {
 type Signature struct {
 	_ [0]func() // enforce named assignment and prevent direct comparison
 
-	// Algorithm is the signature algorithm. It is either EdDSA or HashEdDSA.
+	// Algorithm is the signature algorithm. It is one of EdDSA,
+	// HashEdDSA or SLHDSA.
 	Algorithm uint16
 
 	// KeyID may be the 64 bit ID of the private key that was used
@@ -69,9 +73,12 @@ type Signature struct {
 	// TrustedComment.
 	UntrustedComment string
 
-	// Signature is the Ed25519 signature of the message that
-	// has been signed.
-	Signature [ed25519.SignatureSize]byte
+	// Signature is the signature of the message that has been signed.
+	//
+	// For EdDSA and HashEdDSA it is an Ed25519 signature, which has
+	// 64 bytes. For SLHDSA it is an SLH-DSA-SHA2-128s signature, which
+	// has 7856 bytes and also covers the TrustedComment.
+	Signature []byte
 
 	// CommentSignature is the Ed25519 signature of Signature
 	// concatenated with the TrustedComment:
@@ -79,6 +86,8 @@ type Signature struct {
 	//    CommentSignature = ed25519.Sign(PrivateKey, Signature || TrustedComment)
 	//
 	// It is used to verify that the TrustedComment is authentic.
+	// CommentSignature is not used by SLHDSA signatures, which
+	// cover the TrustedComment in Signature, and is zero for them.
 	CommentSignature [ed25519.SignatureSize]byte
 }
 
@@ -93,39 +102,49 @@ func (s Signature) String() string {
 // Equal reports whether s and x have equivalent values.
 //
 // The untrusted comments of two equivalent signatures may differ.
+// The CommentSignature of SLHDSA signatures is ignored.
 func (s Signature) Equal(x Signature) bool {
-	return s.Algorithm == x.Algorithm &&
-		s.KeyID == x.KeyID &&
-		s.Signature == x.Signature &&
-		s.CommentSignature == x.CommentSignature &&
-		s.TrustedComment == x.TrustedComment
+	if s.Algorithm != x.Algorithm || s.KeyID != x.KeyID || s.TrustedComment != x.TrustedComment {
+		return false
+	}
+	if !bytes.Equal(s.Signature, x.Signature) {
+		return false
+	}
+	return s.Algorithm == SLHDSA || s.CommentSignature == x.CommentSignature
 }
 
 // MarshalText returns a textual representation of the Signature s.
 //
-// It returns an error if s cannot be a valid signature, for example.
-// when s.Algorithm is neither EdDSA nor HashEdDSA.
+// It returns an error if s cannot be a valid signature, for example
+// when s.Algorithm is not one of EdDSA, HashEdDSA or SLHDSA, or when
+// the length of s.Signature does not match s.Algorithm.
 func (s Signature) MarshalText() ([]byte, error) {
-	if s.Algorithm != EdDSA && s.Algorithm != HashEdDSA {
+	size, ok := signatureSize(s.Algorithm)
+	if !ok {
 		return nil, errors.New("minisign: invalid signature algorithm " + strconv.Itoa(int(s.Algorithm)))
+	}
+	if n := len(s.Signature); n != size {
+		return nil, errors.New("minisign: invalid signature length " + strconv.Itoa(n))
 	}
 	return encodeSignature(&s), nil
 }
 
 // UnmarshalText decodes a textual representation of a signature into s.
 //
-// It returns an error in case of a malformed signature.
+// It returns an error in case of a malformed signature. An SLHDSA
+// signature consists of three lines: the untrusted comment, the
+// signature and the trusted comment. An EdDSA or HashEdDSA signature
+// has a fourth line with the comment signature.
 func (s *Signature) UnmarshalText(text []byte) error {
-	segments := strings.SplitN(string(text), "\n", 4)
-	if len(segments) != 4 {
+	lines := strings.SplitN(string(text), "\n", 4)
+	if len(lines) < 3 {
 		return errors.New("minisign: invalid signature")
 	}
 
 	var (
-		untrustedComment        = strings.TrimRight(segments[0], "\r")
-		encodedSignature        = segments[1]
-		trustedComment          = strings.TrimRight(segments[2], "\r")
-		encodedCommentSignature = segments[3]
+		untrustedComment = strings.TrimRight(lines[0], "\r")
+		encodedSignature = lines[1]
+		trustedComment   = strings.TrimRight(lines[2], "\r")
 	)
 	if !strings.HasPrefix(untrustedComment, "untrusted comment: ") {
 		return errors.New("minisign: invalid signature: invalid untrusted comment")
@@ -138,59 +157,88 @@ func (s *Signature) UnmarshalText(text []byte) error {
 	if err != nil {
 		return fmt.Errorf("minisign: invalid signature: %v", err)
 	}
-	if n := len(rawSignature); n != 2+8+ed25519.SignatureSize {
+	if n := len(rawSignature); n < 2+8 {
 		return errors.New("minisign: invalid signature length " + strconv.Itoa(n))
 	}
-	commentSignature, err := base64.StdEncoding.DecodeString(encodedCommentSignature)
-	if err != nil {
-		return fmt.Errorf("minisign: invalid signature: %v", err)
-	}
-	if n := len(commentSignature); n != ed25519.SignatureSize {
-		return errors.New("minisign: invalid comment signature length " + strconv.Itoa(n))
-	}
-
 	var (
 		algorithm = binary.LittleEndian.Uint16(rawSignature[:2])
 		keyID     = binary.LittleEndian.Uint64(rawSignature[2:10])
+		signature = rawSignature[10:]
 	)
-	if algorithm != EdDSA && algorithm != HashEdDSA {
+	size, ok := signatureSize(algorithm)
+	if !ok {
 		return errors.New("minisign: invalid signature: invalid algorithm " + strconv.Itoa(int(algorithm)))
+	}
+	if n := len(signature); n != size {
+		return errors.New("minisign: invalid signature length " + strconv.Itoa(n))
+	}
+
+	var commentSignature [ed25519.SignatureSize]byte
+	if algorithm == SLHDSA {
+		// The SLHDSA signature covers the trusted comment. A line after
+		// the trusted comment is not part of the signature.
+		if len(lines) == 4 && strings.TrimRight(lines[3], "\r\n") != "" {
+			return errors.New("minisign: invalid signature: unexpected line after the trusted comment")
+		}
+	} else {
+		if len(lines) != 4 {
+			return errors.New("minisign: invalid signature")
+		}
+		rawCommentSignature, err := base64.StdEncoding.DecodeString(lines[3])
+		if err != nil {
+			return fmt.Errorf("minisign: invalid signature: %v", err)
+		}
+		if n := len(rawCommentSignature); n != ed25519.SignatureSize {
+			return errors.New("minisign: invalid comment signature length " + strconv.Itoa(n))
+		}
+		copy(commentSignature[:], rawCommentSignature)
 	}
 
 	s.Algorithm = algorithm
 	s.KeyID = keyID
 	s.TrustedComment = strings.TrimPrefix(trustedComment, "trusted comment: ")
 	s.UntrustedComment = strings.TrimPrefix(untrustedComment, "untrusted comment: ")
-	copy(s.Signature[:], rawSignature[10:])
-	copy(s.CommentSignature[:], commentSignature)
+	// Copy the signature, so that it does not share the decoded buffer.
+	s.Signature = make([]byte, len(signature))
+	copy(s.Signature, signature)
+	s.CommentSignature = commentSignature
 	return nil
 }
 
-// encodeSignature encodes s into its textual representation.
-func encodeSignature(s *Signature) []byte {
-	var signature [2 + 8 + ed25519.SignatureSize]byte
-	binary.LittleEndian.PutUint16(signature[:], s.Algorithm)
-	binary.LittleEndian.PutUint64(signature[2:], s.KeyID)
-	copy(signature[10:], s.Signature[:])
+// signatureSize returns the size of the signature for the algorithm alg.
+// It returns false if alg is not a signature algorithm.
+func signatureSize(alg uint16) (int, bool) {
+	switch alg {
+	case EdDSA, HashEdDSA:
+		return ed25519.SignatureSize, true
+	case SLHDSA:
+		return slhdsa.SignatureSize, true
+	default:
+		return 0, false
+	}
+}
 
-	b := make([]byte, 0, 228+len(s.TrustedComment)+len(s.UntrustedComment)) // Size of a signature in text format
+// encodeSignature encodes s into its textual representation. It does
+// not validate s.
+func encodeSignature(s *Signature) []byte {
+	raw := make([]byte, 2+8+len(s.Signature))
+	binary.LittleEndian.PutUint16(raw[:2], s.Algorithm)
+	binary.LittleEndian.PutUint64(raw[2:10], s.KeyID)
+	copy(raw[10:], s.Signature)
+
+	b := make([]byte, 0, 228+len(s.TrustedComment)+len(s.UntrustedComment)+len(s.Signature)) // Size of a signature in text format
 	b = append(b, "untrusted comment: "...)
 	b = append(b, s.UntrustedComment...)
 	b = append(b, '\n')
-
-	// TODO(aead): use base64.StdEncoding.EncodeAppend once Go1.21 is dropped
-	n := len(b)
-	b = b[:n+base64.StdEncoding.EncodedLen(len(signature))]
-	base64.StdEncoding.Encode(b[n:], signature[:])
+	b = append(b, base64.StdEncoding.EncodeToString(raw)...)
 	b = append(b, '\n')
 
 	b = append(b, "trusted comment: "...)
 	b = append(b, s.TrustedComment...)
 	b = append(b, '\n')
-
-	// TODO(aead): use base64.StdEncoding.EncodeAppend once Go1.21 is dropped
-	n = len(b)
-	b = b[:n+base64.StdEncoding.EncodedLen(len(s.CommentSignature))]
-	base64.StdEncoding.Encode(b[n:], s.CommentSignature[:])
+	if s.Algorithm == SLHDSA {
+		return b
+	}
+	b = append(b, base64.StdEncoding.EncodeToString(s.CommentSignature[:])...)
 	return append(b, '\n')
 }
