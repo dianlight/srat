@@ -16,9 +16,8 @@ import (
 	"io"
 	"os"
 	"strconv"
-	"strings"
-	"time"
 
+	"aead.dev/minisign/internal/slhdsa"
 	"golang.org/x/crypto/blake2b"
 	"golang.org/x/crypto/scrypt"
 )
@@ -36,19 +35,31 @@ func PrivateKeyFromFile(password, path string) (PrivateKey, error) {
 // PrivateKey is a minisign private key.
 //
 // A private key can sign messages to prove their origin and authenticity.
+// Its algorithm is either EdDSA (Ed25519) or SLHDSA (SLH-DSA-SHA2-128s).
 //
 // PrivateKey implements the crypto.Signer interface.
 type PrivateKey struct {
 	_ [0]func() // prevent direct comparison: p1 == p2.
 
 	id    uint64
+	alg   uint16
 	bytes [ed25519.PrivateKeySize]byte
 }
 
 var _ crypto.Signer = (*PrivateKey)(nil) // compiler check
 
+// The assignment below fails to compile unless the SLH-DSA private key has the
+// same size as the Ed25519 private key. A negative difference is an invalid
+// array length. A positive difference gives a type that [0]struct{} cannot hold.
+// The 158 byte private key blob (privateKeySize) assumes the same size.
+var _ [0]struct{} = [slhdsa.PrivateKeySize - ed25519.PrivateKeySize]struct{}{}
+
 // ID returns the 64 bit key ID.
 func (p PrivateKey) ID() uint64 { return p.id }
+
+// Algorithm returns the signature algorithm of the private key.
+// It is either EdDSA or SLHDSA.
+func (p PrivateKey) Algorithm() uint16 { return p.alg }
 
 // Public returns the corresponding public key.
 func (p PrivateKey) Public() crypto.PublicKey {
@@ -57,36 +68,39 @@ func (p PrivateKey) Public() crypto.PublicKey {
 
 	return PublicKey{
 		id:    p.ID(),
+		alg:   p.alg,
 		bytes: bytes,
 	}
 }
 
 // Sign signs the given message.
 //
-// The minisign signature scheme relies on Ed25519 and supports
-// plain as well as pre-hashed messages. Therefore, opts can be
-// either crypto.Hash(0) to signal that the message has not been
-// hashed or crypto.BLAKE2b_512 to signal that the message is a
-// BLAKE2b-512 digest. If opts is crypto.BLAKE2b_512 then message
-// must be a 64 bytes long.
+// The opts determine how the message is hashed:
+//   - For an Ed25519 key, opts is crypto.Hash(0) to signal that message
+//     is the raw message, which is signed with the EdDSA scheme. Or, opts is
+//     crypto.BLAKE2b_512 to signal that message is a BLAKE2b-512 digest of
+//     the message, which must be 64 bytes long, and which is signed with the
+//     HashEdDSA scheme.
+//   - For an SLH-DSA key, opts is crypto.Hash(0) to signal that message is
+//     the raw message, which Sign hashes with SHA-256. Or, opts is crypto.SHA256
+//     to signal that message is a SHA-256 digest of the message, which must be
+//     32 bytes long.
 //
-// Minisign signatures are deterministic such that no randomness
-// is necessary.
-func (p PrivateKey) Sign(_ io.Reader, message []byte, opts crypto.SignerOpts) (signature []byte, err error) {
-	var (
-		trustedComment   = "timestamp:" + strconv.FormatInt(time.Now().Unix(), 10)
-		untrustedComment = "signature from private key: " + strings.ToUpper(strconv.FormatUint(p.ID(), 16))
-	)
-	switch h := opts.HashFunc(); h {
-	case crypto.Hash(0):
-		const isHashed = false
-		return sign(p, message, trustedComment, untrustedComment, isHashed), nil
-	case crypto.BLAKE2b_512:
-		const isHashed = true
-		if n := len(message); n != blake2b.Size {
-			return nil, errors.New("minisign: invalid message length " + strconv.Itoa(n))
-		}
-		return sign(p, message, trustedComment, untrustedComment, isHashed), nil
+// Any other combination of key and opts returns an error.
+//
+// Ed25519 signatures are deterministic, so no randomness is necessary.
+// SLH-DSA signatures use 16 bytes of randomness read from random. If random
+// is nil, crypto/rand.Reader is used.
+func (p PrivateKey) Sign(random io.Reader, message []byte, opts crypto.SignerOpts) (signature []byte, err error) {
+	trustedComment, untrustedComment := defaultComments(p)
+	h := opts.HashFunc()
+	switch {
+	case h == crypto.Hash(0):
+		return sign(p, message, trustedComment, untrustedComment, false, random)
+	case h == crypto.BLAKE2b_512 && p.alg == EdDSA:
+		return sign(p, message, trustedComment, untrustedComment, true, random)
+	case h == crypto.SHA256 && p.alg == SLHDSA:
+		return sign(p, message, trustedComment, untrustedComment, true, random)
 	default:
 		return nil, errors.New("minisign: cannot sign messages hashed with " + strconv.Itoa(int(h)))
 	}
@@ -98,31 +112,41 @@ func (p PrivateKey) Equal(x crypto.PrivateKey) bool {
 	if !ok {
 		return false
 	}
-	return p.id == xx.id && subtle.ConstantTimeCompare(p.bytes[:], xx.bytes[:]) == 1
+	return p.id == xx.id && p.alg == xx.alg && subtle.ConstantTimeCompare(p.bytes[:], xx.bytes[:]) == 1
 }
 
 // MarshalText returns a textual representation of the private key.
 //
 // For password-protected private keys refer to [EncryptKey].
+//
+// It returns an error if the algorithm of p is neither EdDSA nor SLHDSA.
 func (p PrivateKey) MarshalText() ([]byte, error) {
+	if !isKeyAlgorithm(p.alg) {
+		return nil, errors.New("minisign: invalid private key algorithm " + strconv.Itoa(int(p.alg)))
+	}
+
 	// A non-encrypted private key has the same format as an encrypted one.
 	// However, the salt, and auth. tag are set to all zero.
 	var b [privateKeySize]byte
 
-	binary.LittleEndian.PutUint16(b[:], EdDSA)
+	binary.LittleEndian.PutUint16(b[:], p.alg)
 	binary.LittleEndian.PutUint16(b[2:], algorithmNone)
 	binary.LittleEndian.PutUint16(b[4:], algorithmBlake2b)
 
 	binary.LittleEndian.PutUint64(b[54:], p.id)
 	copy(b[62:], p.bytes[:])
 
-	// It seems odd that the comment says: "encrypted secret key".
-	// However, the original C implementation behaves like this.
-	const comment = "untrusted comment: minisign encrypted secret key\n"
-	encodedBytes := make([]byte, len(comment)+base64.StdEncoding.EncodedLen(len(b)))
-	copy(encodedBytes, []byte(comment))
-	base64.StdEncoding.Encode(encodedBytes[len(comment):], b[:])
-	return encodedBytes, nil
+	// minisign 2.0 writes a checksum for both key types. For an unencrypted key
+	// it verifies the checksum only if the key is an SLH-DSA key, and it rejects
+	// an SLH-DSA key without a valid checksum. Encrypted keys are always verified
+	// after decryption. Therefore, the checksum is set for SLH-DSA keys. Ed25519
+	// keys keep the all-zero checksum, which this package has always written
+	// for unencrypted keys, for compatibility with its existing output.
+	if p.alg == SLHDSA {
+		chk := keyChecksum(p.alg, b[54:126])
+		copy(b[126:], chk[:])
+	}
+	return encodePrivateKey(p.alg, b[:]), nil
 }
 
 // UnmarshalText decodes a textual representation of the private key into p.
@@ -147,8 +171,9 @@ func (p *PrivateKey) UnmarshalText(text []byte) error {
 		kdf   = binary.LittleEndian.Uint16(b[2:])
 		hType = binary.LittleEndian.Uint16(b[4:])
 		key   = b[54:126]
+		chk   = b[126:158]
 	)
-	if kType != EdDSA {
+	if !isKeyAlgorithm(kType) {
 		return fmt.Errorf("minisign: invalid private key: invalid key type '%d'", kType)
 	}
 	if kdf == algorithmScrypt {
@@ -160,7 +185,13 @@ func (p *PrivateKey) UnmarshalText(text []byte) error {
 	if hType != algorithmBlake2b {
 		return fmt.Errorf("minisign: invalid private key: invalid hash type '%d'", hType)
 	}
+	if kType == SLHDSA {
+		if sum := keyChecksum(kType, key); subtle.ConstantTimeCompare(sum[:], chk) != 1 {
+			return errors.New("minisign: invalid private key: invalid checksum")
+		}
+	}
 
+	p.alg = kType
 	p.id = binary.LittleEndian.Uint64(key)
 	copy(p.bytes[:], key[8:])
 	return nil
@@ -180,6 +211,20 @@ const (
 // EncryptKey encrypts the private key with the given password
 // using some entropy from the RNG of the OS.
 func EncryptKey(password string, privateKey PrivateKey) ([]byte, error) {
+	const ( // TODO(aead): Callers may want to customize the cost parameters
+		defaultOps = 33554432   // libsodium OPS_LIMIT_SENSITIVE
+		defaultMem = 1073741824 // libsodium MEM_LIMIT_SENSITIVE
+	)
+	return encryptPrivateKey(password, privateKey, defaultOps, defaultMem)
+}
+
+// encryptPrivateKey encrypts the private key with the given password and
+// the KDF cost parameters ops and mem.
+func encryptPrivateKey(password string, privateKey PrivateKey, ops, mem uint64) ([]byte, error) {
+	if !isKeyAlgorithm(privateKey.alg) {
+		return nil, errors.New("minisign: invalid private key algorithm " + strconv.Itoa(int(privateKey.alg)))
+	}
+
 	var privateKeyBytes [72]byte
 	binary.LittleEndian.PutUint64(privateKeyBytes[:], privateKey.ID())
 	copy(privateKeyBytes[8:], privateKey.bytes[:])
@@ -189,25 +234,16 @@ func EncryptKey(password string, privateKey PrivateKey) ([]byte, error) {
 		return nil, err
 	}
 
-	var bytes [privateKeySize]byte
-	binary.LittleEndian.PutUint16(bytes[0:], EdDSA)
-	binary.LittleEndian.PutUint16(bytes[2:], algorithmScrypt)
-	binary.LittleEndian.PutUint16(bytes[4:], algorithmBlake2b)
+	var blob [privateKeySize]byte
+	binary.LittleEndian.PutUint16(blob[0:], privateKey.alg)
+	binary.LittleEndian.PutUint16(blob[2:], algorithmScrypt)
+	binary.LittleEndian.PutUint16(blob[4:], algorithmBlake2b)
 
-	const ( // TODO(aead): Callers may want to customize the cost parameters
-		defaultOps = 33554432   // libsodium OPS_LIMIT_SENSITIVE
-		defaultMem = 1073741824 // libsodium MEM_LIMIT_SENSITIVE
-	)
-	copy(bytes[6:38], salt[:])
-	binary.LittleEndian.PutUint64(bytes[38:], defaultOps)
-	binary.LittleEndian.PutUint64(bytes[46:], defaultMem)
-	copy(bytes[54:], encryptKey(password, salt[:], defaultOps, defaultMem, privateKeyBytes[:]))
-
-	const comment = "untrusted comment: minisign encrypted secret key\n"
-	encodedBytes := make([]byte, len(comment)+base64.StdEncoding.EncodedLen(len(bytes)))
-	copy(encodedBytes, []byte(comment))
-	base64.StdEncoding.Encode(encodedBytes[len(comment):], bytes[:])
-	return encodedBytes, nil
+	copy(blob[6:38], salt[:])
+	binary.LittleEndian.PutUint64(blob[38:], ops)
+	binary.LittleEndian.PutUint64(blob[46:], mem)
+	copy(blob[54:], encryptKey(password, salt[:], ops, mem, privateKey.alg, privateKeyBytes[:]))
+	return encodePrivateKey(privateKey.alg, blob[:]), nil
 }
 
 // IsEncrypted reports whether the private key is encrypted.
@@ -227,6 +263,8 @@ var errDecrypt = errors.New("minisign: decryption failed")
 
 // DecryptKey tries to decrypt the encrypted private key with
 // the given password.
+//
+// It supports EdDSA and SLHDSA private keys.
 func DecryptKey(password string, privateKey []byte) (PrivateKey, error) {
 	privateKey = trimUntrustedComment(privateKey)
 	b := make([]byte, base64.StdEncoding.DecodedLen(len(privateKey)))
@@ -248,7 +286,7 @@ func DecryptKey(password string, privateKey []byte) (PrivateKey, error) {
 		scryptMem  = binary.LittleEndian.Uint64(b[46:])
 		ciphertext = b[54:]
 	)
-	if kType != EdDSA {
+	if !isKeyAlgorithm(kType) {
 		return PrivateKey{}, errDecrypt
 	}
 	if kdf != algorithmScrypt {
@@ -264,20 +302,21 @@ func DecryptKey(password string, privateKey []byte) (PrivateKey, error) {
 		return PrivateKey{}, errDecrypt
 	}
 
-	plaintext, err := decryptKey(password, salt, scryptOps, scryptMem, ciphertext)
+	plaintext, err := decryptKey(password, salt, scryptOps, scryptMem, kType, ciphertext)
 	if err != nil {
 		return PrivateKey{}, err
 	}
 
 	key := PrivateKey{
-		id: binary.LittleEndian.Uint64(plaintext),
+		id:  binary.LittleEndian.Uint64(plaintext),
+		alg: kType,
 	}
 	copy(key.bytes[:], plaintext[8:])
 	return key, nil
 }
 
 // encryptKey encrypts the plaintext and returns a ciphertext by:
-//  1. tag        = BLAKE2b-256(EdDSA-const || plaintext)
+//  1. tag        = BLAKE2b-256(alg || plaintext)
 //  2. keystream  = Scrypt(password, salt, convert(ops, mem))
 //  3. ciphertext = (plaintext || tag) ⊕ keystream
 //
@@ -285,11 +324,11 @@ func DecryptKey(password string, privateKey []byte) (PrivateKey, error) {
 // to the (N, r, p)-tuple expected by Scrypt.
 //
 // The plaintext must be a private key ID concatenated with a raw
-// Ed25519 private key, and therefore, 72 bytes long.
-func encryptKey(password string, salt []byte, ops, mem uint64, plaintext []byte) []byte {
+// private key, and therefore, 72 bytes long. The alg is the signature
+// algorithm of the key, e.g. EdDSA.
+func encryptKey(password string, salt []byte, ops, mem uint64, alg uint16, plaintext []byte) []byte {
 	const (
 		plaintextLen  = 72
-		messageLen    = 74
 		ciphertextLen = 104
 	)
 
@@ -299,14 +338,11 @@ func encryptKey(password string, salt []byte, ops, mem uint64, plaintext []byte)
 		panic(err)
 	}
 
-	var message [messageLen]byte
-	binary.LittleEndian.PutUint16(message[:2], EdDSA)
-	copy(message[2:], plaintext)
-	checksum := blake2b.Sum256(message[:])
+	tag := keyChecksum(alg, plaintext)
 
 	var ciphertext [ciphertextLen]byte
 	copy(ciphertext[:plaintextLen], plaintext)
-	copy(ciphertext[plaintextLen:], checksum[:])
+	copy(ciphertext[plaintextLen:], tag[:])
 
 	for i, k := range keystream {
 		ciphertext[i] ^= k
@@ -317,17 +353,16 @@ func encryptKey(password string, salt []byte, ops, mem uint64, plaintext []byte)
 // decryptKey decrypts the ciphertext and returns a plaintext by:
 //  1. keystream        = Scrypt(password, salt, convert(ops, mem))
 //  2. plaintext || tag = ciphertext ⊕ keystream
-//  3. Check that: tag == BLAKE2b-256(EdDSA-const || plaintext)
+//  3. Check that: tag == BLAKE2b-256(alg || plaintext)
 //
 // Therefore, decryptKey converts the ops and mem cost parameters to
 // the (N, r, p)-tuple expected by Scrypt.
 //
 // It returns an error if the ciphertext is not valid - i.e. if the
 // tag does not match the BLAKE2b-256 hash value.
-func decryptKey(password string, salt []byte, ops, mem uint64, ciphertext []byte) ([]byte, error) {
+func decryptKey(password string, salt []byte, ops, mem uint64, alg uint16, ciphertext []byte) ([]byte, error) {
 	const (
 		plaintextLen  = 72
-		messageLen    = 74
 		ciphertextLen = 104
 	)
 	if len(ciphertext) != ciphertextLen {
@@ -346,17 +381,53 @@ func decryptKey(password string, salt []byte, ops, mem uint64, ciphertext []byte
 	}
 	var (
 		privateKeyBytes = plaintext[:plaintextLen]
-		checksum        = plaintext[plaintextLen:]
+		tag             = plaintext[plaintextLen:]
 	)
 
-	var message [messageLen]byte
-	binary.LittleEndian.PutUint16(message[:2], EdDSA)
-	copy(message[2:], privateKeyBytes)
-
-	if sum := blake2b.Sum256(message[:]); subtle.ConstantTimeCompare(sum[:], checksum) != 1 {
+	if sum := keyChecksum(alg, privateKeyBytes); subtle.ConstantTimeCompare(sum[:], tag) != 1 {
 		return nil, errDecrypt
 	}
 	return privateKeyBytes, nil
+}
+
+// keyChecksum returns the checksum BLAKE2b-256(alg || plaintext) of a
+// private key, where plaintext is the key ID concatenated with the raw
+// private key, 72 bytes long in total. The alg is the 2 byte signature
+// algorithm of the key, e.g. EdDSA.
+func keyChecksum(alg uint16, plaintext []byte) [blake2b.Size256]byte {
+	const plaintextLen = 72
+	if len(plaintext) != plaintextLen {
+		panic("minisign: invalid private key length " + strconv.Itoa(len(plaintext)))
+	}
+
+	var message [2 + plaintextLen]byte
+	binary.LittleEndian.PutUint16(message[:2], alg)
+	copy(message[2:], plaintext)
+	return blake2b.Sum256(message[:])
+}
+
+// isKeyAlgorithm reports whether alg is the algorithm of a private or
+// public key. Public and private keys are either EdDSA or SLHDSA keys.
+func isKeyAlgorithm(alg uint16) bool {
+	return alg == EdDSA || alg == SLHDSA
+}
+
+// encodePrivateKey returns the textual representation of the private key
+// blob, whose first two bytes are the algorithm alg.
+func encodePrivateKey(alg uint16, blob []byte) []byte {
+	// It seems odd that the comment says: "encrypted secret key".
+	// However, the original C implementation behaves like this.
+	comment := "untrusted comment: minisign encrypted secret key\n"
+	if alg == SLHDSA {
+		comment = "untrusted comment: minisign2 encrypted secret key\n"
+	}
+
+	encodedBytes := make([]byte, 0, len(comment)+base64.StdEncoding.EncodedLen(len(blob))+1)
+	encodedBytes = append(encodedBytes, comment...)
+	encodedBytes = append(encodedBytes, base64.StdEncoding.EncodeToString(blob)...)
+	// minisign 2.0 terminates the key line with a newline, for both key types.
+	encodedBytes = append(encodedBytes, '\n')
+	return encodedBytes
 }
 
 // convertScryptParameters converts the operational and memory cost
