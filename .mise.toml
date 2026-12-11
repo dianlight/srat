@@ -32,7 +32,7 @@ compile = false
 bun = "github:oven-sh/bun"
 
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 act = "0.2.99"
 vale = "3.30.0"
 markdownlint-cli2 = "0.24.2"
