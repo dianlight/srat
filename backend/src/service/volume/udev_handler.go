@@ -633,6 +633,12 @@ func (h *UdevHandler) SyncAllMountData(ctx context.Context) errors.E {
 	if h == nil || h.procfsMounts == nil {
 		return nil
 	}
+	// This pass is a fresh snapshot of the mount table: advance the refresh
+	// version so rows that are no longer mounted are marked stale even when
+	// they were stamped by the previous full refresh (#1670). Without it, a
+	// stale HA row keeps IsMounted=true and the share service refuses to
+	// re-associate its share with the new owner's path.
+	h.disks.NextRefreshVersion()
 	mountInfos, err := h.procfsMounts()
 	if err != nil {
 		return errors.WithStack(err)

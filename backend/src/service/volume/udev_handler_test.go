@@ -1216,6 +1216,57 @@ func (s *UdevHandlerTestSuite) TestHandlePartitionEvent_ClearsStaleHAMountedFlag
 	s.False(mp.IsHAMounted, "stale HA-managed flag must be cleared after unmount (#1658)")
 }
 
+// TestSyncAllMountData_MarksStaleMountedRowUnmounted reproduces #1670: the
+// mount-table reconciliation pass triggered by GET /api/volumes after Home
+// Assistant unmounts a disk must invalidate rows stamped by the previous full
+// refresh, so the share service no longer sees the stale HA path as served.
+func (s *UdevHandlerTestSuite) TestSyncAllMountData_MarksStaleMountedRowUnmounted() {
+	diskID, partID := "disk-sync-stale", "part-sync-stale"
+	devPath := "/dev/sdz12"
+	diskIDCopy, partIDCopy, devCopy := diskID, partID, devPath
+	parts := map[string]dto.Partition{partID: {Id: &partIDCopy, DiskId: &diskIDCopy, DevicePath: &devCopy}}
+	disk := dto.Disk{Id: &diskIDCopy, Partitions: &parts}
+	s.Require().NoError(s.disks.AddOrUpdate(&disk))
+
+	// Persisted HA row, present in the cache as mounted and stamped by the
+	// last full refresh.
+	const stalePath = "/media/srat_sync_stale"
+	s.Require().NoError(s.repo.Persist(&dto.MountPointData{
+		Path: stalePath, Root: "/", DeviceId: partID,
+		Type: "HOST", Flags: &dto.MountFlags{}, CustomFlags: &dto.MountFlags{},
+	}))
+	version := s.disks.NextRefreshVersion()
+	s.Require().NoError(s.disks.AddOrUpdateMountPoint(diskID, partID, dto.MountPointData{
+		Path: stalePath, DeviceId: partID, IsMounted: true,
+		IsHAMounted: true, Type: "HOST", RefreshVersion: version,
+		Flags: &dto.MountFlags{}, CustomFlags: &dto.MountFlags{},
+	}))
+
+	var updates []events.MountPointEvent
+	unsub := s.eventBus.OnMountPoint(func(_ context.Context, event events.MountPointEvent) errors.E {
+		updates = append(updates, event)
+		return nil
+	})
+	defer unsub()
+
+	// Home Assistant unmounted the disk: procfs no longer reports it.
+	s.handler.SetProcfsMounts(func() ([]*procfs.MountInfo, error) { return nil, nil })
+	s.Require().NoError(s.handler.SyncAllMountData(s.ctx))
+
+	mp, ok := s.disks.GetMountPoint(diskID, partID, stalePath)
+	s.Require().True(ok)
+	s.False(mp.IsMounted, "row missing from procfs must be marked unmounted even when its refresh version is current")
+	s.False(mp.IsHAMounted, "stale HA-managed flag must be cleared after unmount")
+
+	found := false
+	for _, ev := range updates {
+		if ev.MountPoint != nil && ev.MountPoint.Path == stalePath && !ev.MountPoint.IsMounted {
+			found = true
+		}
+	}
+	s.True(found, "unmount reconciliation must emit a MountPointEvent for the share service")
+}
+
 func (s *UdevHandlerTestSuite) TestHandleMountPointEvent_DeviceNotFound_SchedulesRefresh() {
 	baseRefreshes := s.refreshCount()
 	baseInvalidates := s.hardware.count()

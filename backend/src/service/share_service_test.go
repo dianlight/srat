@@ -2126,6 +2126,8 @@ func (suite *ShareServiceSuite) TestVerifyShareReassociatesByDeviceAfterOwnershi
 // updates the persisted share path in one transaction, and that a share still
 // mounted at its original path is never moved.
 func (suite *ShareServiceSuite) TestReassociateShareMountPersistsNewPath() {
+	restore := service.MockIsMounted(func(p string) (bool, error) { return p == "/mnt/stay-persist", nil })
+	suite.T().Cleanup(restore)
 	root := "/"
 	oldPath, newPath := "/mnt/old-persist", "/media/new-persist"
 	stayPath := "/mnt/stay-persist"
@@ -2180,6 +2182,44 @@ func (suite *ShareServiceSuite) TestReassociateShareMountPersistsNewPath() {
 	suite.Require().NoError(suite.db.Where(g.ExportedShare.Name.Eq("stay-share")).First(&stayed).Error)
 	suite.Require().NotNil(stayed.MountPointDataPath)
 	suite.Equal(stayPath, *stayed.MountPointDataPath)
+}
+
+// TestReassociateShareMountIgnoresStaleCacheMountedFlag covers the stale
+// volume-cache row from #1670: the old path still reads IsMounted=true in the
+// DiskMap, but the OS mount table no longer has it, so the share must move to
+// the live path instead of being blocked forever.
+func (suite *ShareServiceSuite) TestReassociateShareMountIgnoresStaleCacheMountedFlag() {
+	restore := service.MockIsMounted(func(string) (bool, error) { return false, nil })
+	suite.T().Cleanup(restore)
+
+	root := "/"
+	oldPath, newPath := "/media/stale-old", "/mnt/stale-new"
+	suite.Require().NoError(suite.db.Create(&dbom.ExportedShare{
+		Name:               "stale-share",
+		MountPointDataPath: &oldPath,
+		MountPointDataRoot: &root,
+		MountPointData:     dbom.MountPointPath{Path: oldPath, Root: &root, Type: "HOST", DeviceId: "dev-stale"},
+	}).Error)
+
+	diskID, partID := "disk-stale", "part-stale"
+	suite.Require().NoError(suite.disks.AddOrUpdate(&dto.Disk{Id: &diskID, Partitions: &map[string]dto.Partition{
+		partID: {Id: &partID, DiskId: &diskID},
+	}}))
+	// The cache still claims the unmounted HA path is mounted; the live addon
+	// path is mounted as well, so only the OS table can disambiguate.
+	suite.Require().NoError(suite.disks.AddOrUpdateMountPoint(diskID, partID, dto.MountPointData{
+		Path: oldPath, DeviceId: partID, IsMounted: true, IsHAMounted: true, Type: "HOST",
+	}))
+	suite.Require().NoError(suite.disks.AddOrUpdateMountPoint(diskID, partID, dto.MountPointData{
+		Path: newPath, DeviceId: partID, IsMounted: true, Type: "ADDON",
+	}))
+
+	suite.Require().NoError(suite.shareService.ReassociateShareMount("stale-share", newPath, root, partID))
+
+	var moved dbom.ExportedShare
+	suite.Require().NoError(suite.db.Where(g.ExportedShare.Name.Eq("stale-share")).First(&moved).Error)
+	suite.Require().NotNil(moved.MountPointDataPath)
+	suite.Equal(newPath, *moved.MountPointDataPath, "a stale cached mounted flag must not pin the share")
 }
 
 // TestVerifyShare_HAMountedUsageDerivedFromSupervisor verifies that a share on

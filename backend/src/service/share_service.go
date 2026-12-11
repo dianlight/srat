@@ -15,6 +15,7 @@ import (
 	"github.com/dianlight/srat/dbom/g"
 	"github.com/dianlight/srat/dto"
 	"github.com/dianlight/srat/events"
+	"github.com/dianlight/srat/internal/osutil"
 	"github.com/dianlight/srat/service/volume"
 	"github.com/dianlight/tlog"
 	"gitlab.com/tozd/go/errors"
@@ -75,6 +76,17 @@ var osStat = os.Stat
 // MockOsStat allows overriding os.Stat in tests.
 func MockOsStat(fn func(string) (os.FileInfo, error)) {
 	osStat = fn
+}
+
+// isMounted is mockable so tests can simulate the OS mount table.
+var isMounted = osutil.IsMounted
+
+// MockIsMounted allows overriding the OS mount-table check in tests. The
+// returned function restores the previous override.
+func MockIsMounted(fn func(string) (bool, error)) (restore func()) {
+	old := isMounted
+	isMounted = fn
+	return func() { isMounted = old }
 }
 
 /*
@@ -852,8 +864,15 @@ func (s *ShareService) ReassociateShareMount(shareName, path, root, deviceID str
 			return nil
 		}
 		if mp, ok := s.disks.GetMountPointByPath(oldPath); ok && mp != nil && mp.IsMounted && !mp.IsInvalid {
-			// The share is still served where it is; never move it away.
-			return nil
+			// The DiskMap can lag behind the OS: a persisted row may still
+			// read mounted after Home Assistant unmounted the disk (#1670),
+			// which would block the re-association forever. When the mount
+			// table is readable it is authoritative; keep the cache as the
+			// fallback where it is not.
+			if stillMounted, err := isMounted(oldPath); err != nil || stillMounted {
+				// The share is still served where it is; never move it away.
+				return nil
+			}
 		}
 
 		var existing int64
