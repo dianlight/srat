@@ -8,6 +8,7 @@ export const addTagTypes = [
   "filesystems",
   "Issues",
   "Problems",
+  "rclone",
   "samba",
   "share",
   "user",
@@ -406,6 +407,156 @@ const injectedRtkApi = api
         }),
         invalidatesTags: ["Problems"],
       }),
+      deleteApiRcloneLink: build.mutation<
+        DeleteApiRcloneLinkApiResponse,
+        DeleteApiRcloneLinkApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link`,
+          method: "DELETE",
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      getApiRcloneLink: build.query<
+        GetApiRcloneLinkApiResponse,
+        GetApiRcloneLinkApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link`,
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        providesTags: ["volume", "rclone"],
+      }),
+      patchApiRcloneLink: build.mutation<
+        PatchApiRcloneLinkApiResponse,
+        PatchApiRcloneLinkApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link`,
+          method: "PATCH",
+          body: queryArg.body,
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      putApiRcloneLink: build.mutation<
+        PutApiRcloneLinkApiResponse,
+        PutApiRcloneLinkApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link`,
+          method: "PUT",
+          body: queryArg.rcloneLinkRequest,
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      postApiRcloneLinkAbort: build.mutation<
+        PostApiRcloneLinkAbortApiResponse,
+        PostApiRcloneLinkAbortApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link/abort`,
+          method: "POST",
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      postApiRcloneLinkAuthStart: build.mutation<
+        PostApiRcloneLinkAuthStartApiResponse,
+        PostApiRcloneLinkAuthStartApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link/auth/start`,
+          method: "POST",
+          body: queryArg.startRcloneAuthInputBody,
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      postApiRcloneLinkDiff: build.mutation<
+        PostApiRcloneLinkDiffApiResponse,
+        PostApiRcloneLinkDiffApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link/diff`,
+          method: "POST",
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      postApiRcloneLinkSync: build.mutation<
+        PostApiRcloneLinkSyncApiResponse,
+        PostApiRcloneLinkSyncApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/link/sync`,
+          method: "POST",
+          body: queryArg.rcloneSyncRequest,
+          params: {
+            target_kind: queryArg.targetKind,
+            target_id: queryArg.targetId,
+          },
+        }),
+        invalidatesTags: ["volume", "rclone"],
+      }),
+      getApiRcloneLinks: build.query<
+        GetApiRcloneLinksApiResponse,
+        GetApiRcloneLinksApiArg
+      >({
+        query: () => ({ url: `/api/rclone/links` }),
+        providesTags: ["volume", "rclone"],
+      }),
+      getApiRcloneOauthCallback: build.query<
+        GetApiRcloneOauthCallbackApiResponse,
+        GetApiRcloneOauthCallbackApiArg
+      >({
+        query: (queryArg) => ({
+          url: `/api/rclone/oauth/callback`,
+          params: {
+            code: queryArg.code,
+            state: queryArg.state,
+            error: queryArg.error,
+          },
+        }),
+        providesTags: ["volume", "rclone"],
+      }),
+      getApiRcloneProviders: build.query<
+        GetApiRcloneProvidersApiResponse,
+        GetApiRcloneProvidersApiArg
+      >({
+        query: () => ({ url: `/api/rclone/providers` }),
+        providesTags: ["volume", "rclone"],
+      }),
+      getApiRcloneEvents: build.query<
+        GetApiRcloneEventsApiResponse,
+        GetApiRcloneEventsApiArg
+      >({
+        query: () => ({ url: `/api/rclone_events` }),
+        providesTags: ["system", "internal"],
+      }),
       repair: build.mutation<RepairApiResponse, RepairApiArg>({
         query: () => ({ url: `/api/repairMessage`, method: "TRACE" }),
         invalidatesTags: ["Issues", "internal"],
@@ -769,43 +920,43 @@ const injectedRtkApi = api
     overrideExisting: false,
   });
 export { injectedRtkApi as sratApi };
-export type GetApiAppconfigApiResponse = /** status 200 OK */
-  | AppConfigChangedNotification
-  | /** status default Error */ ErrorModel;
+export type GetApiAppconfigApiResponse =
+  /** status 200 OK */
+  AppConfigChangedNotification | /** status default Error */ ErrorModel;
 export type GetApiAppconfigApiArg = void;
-export type GetApiCapabilitiesApiResponse = /** status 200 OK */
-  | SystemCapabilities
-  | /** status default Error */ ErrorModel;
+export type GetApiCapabilitiesApiResponse =
+  /** status 200 OK */
+  SystemCapabilities | /** status default Error */ ErrorModel;
 export type GetApiCapabilitiesApiArg = void;
-export type GetApiCommandEventsApiResponse = /** status 200 OK */
-  | GetCommandEventsResponse
-  | /** status default Error */ ErrorModel;
+export type GetApiCommandEventsApiResponse =
+  /** status 200 OK */
+  GetCommandEventsResponse | /** status default Error */ ErrorModel;
 export type GetApiCommandEventsApiArg = void;
-export type GetApiCommandOutputApiResponse = /** status 200 OK */
-  | CommandExecutionSnapshot
-  | /** status default Error */ ErrorModel;
+export type GetApiCommandOutputApiResponse =
+  /** status 200 OK */
+  CommandExecutionSnapshot | /** status default Error */ ErrorModel;
 export type GetApiCommandOutputApiArg = {
   /** Command execution ID to inspect */
   executionId?: string;
 };
-export type GetApiDiskByDiskIdHdidleConfigApiResponse = /** status 200 OK */
-  | HdIdleDevice
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdHdidleConfigApiResponse =
+  /** status 200 OK */
+  HdIdleDevice | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdHdidleConfigApiArg = {
   /** The disk ID (not the device path) */
   diskId: string;
 };
-export type PatchApiDiskByDiskIdHdidleConfigApiResponse = /** status 200 OK */
-  | HdIdleDevice
-  | /** status default Error */ ErrorModel;
+export type PatchApiDiskByDiskIdHdidleConfigApiResponse =
+  /** status 200 OK */
+  HdIdleDevice | /** status default Error */ ErrorModel;
 export type PatchApiDiskByDiskIdHdidleConfigApiArg = {
   /** The disk ID (not the device path) */
   diskId: string;
   body: JsonPatchOp[] | null;
 };
-export type PutApiDiskByDiskIdHdidleConfigApiResponse = /** status 200 OK */
-  | HdIdleDevice
-  | /** status default Error */ ErrorModel;
+export type PutApiDiskByDiskIdHdidleConfigApiResponse =
+  /** status 200 OK */
+  HdIdleDevice | /** status default Error */ ErrorModel;
 export type PutApiDiskByDiskIdHdidleConfigApiArg = {
   /** The disk ID (not the device path) */
   diskId: string;
@@ -817,161 +968,161 @@ export type PostApiDiskByDiskIdHdidleIgnoreSuggestionApiArg = {
   /** The disk ID */
   diskId: string;
 };
-export type GetApiDiskByDiskIdHdidleInfoApiResponse = /** status 200 OK */
-  | HdIdleDeviceStatus
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdHdidleInfoApiResponse =
+  /** status 200 OK */
+  HdIdleDeviceStatus | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdHdidleInfoApiArg = {
   /** The disk ID (not the device path) */
   diskId: string;
 };
-export type GetApiDiskByDiskIdHdidleSupportApiResponse = /** status 200 OK */
-  | HdIdleDeviceSupport
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdHdidleSupportApiResponse =
+  /** status 200 OK */
+  HdIdleDeviceSupport | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdHdidleSupportApiArg = {
   /** The disk ID (not the device path) */
   diskId: string;
 };
-export type PostApiDiskByDiskIdSmartDisableApiResponse = /** status 200 OK */
-  | string
-  | /** status default Error */ ErrorModel;
+export type PostApiDiskByDiskIdSmartDisableApiResponse =
+  /** status 200 OK */
+  string | /** status default Error */ ErrorModel;
 export type PostApiDiskByDiskIdSmartDisableApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type PostApiDiskByDiskIdSmartEnableApiResponse = /** status 200 OK */
-  | string
-  | /** status default Error */ ErrorModel;
+export type PostApiDiskByDiskIdSmartEnableApiResponse =
+  /** status 200 OK */
+  string | /** status default Error */ ErrorModel;
 export type PostApiDiskByDiskIdSmartEnableApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type GetApiDiskByDiskIdSmartHealthApiResponse = /** status 200 OK */
-  | SmartHealthStatus
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdSmartHealthApiResponse =
+  /** status 200 OK */
+  SmartHealthStatus | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdSmartHealthApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type GetApiDiskByDiskIdSmartInfoApiResponse = /** status 200 OK */
-  | SmartInfo
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdSmartInfoApiResponse =
+  /** status 200 OK */
+  SmartInfo | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdSmartInfoApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type GetApiDiskByDiskIdSmartStatusApiResponse = /** status 200 OK */
-  | SmartStatus
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdSmartStatusApiResponse =
+  /** status 200 OK */
+  SmartStatus | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdSmartStatusApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type GetApiDiskByDiskIdSmartTestApiResponse = /** status 200 OK */
-  | SmartTestStatus
-  | /** status default Error */ ErrorModel;
+export type GetApiDiskByDiskIdSmartTestApiResponse =
+  /** status 200 OK */
+  SmartTestStatus | /** status default Error */ ErrorModel;
 export type GetApiDiskByDiskIdSmartTestApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type PostApiDiskByDiskIdSmartTestAbortApiResponse = /** status 200 OK */
-  | string
-  | /** status default Error */ ErrorModel;
+export type PostApiDiskByDiskIdSmartTestAbortApiResponse =
+  /** status 200 OK */
+  string | /** status default Error */ ErrorModel;
 export type PostApiDiskByDiskIdSmartTestAbortApiArg = {
   /** The disk ID or device path */
   diskId: string;
 };
-export type PostApiDiskByDiskIdSmartTestStartApiResponse = /** status 200 OK */
-  | string
-  | /** status default Error */ ErrorModel;
+export type PostApiDiskByDiskIdSmartTestStartApiResponse =
+  /** status 200 OK */
+  string | /** status default Error */ ErrorModel;
 export type PostApiDiskByDiskIdSmartTestStartApiArg = {
   /** The disk ID or device path */
   diskId: string;
   postDiskByDiskIdSmartTestStartRequest: PostDiskByDiskIdSmartTestStartRequest;
 };
-export type PostApiFilesystemCheckApiResponse = /** status 200 OK */
-  | CheckResult
-  | /** status default Error */ ErrorModel;
+export type PostApiFilesystemCheckApiResponse =
+  /** status 200 OK */
+  CheckResult | /** status default Error */ ErrorModel;
 export type PostApiFilesystemCheckApiArg = {
   checkPartitionInput: CheckPartitionInput;
 };
-export type PostApiFilesystemCheckAbortApiResponse = /** status 200 OK */
-  | PostFilesystemCheckAbortResponse
-  | /** status default Error */ ErrorModel;
+export type PostApiFilesystemCheckAbortApiResponse =
+  /** status 200 OK */
+  PostFilesystemCheckAbortResponse | /** status default Error */ ErrorModel;
 export type PostApiFilesystemCheckAbortApiArg = {
   abortCheckPartitionInput: AbortCheckPartitionInput;
 };
-export type PostApiFilesystemFormatApiResponse = /** status 200 OK */
-  | CheckResult
-  | /** status default Error */ ErrorModel;
+export type PostApiFilesystemFormatApiResponse =
+  /** status 200 OK */
+  CheckResult | /** status default Error */ ErrorModel;
 export type PostApiFilesystemFormatApiArg = {
   formatPartitionInput: FormatPartitionInput;
 };
-export type GetApiFilesystemLabelApiResponse = /** status 200 OK */
-  | GetFilesystemLabelResponse
-  | /** status default Error */ ErrorModel;
+export type GetApiFilesystemLabelApiResponse =
+  /** status 200 OK */
+  GetFilesystemLabelResponse | /** status default Error */ ErrorModel;
 export type GetApiFilesystemLabelApiArg = {
   /** Unique partition identifier */
   partitionId?: string;
 };
-export type PatchApiFilesystemLabelApiResponse = /** status 200 OK */
-  | PutFilesystemLabelResponse
-  | /** status default Error */ ErrorModel;
+export type PatchApiFilesystemLabelApiResponse =
+  /** status 200 OK */
+  PutFilesystemLabelResponse | /** status default Error */ ErrorModel;
 export type PatchApiFilesystemLabelApiArg = {
   body: JsonPatchOp[] | null;
 };
-export type PutApiFilesystemLabelApiResponse = /** status 200 OK */
-  | PutFilesystemLabelResponse
-  | /** status default Error */ ErrorModel;
+export type PutApiFilesystemLabelApiResponse =
+  /** status 200 OK */
+  PutFilesystemLabelResponse | /** status default Error */ ErrorModel;
 export type PutApiFilesystemLabelApiArg = {
   setPartitionLabelInput: SetPartitionLabelInput;
 };
-export type GetApiFilesystemStateApiResponse = /** status 200 OK */
-  | FilesystemState
-  | /** status default Error */ ErrorModel;
+export type GetApiFilesystemStateApiResponse =
+  /** status 200 OK */
+  FilesystemState | /** status default Error */ ErrorModel;
 export type GetApiFilesystemStateApiArg = {
   /** Unique partition identifier */
   partitionId?: string;
 };
-export type GetApiFilesystemSupportApiResponse = /** status 200 OK */
-  | FilesystemSupport
-  | /** status default Error */ ErrorModel;
+export type GetApiFilesystemSupportApiResponse =
+  /** status 200 OK */
+  FilesystemSupport | /** status default Error */ ErrorModel;
 export type GetApiFilesystemSupportApiArg = {
   /** Filesystem type identifier */
   fstype?: string;
 };
-export type GetApiFilesystemTaskApiResponse = /** status 200 OK */
-  | FilesystemTask
-  | /** status default Error */ ErrorModel;
+export type GetApiFilesystemTaskApiResponse =
+  /** status 200 OK */
+  FilesystemTask | /** status default Error */ ErrorModel;
 export type GetApiFilesystemTaskApiArg = void;
-export type GetApiFilesystemsApiResponse = /** status 200 OK */
-  | FilesystemsInfo
-  | /** status default Error */ ErrorModel;
+export type GetApiFilesystemsApiResponse =
+  /** status 200 OK */
+  FilesystemsInfo | /** status default Error */ ErrorModel;
 export type GetApiFilesystemsApiArg = void;
-export type GetApiHealthApiResponse = /** status 200 OK */
-  | HealthPing
-  | /** status default Error */ ErrorModel;
+export type GetApiHealthApiResponse =
+  /** status 200 OK */
+  HealthPing | /** status default Error */ ErrorModel;
 export type GetApiHealthApiArg = void;
-export type GetApiHostnameApiResponse = /** status 200 OK */
-  | string
-  | /** status default Error */ ErrorModel;
+export type GetApiHostnameApiResponse =
+  /** status 200 OK */
+  string | /** status default Error */ ErrorModel;
 export type GetApiHostnameApiArg = void;
-export type PostApiIssuesReportApiResponse = /** status 200 OK */
-  | IssueReportResponse
-  | /** status default Error */ ErrorModel;
+export type PostApiIssuesReportApiResponse =
+  /** status 200 OK */
+  IssueReportResponse | /** status default Error */ ErrorModel;
 export type PostApiIssuesReportApiArg = {
   issueReportRequest: IssueReportRequest;
 };
-export type GetApiIssuesTemplateApiResponse = /** status 200 OK */
-  | IssueTemplateResponse
-  | /** status default Error */ ErrorModel;
+export type GetApiIssuesTemplateApiResponse =
+  /** status 200 OK */
+  IssueTemplateResponse | /** status default Error */ ErrorModel;
 export type GetApiIssuesTemplateApiArg = void;
 export type GetApiLabFeaturesApiResponse =
   | /** status 200 OK */ (LabFeature[] | null)
   | /** status default Error */ ErrorModel;
 export type GetApiLabFeaturesApiArg = void;
-export type GetApiMdnsEventsApiResponse = /** status 200 OK */
-  | MdnsRegisterNotification
-  | /** status default Error */ ErrorModel;
+export type GetApiMdnsEventsApiResponse =
+  /** status 200 OK */
+  MdnsRegisterNotification | /** status default Error */ ErrorModel;
 export type GetApiMdnsEventsApiArg = void;
 export type GetApiNicsApiResponse =
   | /** status 200 OK */ (InterfaceStat[] | null)
@@ -981,9 +1132,9 @@ export type GetApiProblemsApiResponse =
   | /** status 200 OK */ (Problem[] | null)
   | /** status default Error */ ErrorModel;
 export type GetApiProblemsApiArg = void;
-export type PostApiProblemsApiResponse = /** status 200 OK */
-  | Problem
-  | /** status default Error */ ErrorModel;
+export type PostApiProblemsApiResponse =
+  /** status 200 OK */
+  Problem | /** status default Error */ ErrorModel;
 export type PostApiProblemsApiArg = {
   problem: Problem;
 };
@@ -992,22 +1143,22 @@ export type DeleteApiProblemsByProblemKeyApiResponse =
 export type DeleteApiProblemsByProblemKeyApiArg = {
   problemKey: string;
 };
-export type GetApiProblemsByProblemKeyApiResponse = /** status 200 OK */
-  | Problem
-  | /** status default Error */ ErrorModel;
+export type GetApiProblemsByProblemKeyApiResponse =
+  /** status 200 OK */
+  Problem | /** status default Error */ ErrorModel;
 export type GetApiProblemsByProblemKeyApiArg = {
   problemKey: string;
 };
-export type PatchApiProblemsByProblemKeyApiResponse = /** status 200 OK */
-  | Problem
-  | /** status default Error */ ErrorModel;
+export type PatchApiProblemsByProblemKeyApiResponse =
+  /** status 200 OK */
+  Problem | /** status default Error */ ErrorModel;
 export type PatchApiProblemsByProblemKeyApiArg = {
   problemKey: string;
   body: JsonPatchOp[] | null;
 };
-export type PutApiProblemsByProblemKeyApiResponse = /** status 200 OK */
-  | Problem
-  | /** status default Error */ ErrorModel;
+export type PutApiProblemsByProblemKeyApiResponse =
+  /** status 200 OK */
+  Problem | /** status default Error */ ErrorModel;
 export type PutApiProblemsByProblemKeyApiArg = {
   problemKey: string;
   problem: Problem;
@@ -1018,87 +1169,178 @@ export type PostApiProblemsByProblemKeyActionsAndActionKeyApiArg = {
   problemKey: string;
   actionKey: string;
 };
-export type RepairApiResponse = /** status 200 OK */
-  | RepairCommandMessage
-  | /** status default Error */ ErrorModel;
+export type DeleteApiRcloneLinkApiResponse =
+  /** status default Error */ ErrorModel;
+export type DeleteApiRcloneLinkApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+};
+export type GetApiRcloneLinkApiResponse =
+  /** status 200 OK */
+  RcloneLink | /** status default Error */ ErrorModel;
+export type GetApiRcloneLinkApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+};
+export type PatchApiRcloneLinkApiResponse =
+  /** status 200 OK */
+  RcloneLink | /** status default Error */ ErrorModel;
+export type PatchApiRcloneLinkApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+  body: JsonPatchOp[] | null;
+};
+export type PutApiRcloneLinkApiResponse =
+  /** status 200 OK */
+  RcloneLink | /** status default Error */ ErrorModel;
+export type PutApiRcloneLinkApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+  rcloneLinkRequest: RcloneLinkRequest;
+};
+export type PostApiRcloneLinkAbortApiResponse =
+  /** status default Error */ ErrorModel;
+export type PostApiRcloneLinkAbortApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+};
+export type PostApiRcloneLinkAuthStartApiResponse =
+  /** status 200 OK */
+  RcloneAuthStartResponse | /** status default Error */ ErrorModel;
+export type PostApiRcloneLinkAuthStartApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+  startRcloneAuthInputBody: StartRcloneAuthInputBody;
+};
+export type PostApiRcloneLinkDiffApiResponse =
+  /** status 200 OK */
+  RcloneDiffResult | /** status default Error */ ErrorModel;
+export type PostApiRcloneLinkDiffApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+};
+export type PostApiRcloneLinkSyncApiResponse =
+  /** status default Error */ ErrorModel;
+export type PostApiRcloneLinkSyncApiArg = {
+  /** Link target kind (volume or hassos_data) */
+  targetKind: string;
+  /** Link target id (volume path or hassos-data); may contain slashes */
+  targetId: string;
+  rcloneSyncRequest: RcloneSyncRequest;
+};
+export type GetApiRcloneLinksApiResponse =
+  /** status 200 OK */
+  GetRcloneLinksOutputBody | /** status default Error */ ErrorModel;
+export type GetApiRcloneLinksApiArg = void;
+export type GetApiRcloneOauthCallbackApiResponse =
+  /** status default Error */ ErrorModel;
+export type GetApiRcloneOauthCallbackApiArg = {
+  /** Provider authorization code */
+  code?: string;
+  /** Anti-CSRF state token */
+  state?: string;
+  /** Provider-reported denial reason */
+  error?: string;
+};
+export type GetApiRcloneProvidersApiResponse =
+  /** status 200 OK */
+  RcloneProvidersResponse | /** status default Error */ ErrorModel;
+export type GetApiRcloneProvidersApiArg = void;
+export type GetApiRcloneEventsApiResponse =
+  /** status 200 OK */
+  RcloneTask | /** status default Error */ ErrorModel;
+export type GetApiRcloneEventsApiArg = void;
+export type RepairApiResponse =
+  /** status 200 OK */
+  RepairCommandMessage | /** status default Error */ ErrorModel;
 export type RepairApiArg = void;
-export type PutApiRestartApiResponse = /** status 200 OK */
-  | string
-  | /** status default Error */ ErrorModel;
+export type PutApiRestartApiResponse =
+  /** status 200 OK */
+  string | /** status default Error */ ErrorModel;
 export type PutApiRestartApiArg = void;
 export type PutApiSambaApplyApiResponse =
   /** status default Error */ ErrorModel;
 export type PutApiSambaApplyApiArg = void;
-export type GetApiSambaConfigApiResponse = /** status 200 OK */
-  | SmbConf
-  | /** status default Error */ ErrorModel;
+export type GetApiSambaConfigApiResponse =
+  /** status 200 OK */
+  SmbConf | /** status default Error */ ErrorModel;
 export type GetApiSambaConfigApiArg = void;
-export type GetApiSambaStatusApiResponse = /** status 200 OK */
-  | SambaStatus
-  | /** status default Error */ ErrorModel;
+export type GetApiSambaStatusApiResponse =
+  /** status 200 OK */
+  SambaStatus | /** status default Error */ ErrorModel;
 export type GetApiSambaStatusApiArg = void;
-export type GetApiSettingsApiResponse = /** status 200 OK */
-  | Settings
-  | /** status default Error */ ErrorModel;
+export type GetApiSettingsApiResponse =
+  /** status 200 OK */
+  Settings | /** status default Error */ ErrorModel;
 export type GetApiSettingsApiArg = void;
-export type PatchApiSettingsApiResponse = /** status 200 OK */
-  | Settings
-  | /** status default Error */ ErrorModel;
+export type PatchApiSettingsApiResponse =
+  /** status 200 OK */
+  Settings | /** status default Error */ ErrorModel;
 export type PatchApiSettingsApiArg = {
   body: JsonPatchOp[] | null;
 };
-export type PutApiSettingsApiResponse = /** status 200 OK */
-  | Settings
-  | /** status default Error */ ErrorModel;
+export type PutApiSettingsApiResponse =
+  /** status 200 OK */
+  Settings | /** status default Error */ ErrorModel;
 export type PutApiSettingsApiArg = {
   settings: Settings;
 };
-export type GetApiSettingsAppConfigApiResponse = /** status 200 OK */
-  | AppConfigData
-  | /** status default Error */ ErrorModel;
+export type GetApiSettingsAppConfigApiResponse =
+  /** status 200 OK */
+  AppConfigData | /** status default Error */ ErrorModel;
 export type GetApiSettingsAppConfigApiArg = void;
-export type PatchApiSettingsAppConfigApiResponse = /** status 200 OK */
-  | AppConfigData
-  | /** status default Error */ ErrorModel;
+export type PatchApiSettingsAppConfigApiResponse =
+  /** status 200 OK */
+  AppConfigData | /** status default Error */ ErrorModel;
 export type PatchApiSettingsAppConfigApiArg = {
   body: JsonPatchOp[] | null;
 };
-export type PutApiSettingsAppConfigApiResponse = /** status 200 OK */
-  | AppConfigData
-  | /** status default Error */ ErrorModel;
+export type PutApiSettingsAppConfigApiResponse =
+  /** status 200 OK */
+  AppConfigData | /** status default Error */ ErrorModel;
 export type PutApiSettingsAppConfigApiArg = {
   appConfigUpdateRequest: AppConfigUpdateRequest;
 };
-export type GetApiSettingsAppConfigSchemaApiResponse = /** status 200 OK */
-  | AppConfigSchema
-  | /** status default Error */ ErrorModel;
+export type GetApiSettingsAppConfigSchemaApiResponse =
+  /** status 200 OK */
+  AppConfigSchema | /** status default Error */ ErrorModel;
 export type GetApiSettingsAppConfigSchemaApiArg = void;
 export type DeleteApiSettingsHomeassistantCustomComponentApiResponse =
   /** status 200 OK */
-    | HomeAssistantCustomComponentStatus
-    | /** status default Error */ ErrorModel;
+  HomeAssistantCustomComponentStatus | /** status default Error */ ErrorModel;
 export type DeleteApiSettingsHomeassistantCustomComponentApiArg = void;
 export type PostApiSettingsHomeassistantCustomComponentInstallApiResponse =
   /** status 200 OK */
-    | HomeAssistantCustomComponentStatus
-    | /** status default Error */ ErrorModel;
+  HomeAssistantCustomComponentStatus | /** status default Error */ ErrorModel;
 export type PostApiSettingsHomeassistantCustomComponentInstallApiArg = void;
 export type GetApiSettingsHomeassistantCustomComponentStatusApiResponse =
   /** status 200 OK */
-    | HomeAssistantCustomComponentStatus
-    | /** status default Error */ ErrorModel;
+  HomeAssistantCustomComponentStatus | /** status default Error */ ErrorModel;
 export type GetApiSettingsHomeassistantCustomComponentStatusApiArg = void;
 export type PostApiSettingsHomeassistantCustomComponentUpgradeApiResponse =
   /** status 200 OK */
-    | HomeAssistantCustomComponentStatus
-    | /** status default Error */ ErrorModel;
+  HomeAssistantCustomComponentStatus | /** status default Error */ ErrorModel;
 export type PostApiSettingsHomeassistantCustomComponentUpgradeApiArg = void;
 export type PostApiSettingsHomeassistantRestartCoreApiResponse =
   /** status 200 OK */ string | /** status default Error */ ErrorModel;
 export type PostApiSettingsHomeassistantRestartCoreApiArg = void;
-export type PostApiShareApiResponse = /** status 200 OK */
-  | SharedResource
-  | /** status default Error */ ErrorModel;
+export type PostApiShareApiResponse =
+  /** status 200 OK */
+  SharedResource | /** status default Error */ ErrorModel;
 export type PostApiShareApiArg = {
   sharedResourcePostData: SharedResourcePostData;
 };
@@ -1108,39 +1350,39 @@ export type DeleteApiShareByShareNameApiArg = {
   /** Name of the share */
   shareName: string;
 };
-export type GetApiShareByShareNameApiResponse = /** status 200 OK */
-  | SharedResource
-  | /** status default Error */ ErrorModel;
+export type GetApiShareByShareNameApiResponse =
+  /** status 200 OK */
+  SharedResource | /** status default Error */ ErrorModel;
 export type GetApiShareByShareNameApiArg = {
   /** Name of the share */
   shareName: string;
 };
-export type PatchApiShareByShareNameApiResponse = /** status 200 OK */
-  | SharedResource
-  | /** status default Error */ ErrorModel;
+export type PatchApiShareByShareNameApiResponse =
+  /** status 200 OK */
+  SharedResource | /** status default Error */ ErrorModel;
 export type PatchApiShareByShareNameApiArg = {
   /** Name of the share */
   shareName: string;
   body: JsonPatchOp[] | null;
 };
-export type PutApiShareByShareNameApiResponse = /** status 200 OK */
-  | SharedResource
-  | /** status default Error */ ErrorModel;
+export type PutApiShareByShareNameApiResponse =
+  /** status 200 OK */
+  SharedResource | /** status default Error */ ErrorModel;
 export type PutApiShareByShareNameApiArg = {
   /** Name of the share */
   shareName: string;
   sharedResourcePostData: SharedResourcePostData;
 };
-export type PutApiShareByShareNameDisableApiResponse = /** status 200 OK */
-  | SharedResource
-  | /** status default Error */ ErrorModel;
+export type PutApiShareByShareNameDisableApiResponse =
+  /** status 200 OK */
+  SharedResource | /** status default Error */ ErrorModel;
 export type PutApiShareByShareNameDisableApiArg = {
   /** Name of the share to disable */
   shareName: string;
 };
-export type PutApiShareByShareNameEnableApiResponse = /** status 200 OK */
-  | SharedResource
-  | /** status default Error */ ErrorModel;
+export type PutApiShareByShareNameEnableApiResponse =
+  /** status 200 OK */
+  SharedResource | /** status default Error */ ErrorModel;
 export type PutApiShareByShareNameEnableApiArg = {
   /** Name of the share to enable */
   shareName: string;
@@ -1150,40 +1392,41 @@ export type GetApiSharesApiResponse =
   | /** status default Error */ ErrorModel;
 export type GetApiSharesApiArg = void;
 export type GetApiSharesFoldersApiResponse =
-  /** status 200 OK */ VolumeFolders | /** status default Error */ ErrorModel;
+  /** status 200 OK */
+  VolumeFolders | /** status default Error */ ErrorModel;
 export type GetApiSharesFoldersApiArg = {
   /** Mount point of the volume */
   mountPath: string;
   /** Folder to list, relative to the mount point; empty is the volume root */
   path?: string;
 };
-export type GetApiStatusApiResponse = /** status 200 OK */
-  | boolean
-  | /** status default Error */ ErrorModel;
+export type GetApiStatusApiResponse =
+  /** status 200 OK */
+  boolean | /** status default Error */ ErrorModel;
 export type GetApiStatusApiArg = void;
-export type GetApiTelemetryInternetConnectionApiResponse = /** status 200 OK */
-  | boolean
-  | /** status default Error */ ErrorModel;
+export type GetApiTelemetryInternetConnectionApiResponse =
+  /** status 200 OK */
+  boolean | /** status default Error */ ErrorModel;
 export type GetApiTelemetryInternetConnectionApiArg = void;
 export type GetApiTelemetryModesApiResponse =
   | /** status 200 OK */ (string[] | null)
   | /** status default Error */ ErrorModel;
 export type GetApiTelemetryModesApiArg = void;
-export type GetApiUpdateApiResponse = /** status 200 OK */
-  | ReleaseAsset
-  | /** status default Error */ ErrorModel;
+export type GetApiUpdateApiResponse =
+  /** status 200 OK */
+  ReleaseAsset | /** status default Error */ ErrorModel;
 export type GetApiUpdateApiArg = void;
-export type PutApiUpdateApiResponse = /** status 200 OK */
-  | UpdateProgress
-  | /** status default Error */ ErrorModel;
+export type PutApiUpdateApiResponse =
+  /** status 200 OK */
+  UpdateProgress | /** status default Error */ ErrorModel;
 export type PutApiUpdateApiArg = void;
 export type GetApiUpdateChannelsApiResponse =
   | /** status 200 OK */ (string[] | null)
   | /** status default Error */ ErrorModel;
 export type GetApiUpdateChannelsApiArg = void;
-export type PostApiUserApiResponse = /** status 200 OK */
-  | User
-  | /** status default Error */ ErrorModel;
+export type PostApiUserApiResponse =
+  /** status 200 OK */
+  User | /** status default Error */ ErrorModel;
 export type PostApiUserApiArg = {
   user: User;
 };
@@ -1193,23 +1436,22 @@ export type DeleteApiUserByUsernameApiArg = {
   /** Username */
   username: string;
 };
-export type PutApiUserByUsernameApiResponse = /** status 200 OK */
-  | User
-  | /** status default Error */ ErrorModel;
+export type PutApiUserByUsernameApiResponse =
+  /** status 200 OK */
+  User | /** status default Error */ ErrorModel;
 export type PutApiUserByUsernameApiArg = {
   /** Username */
   username: string;
   user: User;
 };
-export type PutApiUseradminApiResponse = /** status 200 OK */
-  | User
-  | /** status default Error */ ErrorModel;
+export type PutApiUseradminApiResponse =
+  /** status 200 OK */
+  User | /** status default Error */ ErrorModel;
 export type PutApiUseradminApiArg = {
   user: User;
 };
 export type GetApiUsersApiResponse =
-  | /** status 200 OK */ (User[] | null)
-  | /** status default Error */ ErrorModel;
+  /** status 200 OK */ (User[] | null) | /** status default Error */ ErrorModel;
 export type GetApiUsersApiArg = void;
 export type DeleteApiVolumeApiResponse = /** status default Error */ ErrorModel;
 export type DeleteApiVolumeApiArg = {
@@ -1217,25 +1459,24 @@ export type DeleteApiVolumeApiArg = {
   /** Force umount operation */
   force?: boolean;
 };
-export type PostApiVolumeMountApiResponse = /** status 200 OK */
-  | MountPointData
-  | /** status default Error */ ErrorModel;
+export type PostApiVolumeMountApiResponse =
+  /** status 200 OK */
+  MountPointData | /** status default Error */ ErrorModel;
 export type PostApiVolumeMountApiArg = {
   mountPointData: MountPointData;
 };
-export type PatchApiVolumeSettingsApiResponse = /** status 200 OK */
-  | MountPointData
-  | /** status default Error */ ErrorModel;
+export type PatchApiVolumeSettingsApiResponse =
+  /** status 200 OK */
+  MountPointData | /** status default Error */ ErrorModel;
 export type PatchApiVolumeSettingsApiArg = {
   patchMountPointData: PatchMountPointData;
 };
 export type GetApiVolumesApiResponse =
-  | /** status 200 OK */ (Disk[] | null)
-  | /** status default Error */ ErrorModel;
+  /** status 200 OK */ (Disk[] | null) | /** status default Error */ ErrorModel;
 export type GetApiVolumesApiArg = void;
-export type GetApiWelcomeApiResponse = /** status 200 OK */
-  | Welcome
-  | /** status default Error */ ErrorModel;
+export type GetApiWelcomeApiResponse =
+  /** status 200 OK */
+  Welcome | /** status default Error */ ErrorModel;
 export type GetApiWelcomeApiArg = void;
 export type AppConfigChangedNotification = {
   /** A URL to the JSON Schema for this object. */
@@ -1867,6 +2108,110 @@ export type InterfaceStat = {
   mtu: number;
   name: string;
 };
+export type RcloneLink = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  auto_sync: boolean;
+  last_sync_at?: string;
+  last_sync_message?: string;
+  last_sync_result?: string;
+  provider: string;
+  remote_path: string;
+  schedule_minutes: number;
+  status: string;
+  target_id: string;
+  target_kind: string;
+};
+export type RcloneLinkRequest = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  auto_sync: boolean;
+  provider: string;
+  remote_path: string;
+  schedule_minutes?: number;
+  settings?: {
+    [key: string]: string;
+  };
+};
+export type RcloneAuthStartResponse = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  auth_url: string;
+  redirect_uri: string;
+  state: string;
+};
+export type StartRcloneAuthInputBody = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  auth_mode?: Auth_mode;
+  public_base_url?: string;
+  settings: {
+    [key: string]: string;
+  };
+};
+export type RcloneDiffEntry = {
+  diff_type: string;
+  local_mod_time?: string;
+  local_size?: number;
+  path: string;
+  remote_mod_time?: string;
+  remote_size?: number;
+};
+export type RcloneDiffResult = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  changed: number;
+  entries: RcloneDiffEntry[] | null;
+  local_only: number;
+  remote_only: number;
+  warning?: string;
+};
+export type RcloneSyncRequest = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  direction: Direction;
+  dry_run?: boolean;
+};
+export type GetRcloneLinksOutputBody = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  links: RcloneLink[] | null;
+};
+export type RcloneConfigField = {
+  description?: string;
+  label: string;
+  name: string;
+  required?: boolean;
+  secret?: boolean;
+};
+export type RcloneProviderInfo = {
+  config_fields: RcloneConfigField[] | null;
+  display_name: string;
+  name: string;
+};
+export type RcloneProvidersResponse = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  broker_available: boolean;
+  ha_dropbox_available: boolean;
+  library_available: boolean;
+  oauth_callback_path: string;
+  providers: RcloneProviderInfo[] | null;
+};
+export type RcloneTask = {
+  /** A URL to the JSON Schema for this object. */
+  $schema?: string;
+  direction?: string;
+  error?: string;
+  message?: string;
+  notes?: string[] | null;
+  operation: string;
+  progress?: number;
+  result?: unknown;
+  status: string;
+  target_id: string;
+  target_kind: string;
+};
 export type RepairCommandMessage = {
   /** A URL to the JSON Schema for this object. */
   $schema?: string;
@@ -2200,6 +2545,17 @@ export enum Status2 {
   Alpha = "alpha",
   Beta = "beta",
 }
+export enum Auth_mode {
+  Auto = "auto",
+  CustomApp = "custom_app",
+  Broker = "broker",
+  HaDropbox = "ha_dropbox",
+}
+export enum Direction {
+  Push = "push",
+  Pull = "pull",
+  Bidi = "bidi",
+}
 export enum Standard_share_names {
   Old = "old",
   New = "new",
@@ -2258,6 +2614,7 @@ export enum Supported_events {
   CommandStarted = "command_started",
   CommandOutput = "command_output",
   CommandTerminated = "command_terminated",
+  RcloneTask = "rclone_task",
 }
 export enum Update_channel {
   None = "None",
@@ -2308,6 +2665,18 @@ export const {
   usePatchApiProblemsByProblemKeyMutation,
   usePutApiProblemsByProblemKeyMutation,
   usePostApiProblemsByProblemKeyActionsAndActionKeyMutation,
+  useDeleteApiRcloneLinkMutation,
+  useGetApiRcloneLinkQuery,
+  usePatchApiRcloneLinkMutation,
+  usePutApiRcloneLinkMutation,
+  usePostApiRcloneLinkAbortMutation,
+  usePostApiRcloneLinkAuthStartMutation,
+  usePostApiRcloneLinkDiffMutation,
+  usePostApiRcloneLinkSyncMutation,
+  useGetApiRcloneLinksQuery,
+  useGetApiRcloneOauthCallbackQuery,
+  useGetApiRcloneProvidersQuery,
+  useGetApiRcloneEventsQuery,
   useRepairMutation,
   usePutApiRestartMutation,
   usePutApiSambaApplyMutation,
