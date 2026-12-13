@@ -42,7 +42,7 @@ jobs:
 
       - name: Create Sentry release (backend)
         if: env.SENTRY_AUTH_TOKEN != '' && env.SENTRY_ORG != '' && env.SENTRY_PROJECT != ''
-        uses: getsentry/action-release@2e505a70ff06dac263413242aa3617fec90134e5 # v3
+        uses: getsentry/action-release@83a53cd388fe80bdcb17f99958e3639774b6df01 # v3
         id: sentry_release
         with:
           environment: ${{ needs.set-environment.outputs.environment }}
@@ -50,7 +50,7 @@ jobs:
 
       - name: Create Sentry release (frontend)
         if: env.SENTRY_AUTH_TOKEN != '' && env.SENTRY_ORG != '' && env.SENTRY_PROJECT_FRONTEND != ''
-        uses: getsentry/action-release@2e505a70ff06dac263413242aa3617fec90134e5 # v3
+        uses: getsentry/action-release@83a53cd388fe80bdcb17f99958e3639774b6df01 # v3
         with:
           environment: ${{ needs.set-environment.outputs.environment }}
           release: ${{ github.event.release.tag_name || github.sha }}
