@@ -181,8 +181,8 @@ github.com/fsnotify/fsnotify/internal
 # github.com/fxamacker/cbor/v2 v2.10.0
 ## explicit; go 1.24
 github.com/fxamacker/cbor/v2
-# github.com/getsentry/sentry-go v0.50.0
-## explicit; go 1.25.0
+# github.com/getsentry/sentry-go v0.50.1
+## explicit; go 1.26.0
 github.com/getsentry/sentry-go
 github.com/getsentry/sentry-go/attribute
 github.com/getsentry/sentry-go/internal/debug
