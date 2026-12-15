@@ -265,6 +265,60 @@ describe("VolumeDetailsPanel", () => {
     expect(screen.getByText(/write support/i)).toBeTruthy();
   });
 
+  it("renders each mount flag name once when the list repeats names (SRAT-FRONTEND-6D)", async () => {
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    try {
+      const partition = createPartition({
+        mount_point_data: {
+          "/mnt/data": {
+            path: "/mnt/data",
+            fstype: "ntfs",
+            is_mounted: true,
+            is_to_mount_at_startup: true,
+            is_write_supported: true,
+            flags: [
+              { name: "uid", value: "1000" },
+              { name: "uid", value: "0" },
+              { name: "fmask", value: "0022" },
+              { name: "fmask", value: "000" },
+            ],
+            custom_flags: [
+              { name: "dmask", value: "0022" },
+              { name: "dmask", value: "000" },
+              { name: "gid", value: "1000" },
+              { name: "gid", value: "0" },
+            ],
+          },
+        },
+      });
+
+      await renderPanel({ disk: baseDisk as any, partition });
+
+      expect(await screen.findByText("Mount Settings")).toBeTruthy();
+      // First occurrence wins: the backend merges filesystem defaults
+      // (uid=0/gid=0/fmask=000/dmask=000) underneath user-provided flags.
+      expect(screen.getAllByText("uid=1000")).toHaveLength(1);
+      expect(screen.queryByText("uid=0")).toBeNull();
+      expect(screen.getAllByText("fmask=0022")).toHaveLength(1);
+      expect(screen.queryByText("fmask=000")).toBeNull();
+      expect(screen.getAllByText("dmask=0022")).toHaveLength(1);
+      expect(screen.queryByText("dmask=000")).toBeNull();
+      expect(screen.getAllByText("gid=1000")).toHaveLength(1);
+      expect(screen.queryByText("gid=0")).toBeNull();
+
+      const duplicateKeyWarnings = consoleError.mock.calls.filter((call) =>
+        call.some((arg) =>
+          String(arg).includes("Encountered two children with the same key"),
+        ),
+      );
+      expect(duplicateKeyWarnings).toHaveLength(0);
+    } finally {
+      consoleError.mockRestore();
+    }
+  });
+
   it("renders mount action and triggers callback", async () => {
     const user = userEvent.setup();
     const onMount = vi.fn(() => undefined);

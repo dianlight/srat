@@ -194,7 +194,7 @@ var (
 			StartCommand:         []string{"s6-svc", "-T", "15000", "-uwU", "/run/s6-rc/servicedirs/smbd"},
 			SoftResetCommand:     []string{"smbcontrol", "smbd", "reload-config"},
 			HardResetCommand:     []string{"s6-svc", "-T", "20000", "-rwR", "/run/s6-rc/servicedirs/smbd"},
-			StopCommand:          []string{"s6-svc", "-dwd", "/run/s6-rc/servicedirs/smbd"},
+			StopCommand:          []string{"s6-svc", "-T", "10000", "-dwd", "/run/s6-rc/servicedirs/smbd"},
 			Managed:              true,
 		},
 		"nmbd": {
@@ -204,7 +204,7 @@ var (
 			StartCommand:         []string{"s6-svc", "-T", "15000", "-uwU", "/run/s6-rc/servicedirs/nmbd"},
 			SoftResetCommand:     []string{"smbcontrol", "nmbd", "reload-config"},
 			HardResetCommand:     []string{"s6-svc", "-T", "20000", "-rwR", "/run/s6-rc/servicedirs/nmbd"},
-			StopCommand:          []string{"s6-svc", "-dwd", "/run/s6-rc/servicedirs/nmbd"},
+			StopCommand:          []string{"s6-svc", "-T", "10000", "-dwd", "/run/s6-rc/servicedirs/nmbd"},
 			Managed:              true,
 		},
 		"wsddn": {
@@ -224,7 +224,7 @@ var (
 			StartCommand:         []string{"s6-svc", "-T", "10000", "-uwu", "/run/s6-rc/servicedirs/nfsd"},
 			SoftResetCommand:     []string{"exportfs", "-rav"},
 			HardResetCommand:     []string{"s6-svc", "-T", "10000", "-rwr", "/run/s6-rc/servicedirs/nfsd"},
-			StopCommand:          []string{"s6-svc", "-dwd", "/run/s6-rc/servicedirs/nfsd"},
+			StopCommand:          []string{"s6-svc", "-T", "10000", "-dwd", "/run/s6-rc/servicedirs/nfsd"},
 			Managed:              false,
 		},
 		"srat-server": {

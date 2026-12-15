@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "d5162201-939f-493f-a015-57c253b86b4c",
+      "body": "# PR #1656 — Document trailing-slash normalization\n\nSource PR: https://github.com/dianlight/srat/pull/1656\nSource comment: https://github.com/dianlight/srat/pull/1656#discussion_r4775840360\nReview thread: PRRT_kwDONa6W3s6-1D9X\nPath: docs/SHARE_SUBFOLDERS.md\nLines: 37-39\nAuthor: coderabbitai\n\nOriginal comment (core text copied; CodeRabbit markup and duplicate prompts omitted):\n`alice/` is accepted and stored as `alice`: `CleanShareSubfolder` removes one trailing slash before checking segments. The stated rejection and no-change rules imply that this input is refused. Document the exception.\n\nCorrection after merge:\nUpdate the validation rules in `docs/SHARE_SUBFOLDERS.md` to document that `CleanShareSubfolder` removes one trailing slash before checking segments, so a name such as `alice/` is accepted and stored as `alice`; clarify this exception to the no-change and rejection rules.\n\nStatus: noted closed after merge",
+      "createdAt": 1796332456978,
+      "updatedAt": 1796332456978,
+      "source": "agent",
+      "pinned": false,
+      "origin": {
+        "sessionId": "ses_dc2434611ffeZ8PFosa6PBsb18"
+      }
+    },
+    {
+      "id": "245289d0-4f9e-4b72-b0cd-2c79de98e8ce",
+      "body": "# PR #1656 — Complete or label the API example\n\nSource PR: https://github.com/dianlight/srat/pull/1656\nSource comment: https://github.com/dianlight/srat/pull/1656#discussion_r4775840415\nReview thread: PRRT_kwDONa6W3s6-1D-C\nPath: docs/SHARE_SUBFOLDERS.md\nLines: 90\nAuthor: coderabbitai\n\nOriginal comment (core text copied; CodeRabbit markup and duplicate prompts omitted):\nAs a create payload, this example fails validation: `mount_point_data` also needs a type, device ID and mounted state. Provide a valid mounted-volume object or label the example as partial.\n\nCorrection after merge:\nUpdate the create-payload example in the Share Subfolders documentation to include required `type`, device ID, and mounted state in `mount_point_data`, or explicitly label the example as partial if those values are unavailable.\n\nStatus: noted closed after merge",
+      "createdAt": 1796332456976,
+      "updatedAt": 1796332456976,
+      "source": "agent",
+      "pinned": false,
+      "origin": {
+        "sessionId": "ses_dc2434611ffeZ8PFosa6PBsb18"
+      }
+    },
+    {
+      "id": "52348212-3c78-4dc2-9e85-650446139097",
+      "body": "# PR #1656 — Concurrent enables can expose one folder twice\n\nSource PR: https://github.com/dianlight/srat/pull/1656\nSource comment: https://github.com/dianlight/srat/pull/1656#discussion_r4775840335\nReview thread: PRRT_kwDONa6W3s6-1D9N\nPath: backend/src/service/share_service.go\nLines: 968-977\nAuthor: coderabbitai\n\nOriginal comment (core text copied; CodeRabbit markup and duplicate prompts omitted):\n`setShareEnabled` checks for an enabled share on the same folder (lines 968-972) and then writes `disabled = false` (lines 973-977). These are separate statements. No transaction or lock covers both. Two enable requests for different disabled shares on the same mount path and folder can both pass the check before either write lands. Both shares then become enabled on that folder, which breaks the rule that one folder has one enabled share.\n\nThe database does not stop the second write. `exported_shares` has no unique index on the mount path and subfolder. The single SQLite connection (`dbom/db_config.go:170`) does not close the gap, because each statement takes the connection separately.\n\nThe window is short, so the trigger needs overlapping requests. The duplicate export is recoverable by disabling one of the two shares.\n\nCorrection after merge:\nMake the conflict check and the enabling write one step for each mount path. Use a transaction or a lock that the other enable and create paths also take, and run the folder check inside that step.\n\nStatus: noted closed after merge",
+      "createdAt": 1796332456975,
+      "updatedAt": 1796332456975,
+      "source": "agent",
+      "pinned": false,
+      "origin": {
+        "sessionId": "ses_dc2434611ffeZ8PFosa6PBsb18"
+      }
+    },
+    {
+      "id": "7fa16be6-b4cf-496c-bb26-1d60cb1f6c8a",
+      "body": "# PR #1656 — The guide states the removal effect too early\n\nSource PR: https://github.com/dianlight/srat/pull/1656\nSource comment: https://github.com/dianlight/srat/pull/1656#discussion_r4775840373\nReview thread: PRRT_kwDONa6W3s6-1D9k\nPath: docs/SHARE_SUBFOLDERS.md\nLines: 52-53\nAuthor: coderabbitai\n\nOriginal comment (core text copied; CodeRabbit markup and duplicate prompts omitted):\nWhen a subfolder disappears, the next read marks the share invalid. The configuration generator skips invalid shares, but it runs only after a dirty-data event. A folder removal emits no share or dirty-data event, and no filesystem watcher covers share folders. `smb.conf` can therefore keep the share until a later regeneration.\n\nCorrection after merge:\nQualify the timing so operators do not expect an immediate change: when the folder disappears, the share is reported invalid on its next read; it is left out of `smb.conf` when configuration is next regenerated; folder removal does not trigger regeneration by itself; it never falls back to exposing the whole volume.\n\nStatus: noted closed after merge",
+      "createdAt": 1796332456973,
+      "updatedAt": 1796332456973,
+      "source": "agent",
+      "pinned": false,
+      "origin": {
+        "sessionId": "ses_dc2434611ffeZ8PFosa6PBsb18"
+      }
+    },
+    {
+      "id": "96e3805c-eccf-41be-9989-bfe2af9d9f28",
+      "body": "# PR #1656 — Exclude disabled shares from the volume selector\n\nSource PR: https://github.com/dianlight/srat/pull/1656\nSource comment: https://github.com/dianlight/srat/pull/1656#discussion_r4775840421\nReview thread: PRRT_kwDONa6W3s6-1D-I\nPath: frontend/src/pages/shares/components/ShareEditForm.tsx\nLines: 342 (comment about lines 348-358, anchored on nearest change)\nAuthor: coderabbitai\n\nOriginal comment (core text copied; CodeRabbit markup and duplicate prompts omitted):\nWhen Lab Mode is off, this loop still disables a volume used only by a disabled share. Users cannot select that volume for a new whole-volume share, although the backend now permits that folder reuse.\n\nCorrection after merge:\nIn the volume-selector loop over `Object.values(shares)`, skip shares with `disabled === true` before comparing `mount_point_data.path` to `option.path`; keep enabled shares blocking matching volumes in non-subfolder mode.\n\nStatus: noted closed after merge",
+      "createdAt": 1796332456970,
+      "updatedAt": 1796332456970,
+      "source": "agent",
+      "pinned": false,
+      "origin": {
+        "sessionId": "ses_dc2434611ffeZ8PFosa6PBsb18"
+      }
+    },
+    {
+      "id": "f8dae09a-5f9f-4dae-a174-5bece2dd3813",
+      "body": "drop the`:construction_worker:`banner and the \"under development and in an alpha state\"",
+      "createdAt": 1792594532730,
+      "updatedAt": 1792594532730,
+      "source": "selection",
+      "pinned": false,
+      "origin": {
+        "sessionId": "ses_ea10fb17fffe5twbySu4Hiwxi7"
+      }
+    },
+    {
+      "id": "note_legacy_1787435170987",
+      "body": "\"start\": 1, \"content\": \"# Fix: Phantom Whole-Disk Volume Entries + `/api/filesystem/state` 400s\\n\\n## Problem (verified)\\n\\nAfter the Aug 11 22:26–22:28 window (HA Core restart + USB hotplug + WS reconnect), the test HA shows **phantom whole-disk entries for sdb/sdc** in `/api/volumes` and the frontend logs **400s on `/api/filesystem/state`**. `refresh_version` froze at 8 with no further events.\\n\\nRoot cause chain (confirmed by inspection):\\n\\n1. SRAT learns about disks only from the HA Supervisor `/hardware/info` API, cached 30 min (`hardware_service.go` `hwCacheKey`, `cache.New(30*time.Minute, ...)`, cache-hit at `GetHardwareInfo` 104-111).\\n2. Supervisor builds `drives[].filesystems[]` only from UDisks2 devices exposing the `.Filesystem` D-Bus interface. During the USB enumeration race (Core start / hotplug), UDisks2 momentarily reports **zero filesystems** for drives that do have partitions.\\n3. Task 044 / PR #867 (`docs/tasks/044_support-disks-without-partitions.md`) intentionally keeps partition-less drives in the map and **unconditionally synthesizes a whole-disk partition** for any drive with no filesystems (`hardware_service.go` ~134-358; probe `mount.FSFromBlock` only labels `FsType`; even unreadable disks stay visible per #716). During the race this creates **phantom whole-disk partitions for partitioned drives**.\\n4. Refreshes are **event-driven only** (HA START/WS-reconnect handler ~line 112, udev add/remove handlers `InvalidateHardwareInfo` + `getVolumesData`, format ops). The udev handlers at 22:27:58 re-fetched while the race was still in progress, re-synthesized, and cached; **no later event triggered a refresh**, so the bad snapshot froze. `getVolumesData` (`volume_service.go:526`) runs under singleflight, always increments `refreshVersion` (530) and always fetches hardware (542), but only ever runs when triggered.\\n5. Frontend: `PartitionInformationCard.tsx:66` polls `useGetApiFilesystemStateQuery({ partitionId }, { skip: !partitionId })` for any partition id. Phantom partitions have an id but nil `fs_type` (`dto/disk.go:88` `FsType *string json:\\\"fs_type,omitempty\\\"`), so the poll 400s at `api/filesystems.go:349` (\\\"Partition has no filesystem type\\\").\\n\\n## Goals\\n\\n- Fix the incident on the live test HA and prevent recurrence: phantom whole-disk entries must **self-heal** once UDisks2 settles, even with no further udev events.\\n- **Do not regress** task 044 behavior: genuine raw/superfloppy or unreadable disks (zero filesystems after settling) must stay visible and mountable.\\n- Stop the frontend 400 noise on partitions without a filesystem type.\\n- Follow repo rules: failing test first, ≥70% coverage on touched code, branch `fix/volume-phantom-entries` off `main`, deploy + verify on the test HA.\\n\\n## Fix design\\n\\n### A. Mark synthesized whole-disk entries as provisional (backend, `hardware_service.go`)\\n\\n- In `GetHardwareInfo`, when a whole-disk partition is synthesized for a drive with **zero reported filesystems and z",
+      "createdAt": 1787435170987,
+      "updatedAt": 1787435170987,
+      "source": "manual",
+      "pinned": false
+    }
+  ],
+  "todos": []
+}

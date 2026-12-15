@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { type LocationState, TabIDs } from "../../store/locationState";
 import type {
   Disk,
+  MountFlag,
   MountPointData,
   Partition,
   PatchApiVolumeSettingsApiArg,
@@ -158,6 +159,36 @@ export function getRealPartitions(disk: Disk): Partition[] {
   return Object.values(disk.partitions || {}).filter(
     (partition) => !isSynthesizedWholeDiskPartition(disk, partition),
   );
+}
+
+/**
+ * Returns mount flags with duplicate logical names removed, keeping the
+ * first occurrence. The backend merges filesystem default flags (e.g. NTFS
+ * uid/gid/fmask/dmask) underneath user-provided flags at mount time, so
+ * persisted and displayed lists can repeat a name (SRAT-FRONTEND-6D).
+ * Rendering such lists keyed by `flag.name` triggers React duplicate-key
+ * warnings and can mis-associate rows. Keeping the first occurrence mirrors
+ * the backend merge order (user flags precede appended defaults). Name
+ * comparison mirrors the backend: trimmed and case-insensitive.
+ */
+export function dedupeMountFlagsByName(
+  flags: readonly (MountFlag | null | undefined)[] | null | undefined,
+): MountFlag[] {
+  if (!flags) {
+    return [];
+  }
+  const seen = new Set<string>();
+  return flags.filter((flag): flag is MountFlag => {
+    if (!flag) {
+      return false;
+    }
+    const key = (flag.name ?? "").trim().toLowerCase();
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
 }
 
 // Shared RTK/Huma API error parsing (#1344). Backend volume errors surface as

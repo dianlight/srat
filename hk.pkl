@@ -19,6 +19,7 @@ local linters = new Mapping<String, Step> {
     // the custom srat/registered-test-id rule, so ESLint no longer runs separately.
     ["bun-lint"] {
         glob = "**/*.{js,jsx,ts,tsx}"
+        exclude = List(".openchamber/workflows/**")
         check = "bun lint --no-script"
         fix = "bun lint --no-script --fix"
     }

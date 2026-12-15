@@ -19,6 +19,8 @@ sortPackageJson = true
 # Rules below mirror Biome's recommended set; `react/no-array-index-key`
 # is intentionally omitted (not enforceable without eslint-plugin-react).
 categories = { suspicious = "warn", perf = "warn" }
+# OpenChamber workflow scripts are tool-managed, not project source.
+ignorePatterns = [".openchamber/workflows/"]
 
 [lint.rules]
 "@typescript-eslint/no-unsafe-type-assertion" = "off"

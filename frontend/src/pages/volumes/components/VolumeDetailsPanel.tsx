@@ -25,7 +25,11 @@ import {
   useGetApiSettingsQuery,
 } from "../../../store/sratApi";
 import { DiskIcon } from "../../../utils/diskIcon";
-import { getRealPartitions, isSynthesizedWholeDiskPartition } from "../utils";
+import {
+  dedupeMountFlagsByName,
+  getRealPartitions,
+  isSynthesizedWholeDiskPartition,
+} from "../utils";
 import { FilesystemCheckDialog } from "./FilesystemCheckDialog";
 import { FilesystemFormatDialog } from "./FilesystemFormatDialog";
 import { FilesystemLabelDialog } from "./FilesystemLabelDialog";
@@ -547,7 +551,7 @@ export function VolumeDetailsPanel(props: VolumeDetailsPanelProps) {
                           gap: 1,
                         }}
                       >
-                        {mountData.flags.map((flag) => (
+                        {dedupeMountFlagsByName(mountData.flags).map((flag) => (
                           <Chip
                             key={flag.name}
                             label={
@@ -585,19 +589,21 @@ export function VolumeDetailsPanel(props: VolumeDetailsPanelProps) {
                             gap: 1,
                           }}
                         >
-                          {mountData.custom_flags.map((flag) => (
-                            <Chip
-                              key={flag.name}
-                              label={
-                                flag.value
-                                  ? `${flag.name}=${flag.value}`
-                                  : flag.name
-                              }
-                              size="small"
-                              variant="outlined"
-                              color="secondary"
-                            />
-                          ))}
+                          {dedupeMountFlagsByName(mountData.custom_flags).map(
+                            (flag) => (
+                              <Chip
+                                key={flag.name}
+                                label={
+                                  flag.value
+                                    ? `${flag.name}=${flag.value}`
+                                    : flag.name
+                                }
+                                size="small"
+                                variant="outlined"
+                                color="secondary"
+                              />
+                            ),
+                          )}
                         </Stack>
                       </Grid>
                     )}

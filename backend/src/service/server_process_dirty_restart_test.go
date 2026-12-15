@@ -39,6 +39,7 @@ func TestS6WaitCommandsAreBounded(t *testing.T) {
 		commands := map[string][]string{
 			"start": cfg.StartCommand,
 			"hard":  cfg.HardResetCommand,
+			"stop":  cfg.StopCommand,
 		}
 		for label, cmd := range commands {
 			waits := slices.ContainsFunc(cmd, func(arg string) bool {
@@ -54,6 +55,46 @@ func TestS6WaitCommandsAreBounded(t *testing.T) {
 			require.NoError(t, err, "%s %s command has a non-numeric -T value", name, label)
 			require.Positive(t, ms, "%s %s command must bound its wait", name, label)
 		}
+	}
+}
+
+// TestS6WaitCommandsCarryExpectedTimeouts pins the exact s6-svc argv for the
+// services behind SRAT-BACKEND-T ("Error starting service smbd: context
+// deadline exceeded" in 2026.12.0). Without -T, s6-svc -uwU/-rwR waits
+// unbounded, the outer serviceStartTimeout expires with empty output, and
+// the error carries no command output to diagnose. The bounded-wait test
+// above would still pass with a wrong value or a missing service entry, so
+// pin the full command vectors here.
+func TestS6WaitCommandsCarryExpectedTimeouts(t *testing.T) {
+	tests := []struct {
+		name string
+		cmd  []string
+	}{
+		{"smbd start", serviceConfigMap["smbd"].StartCommand},
+		{"smbd hard restart", serviceConfigMap["smbd"].HardResetCommand},
+		{"smbd stop", serviceConfigMap["smbd"].StopCommand},
+		{"nmbd start", serviceConfigMap["nmbd"].StartCommand},
+		{"nmbd hard restart", serviceConfigMap["nmbd"].HardResetCommand},
+		{"nmbd stop", serviceConfigMap["nmbd"].StopCommand},
+		{"nfsd start", serviceConfigMap["nfsd"].StartCommand},
+		{"nfsd hard restart", serviceConfigMap["nfsd"].HardResetCommand},
+		{"nfsd stop", serviceConfigMap["nfsd"].StopCommand},
+	}
+	expected := map[string][]string{
+		"smbd start":        {"s6-svc", "-T", "15000", "-uwU", "/run/s6-rc/servicedirs/smbd"},
+		"smbd hard restart": {"s6-svc", "-T", "20000", "-rwR", "/run/s6-rc/servicedirs/smbd"},
+		"smbd stop":         {"s6-svc", "-T", "10000", "-dwd", "/run/s6-rc/servicedirs/smbd"},
+		"nmbd start":        {"s6-svc", "-T", "15000", "-uwU", "/run/s6-rc/servicedirs/nmbd"},
+		"nmbd hard restart": {"s6-svc", "-T", "20000", "-rwR", "/run/s6-rc/servicedirs/nmbd"},
+		"nmbd stop":         {"s6-svc", "-T", "10000", "-dwd", "/run/s6-rc/servicedirs/nmbd"},
+		"nfsd start":        {"s6-svc", "-T", "10000", "-uwu", "/run/s6-rc/servicedirs/nfsd"},
+		"nfsd hard restart": {"s6-svc", "-T", "10000", "-rwr", "/run/s6-rc/servicedirs/nfsd"},
+		"nfsd stop":         {"s6-svc", "-T", "10000", "-dwd", "/run/s6-rc/servicedirs/nfsd"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, expected[tc.name], tc.cmd)
+		})
 	}
 }
 

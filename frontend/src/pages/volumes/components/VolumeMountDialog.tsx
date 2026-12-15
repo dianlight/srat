@@ -22,6 +22,7 @@ import {
   useForm,
   useWatch,
 } from "react-hook-form-mui";
+
 import {
   type FilesystemsInfo,
   type MountFlag,
@@ -31,6 +32,7 @@ import {
   useGetApiFilesystemsQuery,
 } from "../../../store/sratApi";
 import { decodeEscapeSequence } from "../../../utils/decodeEscapeSequence";
+import { dedupeMountFlagsByName } from "../utils";
 
 interface xMountPointData extends MountPointData {
   custom_flags_values: MountFlag[]; // Array of custom flags (enum) for the TextField
@@ -82,7 +84,12 @@ export function VolumeMountDialog(props: VolumeMountDialogProps) {
       const selectedFilesystem = (
         filesystems as FilesystemsInfo
       )?.filesystems?.find((fs) => fs.type === fstype);
-      setCustomMountFlagsOptions(selectedFilesystem?.custom_mount_flags || []);
+      // Dedupe by name: repeated logical names (e.g. uid/gid/fmask/dmask
+      // defaults merged under user flags) would otherwise collide as
+      // Autocomplete option keys (SRAT-FRONTEND-6D).
+      setCustomMountFlagsOptions(
+        dedupeMountFlagsByName(selectedFilesystem?.custom_mount_flags),
+      );
     }
     // filesystems intentionally omitted: RTK Query returns stable refs in production;
     // initial population is handled by the objectToEdit effect below.
@@ -369,7 +376,9 @@ export function VolumeMountDialog(props: VolumeMountDialogProps) {
                   options={
                     fsLoading
                       ? []
-                      : (filesystems as FilesystemsInfo)?.mount_flags || []
+                      : dedupeMountFlagsByName(
+                          (filesystems as FilesystemsInfo)?.mount_flags,
+                        )
                   }
                   control={control}
                   autocompleteProps={{
@@ -377,6 +386,7 @@ export function VolumeMountDialog(props: VolumeMountDialogProps) {
                     size: "small",
                     limitTags: 7,
                     getOptionLabel: getMountFlagLabel,
+                    getOptionKey: (option: MountFlag) => option.name,
                     renderOption: renderMountFlagOption,
                     isOptionEqualToValue: (option, value) =>
                       option?.name === value?.name,
@@ -422,6 +432,7 @@ export function VolumeMountDialog(props: VolumeMountDialogProps) {
                       size: "small",
                       limitTags: 7,
                       getOptionLabel: getMountFlagLabel,
+                      getOptionKey: (option: MountFlag) => option.name,
                       renderOption: renderMountFlagOption,
                       isOptionEqualToValue: (option, value) =>
                         option.name === value.name,

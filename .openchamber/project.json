@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "setupWorktree": ["cp $ROOT_PROJECT_PATH/.env .env"]
+}

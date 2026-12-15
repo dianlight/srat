@@ -557,4 +557,30 @@ describe("volumes utils", () => {
       expect(patchedPaths).toEqual(["/mnt/two"]);
     });
   });
+
+  it("dedupeMountFlagsByName keeps the first occurrence per name (SRAT-FRONTEND-6D)", async () => {
+    const { dedupeMountFlagsByName } = await import("../utils");
+
+    const flags = [
+      { name: "uid", value: "1000" },
+      { name: " UID ", value: "0" },
+      { name: "fmask", value: "0022" },
+      { name: "fmask", value: "000" },
+      { name: "dmask", value: "0022" },
+    ];
+
+    expect(dedupeMountFlagsByName(flags)).toEqual([
+      { name: "uid", value: "1000" },
+      { name: "fmask", value: "0022" },
+      { name: "dmask", value: "0022" },
+    ]);
+  });
+
+  it("dedupeMountFlagsByName handles null, undefined, and empty input", async () => {
+    const { dedupeMountFlagsByName } = await import("../utils");
+
+    expect(dedupeMountFlagsByName(undefined)).toEqual([]);
+    expect(dedupeMountFlagsByName(null)).toEqual([]);
+    expect(dedupeMountFlagsByName([])).toEqual([]);
+  });
 });
