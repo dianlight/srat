@@ -849,6 +849,11 @@ func (s *FilesystemService) CheckPartition(ctx context.Context, devicePath, fsTy
 				case "success":
 					eventType = events.EventTypes.STOP
 				case "failure":
+					if filesystem.IsDeviceNodeMissing(devicePath) {
+						// The device vanished: the check result reports this as
+						// an expected unavailability, not an error.
+						return
+					}
 					eventType = events.EventTypes.ERROR
 				default:
 					eventType = events.EventTypes.START // running state
@@ -887,6 +892,25 @@ func (s *FilesystemService) CheckPartition(ctx context.Context, devicePath, fsTy
 					})
 				}
 				slog.InfoContext(s.ctx, "Check operation canceled", "device", devicePath, "fsType", fsType)
+				return
+			}
+			if errors.Is(checkErr, dto.ErrorDeviceNotFound) {
+				// The device vanished between the request and the check (USB
+				// unplug, hotplug removal). That is an expected unavailability,
+				// not a command failure: report it quietly instead of ERROR.
+				if s.eventBus != nil {
+					s.eventBus.EmitFilesystemTask(events.FilesystemTaskEvent{
+						Type: events.EventTypes.STOP,
+						Task: &dto.FilesystemTask{
+							Device:         devicePath,
+							Operation:      "check",
+							FilesystemType: fsType,
+							Status:         "unavailable",
+							Message:        fmt.Sprintf("Check operation skipped for %s: device not available", devicePath),
+						},
+					})
+				}
+				slog.InfoContext(s.ctx, "Check operation skipped: device not available", "device", devicePath, "fsType", fsType)
 				return
 			}
 			checkNoteMu.Lock()

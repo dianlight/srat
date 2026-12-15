@@ -16,6 +16,7 @@ import {
 } from "@mui/material";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
+
 import {
   createTerminalLines,
   ReadonlyCommandTerminal,
@@ -354,6 +355,8 @@ export function FilesystemCheckDialog({
   const clampedProgressValue = Math.min(100, Math.max(0, progressValue));
   const showIndeterminate =
     isRunning && (progressValue === 999 || progressValue <= 0);
+  const currentStatus = task?.status || status;
+  const isUnavailable = currentStatus === "unavailable";
   const showUnsupportedHint = !isSupportLoading && !canCheck;
   const partitionLabel = decodeEscapeSequence(
     partition?.name || partition?.id || "Selected partition",
@@ -404,6 +407,7 @@ export function FilesystemCheckDialog({
             </Typography>
             <LinearProgress
               variant={showIndeterminate ? "indeterminate" : "determinate"}
+              color={isUnavailable ? "warning" : "primary"}
               value={showIndeterminate ? undefined : clampedProgressValue}
             />
             <Stack
@@ -444,6 +448,10 @@ export function FilesystemCheckDialog({
               </Typography>
             )}
           </Box>
+
+          {message && isUnavailable && (
+            <Alert severity="warning">{message}</Alert>
+          )}
 
           {message && !verbose && (
             <Typography

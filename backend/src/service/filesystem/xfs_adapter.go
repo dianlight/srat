@@ -192,7 +192,7 @@ func (a *XfsAdapter) Check(ctx context.Context, device string, options dto.Check
 		progress("running", 999, []string{"Progress Status Not Supported"})
 	}
 
-	stdoutChan, stderrChan, resultChan := a.executeCommandWithProgress(ctx, a.fsckCommand, args)
+	stdoutChan, stderrChan, resultChan := a.executeCheckCommandWithProgress(ctx, device, a.fsckCommand, args)
 
 	outputLines, _ := drainCommandOutput(stdoutChan, stderrChan, progress, 999, nil)
 

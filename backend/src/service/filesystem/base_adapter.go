@@ -2,6 +2,7 @@ package filesystem
 
 import (
 	"context"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -187,6 +188,15 @@ func IsInvalidFilesystemSuperblockError(err error) bool {
 		strings.Contains(msg, "bad magic number in super-block") ||
 		strings.Contains(msg, "bad magic number in superblock") ||
 		strings.Contains(msg, "invalid filesystem superblock")
+}
+
+// IsDeviceNodeMissing reports whether the device node no longer exists.
+// A device that disappeared (USB unplug, hotplug removal) is an expected
+// unavailability, not a command failure. Any other stat error is treated as
+// "present" so the filesystem helper still runs and reports the real failure.
+func IsDeviceNodeMissing(device string) bool {
+	_, err := os.Stat(device)
+	return os.IsNotExist(err)
 }
 
 // commandExists checks if a command is available in the system PATH
@@ -639,6 +649,53 @@ func (b *baseAdapter) executeCommandWithProgress(
 	}()
 
 	return stdoutChan, stderrChan, resultChan
+}
+
+// executeCheckCommandWithProgress runs a filesystem check command for device.
+// It shares the streaming contract of executeCommandWithProgress, but a device
+// node that vanished before or during the command (USB unplug, hotplug removal)
+// is reported as a classified dto.ErrorDeviceNotFound result instead of a
+// generic command failure. Genuine failures on an existing device pass through
+// unchanged.
+func (b *baseAdapter) executeCheckCommandWithProgress(
+	ctx context.Context,
+	device, command string,
+	args []string,
+) (<-chan string, <-chan string, <-chan CommandResult) {
+	if IsDeviceNodeMissing(device) {
+		stdoutChan := make(chan string)
+		stderrChan := make(chan string)
+		resultChan := make(chan CommandResult, 1)
+		close(stdoutChan)
+		close(stderrChan)
+		resultChan <- CommandResult{
+			ExitCode: -1,
+			Error:    errors.WithDetails(dto.ErrorDeviceNotFound, "Device", device),
+		}
+		close(resultChan)
+		return stdoutChan, stderrChan, resultChan
+	}
+
+	stdoutChan, stderrChan, resultChan := b.executeCommandWithProgress(ctx, command, args)
+
+	classifiedChan := make(chan CommandResult, 1)
+	go func() {
+		defer close(classifiedChan)
+		for result := range resultChan {
+			if result.Error != nil && IsDeviceNodeMissing(device) {
+				result = CommandResult{
+					ExitCode: result.ExitCode,
+					Error: errors.WithDetails(dto.ErrorDeviceNotFound,
+						"Device", device,
+						"Cause", result.Error.Error(),
+					),
+				}
+			}
+			classifiedChan <- result
+		}
+	}()
+
+	return stdoutChan, stderrChan, classifiedChan
 }
 
 // drainCommandOutput reads stdoutChan and stderrChan concurrently, collecting
