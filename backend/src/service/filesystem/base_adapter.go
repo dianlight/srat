@@ -96,7 +96,6 @@ type baseAdapter struct {
 	stateCommand           string
 	signatures             []dto.FsMagicSignature
 	//
-	baseTryMountFunc func(source, target, data string, flags uintptr, prepareTarget ...func() error) (*mount.MountPoint, error)
 	baseDoMountFunc  func(source, target, fstype, data string, flags uintptr, prepareTarget ...func() error) (*mount.MountPoint, error)
 	baseUnmountFunc  func(target string, force, lazy bool) error
 	commandExecutor  commandexec.Executor
@@ -125,7 +124,6 @@ func newBaseAdapter(
 		labelCommand:           labelCommand,
 		stateCommand:           stateCommand,
 		signatures:             signatures,
-		baseTryMountFunc:       mount.TryMount,
 		baseDoMountFunc:        mount.Mount,
 		baseUnmountFunc:        mount.Unmount,
 		getFilesystems:         osutil.GetFileSystems,
@@ -441,16 +439,18 @@ func (b *baseAdapter) Mount(
 		opts = append(opts, prepareTarget)
 	}
 
-	var (
-		mp  *mount.MountPoint
-		err error
-	)
-
-	if fsType == "" {
-		mp, err = b.baseTryMountFunc(source, target, data, flags, opts...)
-	} else {
-		mp, err = b.baseDoMountFunc(source, target, fsType, data, flags, opts...)
+	// Never delegate an empty fstype to the mount probe: callers must resolve
+	// "auto" through the filesystem prober first. This keeps the raw u-root
+	// "no suitable filesystem" error out of the user-facing chain.
+	if strings.TrimSpace(fsType) == "" {
+		return nil, errors.WithDetails(dto.ErrorUnknownFilesystem,
+			"Source", source,
+			"Target", target,
+			"Message", dto.UnknownFilesystemMountHint,
+		)
 	}
+
+	mp, err := b.baseDoMountFunc(source, target, fsType, data, flags, opts...)
 	if err != nil {
 		if osutil.IsMountBusyError(err) {
 			return nil, errors.WithDetails(dto.ErrorAlreadyMounted,

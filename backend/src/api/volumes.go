@@ -70,6 +70,12 @@ func (self *VolumeHandler) MountVolume(ctx context.Context, input *struct {
 
 	errE := self.vservice.MountVolume(&mount_data)
 	if errE != nil {
+		if errors.Is(errE, dto.ErrorUnknownFilesystem) || errors.Is(errE, dto.ErrorUnsupportedFilesystem) {
+			// Expected, device-dependent condition (SRAT-BACKEND-1E): warn, not
+			// error, so Sentry does not record it as an unexpected backend error.
+			tlog.WarnContext(ctx, "Mount failed: filesystem type unknown or unsupported", "mount_path", mount_data.Path, "error", errE)
+			return nil, huma.Error422UnprocessableEntity(dto.UnknownFilesystemMountHint, errE)
+		}
 		if errors.Is(errE, dto.ErrorMountFail) {
 			tlog.ErrorContext(ctx, "Failed to mount volume", "mount_path", mount_data.Path, "error", errE)
 			if errE.Details() != nil {

@@ -90,7 +90,6 @@ type FilesystemAdapter interface {
 
 	// Additional test for moc
 	SetMountOpsForTesting(
-		tryMount func(source, target, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error),
 		mountFn func(source, target, fstype, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error),
 		unmountFn func(target string, force, lazy bool) error,
 	) (reset func())

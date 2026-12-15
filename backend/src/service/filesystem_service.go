@@ -1045,19 +1045,44 @@ func (s *FilesystemService) SetPartitionLabel(ctx context.Context, devicePath, f
 	return nil
 }
 
-func (s *FilesystemService) adapterForMountOps(fsType string) (filesystem.FilesystemAdapter, string) {
-	if strings.TrimSpace(fsType) == "" {
-		return filesystem.NewExt4Adapter(), ""
+// resolveMountAdapter resolves the filesystem adapter and the concrete Linux
+// mount type for a mount request. An empty or "auto" requested type is probed
+// from the device's on-disk signature so u-root's magic probe is never the
+// detection mechanism. When the probe fails, a typed unknown-filesystem error
+// is returned instead of the raw "no suitable filesystem" mount failure.
+func (s *FilesystemService) resolveMountAdapter(source, fsType string) (filesystem.FilesystemAdapter, string, errors.E) {
+	requested := strings.TrimSpace(fsType)
+	if requested == "" || strings.EqualFold(requested, "auto") {
+		detected, err := s.FsTypeFromDevice(source)
+		if err != nil {
+			return nil, "", errors.WithDetails(dto.ErrorUnknownFilesystem,
+				"Device", source,
+				"RequestedFSType", requested,
+				"Message", dto.UnknownFilesystemMountHint,
+				"Error", err.Error(),
+			)
+		}
+		adapter, mountFsType := s.adapterAndMountType(detected, detected)
+		return adapter, mountFsType, nil
 	}
 
+	adapter, mountFsType := s.adapterAndMountType(requested, requested)
+	return adapter, mountFsType, nil
+}
+
+// adapterAndMountType resolves a known filesystem to its adapter and Linux
+// mount type. Explicit types without a SRAT adapter are passed through
+// unchanged so kernel-supported filesystems (iso9660, udf, squashfs) keep
+// mounting as before.
+func (s *FilesystemService) adapterAndMountType(fsType, fallbackMountType string) (filesystem.FilesystemAdapter, string) {
 	adapter, err := s.registry.Get(fsType)
 	if err != nil {
-		return filesystem.NewExt4Adapter(), fsType
+		return filesystem.NewExt4Adapter(), fallbackMountType
 	}
 
 	mountFsType := adapter.GetLinuxFsModule()
 	if mountFsType == "" {
-		mountFsType = fsType
+		mountFsType = fallbackMountType
 	}
 
 	return adapter, mountFsType
@@ -1070,13 +1095,24 @@ func (s *FilesystemService) MountPartition(
 	flags uintptr,
 	prepareTarget func() error,
 ) (*mount.MountPoint, errors.E) {
-	adapter, mountFsType := s.adapterForMountOps(fsType)
+	adapter, mountFsType, err := s.resolveMountAdapter(source, fsType)
+	if err != nil {
+		return nil, errors.WithDetails(err,
+			"Target", target,
+			"Flags", flags,
+			"Data", data,
+		)
+	}
 	return adapter.Mount(ctx, source, target, mountFsType, data, flags, prepareTarget)
 }
 
 // UnmountPartition unmounts a target by delegating unmount mechanics to the filesystem adapter.
+// The unmount syscall is filesystem-agnostic, so unknown or "auto" types fall back to the generic adapter.
 func (s *FilesystemService) UnmountPartition(ctx context.Context, target, fsType string, force, lazy bool) errors.E {
-	adapter, _ := s.adapterForMountOps(fsType)
+	adapter, err := s.registry.Get(fsType)
+	if err != nil {
+		adapter = filesystem.NewExt4Adapter()
+	}
 	return adapter.Unmount(ctx, target, force, lazy)
 }
 

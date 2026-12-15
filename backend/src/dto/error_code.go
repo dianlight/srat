@@ -13,6 +13,11 @@ var ErrorUnmountFail = errors.Base("Umount Fail")
 var ErrorDeviceNotFound = errors.Base("Device not found")
 var ErrorDeviceAccess = errors.Base("Device access error")
 var ErrorUnknownFilesystem = errors.Base("Unknown filesystem type")
+
+// UnknownFilesystemMountHint is the actionable user-facing message returned
+// when a partition's filesystem cannot be identified or is not supported.
+const UnknownFilesystemMountHint = "Filesystem type could not be determined or is not supported; choose a supported filesystem or format the partition"
+
 var ErrorInvalidParameter = errors.Base("Invalid parameter")
 var ErrorDatabaseError = errors.Base("Database error")
 var ErrorShareNotFound = errors.Base("Share not found")

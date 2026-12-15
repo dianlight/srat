@@ -162,6 +162,7 @@ func TestHandlePartitionUdevAddEvent_RetriesStartupMount(t *testing.T) {
 		LegacyDeviceName: &devName,
 		LegacyDevicePath: new("/dev/sda1"),
 		DevicePath:       &deviceFile,
+		FsType:           new("ext4"),
 		MountPointData: &map[string]dto.MountPointData{
 			mountPath: {
 				Path:               mountPath,
@@ -330,6 +331,7 @@ func TestHandleMountPointEvent_AutomountRetryBounded(t *testing.T) {
 			Id:         &partitionID,
 			DiskId:     &diskID,
 			DevicePath: &devicePath,
+			FsType:     new("ext4"),
 		},
 	}
 	disk := dto.Disk{
@@ -339,6 +341,7 @@ func TestHandleMountPointEvent_AutomountRetryBounded(t *testing.T) {
 				Id:         &partitionID,
 				DiskId:     &diskID,
 				DevicePath: &devicePath,
+				FsType:     new("ext4"),
 			},
 		},
 	}
@@ -386,6 +389,7 @@ func TestHandleMountPointEvent_AutomountRetryBackoff(t *testing.T) {
 			Id:         &partitionID,
 			DiskId:     &diskID,
 			DevicePath: &devicePath,
+			FsType:     new("ext4"),
 		},
 	}
 	disks := dto.NewDiskMapFrom(&dto.Disk{
@@ -395,6 +399,7 @@ func TestHandleMountPointEvent_AutomountRetryBackoff(t *testing.T) {
 				Id:         &partitionID,
 				DiskId:     &diskID,
 				DevicePath: &devicePath,
+				FsType:     new("ext4"),
 			},
 		},
 	})
@@ -436,6 +441,7 @@ func TestHandlePartitionUdevAddEvent_AutomountRetryBounded(t *testing.T) {
 		LegacyDeviceName: &devName,
 		LegacyDevicePath: new("/dev/sda1"),
 		DevicePath:       &deviceFile,
+		FsType:           new("ext4"),
 		MountPointData: &map[string]dto.MountPointData{
 			mountPath: {
 				Path:               mountPath,

@@ -72,6 +72,35 @@ func (m *volumeMountManager) Mount(md *dto.MountPointData, flags uintptr, data, 
 		if md.FSType != nil {
 			fsTypeStr = *md.FSType
 		}
+		// An unidentifiable/unsupported filesystem is an expected,
+		// device-dependent condition (SRAT-BACKEND-1E): keep it out of the
+		// ErrorMountFail contract and out of error-level logging so Sentry
+		// only sees genuine mount failures.
+		if errors.Is(errMount, dto.ErrorUnknownFilesystem) || errors.Is(errMount, dto.ErrorUnsupportedFilesystem) {
+			slog.WarnContext(m.ctx, "Mount skipped: filesystem type unknown or unsupported",
+				"device_id", md.DeviceId,
+				"device_path", *md.Partition.DevicePath,
+				"fstype", fsTypeStr,
+				"mount_fstype", mountFsType,
+				"mount_path", md.Path,
+				"mount_error", errMount)
+
+			if _, statErr := os.Stat(md.Path); statErr == nil {
+				if removeErr := os.Remove(md.Path); removeErr != nil {
+					slog.WarnContext(m.ctx, "Failed to cleanup mount directory after mount failure",
+						"path", md.Path, "cleanup_error", removeErr)
+				}
+			}
+
+			return errors.WithDetails(errMount,
+				"Device", md.DeviceId,
+				"DevicePath", *md.Partition.DevicePath,
+				"MountPath", md.Path,
+				"FSType", fsTypeStr,
+				"MountFSType", mountFsType,
+				"Message", dto.UnknownFilesystemMountHint,
+			)
+		}
 		if osutil.IsMountBusyError(errMount) {
 			slog.WarnContext(m.ctx, "Mount target busy or already mounted, skipping quietly",
 				"device_id", md.DeviceId,

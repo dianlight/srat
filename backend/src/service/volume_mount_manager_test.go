@@ -170,6 +170,27 @@ func (suite *VolumeMountManagerTestSuite) TestMount_GenericFailureWrappedAsMount
 	suite.ErrorIs(errE, dto.ErrorMountFail)
 }
 
+// TestMount_UnknownFilesystemPassesThrough verifies an unknown/unsupported
+// filesystem keeps its domain error instead of being wrapped as Mount Fail
+// (SRAT-BACKEND-1E), so it is not reported to Sentry as an unexpected error.
+func (suite *VolumeMountManagerTestSuite) TestMount_UnknownFilesystemPassesThrough() {
+	md := suite.seedMountPoint()
+	md.Partition.DevicePath = new("/dev/h6")
+
+	mock.When(suite.mockFsSvc.MountPartition(
+		mock.AnyContext(), mock.Any[string](), mock.Any[string](), mock.Any[string](), mock.Any[string](), mock.Any[uintptr](), mock.Any[func() error](),
+	)).ThenReturn(nil, errors.WithDetails(dto.ErrorUnknownFilesystem,
+		"Device", "/dev/h6",
+		"Message", dto.UnknownFilesystemMountHint,
+	))
+
+	errE := suite.mounter.Mount(md, 0, "", "")
+
+	suite.Require().Error(errE)
+	suite.ErrorIs(errE, dto.ErrorUnknownFilesystem)
+	suite.NotErrorIs(errE, dto.ErrorMountFail)
+}
+
 // TestMount_BusyDowngradedToAlreadyMounted verifies an EBUSY mount failure
 // is returned as ErrorAlreadyMounted (#1359) so callers skip quietly instead
 // of reporting a Mount Fail to Sentry.

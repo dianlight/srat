@@ -73,13 +73,9 @@ func (t *testFilesystemCommandExecutor) GetSnapshot(executionID string) (dto.Com
 
 // SetMountOpsForTesting allows overriding generic mount operations for tests.
 func (b *baseAdapter) SetMountOpsForTesting(
-	tryMount func(source, target, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error),
 	mountFn func(source, target, fstype, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error),
 	unmountFn func(target string, force, lazy bool) error,
 ) (reset func()) {
-	if tryMount != nil {
-		b.baseTryMountFunc = tryMount
-	}
 	if mountFn != nil {
 		b.baseDoMountFunc = mountFn
 	}
@@ -87,7 +83,6 @@ func (b *baseAdapter) SetMountOpsForTesting(
 		b.baseUnmountFunc = unmountFn
 	}
 	return func() {
-		b.baseTryMountFunc = mount.TryMount
 		b.baseDoMountFunc = mount.Mount
 		b.baseUnmountFunc = mount.Unmount
 	}
