@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/angusgmorrison/logfusc"
 	"github.com/dianlight/srat/dbom"
 	"github.com/dianlight/srat/dto"
 	"github.com/dianlight/srat/events"
@@ -1052,7 +1053,7 @@ func (suite *SupervisorServiceSuite) TestNetworkMountShare_CreateSuccess_Dismiss
 	})
 
 	suite.Require().NoError(err)
-	_ = mock.Verify(problemService, matchers.Times(1)).Dismiss(mock.Any[string]())
+	_ = mock.Verify(problemService, matchers.Times(1)).Dismiss(mock.Exact("supervisor_mount_target_not_empty_nasshare"))
 }
 
 // TestNetworkMountShare_Update400_TargetNotEmpty_WarnsAndNotifies verifies issue
@@ -1717,6 +1718,34 @@ func (suite *SupervisorServiceSuite) newSupervisorMountTestApp() service.Setting
 	return settingService
 }
 
+// newActivationNilProblemApp recreates the app with a mocked SettingService and
+// no ProblemService, so activation errors can be verified to degrade to a
+// warning-only path (SRAT-BACKEND-2).
+func (suite *SupervisorServiceSuite) newActivationNilProblemApp() service.SettingServiceInterface {
+	suite.app.RequireStop()
+	var settingService service.SettingServiceInterface
+	suite.app = fxtest.New(suite.T(),
+		fx.Provide(
+			func() *matchers.MockController { return mock.NewMockController(suite.T()) },
+			func() (context.Context, context.CancelFunc) { return context.WithCancel(context.Background()) },
+			func() *dto.ContextState {
+				return &dto.ContextState{HACoreReady: true, SupervisorURL: "demo", AddonIpAddress: "172.30.32.1"}
+			},
+			service.NewSupervisorService,
+			events.NewEventBus,
+			mock.Mock[mount.ClientWithResponsesInterface],
+			mock.Mock[service.ShareServiceInterface],
+			mock.Mock[service.DirtyDataServiceInterface],
+			mock.Mock[service.SettingServiceInterface],
+		),
+		fx.Populate(&suite.supervisorService),
+		fx.Populate(&suite.mountClient),
+		fx.Populate(&settingService),
+	)
+	suite.app.RequireStart()
+	return settingService
+}
+
 // existingSupervisorMount is a GetMounts entry for the "test-share" share with the
 // given State and Type, as the Supervisor reports an already known mount.
 func existingSupervisorMount(state *string, mountType *mount.MountType) mount.Mount {
@@ -1844,4 +1873,464 @@ func (suite *SupervisorServiceSuite) TestNetworkMountShare_MismatchedMountTypeIs
 
 	suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
 	mock.Verify(suite.mountClient, matchers.Times(1)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
+}
+
+const activationErrorBody = `{"result":"error","message":"Mount nasshare is not reachable. Check the Supervisor logs for details","error_key":"mount_activation_error","extra_fields":{"name":"nasshare"}}`
+
+// SRAT-BACKEND-2: an unreachable host produces mount_activation_error on create.
+// It must not surface as an Error-level exception (Sentry), must not attempt
+// stale-mount removal (no mount was ever created), and must raise a warning
+// Problem notice scoped to the share.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_Create400_ActivationError_WarnsAndNotifies() {
+	settingService, problemService := suite.newTargetNotEmptyTestApp()
+
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 400}, Body: []byte(activationErrorBody)}, nil)
+
+	upsertCaptor := mock.Captor[*dto.Problem]()
+	mock.When(problemService.Get(mock.Any[string]())).ThenReturn(nil, context.DeadlineExceeded)
+	mock.When(problemService.Upsert(upsertCaptor.Capture())).ThenReturn(&dto.Problem{}, nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "nasshare",
+		Usage: "media",
+	})
+
+	suite.Require().NoError(err, "activation error must not become an Error-level Sentry event")
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+	_, _ = mock.Verify(problemService, matchers.Times(1)).Upsert(mock.Any[*dto.Problem]())
+	upserted := upsertCaptor.Last()
+	suite.Require().NotNil(upserted)
+	suite.Equal("supervisor_mount_activation_nasshare", upserted.ProblemKey)
+	suite.Equal(dto.ProblemSeverities.PROBLEMSEVERITYWARNING, upserted.Severity)
+	suite.Require().NotNil(upserted.LastError)
+	suite.Contains(*upserted.LastError, "Mount nasshare is not reachable")
+	suite.NotContains(upserted.Description, "password")
+}
+
+// A permanently ignored activation notice must not be re-raised.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_ActivationError_IgnoredHonored() {
+	settingService, problemService := suite.newTargetNotEmptyTestApp()
+
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 400}, Body: []byte(activationErrorBody)}, nil)
+	mock.When(problemService.Get(mock.Any[string]())).
+		ThenReturn(&dto.Problem{ProblemKey: "supervisor_mount_activation_nasshare", Ignored: true}, nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "nasshare",
+		Usage: "media",
+	})
+
+	suite.Require().NoError(err)
+	_, _ = mock.Verify(problemService, matchers.Times(0)).Upsert(mock.Any[*dto.Problem]())
+}
+
+// Without a ProblemService the activation error still degrades to warn-only.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_ActivationError_NilProblemService() {
+	settingService := suite.newActivationNilProblemApp()
+
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 400}, Body: []byte(activationErrorBody)}, nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "nasshare",
+		Usage: "media",
+	})
+
+	suite.Require().NoError(err)
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+}
+
+// The update path applies the same unreachable-host policy.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_Update400_ActivationError_WarnsAndNotifies() {
+	suite.app.RequireStop()
+	var settingService service.SettingServiceInterface
+	var problemService service.ProblemServiceInterface
+	suite.app = fxtest.New(suite.T(),
+		fx.Provide(
+			func() *matchers.MockController { return mock.NewMockController(suite.T()) },
+			func() (context.Context, context.CancelFunc) { return context.WithCancel(context.Background()) },
+			func() *dto.ContextState {
+				return &dto.ContextState{HACoreReady: true, SupervisorURL: "http://supervisor", AddonIpAddress: "172.30.32.1"}
+			},
+			service.NewSupervisorService,
+			events.NewEventBus,
+			mock.Mock[mount.ClientWithResponsesInterface],
+			mock.Mock[service.ShareServiceInterface],
+			mock.Mock[service.DirtyDataServiceInterface],
+			mock.Mock[service.SettingServiceInterface],
+			mock.Mock[service.ProblemServiceInterface],
+		),
+		fx.Populate(&suite.supervisorService),
+		fx.Populate(&suite.mountClient),
+		fx.Populate(&settingService),
+		fx.Populate(&problemService),
+	)
+	suite.app.RequireStart()
+
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	getMountsResponse := &mount.GetMountsResponse{
+		HTTPResponse: &http.Response{StatusCode: 200},
+		Body:         []byte(`{"result":"ok","data":{"mounts":[]}}`),
+		JSON200: &struct {
+			Data *struct {
+				DefaultBackupMount *string        `json:"default_backup_mount,omitempty"`
+				Mounts             *[]mount.Mount `json:"mounts,omitempty"`
+			} `json:"data,omitempty"`
+			Result *mount.GetMounts200Result `json:"result,omitempty"`
+		}{
+			Data: &struct {
+				DefaultBackupMount *string        `json:"default_backup_mount,omitempty"`
+				Mounts             *[]mount.Mount `json:"mounts,omitempty"`
+			}{
+				Mounts: &[]mount.Mount{
+					{Name: new("test_share"), Server: new("172.30.32.1"), State: new("inactive")},
+				},
+			},
+		},
+	}
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(getMountsResponse, nil)
+	mock.When(suite.mountClient.UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.UpdateMountResponse{HTTPResponse: &http.Response{StatusCode: 400}, Body: []byte(`{"result":"error","message":"Mount test_share is not reachable. Check the Supervisor logs for details","error_key":"mount_activation_error"}`)}, nil)
+
+	upsertCaptor := mock.Captor[*dto.Problem]()
+	mock.When(problemService.Get(mock.Any[string]())).ThenReturn(nil, context.DeadlineExceeded)
+	mock.When(problemService.Upsert(upsertCaptor.Capture())).ThenReturn(&dto.Problem{}, nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "test-share",
+		Usage: "media",
+	})
+
+	suite.Require().NoError(err)
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+	_, _ = mock.Verify(problemService, matchers.Times(1)).Upsert(mock.Any[*dto.Problem]())
+	suite.Equal("supervisor_mount_activation_test_share", upsertCaptor.Last().ProblemKey)
+}
+
+// SRAT-BACKEND-2 (highest priority): genuine 400 error messages forwarded to
+// Sentry must never carry the SMB password in the serialized request.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_Create400_OtherErrorKey_RedactsPassword() {
+	settingService, _ := suite.newTargetNotEmptyTestApp()
+
+	useNfs := false
+	const secret = "SuperSecret123!"
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{
+		HAUseNFS:      &useNfs,
+		HASmbPassword: logfusc.NewSecret(secret),
+	}, nil)
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 400}, Body: []byte(`{"result":"error","message":"boom","error_key":"some_other_error"}`)}, nil)
+	mock.When(suite.mountClient.RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())).
+		ThenReturn(&mount.RemoveMountResponse{HTTPResponse: &http.Response{StatusCode: 500}, Body: []byte(`{"result":"error"}`)}, nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "nasshare",
+		Usage: "media",
+	})
+
+	suite.Require().Error(err, "genuine 400s must still report")
+	suite.Contains(err.Error(), "Error creating mount")
+	suite.Contains(err.Error(), "[REDACTED]", "request payload must carry a redaction marker")
+	suite.NotContains(err.Error(), secret, "SMB password must never reach Sentry")
+}
+
+// The retry-failure error path also serializes the request: verify it is
+// redacted there too.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_Create400_RetryFailure_RedactsPassword() {
+	settingService, _ := suite.newTargetNotEmptyTestApp()
+
+	useNfs := false
+	const secret = "AnotherSecret456!"
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{
+		HAUseNFS:      &useNfs,
+		HASmbPassword: logfusc.NewSecret(secret),
+	}, nil)
+	failedCreate := &mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 400}, Body: []byte(`{"result":"error","message":"boom","error_key":"some_other_error"}`)}
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(failedCreate, nil).
+		ThenReturn(failedCreate, nil)
+	mock.When(suite.mountClient.RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())).
+		ThenReturn(&mount.RemoveMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "nasshare",
+		Usage: "media",
+	})
+
+	suite.Require().Error(err)
+	suite.Contains(err.Error(), "after removing stale mount")
+	suite.Contains(err.Error(), "[REDACTED]")
+	suite.NotContains(err.Error(), secret)
+}
+
+// A successful mount clears both expected notices, including the
+// unreachable-host notice raised for activation errors.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_CreateSuccess_DismissesActivationProblem() {
+	settingService, problemService := suite.newTargetNotEmptyTestApp()
+
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+	mock.When(problemService.Dismiss(mock.Any[string]())).ThenReturn(nil)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "nasshare",
+		Usage: "media",
+	})
+
+	suite.Require().NoError(err)
+	_ = mock.Verify(problemService, matchers.Times(1)).Dismiss(mock.Exact("supervisor_mount_activation_nasshare"))
+}
+
+// supervisorShutdownGetMountsResponse is the Supervisor 400 returned once the
+// Supervisor entered the shutdown state (SRAT-BACKEND-H).
+func supervisorShutdownGetMountsResponse() *mount.GetMountsResponse {
+	return &mount.GetMountsResponse{
+		HTTPResponse: &http.Response{StatusCode: 400},
+		Body:         []byte(`{"result":"error","message":"System is not ready with state: shutdown"}`),
+	}
+}
+
+// TestNetworkGetAllMounted_SupervisorShutdown400_WarnsWithoutErrorLevel
+// verifies SRAT-BACKEND-H: the explicit shutdown-state 400 is downgraded to a
+// warning (never Error-level, hence never a Sentry issue) but still signals
+// to direct callers that the mount lookup is unavailable.
+func (suite *SupervisorServiceSuite) TestNetworkGetAllMounted_SupervisorShutdown400_WarnsWithoutErrorLevel() {
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(supervisorShutdownGetMountsResponse(), nil)
+	mock.When(suite.shareService.ListShares()).ThenReturn([]dto.SharedResource{}, nil)
+
+	var buf bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&buf, nil)))
+	defer slog.SetDefault(old)
+
+	mounts, err := suite.supervisorService.NetworkGetAllMounted(context.Background())
+
+	suite.Require().Error(err)
+	suite.Nil(mounts)
+	suite.Contains(err.Error(), "System is not ready with state: shutdown")
+	out := buf.String()
+	suite.Contains(out, `"level":"WARN"`)
+	suite.Contains(out, "Supervisor is shutting down")
+	suite.NotContains(out, `"level":"ERROR"`, "shutdown-state 400 must never be logged at Error level")
+}
+
+// TestNetworkGetAllMounted_Other400_StillErrors verifies unrelated 400s are
+// never swallowed by the shutdown downgrade.
+func (suite *SupervisorServiceSuite) TestNetworkGetAllMounted_Other400_StillErrors() {
+	otherResp := &mount.GetMountsResponse{
+		HTTPResponse: &http.Response{StatusCode: 400},
+		Body:         []byte(`{"result":"error","message":"boom other"}`),
+	}
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(otherResp, nil)
+	mock.When(suite.shareService.ListShares()).ThenReturn([]dto.SharedResource{}, nil)
+
+	mounts, err := suite.supervisorService.NetworkGetAllMounted(context.Background())
+
+	suite.Require().Error(err)
+	suite.Nil(mounts)
+	suite.Contains(err.Error(), "400")
+	suite.Contains(err.Error(), "boom other")
+}
+
+// TestNetworkUnmountAllShares_SupervisorShutdown_SkipsWithoutErrorAndStopHookSafe
+// verifies the addon-stop path (FX OnStop -> NetworkUnmountAllShares): with
+// the Supervisor in the shutdown state every share is skipped at Warn level,
+// no RemoveMount is attempted, and the stop hook itself stays silent.
+func (suite *SupervisorServiceSuite) TestNetworkUnmountAllShares_SupervisorShutdown_SkipsWithoutErrorAndStopHookSafe() {
+	shares := []dto.SharedResource{
+		{Name: "media1", Usage: "media", Status: &dto.SharedResourceStatus{IsValid: true}},
+		{Name: "backup3", Usage: "backup", Status: &dto.SharedResourceStatus{IsValid: true}},
+	}
+	mock.When(suite.shareService.ListShares()).
+		ThenReturn(shares, nil).
+		ThenReturn(shares, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(supervisorShutdownGetMountsResponse(), nil)
+
+	var buf bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&buf, nil)))
+	defer slog.SetDefault(old)
+
+	err := suite.supervisorService.NetworkUnmountAllShares(context.Background())
+	suite.Require().NoError(err)
+	suite.Contains(buf.String(), `"level":"WARN"`)
+	suite.Contains(buf.String(), "Supervisor is shutting down")
+	suite.NotContains(buf.String(), `"level":"ERROR"`, "shutdown during unmount-all must not log at Error level")
+
+	// FX OnStop runs NetworkUnmountAllShares again; it must stay safe and
+	// silent at Error level. A second RequireStop in TearDownTest is a no-op.
+	suite.app.RequireStop()
+	suite.NotContains(buf.String(), `"level":"ERROR"`, "stop hook must not log the shutdown-state 400 at Error level")
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+}
+
+// TestNetworkUnmountAllShares_Other400_StillErrorsAtErrorLevel verifies the
+// shutdown downgrade is narrow: unrelated 400s on the unmount-all path still
+// return an error and log at Error level.
+func (suite *SupervisorServiceSuite) TestNetworkUnmountAllShares_Other400_StillErrorsAtErrorLevel() {
+	shares := []dto.SharedResource{
+		{Name: "backup3", Usage: "backup", Status: &dto.SharedResourceStatus{IsValid: true}},
+	}
+	otherResp := &mount.GetMountsResponse{
+		HTTPResponse: &http.Response{StatusCode: 400},
+		Body:         []byte(`{"result":"error","message":"boom other"}`),
+	}
+	mock.When(suite.shareService.ListShares()).
+		ThenReturn(shares, nil).
+		ThenReturn([]dto.SharedResource{}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(otherResp, nil)
+
+	var buf bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&buf, nil)))
+	defer slog.SetDefault(old)
+
+	err := suite.supervisorService.NetworkUnmountAllShares(context.Background())
+
+	suite.Require().Error(err)
+	suite.Contains(err.Error(), "400")
+	suite.Contains(err.Error(), "boom other")
+	out := buf.String()
+	suite.Contains(out, `"level":"ERROR"`, "unrelated 400s must keep logging at Error level")
+	suite.Contains(out, "backup3")
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+}
+
+// TestNetworkMountShare_SupervisorShutdown_SkipsWithoutError verifies the
+// mount path also downgrades only the shutdown-state 400: no create/remove
+// attempt and no Error-level log while the Supervisor is shutting down.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_SupervisorShutdown_SkipsWithoutError() {
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(supervisorShutdownGetMountsResponse(), nil)
+	mock.When(suite.shareService.ListShares()).ThenReturn([]dto.SharedResource{}, nil)
+
+	var buf bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&buf, nil)))
+	defer slog.SetDefault(old)
+
+	err := suite.supervisorService.NetworkMountShare(context.Background(), dto.SharedResource{
+		Name:  "test-share",
+		Usage: "media",
+	})
+
+	suite.Require().NoError(err)
+	suite.NotContains(buf.String(), `"level":"ERROR"`, "shutdown-state 400 on the mount path must not log at Error level")
+	suite.Contains(buf.String(), "Supervisor is shutting down")
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+}
+
+// TestNetworkMountAllShares_SupervisorShutdown_SkipsLostSharesWithoutError
+// verifies the lost-shares sweep hit during mount-all also skips the
+// shutdown-state 400 instead of surfacing an Error-level failure.
+func (suite *SupervisorServiceSuite) TestNetworkMountAllShares_SupervisorShutdown_SkipsLostSharesWithoutError() {
+	shares := []dto.SharedResource{
+		{Name: "media1", Usage: "media", Status: &dto.SharedResourceStatus{IsValid: true}},
+	}
+	mock.When(suite.shareService.ListShares()).
+		ThenReturn(shares, nil).
+		ThenReturn(shares, nil).
+		ThenReturn([]dto.SharedResource{}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).ThenReturn(supervisorShutdownGetMountsResponse(), nil)
+
+	var buf bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&buf, nil)))
+	defer slog.SetDefault(old)
+
+	err := suite.supervisorService.NetworkMountAllShares(context.Background())
+
+	suite.Require().NoError(err)
+	out := buf.String()
+	suite.NotContains(out, `"level":"ERROR"`, "shutdown-state 400 during mount-all must not log at Error level")
+	suite.Contains(out, "skipping unmount of lost shares")
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(0)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
+}
+
+// TestNetworkMountAllShares_LostSharesSkipsDisabledAndLogsUnmountError
+// covers the lost-shares sweep branches the shutdown fix touched: disabled
+// shares are skipped, eligible shares are removed from the mount set, and a
+// failing orphan unmount still logs at Error level (no broad swallowing).
+func (suite *SupervisorServiceSuite) TestNetworkMountAllShares_LostSharesSkipsDisabledAndLogsUnmountError() {
+	disabled := new(true)
+	mountShares := []dto.SharedResource{
+		{Name: "media1", Usage: "media", Status: &dto.SharedResourceStatus{IsValid: true}},
+	}
+	lostShares := []dto.SharedResource{
+		{Name: "disabled-share", Usage: "media", Disabled: disabled, Status: &dto.SharedResourceStatus{IsValid: true}},
+		{Name: "media1", Usage: "media", Status: &dto.SharedResourceStatus{IsValid: true}},
+	}
+	emptyResp := &mount.GetMountsResponse{
+		HTTPResponse: &http.Response{StatusCode: 200},
+		Body:         []byte(`{"result":"ok","data":{"mounts":[]}}`),
+		JSON200: &struct {
+			Data *struct {
+				DefaultBackupMount *string        `json:"default_backup_mount,omitempty"`
+				Mounts             *[]mount.Mount `json:"mounts,omitempty"`
+			} `json:"data,omitempty"`
+			Result *mount.GetMounts200Result `json:"result,omitempty"`
+		}{Data: &struct {
+			DefaultBackupMount *string        `json:"default_backup_mount,omitempty"`
+			Mounts             *[]mount.Mount `json:"mounts,omitempty"`
+		}{Mounts: &[]mount.Mount{}}},
+	}
+	lostResp := &mount.GetMountsResponse{
+		HTTPResponse: &http.Response{StatusCode: 200},
+		Body:         []byte(`{"result":"ok","data":{"mounts":[]}}`),
+		JSON200: &struct {
+			Data *struct {
+				DefaultBackupMount *string        `json:"default_backup_mount,omitempty"`
+				Mounts             *[]mount.Mount `json:"mounts,omitempty"`
+			} `json:"data,omitempty"`
+			Result *mount.GetMounts200Result `json:"result,omitempty"`
+		}{
+			Data: &struct {
+				DefaultBackupMount *string        `json:"default_backup_mount,omitempty"`
+				Mounts             *[]mount.Mount `json:"mounts,omitempty"`
+			}{
+				Mounts: &[]mount.Mount{
+					{Name: new("media1"), Server: new("172.30.32.1")},
+					{Name: new("orphan"), Server: new("172.30.32.1")},
+				},
+			},
+		},
+	}
+	mock.When(suite.shareService.ListShares()).
+		ThenReturn(mountShares, nil).
+		ThenReturn(lostShares, nil).
+		ThenReturn([]dto.SharedResource{}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(emptyResp, nil). // mount media1
+		ThenReturn(lostResp, nil).  // lost-shares sweep
+		ThenReturn(lostResp, nil)   // NetworkUnmountShare confirmation for orphan
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+	mock.When(suite.mountClient.RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())).
+		ThenReturn(&mount.RemoveMountResponse{HTTPResponse: &http.Response{StatusCode: 500}, Body: []byte(`{"result":"error"}`)}, nil)
+
+	var buf bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewJSONHandler(&buf, nil)))
+	defer slog.SetDefault(old)
+
+	err := suite.supervisorService.NetworkMountAllShares(context.Background())
+
+	suite.Require().NoError(err)
+	out := buf.String()
+	suite.Contains(out, `"level":"ERROR"`, "a failing orphan unmount must keep logging at Error level")
+	suite.Contains(out, "orphan")
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(1)).CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())
+	_, _ = mock.Verify(suite.mountClient, matchers.Times(1)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
 }

@@ -28,7 +28,59 @@ var _supervisor_api_mutex sync.Mutex
 // when a mount target already holds leftover data (issue #1358).
 const supervisorMountTargetNotEmptyErrorKey = "mount_target_not_empty_error"
 
+// supervisorMountActivationErrorKey is the supervisor error_key returned when
+// the host is reachable but the mount cannot be activated (SRAT-BACKEND-2). No
+// mount exists in that case, so no stale-mount removal is appropriate.
+const supervisorMountActivationErrorKey = "mount_activation_error"
+
+// supervisorMountPasswordRedacted replaces the SMB password in serialized
+// mount payloads that are logged at Error level and forwarded to Sentry.
+const supervisorMountPasswordRedacted = "[REDACTED]"
+
+// supervisorShutdownMessage is the explicit Supervisor error returned with
+// HTTP 400 once the Supervisor has entered the shutdown state
+// (SRAT-BACKEND-H). During HA shutdown HACoreReady may still be true while
+// the Supervisor already rejects every request with this message.
+const supervisorShutdownMessage = "System is not ready with state: shutdown"
+
+// errSupervisorShutdown is wrapped by NetworkGetAllMounted when the
+// Supervisor reports the shutdown state. Internal callers downgrade only
+// this sentinel to a warning/no-op so addon stop does not spam Sentry,
+// while every other Supervisor error keeps propagating.
+var errSupervisorShutdown = errors.Base("Supervisor is shutting down")
+
+// isSupervisorShutdownError reports whether a Supervisor response is the
+// explicit shutdown-state rejection. Only HTTP 400 carrying the shutdown
+// message qualifies; unrelated 400s must keep surfacing as errors.
+func isSupervisorShutdownError(statusCode int, body []byte) bool {
+	return statusCode == 400 && strings.Contains(string(body), supervisorShutdownMessage)
+}
+
 var supervisorMountTargetPathRe = regexp.MustCompile(`/data/\S+`)
+
+// parseSupervisorMountError extracts the error key and message from a
+// supervisor error body, accepting the snake_case and camelCase field names
+// used by different supervisor versions.
+func parseSupervisorMountError(body []byte) (errorKey, message string) {
+	var payload struct {
+		ErrorKey    string `json:"error_key"`
+		ErrorKeyAlt string `json:"errorKey"`
+		Message     string `json:"message"`
+		MessageAlt  string `json:"msg"`
+	}
+	if err := json.Unmarshal(body, &payload); err != nil {
+		return "", ""
+	}
+	errorKey = payload.ErrorKey
+	if errorKey == "" {
+		errorKey = payload.ErrorKeyAlt
+	}
+	message = payload.Message
+	if message == "" {
+		message = payload.MessageAlt
+	}
+	return errorKey, message
+}
 
 // supervisorMountTargetNotEmptyProblemKey returns the stable per-share problem
 // key for the leftover-data-at-target condition so ignores and dismissals stay
@@ -37,34 +89,48 @@ func supervisorMountTargetNotEmptyProblemKey(mountName string) string {
 	return "supervisor_mount_target_not_empty_" + mountName
 }
 
+// supervisorMountActivationProblemKey returns the stable per-share problem key
+// for an unreachable mount host.
+func supervisorMountActivationProblemKey(mountName string) string {
+	return "supervisor_mount_activation_" + mountName
+}
+
 // parseSupervisorMountTargetNotEmpty inspects a supervisor error body for the
 // mount_target_not_empty_error key. It returns the leftover-data target path
 // extracted from the message, or an empty path with true when the key matches
 // but no path could be parsed.
 func parseSupervisorMountTargetNotEmpty(body []byte) (string, bool) {
-	var payload struct {
-		ErrorKey    string `json:"error_key"`
-		ErrorKeyAlt string `json:"errorKey"`
-		Message     string `json:"message"`
-		MessageAlt  string `json:"msg"`
-	}
-	if err := json.Unmarshal(body, &payload); err != nil {
+	errorKey, message := parseSupervisorMountError(body)
+	if errorKey != supervisorMountTargetNotEmptyErrorKey {
 		return "", false
-	}
-	key := payload.ErrorKey
-	if key == "" {
-		key = payload.ErrorKeyAlt
-	}
-	if key != supervisorMountTargetNotEmptyErrorKey {
-		return "", false
-	}
-	message := payload.Message
-	if message == "" {
-		message = payload.MessageAlt
 	}
 	path := supervisorMountTargetPathRe.FindString(message)
 	path = strings.TrimRight(path, ".,;:\"'")
 	return path, true
+}
+
+// isSupervisorMountActivationError reports whether the supervisor rejected a
+// mount with mount_activation_error. The host is reachable but the mount was
+// never created, so there is no stale mount to remove.
+func isSupervisorMountActivationError(body []byte) bool {
+	errorKey, _ := parseSupervisorMountError(body)
+	return errorKey == supervisorMountActivationErrorKey
+}
+
+// marshalSupervisorMountRedacted serializes a supervisor mount for error
+// messages. The SMB password is replaced because these strings are logged at
+// Error level and forwarded verbatim to Sentry.
+func marshalSupervisorMountRedacted(mnt mount.Mount) string {
+	safe := mnt
+	if safe.Password != nil {
+		redacted := supervisorMountPasswordRedacted
+		safe.Password = &redacted
+	}
+	payload, err := json.Marshal(safe)
+	if err != nil {
+		return "[unserializable mount]"
+	}
+	return string(payload)
 }
 
 type SupervisorServiceInterface interface {
@@ -247,6 +313,10 @@ func (self *SupervisorService) NetworkGetAllMounted(ctx context.Context) (mounts
 			return nil, errors.Errorf("Error getting mounts from ha_supervisor: response is nil")
 		}
 		if resp.StatusCode() != 200 {
+			if isSupervisorShutdownError(resp.StatusCode(), resp.Body) {
+				slog.WarnContext(ctx, "Supervisor is shutting down, skipping mount lookup", "status_code", resp.StatusCode())
+				return nil, errors.WithMessagef(errSupervisorShutdown, "Error getting mounts from ha_supervisor: %d %s", resp.StatusCode(), string(resp.Body))
+			}
 			return nil, errors.Errorf("Error getting mounts from ha_supervisor: %d %#v", resp.StatusCode(), string(resp.Body))
 		}
 		mounts = make(map[string]mount.Mount) // Initialize the map
@@ -326,6 +396,10 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 
 	mounts, err := self.NetworkGetAllMounted(ctx)
 	if err != nil {
+		if errors.Is(err, errSupervisorShutdown) {
+			slog.WarnContext(ctx, "Supervisor is shutting down, skipping mount", "share", share.Name)
+			return nil
+		}
 		return err
 	}
 	conv := converter.HaSupervisorToDtoImpl{}
@@ -383,6 +457,13 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 					self.handleSupervisorMountTargetNotEmpty(ctx, sanitized, share.Name, targetPath)
 					return nil
 				}
+				// An unreachable host (SRAT-BACKEND-2) never created a mount,
+				// so there is no stale unit to remove. Warn and notify only.
+				if isSupervisorMountActivationError(resp.Body) {
+					_, message := parseSupervisorMountError(resp.Body)
+					self.handleSupervisorMountActivationError(ctx, *rmount.Name, share.Name, message)
+					return nil
+				}
 				// Attempt to remove the potentially stale mount
 				removeResp, removeErr := self.mount_client.RemoveMountWithResponse(ctx, sanitizeSupervisorMountName(share.Name))
 				if removeErr == nil && removeResp.StatusCode() == 200 {
@@ -393,23 +474,28 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 					}
 					if retryResp.StatusCode() == 200 {
 						// Success on retry
-						self.dismissSupervisorMountTargetNotEmpty(ctx, sanitized)
+						self.dismissSupervisorMountProblems(ctx, sanitized)
 						return nil
 					}
 					if targetPath, ok := parseSupervisorMountTargetNotEmpty(retryResp.Body); ok {
 						self.handleSupervisorMountTargetNotEmpty(ctx, sanitized, share.Name, targetPath)
 						return nil
 					}
+					if isSupervisorMountActivationError(retryResp.Body) {
+						_, message := parseSupervisorMountError(retryResp.Body)
+						self.handleSupervisorMountActivationError(ctx, *rmount.Name, share.Name, message)
+						return nil
+					}
 					// Retry also failed
-					rjson, _ := json.Marshal(rmount)
-					return errors.Errorf("Error creating mount %s from ha_supervisor after removing stale mount: %d \nReq:%#v\nResp:%#v", sanitized, retryResp.StatusCode(), string(rjson), string(retryResp.Body))
+					rjson := marshalSupervisorMountRedacted(rmount)
+					return errors.Errorf("Error creating mount %s from ha_supervisor after removing stale mount: %d \nReq:%#v\nResp:%#v", sanitized, retryResp.StatusCode(), rjson, string(retryResp.Body))
 				}
 			}
 			// Original error or retry strategy didn't work
-			rjson, _ := json.Marshal(rmount)
-			return errors.Errorf("Error creating mount %s from ha_supervisor: %d \nReq:%#v\nResp:%#v", sanitized, resp.StatusCode(), string(rjson), string(resp.Body))
+			rjson := marshalSupervisorMountRedacted(rmount)
+			return errors.Errorf("Error creating mount %s from ha_supervisor: %d \nReq:%#v\nResp:%#v", sanitized, resp.StatusCode(), rjson, string(resp.Body))
 		}
-		self.dismissSupervisorMountTargetNotEmpty(ctx, sanitized)
+		self.dismissSupervisorMountProblems(ctx, sanitized)
 		return nil
 	} else if supervisorMountNeedsUpdate(ctx, share, &rmount, *useNfs, nfsWanted) {
 		if err := conv.SharedResourceToMount(share, &rmount); err != nil {
@@ -444,6 +530,14 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 					self.handleSupervisorMountTargetNotEmpty(ctx, mountName, share.Name, targetPath)
 					return nil
 				}
+				// Same unreachable-host policy as create (SRAT-BACKEND-2):
+				// an activation error is expected and must not trigger a
+				// stale-mount removal or an Error-level Sentry report.
+				if isSupervisorMountActivationError(resp.Body) {
+					_, message := parseSupervisorMountError(resp.Body)
+					self.handleSupervisorMountActivationError(ctx, mountName, share.Name, message)
+					return nil
+				}
 				// Attempt to remove the potentially stale mount
 				removeResp, removeErr := self.mount_client.RemoveMountWithResponse(ctx, mountName)
 				if removeErr == nil && removeResp.StatusCode() == 200 {
@@ -453,9 +547,9 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 			// Original error or retry strategy didn't work
 			return errors.Errorf("Error updating mount %s from ha_supervisor: %d %#v", mountName, resp.StatusCode(), string(resp.Body))
 		}
-		self.dismissSupervisorMountTargetNotEmpty(ctx, mountName)
+		self.dismissSupervisorMountProblems(ctx, mountName)
 	}
-	self.dismissSupervisorMountTargetNotEmpty(ctx, sanitizeSupervisorMountName(share.Name))
+	self.dismissSupervisorMountProblems(ctx, sanitizeSupervisorMountName(share.Name))
 	return nil
 }
 
@@ -521,6 +615,70 @@ func (self *SupervisorService) dismissSupervisorMountTargetNotEmpty(ctx context.
 	}
 }
 
+// handleSupervisorMountActivationError downgrades an expected
+// mount_activation_error (unreachable host, SRAT-BACKEND-2) from an Error-level
+// exception to a warning plus a ProblemService notice. No mount was created,
+// so no stale-mount removal is attempted and the password-bearing request is
+// never logged. Warn-level logs do not reach Sentry, unlike Error-level ones.
+func (self *SupervisorService) handleSupervisorMountActivationError(ctx context.Context, mountName, shareName, message string) {
+	if message == "" {
+		message = "Mount " + shareName + " is not reachable. Check the Supervisor logs for details"
+	}
+	slog.WarnContext(ctx, "Supervisor mount not reachable; activation failed",
+		"share", shareName,
+		"mount", mountName,
+		"error_key", supervisorMountActivationErrorKey,
+		"message", message)
+	if self.problemService == nil {
+		return
+	}
+	problemKey := supervisorMountActivationProblemKey(mountName)
+	if existing, err := self.problemService.Get(problemKey); err == nil && existing != nil && existing.Ignored {
+		return
+	}
+	lastError := supervisorMountActivationErrorKey + ": " + message
+	_, err := self.problemService.Upsert(&dto.Problem{
+		ProblemKey: problemKey,
+		Title:      "Supervisor mount not reachable",
+		Description: fmt.Sprintf("Share %q could not be activated because the host is not reachable: %s. "+
+			"Check the Supervisor logs for details; SRAT will retry automatically.", shareName, message),
+		Severity:                dto.ProblemSeverities.PROBLEMSEVERITYWARNING,
+		Status:                  dto.ProblemLifecycleStatuses.PROBLEMLIFECYCLESTATUSCREATED,
+		TranslationKey:          problemKey,
+		TranslationPlaceholders: map[string]string{"share": shareName, "message": message},
+		Data: map[string]any{
+			"share":      shareName,
+			"mount_name": mountName,
+			"error_key":  supervisorMountActivationErrorKey,
+		},
+		LastError:    &lastError,
+		IsFixable:    false,
+		IsPersistent: true,
+	})
+	if err != nil {
+		slog.DebugContext(ctx, "Could not upsert mount-activation problem", "problem_key", problemKey, "error", err)
+	}
+}
+
+// dismissSupervisorMountActivation clears the unreachable-host notice
+// best-effort once a mount succeeds again.
+func (self *SupervisorService) dismissSupervisorMountActivation(ctx context.Context, mountName string) {
+	if self.problemService == nil {
+		return
+	}
+	problemKey := supervisorMountActivationProblemKey(mountName)
+	if err := self.problemService.Dismiss(problemKey); err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		slog.DebugContext(ctx, "Could not dismiss stale mount-activation problem", "problem_key", problemKey, "error", err)
+	}
+}
+
+// dismissSupervisorMountProblems clears both expected mount notices on a
+// successful mount so neither lingers after the condition resolves.
+func (self *SupervisorService) dismissSupervisorMountProblems(ctx context.Context, mountName string) {
+	self.dismissSupervisorMountTargetNotEmpty(ctx, mountName)
+	self.dismissSupervisorMountActivation(ctx, mountName)
+}
+
 func (self *SupervisorService) NetworkUnmountShare(ctx context.Context, shareName string) errors.E {
 	if !self.state.HACoreReady {
 		return errors.Errorf("HA Core is not ready")
@@ -528,6 +686,10 @@ func (self *SupervisorService) NetworkUnmountShare(ctx context.Context, shareNam
 
 	mounts, errE := self.NetworkGetAllMounted(ctx)
 	if errE != nil {
+		if errors.Is(errE, errSupervisorShutdown) {
+			slog.WarnContext(ctx, "Supervisor is shutting down, skipping unmount", "share", shareName)
+			return nil
+		}
 		return errE
 	}
 
@@ -610,6 +772,10 @@ func (self *SupervisorService) networkUnmountLostShares(ctx context.Context) err
 	if self.state.HACoreReady {
 		mounts, err := self.NetworkGetAllMounted(ctx)
 		if err != nil {
+			if errors.Is(err, errSupervisorShutdown) {
+				slog.WarnContext(ctx, "Supervisor is shutting down, skipping unmount of lost shares")
+				return nil
+			}
 			return errors.WithStack(err)
 		}
 		for _, share := range shares {
