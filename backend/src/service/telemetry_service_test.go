@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"runtime/debug"
 	"strings"
 	"sync"
 	"testing"
@@ -334,22 +335,28 @@ func (suite *TelemetryServiceSuite) TestTlogCallback_RequestGenericErrorAndExtra
 	suite.Require().NotNil(ev, "Expected a Sentry event with request context")
 }
 
-// testPanicStack is a debug.Stack()-shaped trace of a panic recovered by the
-// event bus handler wrapper.
-const testPanicStack = `goroutine 18 [running]:
-runtime/debug.Stack()
-	/usr/local/go/src/runtime/debug/stack.go:26 +0x5e
-github.com/dianlight/srat/events.(*EventBus).emit.func1.1()
-	/app/backend/src/events/event_bus.go:319 +0x1a4
-runtime.gopanic({0x9, 0xa})
-	/usr/local/go/src/runtime/panic.go:615 +0x1a
-panic({0x1234, 0x5678})
-	/usr/local/go/src/runtime/panic.go:783 +0x132
-github.com/dianlight/srat/service.(*SupervisorService).networkMountShareWithRetry(0xc0001, {0xc0002, 0x3}, 0x3)
-	/app/backend/src/service/supervisor_service.go:378 +0x1e4
-github.com/dianlight/srat/service.(*SupervisorService).NetworkMountShare(0xc0001, {0xc0002, 0x3})
-	/app/backend/src/service/supervisor_service.go:271 +0x8c
-`
+// panickyTestFrame panics with a nil pointer dereference so its name is the
+// innermost user frame of a real recovered stack.
+//
+//go:noinline
+func panickyTestFrame() {
+	var p *int
+	_ = *p
+}
+
+// captureRecoveredPanicStack returns the debug.Stack text of a recovered panic
+// raised in panickyTestFrame, in the format the event bus logs.
+func captureRecoveredPanicStack() string {
+	var stack string
+	func() {
+		defer func() {
+			_ = recover()
+			stack = string(debug.Stack())
+		}()
+		panickyTestFrame()
+	}()
+	return stack
+}
 
 // TestTlogPanicCallbackAttachesOriginalStack covers SRAT-BACKEND-S: the stack
 // logged by the event bus panic recovery is attached to the Sentry exception, so
@@ -360,7 +367,7 @@ func (suite *TelemetryServiceSuite) TestTlogPanicCallbackAttachesOriginalStack()
 	suite.transport.reset()
 
 	panicErr := oerrors.Errorf("runtime error: invalid memory address or nil pointer dereference")
-	tlog.Error("Event handler panic", "event", "volumes", "panic", panicErr, "stack", testPanicStack)
+	tlog.Error("Event handler panic", "event", "volumes", "panic", panicErr, "stack", captureRecoveredPanicStack())
 
 	ev := suite.transport.nextEvent(500 * time.Millisecond)
 	suite.Require().NotNil(ev, "Expected a Sentry event for the recovered panic")
@@ -372,15 +379,14 @@ func (suite *TelemetryServiceSuite) TestTlogPanicCallbackAttachesOriginalStack()
 	var foundPanicSite bool
 	for _, frame := range stack.Frames {
 		suite.NotContains(frame.Function, "registerTlogCallbacks", "the telemetry capture site must not be the exception stack")
-		if strings.HasSuffix(frame.AbsPath, "supervisor_service.go") && strings.Contains(frame.Function, "networkMountShareWithRetry") {
+		if strings.Contains(frame.Function, "panickyTestFrame") {
 			foundPanicSite = true
-			suite.Equal(378, frame.Lineno)
 		}
 	}
 	suite.True(foundPanicSite, "the panicking function must be in the attached stack")
 
 	last := stack.Frames[len(stack.Frames)-1]
-	suite.Contains(last.Function, "networkMountShareWithRetry", "the innermost frame must be the panicking code")
+	suite.Contains(last.Function, "panickyTestFrame", "the innermost frame must be the panicking code")
 }
 
 type mockError struct{ msg string }

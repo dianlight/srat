@@ -507,11 +507,14 @@ func extractSentryStacktrace(err error) *sentry.Stacktrace {
 // SDK attaches it to the captured exception. Without it, AttachStacktrace blames
 // the telemetry capture site instead of the panicking code (SRAT-BACKEND-S).
 type panicStackError struct {
-	message string
-	frames  []runtime.Frame
+	err    error
+	frames []runtime.Frame
 }
 
-func (e *panicStackError) Error() string { return e.message }
+func (e *panicStackError) Error() string { return e.err.Error() }
+
+// Unwrap keeps the original error chain visible to Sentry and errors.Is/As.
+func (e *panicStackError) Unwrap() error { return e.err }
 
 // StackTrace is read reflectively by sentry.ExtractStacktrace (it looks for
 // this exact method name). Frames are innermost first, as runtime.Callers
@@ -546,15 +549,18 @@ func parseGoStackFrames(stack string) []runtime.Frame {
 }
 
 // trimGoPanicFrames drops the recovery machinery (debug.Stack and the deferred
-// recover closure) above runtime.gopanic, mirroring the Sentry SDK's own
+// recover closure) at the panic boundary, mirroring the Sentry SDK's own
 // trimPanicFrames for live panics, so the innermost frame is the panicking code.
+// debug.Stack prints the boundary as a textual "panic" frame on current Go
+// releases, and some stacks carry runtime.gopanic instead: both are recognized.
 func trimGoPanicFrames(frames []runtime.Frame) []runtime.Frame {
 	for i, frame := range frames {
-		if frame.Function != "runtime.gopanic" {
+		if frame.Function != "panic" && frame.Function != "runtime.gopanic" {
 			continue
 		}
 		trimmed := frames[i+1:]
-		// The synthetic "panic" frame carries no package and renders empty.
+		// A textual "panic" frame can follow runtime.gopanic; it carries no
+		// package and renders as an empty Sentry frame.
 		if len(trimmed) > 0 && trimmed[0].Function == "panic" {
 			trimmed = trimmed[1:]
 		}
@@ -725,7 +731,7 @@ func (ts *TelemetryService) registerTlogCallbacks() {
 		if extractedErr != nil {
 			if stackText, ok := extraData["stack"].(string); ok {
 				if frames := parseGoStackFrames(stackText); len(frames) > 0 {
-					extractedErr = &panicStackError{message: extractedErr.Error(), frames: frames}
+					extractedErr = &panicStackError{err: extractedErr, frames: frames}
 				}
 			}
 		}

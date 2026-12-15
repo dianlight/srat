@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestParseGoStackLocation(t *testing.T) {
@@ -64,6 +65,23 @@ func TestParseGoStackFrames(t *testing.T) {
 		assert.Empty(t, parseGoStackFrames(stack))
 	})
 
+	t.Run("real debug.Stack format trims at panic", func(t *testing.T) {
+		stack := "goroutine 1 [running]:\n" +
+			"runtime/debug.Stack()\n" +
+			"\t/usr/local/go/src/runtime/debug/stack.go:26 +0x64\n" +
+			"main.main.func1()\n" +
+			"\t/app/main.go:17 +0x20\n" +
+			"panic({0x1, 0x2})\n" +
+			"\t/usr/local/go/src/runtime/panic.go:859 +0x120\n" +
+			"main.crash()\n" +
+			"\t/app/main.go:11 +0x4\n"
+
+		frames := parseGoStackFrames(stack)
+		require.NotEmpty(t, frames)
+		assert.Equal(t, "main.crash", frames[0].Function, "recovery machinery must be trimmed")
+		assert.Equal(t, "main.crash", frames[len(frames)-1].Function)
+	})
+
 	t.Run("keeps the frame after gopanic", func(t *testing.T) {
 		stack := "goroutine 1 [running]:\n" +
 			"runtime/debug.Stack()\n" +
@@ -78,7 +96,7 @@ func TestParseGoStackFrames(t *testing.T) {
 			"\t/app/service/supervisor_service.go:378 +0x1e4\n"
 
 		frames := parseGoStackFrames(stack)
-		assert.NotEmpty(t, frames)
+		require.NotEmpty(t, frames)
 		assert.Equal(t, runtime.Frame{
 			Function: "service.(*SupervisorService).networkMountShareWithRetry",
 			File:     "/app/service/supervisor_service.go",
