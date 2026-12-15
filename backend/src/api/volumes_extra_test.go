@@ -146,6 +146,20 @@ func (suite *VolumeHandlerSuite) TestMountVolumeErrorBranches() {
 	h5.RegisterVolumeHandlers(apiInst5)
 	resp5 := apiInst5.Post("/volume/mount", mount)
 	suite.Require().Equal(http.StatusConflict, resp5.Code)
+
+	// Unknown/unsupported filesystem -> 422 with actionable hint, warn-level only
+	vmock6 := mock.Mock[service.VolumeServiceInterface](ctrl)
+	mock.When(vmock6.MountVolume(mock.Any[*dto.MountPointData]())).ThenReturn(errors.WithDetails(dto.ErrorUnknownFilesystem,
+		"Device", "/dev/sdz1",
+		"Path", path,
+		"Message", dto.UnknownFilesystemMountHint,
+	))
+	h6 := api.NewVolumeHandler(vmock6, suite.mockShareSvc, &dto.ContextState{})
+	_, apiInst6 := humatest.New(suite.T())
+	h6.RegisterVolumeHandlers(apiInst6)
+	resp6 := apiInst6.Post("/volume/mount", mount)
+	suite.Require().Equal(http.StatusUnprocessableEntity, resp6.Code)
+	suite.Contains(resp6.Body.String(), dto.UnknownFilesystemMountHint)
 }
 
 // TestMountVolumeInvalidPathExposesSuggestedPath verifies that a mount path

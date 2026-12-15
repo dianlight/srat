@@ -79,7 +79,7 @@ func TestMountVolume_PartitionLookupSuccess(t *testing.T) {
 		&dto.Disk{
 			Id: new("SD"),
 			Partitions: &map[string]dto.Partition{
-				"pippo": {Id: new("pippo"), DevicePath: new(devicePath)},
+				"pippo": {Id: new("pippo"), DevicePath: new(devicePath), FsType: new("ext4")},
 			},
 		},
 	)
@@ -109,7 +109,7 @@ func TestMountVolume_PartitionIdEmptyTriggersLookup(t *testing.T) {
 		&dto.Disk{
 			Id: new("SD"),
 			Partitions: &map[string]dto.Partition{
-				"pippo": {Id: new("pippo"), DevicePath: new(devicePath)},
+				"pippo": {Id: new("pippo"), DevicePath: new(devicePath), FsType: new("ext4")},
 			},
 		},
 	)
@@ -210,7 +210,7 @@ func TestMountVolume_InvalidFlags(t *testing.T) {
 		&dto.Disk{
 			Id: new("SD"),
 			Partitions: &map[string]dto.Partition{
-				"pippo": {Id: new("pippo"), DevicePath: new(devicePath)},
+				"pippo": {Id: new("pippo"), DevicePath: new(devicePath), FsType: new("ext4")},
 			},
 		},
 	)
@@ -243,7 +243,7 @@ func TestMountVolume_MounterError(t *testing.T) {
 		&dto.Disk{
 			Id: new("SD"),
 			Partitions: &map[string]dto.Partition{
-				"pippo": {Id: new("pippo"), DevicePath: new(devicePath)},
+				"pippo": {Id: new("pippo"), DevicePath: new(devicePath), FsType: new("ext4")},
 			},
 		},
 	)

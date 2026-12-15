@@ -30,6 +30,7 @@ type FilesystemOps interface {
 	MountFlagsToSyscallFlagAndData(inputFlags []dto.MountFlag) (uintptr, string, errors.E)
 	GetDefaultMountFlags(fsType string) ([]dto.MountFlag, errors.E)
 	GetPartitionLabel(ctx context.Context, devicePath, fsType string) (string, errors.E)
+	FsTypeFromDevice(devicePath string) (string, errors.E)
 }
 
 // Mounter performs the OS-level mount work (VolumeMountManagerInterface
@@ -329,12 +330,53 @@ func (o *MountOrchestrator) MountVolume(md *dto.MountPointData) errors.E {
 			slog.DebugContext(o.ctx, "Initialized nil Flags to empty MountFlags", "device", md.DeviceId, "path", md.Path)
 		}
 
+		// Ensure DevicePath exists on the OS before probing its filesystem.
+		// (The nil/empty check already returned above — this only verifies
+		// OS-level existence.)
+		if _, statErr := os.Stat(*md.Partition.DevicePath); statErr != nil {
+			if os.IsPermission(statErr) {
+				return nil, errors.WithDetails(dto.ErrorOperationNotPermitted,
+					"DeviceId", md.DeviceId,
+					"Path", md.Path,
+					"DevicePath", *md.Partition.DevicePath,
+					"Message", "Permission denied to access device",
+					"Error", statErr.Error(),
+				)
+			}
+			return nil, errors.WithDetails(dto.ErrorDeviceNotFound,
+				"DeviceId", md.DeviceId,
+				"Path", md.Path,
+				"DevicePath", *md.Partition.DevicePath,
+				"Message", "Device path does not exist",
+				"Error", statErr.Error(),
+			)
+		}
+
+		// Resolve the effective fstype before default-flag resolution: an
+		// empty or "auto" request must never reach the mount layer as-is.
+		// Probe the device with SRAT's signature detection so NTFS/exFAT
+		// (unknown to u-root's magic table) mount with a concrete type, and
+		// an unidentifiable filesystem fails deterministically before mount.
+		effectiveFSType := automountFSType(md)
+		if effectiveFSType == "" || strings.EqualFold(effectiveFSType, "auto") {
+			detected, detectErr := o.fs.FsTypeFromDevice(*md.Partition.DevicePath)
+			if detectErr != nil || strings.TrimSpace(detected) == "" {
+				return nil, errors.WithDetails(dto.ErrorUnknownFilesystem,
+					"Device", md.DeviceId,
+					"DevicePath", *md.Partition.DevicePath,
+					"Path", md.Path,
+					"RequestedFSType", effectiveFSType,
+					"Message", dto.UnknownFilesystemMountHint,
+				)
+			}
+			effectiveFSType = strings.TrimSpace(detected)
+		}
+
 		// Merge adapter-declared default mount flags (e.g. NTFS fmask/dmask,
 		// exFAT/FAT uid/gid/umask) underneath user-provided flags.
 		// User-provided flags win on name collision so explicit configuration
 		// is never overridden by defaults.
 		effectiveFlags := *md.Flags
-		effectiveFSType := automountFSType(md)
 		if effectiveFSType != "" {
 			if defaults, defaultsErr := o.fs.GetDefaultMountFlags(effectiveFSType); defaultsErr == nil && len(defaults) > 0 {
 				present := make(map[string]struct{}, len(effectiveFlags))
@@ -364,33 +406,7 @@ func (o *MountOrchestrator) MountVolume(md *dto.MountPointData) errors.E {
 			)
 		}
 
-		// Resolve the effective fstype the same way automount does: a missing
-		// request fstype must fall back to the partition's detected fs_type so
-		// adapter-detected filesystems (exfat, ntfs) are not passed to the
-		// mounter as "auto" (u-root's magic probe cannot detect them).
-		mountFsType := automountFSType(md)
-
-		// Final validation: ensure DevicePath exists on the OS before
-		// delegating to the mount manager. (The nil/empty check already
-		// returned above — this only verifies OS-level existence.)
-		if _, statErr := os.Stat(*md.Partition.DevicePath); statErr != nil {
-			if os.IsPermission(statErr) {
-				return nil, errors.WithDetails(dto.ErrorOperationNotPermitted,
-					"DeviceId", md.DeviceId,
-					"Path", md.Path,
-					"DevicePath", *md.Partition.DevicePath,
-					"Message", "Permission denied to access device",
-					"Error", statErr.Error(),
-				)
-			}
-			return nil, errors.WithDetails(dto.ErrorDeviceNotFound,
-				"DeviceId", md.DeviceId,
-				"Path", md.Path,
-				"DevicePath", *md.Partition.DevicePath,
-				"Message", "Device path does not exist",
-				"Error", statErr.Error(),
-			)
-		}
+		mountFsType := effectiveFSType
 
 		if err := o.mounter.Mount(md, flags, data, mountFsType); err != nil {
 			// EBUSY race (#1352, #1359): the device was mounted between the

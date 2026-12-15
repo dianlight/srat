@@ -20,12 +20,15 @@ import (
 )
 
 type fakeOrchestratorFS struct {
-	flagsErr     errors.E
-	label        string
-	labelErr     errors.E
-	defaultFlags []dto.MountFlag
-	defaultsErr  errors.E
-	lastInput    []dto.MountFlag
+	flagsErr       errors.E
+	label          string
+	labelErr       errors.E
+	defaultFlags   []dto.MountFlag
+	defaultsErr    errors.E
+	lastInput      []dto.MountFlag
+	detectedFsType string
+	detectErr      errors.E
+	detectCalls    int
 }
 
 func (f *fakeOrchestratorFS) MountFlagsToSyscallFlagAndData(input []dto.MountFlag) (uintptr, string, errors.E) {
@@ -42,6 +45,20 @@ func (f *fakeOrchestratorFS) GetDefaultMountFlags(_ string) ([]dto.MountFlag, er
 
 func (f *fakeOrchestratorFS) GetPartitionLabel(_ context.Context, _, _ string) (string, errors.E) {
 	return f.label, f.labelErr
+}
+
+// FsTypeFromDevice defaults to ext4 so mount tests whose partitions carry no
+// FsType keep exercising the happy path; set detectedFsType or detectErr to
+// override a specific scenario.
+func (f *fakeOrchestratorFS) FsTypeFromDevice(_ string) (string, errors.E) {
+	f.detectCalls++
+	if f.detectErr != nil {
+		return "", f.detectErr
+	}
+	if f.detectedFsType != "" {
+		return f.detectedFsType, nil
+	}
+	return "ext4", nil
 }
 
 type fakeOrchestratorMounter struct {
@@ -584,6 +601,92 @@ func (s *MountOrchestratorTestSuite) TestMountVolume_NilFSTypeUsesPartitionFsTyp
 	s.Require().NoError(s.orchestrator.MountVolume(md))
 	s.Equal(1, s.mounter.mountCalls)
 	s.Equal("exfat", s.mounter.lastMountFSType, "nil request fstype must fall back to the partition's detected fs_type")
+}
+
+// TestMountVolume_AutoFSTypeUsesDetectedFilesystem covers SRAT-BACKEND-1E:
+// an explicit "auto" request is resolved through the filesystem prober and the
+// concrete detected type reaches the mounter.
+func (s *MountOrchestratorTestSuite) TestMountVolume_AutoFSTypeUsesDetectedFilesystem() {
+	tmpDir := s.T().TempDir()
+	deviceFile := filepath.Join(tmpDir, "device.img")
+	s.Require().NoError(os.WriteFile(deviceFile, []byte("test"), 0o600))
+	s.seedDiskWithPartition("disk-orch-auto", "part-orch-auto", deviceFile)
+
+	fs := &fakeOrchestratorFS{detectedFsType: "ntfs"}
+	s.orchestrator = volume.NewMountOrchestrator(volume.OrchestratorParams{
+		Ctx: s.ctx, Disks: s.disks, Filesystem: fs,
+		Mounter: s.mounter, EventBus: s.eventBus, Repo: s.mountRepoIf,
+		ProtectedMode: func() bool { return false },
+		Volumes: func() ([]*dto.Disk, errors.E) {
+			return s.disks.All(), nil
+		},
+	})
+
+	md := &dto.MountPointData{
+		Path: filepath.Join(tmpDir, "mnt", "auto"), Root: "/", DeviceId: "part-orch-auto",
+		Flags: &dto.MountFlags{}, FSType: new("auto"),
+	}
+	s.Require().NoError(s.orchestrator.MountVolume(md))
+	s.Equal(1, fs.detectCalls)
+	s.Equal(1, s.mounter.mountCalls)
+	s.Equal("ntfs", s.mounter.lastMountFSType)
+}
+
+// TestMountVolume_UnknownFilesystemFailsBeforeMount verifies an unidentifiable
+// filesystem returns the stable domain error and never reaches the mounter.
+func (s *MountOrchestratorTestSuite) TestMountVolume_UnknownFilesystemFailsBeforeMount() {
+	tmpDir := s.T().TempDir()
+	deviceFile := filepath.Join(tmpDir, "device.img")
+	s.Require().NoError(os.WriteFile(deviceFile, []byte("test"), 0o600))
+	s.seedDiskWithPartition("disk-orch-unknown", "part-orch-unknown", deviceFile)
+
+	fs := &fakeOrchestratorFS{detectErr: errors.WithDetails(dto.ErrorUnknownFilesystem, "Path", deviceFile)}
+	s.orchestrator = volume.NewMountOrchestrator(volume.OrchestratorParams{
+		Ctx: s.ctx, Disks: s.disks, Filesystem: fs,
+		Mounter: s.mounter, EventBus: s.eventBus, Repo: s.mountRepoIf,
+		ProtectedMode: func() bool { return false },
+		Volumes: func() ([]*dto.Disk, errors.E) {
+			return s.disks.All(), nil
+		},
+	})
+
+	md := &dto.MountPointData{
+		Path: filepath.Join(tmpDir, "mnt", "unknown"), Root: "/", DeviceId: "part-orch-unknown",
+		Flags: &dto.MountFlags{},
+	}
+	err := s.orchestrator.MountVolume(md)
+	s.Require().Error(err)
+	s.ErrorIs(err, dto.ErrorUnknownFilesystem)
+	s.NotErrorIs(err, dto.ErrorMountFail)
+	s.Equal(1, fs.detectCalls)
+	s.Zero(s.mounter.mountCalls, "unknown filesystem must not reach mount(2)")
+}
+
+// TestMountVolume_SystemPathSkipsBeforeProbe verifies the HAOS system-path
+// guard still short-circuits before any filesystem probe.
+func (s *MountOrchestratorTestSuite) TestMountVolume_SystemPathSkipsBeforeProbe() {
+	fs := &fakeOrchestratorFS{detectErr: errors.New("must not probe")}
+	s.orchestrator = volume.NewMountOrchestrator(volume.OrchestratorParams{
+		Ctx: s.ctx, Disks: s.disks, Filesystem: fs,
+		Mounter: s.mounter, EventBus: s.eventBus, Repo: s.mountRepoIf,
+		ProtectedMode: func() bool { return false },
+		Volumes: func() ([]*dto.Disk, errors.E) {
+			return s.disks.All(), nil
+		},
+	})
+
+	deviceFile := filepath.Join(s.T().TempDir(), "device.img")
+	s.Require().NoError(os.WriteFile(deviceFile, []byte("test"), 0o600))
+	md := &dto.MountPointData{
+		Path: "/config", Root: "/", DeviceId: "part-orch-system",
+		Flags:     &dto.MountFlags{},
+		Partition: &dto.Partition{Id: new("part-orch-system"), DevicePath: &deviceFile},
+	}
+	err := s.orchestrator.MountVolume(md)
+	s.Require().Error(err)
+	s.ErrorIs(err, dto.ErrorInvalidParameter)
+	s.Zero(fs.detectCalls)
+	s.Zero(s.mounter.mountCalls)
 }
 
 func (s *MountOrchestratorTestSuite) TestMountVolume_MounterError() {

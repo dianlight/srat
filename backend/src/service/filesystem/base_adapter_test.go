@@ -54,9 +54,6 @@ func (suite *BaseAdapterTestSuite) SetupTest() {
 	)
 
 	suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-		func(source, target, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error) {
-			return &mount.MountPoint{Path: target, Device: source, FSType: "auto", Flags: flags, Data: data}, nil
-		},
 		func(source, target, fstype, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error) {
 			return &mount.MountPoint{Path: target, Device: source, FSType: fstype, Flags: flags, Data: data}, nil
 		},
@@ -279,22 +276,17 @@ func (suite *BaseAdapterTestSuite) TestRunCommandCached() {
 	})
 }
 
-// TestBaseAdapterMountUsesTryMountWhenFsTypeEmpty tests mount behavior with empty fsType
-func (suite *BaseAdapterTestSuite) TestBaseAdapterMountUsesTryMountWhenFsTypeEmpty() {
+// TestBaseAdapterMountEmptyFsTypeReturnsUnknownFilesystemError verifies an
+// unresolved fstype is never delegated to the mount probe (SRAT-BACKEND-1E).
+func (suite *BaseAdapterTestSuite) TestBaseAdapterMountEmptyFsTypeReturnsUnknownFilesystemError() {
 
-	called := false
+	calledMount := false
 
 	suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-		func(source, target, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error) {
-			called = true
-			for _, opt := range opts {
-				if err := opt(); err != nil {
-					return nil, err
-				}
-			}
-			return &mount.MountPoint{Path: target, Device: source, FSType: "auto", Flags: flags, Data: data}, nil
+		func(source, target, fstype, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error) {
+			calledMount = true
+			return nil, nil
 		},
-		nil,
 		nil,
 	)
 
@@ -304,11 +296,16 @@ func (suite *BaseAdapterTestSuite) TestBaseAdapterMountUsesTryMountWhenFsTypeEmp
 		return nil
 	})
 
-	suite.NoError(err)
-	suite.True(called, "expected TryMount path to be called")
-	suite.True(prepared, "expected prepare callback to be called")
-	suite.NotNil(mp)
-	suite.Equal("/mnt/mock", mp.Path)
+	suite.Require().Error(err)
+	suite.ErrorIs(err, dto.ErrorUnknownFilesystem)
+	suite.Nil(mp)
+	suite.False(calledMount, "empty fstype must not reach the mount syscall")
+	suite.False(prepared, "prepare callback must not run when the fstype is unresolved")
+	details := tozderrors.Details(err)
+	suite.Require().NotNil(details)
+	suite.Equal("/dev/mock", details["Source"])
+	suite.Equal("/mnt/mock", details["Target"])
+	suite.Equal(dto.UnknownFilesystemMountHint, details["Message"])
 }
 
 // TestBaseAdapterMountUsesMountWhenFsTypeProvided tests mount behavior with fsType specified
@@ -317,7 +314,6 @@ func (suite *BaseAdapterTestSuite) TestBaseAdapterMountUsesMountWhenFsTypeProvid
 	calledMount := false
 
 	suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-		nil,
 		func(source, target, fstype, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error) {
 			calledMount = true
 			suite.Equal("ntfs3", fstype)
@@ -338,7 +334,6 @@ func (suite *BaseAdapterTestSuite) TestBaseAdapterMountUsesMountWhenFsTypeProvid
 // failure carries the rejected option set as a hint (#1359).
 func (suite *BaseAdapterTestSuite) TestBaseAdapterMountInvalidOptionNamesData() {
 	suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-		nil,
 		func(source, target, fstype, data string, flags uintptr, opts ...func() error) (*mount.MountPoint, error) {
 			return nil, errors.New("mount /mnt/mock (fs type ntfs3): invalid argument")
 		},
@@ -358,7 +353,6 @@ func (suite *BaseAdapterTestSuite) TestBaseAdapterUnmountDelegatesToHook() {
 	called := false
 
 	suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-		nil,
 		nil,
 		func(target string, force, lazy bool) error {
 			called = true
@@ -618,7 +612,6 @@ func (suite *BaseAdapterTestSuite) TestBaseAdapterMountBusyMapsToAlreadyMounted(
 	} {
 		suite.Run(tc.name, func() {
 			suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-				nil,
 				func(_, _, _, _ string, _ uintptr, _ ...func() error) (*mount.MountPoint, error) {
 					return nil, tc.err
 				},
@@ -633,7 +626,6 @@ func (suite *BaseAdapterTestSuite) TestBaseAdapterMountBusyMapsToAlreadyMounted(
 
 func (suite *BaseAdapterTestSuite) TestBaseAdapterMountGenuineFailureStaysError() {
 	suite.cleanMount = suite.adapter.SetMountOpsForTesting(
-		nil,
 		func(_, _, _, _ string, _ uintptr, _ ...func() error) (*mount.MountPoint, error) {
 			return nil, errors.New("wrong fs type, bad option, bad superblock")
 		},
