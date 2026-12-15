@@ -79,6 +79,7 @@ type RcloneService struct {
 	state          *dto.ContextState
 	eventBus       events.EventBusInterface
 	rc             sr.RcloneRPC
+	broker         BrokerClientInterface
 	converter      converter.DtoToDbomConverterImpl
 	problemService ProblemServiceInterface
 
@@ -110,6 +111,7 @@ type RcloneServiceParams struct {
 	State      *dto.ContextState
 	EventBus   events.EventBusInterface
 	RcloneRPC  sr.RcloneRPC
+	Broker     BrokerClientInterface
 	ProblemSrv ProblemServiceInterface
 }
 
@@ -121,6 +123,7 @@ func NewRcloneService(lc fx.Lifecycle, in RcloneServiceParams) RcloneServiceInte
 		state:          in.State,
 		eventBus:       in.EventBus,
 		rc:             in.RcloneRPC,
+		broker:         in.Broker,
 		problemService: in.ProblemSrv,
 		running:        map[string]*rcloneRunningJob{},
 		pending:        map[string]rclonePendingAuth{},
@@ -407,6 +410,18 @@ func hasOwnCredentials(settings map[string]string) bool {
 	return settings["client_id"] != "" || settings["client_secret"] != ""
 }
 
+// brokerInstanceID returns the stable per-install identifier presented to the
+// hosted OAuth broker. The persisted Ed25519 client id is stable across
+// restarts, uses the broker's allowed charset, and is already the identity the
+// broker binds instances to.
+func (s *RcloneService) brokerInstanceID(ctx context.Context) (string, errors.E) {
+	kp, err := s.broker.GetKeyPair(ctx)
+	if err != nil {
+		return "", err
+	}
+	return kp.ClientID, nil
+}
+
 // startAuthorization picks the auth mode for one flow. The wizard sends the
 // mode explicitly ("custom_app" or "broker"); empty means auto-detect:
 // custom app when the user brought credentials (which always take
@@ -435,13 +450,24 @@ func (s *RcloneService) startAuthorization(ctx context.Context, driver sr.Driver
 	}
 	if authMode == "broker" {
 		callback := req.RedirectURI + "?state=" + url.QueryEscape(req.State)
-		session, berr := sr.BrokerStart(ctx, sr.BrokerBaseURL(), provider, callback)
-		if berr != nil {
+		brokerURL := sr.BrokerBaseURL()
+		// The broker authenticates every call with this install's Ed25519
+		// signature and only starts a flow for a registered instance whose
+		// redirect URL matches srat_callback_url exactly, so register first.
+		instanceID, kerr := s.brokerInstanceID(ctx)
+		if kerr != nil {
+			return "", "", errors.Errorf("start hosted oauth session: %v", kerr)
+		}
+		if rerr := s.broker.RegisterInstance(ctx, brokerURL, instanceID, callback); rerr != nil {
+			return "", "", errors.Errorf("start hosted oauth session: %v", rerr)
+		}
+		authURL, sessionID, serr := s.broker.StartOAuth(ctx, brokerURL, provider, callback, instanceID)
+		if serr != nil {
 			// Inline cause: tozd wraps hide inner errors from huma's
 			// ErrorModel and the wizard surfaces exactly this text.
-			return "", "", errors.Errorf("start hosted oauth session: %v", berr)
+			return "", "", errors.Errorf("start hosted oauth session: %v", serr)
 		}
-		return session.AuthURL, session.SessionID, nil
+		return authURL, sessionID, nil
 	}
 	authURL, derr := driver.AuthStart(ctx, req)
 	if derr != nil {
@@ -536,7 +562,7 @@ func (s *RcloneService) HandleOAuthCallback(ctx context.Context, code, state str
 		clientSecret string
 	)
 	if pending.brokerSessionID != "" {
-		bt, berr := sr.BrokerFetchToken(ctx, sr.BrokerBaseURL(), pending.brokerSessionID)
+		bt, berr := s.broker.GetSession(ctx, sr.BrokerBaseURL(), pending.brokerSessionID)
 		if berr != nil {
 			row.Status = dto.RcloneStatusError
 			row.LastSyncMessage = berr.Error()

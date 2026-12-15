@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -158,7 +159,7 @@ func (suite *RcloneServiceSuite) SetupTest() {
 	sqlDB, err := db.DB()
 	suite.Require().NoError(err)
 	sqlDB.SetMaxOpenConns(1)
-	suite.Require().NoError(db.AutoMigrate(&dbom.RcloneLink{}))
+	suite.Require().NoError(db.AutoMigrate(&dbom.RcloneLink{}, &dbom.OAuthKeyPair{}))
 	suite.db = db
 
 	ctx, cancel := context.WithCancel(context.Background())
@@ -175,6 +176,7 @@ func (suite *RcloneServiceSuite) SetupTest() {
 			func() events.EventBusInterface { return suite.bus },
 			func() sr.RcloneRPC { return suite.rc },
 			func() service.ProblemServiceInterface { return suite.problems },
+			service.NewBrokerClient,
 			service.NewRcloneService,
 		),
 		fx.Populate(&suite.service),
@@ -430,45 +432,110 @@ func (suite *RcloneServiceSuite) TestHandleOAuthCallback_ExchangeFailureMarksErr
 // ---------- hosted oauth broker (dual-mode flows) ----------
 
 // fakeOAuthBroker is a minimal in-process double of the hosted SRAT OAuth
-// broker protocol (/v1/start + /v1/session/{id}) used by the dual-mode
-// StartAuth/HandleOAuthCallback tests.
+// broker protocol (/v1/clients, /v1/instances/register, /v1/start and
+// /v1/session/{id}) used by the dual-mode StartAuth/HandleOAuthCallback tests.
+// Like the real broker it rejects unsigned calls and only starts a flow for a
+// registered instance whose redirect URL matches srat_callback_url exactly.
 type fakeOAuthBroker struct {
-	srv          *httptest.Server
-	startCalls   atomic.Int64
-	fetchCalls   atomic.Int64
-	callbackURL  string
-	authURL      string
-	sessionID    string
-	clientID     string
-	clientSecret string
-	tokenJSON    string
-	fetchStatus  int
+	srv                   *httptest.Server
+	startCalls            atomic.Int64
+	fetchCalls            atomic.Int64
+	clientRegisterCalls   atomic.Int64
+	instanceRegisterCalls atomic.Int64
+	callbackURL           string
+	authURL               string
+	sessionID             string
+	clientID              string
+	clientSecret          string
+	tokenJSON             string
+	fetchStatus           int
+	instanceStatus        int
+	registeredClientID    string
+	registeredInstanceID  string
+	registeredRedirect    string
 }
 
 func newFakeOAuthBroker(t *testing.T) *fakeOAuthBroker {
 	t.Helper()
 	b := &fakeOAuthBroker{
-		authURL:      "https://oauth.example/authorize?client_id=shared-app",
-		sessionID:    "sess-42",
-		clientID:     "shared-cid",
-		clientSecret: "shared-secret",
-		tokenJSON:    `{"access_token":"bt","refresh_token":"br","expiry":"2030-01-01T00:00:00Z"}`,
-		fetchStatus:  http.StatusOK,
+		authURL:        "https://oauth.example/authorize?client_id=shared-app",
+		sessionID:      "sess-42",
+		clientID:       "shared-cid",
+		clientSecret:   "shared-secret",
+		tokenJSON:      `{"access_token":"bt","refresh_token":"br","expiry":"2030-01-01T00:00:00Z"}`,
+		fetchStatus:    http.StatusOK,
+		instanceStatus: http.StatusOK,
+	}
+	signed := func(w http.ResponseWriter, r *http.Request) bool {
+		if !strings.HasPrefix(r.Header.Get("Authorization"), "SRAT-Signature ") {
+			w.WriteHeader(http.StatusUnauthorized)
+			_, _ = w.Write([]byte(`{"error":"missing or malformed SRAT-Signature"}`))
+			return false
+		}
+		return true
 	}
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /v1/clients", func(w http.ResponseWriter, r *http.Request) {
+		b.clientRegisterCalls.Add(1)
+		var body struct {
+			ClientID  string `json:"client_id"`
+			PublicKey string `json:"public_key"`
+		}
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		b.registeredClientID = body.ClientID
+		w.WriteHeader(http.StatusCreated)
+		_ = json.NewEncoder(w).Encode(body)
+	})
+	mux.HandleFunc("POST /v1/instances/register", func(w http.ResponseWriter, r *http.Request) {
+		b.instanceRegisterCalls.Add(1)
+		if !signed(w, r) {
+			return
+		}
+		if b.instanceStatus != http.StatusOK {
+			w.WriteHeader(b.instanceStatus)
+			_, _ = w.Write([]byte(`{"error":"instance registration rejected"}`))
+			return
+		}
+		var body struct {
+			InstanceID  string `json:"instance_id"`
+			RedirectURL string `json:"redirect_url"`
+		}
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		b.registeredInstanceID = body.InstanceID
+		b.registeredRedirect = body.RedirectURL
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(body)
+	})
 	mux.HandleFunc("POST /v1/start", func(w http.ResponseWriter, r *http.Request) {
 		b.startCalls.Add(1)
+		if !signed(w, r) {
+			return
+		}
 		var body struct {
 			Provider        string `json:"provider"`
 			SratCallbackURL string `json:"srat_callback_url"`
+			InstanceID      string `json:"instance_id"`
 		}
 		_ = json.NewDecoder(r.Body).Decode(&body)
+		if b.registeredRedirect == "" || body.InstanceID != b.registeredInstanceID {
+			w.WriteHeader(http.StatusGone)
+			_, _ = w.Write([]byte(`{"error":"instance not registered"}`))
+			return
+		}
+		if body.SratCallbackURL != b.registeredRedirect {
+			w.WriteHeader(http.StatusForbidden)
+			_, _ = w.Write([]byte(`{"error":"srat_callback_url does not match registered redirect_url"}`))
+			return
+		}
 		b.callbackURL = body.SratCallbackURL
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]string{"auth_url": b.authURL, "session_id": b.sessionID})
 	})
-	mux.HandleFunc("GET /v1/session/", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("GET /v1/session/", func(w http.ResponseWriter, r *http.Request) {
 		b.fetchCalls.Add(1)
+		if !signed(w, r) {
+			return
+		}
 		w.WriteHeader(b.fetchStatus)
 		if b.fetchStatus != http.StatusOK {
 			return
@@ -504,6 +571,10 @@ func (suite *RcloneServiceSuite) TestStartAuth_BrokerModeWhenNoCredentials() {
 	// carrying the state SRAT generated for this flow.
 	expectedCallback := res.RedirectURI + "?state=" + url.QueryEscape(res.State)
 	suite.Equal(expectedCallback, broker.callbackURL)
+	suite.EqualValues(1, broker.clientRegisterCalls.Load(), "client must be registered before start")
+	suite.EqualValues(1, broker.instanceRegisterCalls.Load(), "instance must be registered before start")
+	suite.Equal(broker.registeredClientID, broker.registeredInstanceID,
+		"instance is bound to this install's broker client id")
 
 	var gotParams map[string]any
 	suite.rc.on("config/create", func(input string) (string, int) {
@@ -521,6 +592,22 @@ func (suite *RcloneServiceSuite) TestStartAuth_BrokerModeWhenNoCredentials() {
 	suite.Contains(gotParams["token"], "access_token")
 	suite.Equal("shared-cid", gotParams["client_id"], "refresh tokens are bound to the broker app client id")
 	suite.Equal("shared-secret", gotParams["client_secret"])
+}
+
+// TestStartAuth_BrokerRegistrationFailure verifies that a broker rejecting
+// the instance registration surfaces as a start failure and never opens a
+// flow (the real broker answers 401/403 without a valid signed instance).
+func (suite *RcloneServiceSuite) TestStartAuth_BrokerRegistrationFailure() {
+	broker := newFakeOAuthBroker(suite.T())
+	broker.instanceStatus = http.StatusForbidden
+	suite.T().Setenv(sr.BrokerBaseURLEnv, broker.srv.URL)
+	suite.NoError(suite.service.SaveLink(dto.RcloneLink{TargetKind: testKind, TargetID: testPath, Provider: "dropbox"}))
+
+	res, err := suite.service.StartAuth(context.Background(), testKind, testPath, map[string]string{}, "", "")
+	suite.Require().Error(err)
+	suite.Nil(res)
+	suite.Contains(err.Error(), "start hosted oauth session")
+	suite.EqualValues(0, broker.startCalls.Load(), "no flow may start without a registered instance")
 }
 
 // TestStartAuth_CustomAppTakesPrecedenceOverBroker pins the dual-mode rule:
@@ -551,9 +638,10 @@ func (suite *RcloneServiceSuite) TestStartAuth_CustomAppTakesPrecedenceOverBroke
 
 // TestStartAuth_BrokerUnavailableRequiresCredentials preserves the original
 // behavior when no broker is configured: credential-less StartAuth fails with
-// the driver's guidance.
+// the driver's guidance. "off" is the documented sentinel that disables the
+// hosted flow even when a default broker URL is compiled in.
 func (suite *RcloneServiceSuite) TestStartAuth_BrokerUnavailableRequiresCredentials() {
-	suite.T().Setenv(sr.BrokerBaseURLEnv, "")
+	suite.T().Setenv(sr.BrokerBaseURLEnv, "off")
 	suite.NoError(suite.service.SaveLink(dto.RcloneLink{TargetKind: testKind, TargetID: testPath, Provider: "dropbox"}))
 
 	res, err := suite.service.StartAuth(context.Background(), testKind, testPath, map[string]string{}, "", "")
@@ -593,7 +681,7 @@ func (suite *RcloneServiceSuite) TestStartAuth_ExplicitModes() {
 	suite.Contains(err.Error(), "unknown auth mode")
 
 	// Explicit broker without a configured broker fails with a clear message.
-	suite.T().Setenv(sr.BrokerBaseURLEnv, "")
+	suite.T().Setenv(sr.BrokerBaseURLEnv, "off")
 	res, err = suite.service.StartAuth(context.Background(), testKind, testPath, map[string]string{}, "", "broker")
 	suite.Require().Error(err)
 	suite.Nil(res)
