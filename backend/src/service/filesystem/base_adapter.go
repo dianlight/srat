@@ -170,6 +170,25 @@ func IsDeviceAccessFilesystemError(err error) bool {
 		strings.Contains(msg, "device not found")
 }
 
+// IsInvalidFilesystemSuperblockError reports whether err indicates that a
+// filesystem helper reached the device but found no usable superblock. Those
+// results are expected unavailable states for damaged or misclassified
+// partitions, not command failures that should surface as HTTP 500.
+func IsInvalidFilesystemSuperblockError(err error) bool {
+	if err == nil {
+		return false
+	}
+
+	msg := strings.ToLower(err.Error())
+	return strings.Contains(msg, "couldn't find valid filesystem superblock") ||
+		strings.Contains(msg, "could not find valid filesystem superblock") ||
+		strings.Contains(msg, "can't find a valid filesystem superblock") ||
+		strings.Contains(msg, "cannot find a valid filesystem superblock") ||
+		strings.Contains(msg, "bad magic number in super-block") ||
+		strings.Contains(msg, "bad magic number in superblock") ||
+		strings.Contains(msg, "invalid filesystem superblock")
+}
+
 // commandExists checks if a command is available in the system PATH
 func (b *baseAdapter) commandExists(command string) bool {
 	executor := b.resolveCommandExecutor()

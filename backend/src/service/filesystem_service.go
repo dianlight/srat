@@ -990,6 +990,14 @@ func (s *FilesystemService) GetPartitionState(ctx context.Context, devicePath, f
 			}
 			return &unknown, nil
 		}
+		if filesystem.IsInvalidFilesystemSuperblockError(stateErr) {
+			slog.DebugContext(ctx, "Filesystem superblock unavailable, returning unavailable state", "device", devicePath, "fsType", fsType, "error", stateErr)
+			unavailable := dto.FilesystemState{
+				StateDescription: "Unavailable",
+				AdditionalInfo:   map[string]any{"reason": "invalid filesystem superblock"},
+			}
+			return &unavailable, nil
+		}
 		return nil, errors.Wrapf(stateErr, "failed to get partition state for device: %s", devicePath)
 	}
 
