@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"runtime/debug"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -331,6 +333,60 @@ func (suite *TelemetryServiceSuite) TestTlogCallback_RequestGenericErrorAndExtra
 
 	ev := suite.transport.nextEvent(500 * time.Millisecond)
 	suite.Require().NotNil(ev, "Expected a Sentry event with request context")
+}
+
+// panickyTestFrame panics with a nil pointer dereference so its name is the
+// innermost user frame of a real recovered stack.
+//
+//go:noinline
+func panickyTestFrame() {
+	var p *int
+	_ = *p
+}
+
+// captureRecoveredPanicStack returns the debug.Stack text of a recovered panic
+// raised in panickyTestFrame, in the format the event bus logs.
+func captureRecoveredPanicStack() string {
+	var stack string
+	func() {
+		defer func() {
+			_ = recover()
+			stack = string(debug.Stack())
+		}()
+		panickyTestFrame()
+	}()
+	return stack
+}
+
+// TestTlogPanicCallbackAttachesOriginalStack covers SRAT-BACKEND-S: the stack
+// logged by the event bus panic recovery is attached to the Sentry exception, so
+// the event attributes to the panicking frame instead of the telemetry site.
+func (suite *TelemetryServiceSuite) TestTlogPanicCallbackAttachesOriginalStack() {
+	suite.stubSentryConnectivityOK()
+	suite.Require().NoError(suite.telemetry.Configure(dto.TelemetryModes.TELEMETRYMODEERRORS))
+	suite.transport.reset()
+
+	panicErr := oerrors.Errorf("runtime error: invalid memory address or nil pointer dereference")
+	tlog.Error("Event handler panic", "event", "volumes", "panic", panicErr, "stack", captureRecoveredPanicStack())
+
+	ev := suite.transport.nextEvent(500 * time.Millisecond)
+	suite.Require().NotNil(ev, "Expected a Sentry event for the recovered panic")
+	suite.Require().NotEmpty(ev.Exception)
+	stack := ev.Exception[len(ev.Exception)-1].Stacktrace
+	suite.Require().NotNil(stack, "the original panic stack must be attached")
+	suite.Require().NotEmpty(stack.Frames)
+
+	var foundPanicSite bool
+	for _, frame := range stack.Frames {
+		suite.NotContains(frame.Function, "registerTlogCallbacks", "the telemetry capture site must not be the exception stack")
+		if strings.Contains(frame.Function, "panickyTestFrame") {
+			foundPanicSite = true
+		}
+	}
+	suite.True(foundPanicSite, "the panicking function must be in the attached stack")
+
+	last := stack.Frames[len(stack.Frames)-1]
+	suite.Contains(last.Function, "panickyTestFrame", "the innermost frame must be the panicking code")
 }
 
 type mockError struct{ msg string }

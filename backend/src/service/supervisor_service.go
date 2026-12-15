@@ -251,9 +251,16 @@ func (self *SupervisorService) NetworkGetAllMounted(ctx context.Context) (mounts
 		}
 		mounts = make(map[string]mount.Mount) // Initialize the map
 		for _, mnt := range *resp.JSON200.Data.Mounts {
-			if mnt.Server != nil && *mnt.Server == self.state.AddonIpAddress {
-				mounts[*mnt.Name] = mnt // Populate the map
+			if mnt.Server == nil || *mnt.Server != self.state.AddonIpAddress {
+				continue
 			}
+			if mnt.Name == nil {
+				// A mount without a name cannot be updated or removed later:
+				// skip it instead of dereferencing a nil pointer.
+				slog.WarnContext(ctx, "Skipping Supervisor mount with nil name", "server", *mnt.Server)
+				continue
+			}
+			mounts[*mnt.Name] = mnt // Populate the map
 		}
 	}
 	return mounts, nil
@@ -276,6 +283,35 @@ func (self *SupervisorService) NetworkMountShare(ctx context.Context, share dto.
 // allows hyphens. Only Name is sanitized; Share keeps the raw SMB name.
 func sanitizeSupervisorMountName(name string) string {
 	return strings.ReplaceAll(name, "-", "_")
+}
+
+// supervisorMountNeedsUpdate reports whether an existing Supervisor mount must
+// be updated or recreated. Supervisor mount objects are partial: State, Type and
+// Path are pointers, and a nil value must never be dereferenced (SRAT-BACKEND-S).
+// A malformed mount is never treated as active or matching: it is logged and
+// updated with the full payload.
+func supervisorMountNeedsUpdate(ctx context.Context, share dto.SharedResource, rmount *mount.Mount, useNfs, nfsWanted bool) bool {
+	if rmount.State == nil || rmount.Type == nil {
+		slog.WarnContext(ctx, "Supervisor mount has nil State or Type; treating it as needing update",
+			"share", share.Name,
+			"mount", sanitizeSupervisorMountName(share.Name),
+			"state_nil", rmount.State == nil,
+			"type_nil", rmount.Type == nil)
+		return true
+	}
+	if *rmount.State != "active" {
+		return true
+	}
+	mountType := *rmount.Type
+	if useNfs && mountType == "cifs" {
+		return true
+	}
+	if !useNfs && mountType == "nfs" {
+		return true
+	}
+	// A changed subfolder (issue #184) changes the export behind an active NFS
+	// mount: remount the new folder.
+	return nfsWanted && mountType == "nfs" && (rmount.Path == nil || *rmount.Path != haNFSMountPath(share))
 }
 
 func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, share dto.SharedResource, retries int) errors.E {
@@ -344,7 +380,7 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 				// without an error so RESTARTs do not spam Sentry. The full
 				// mount request (with password) is deliberately not logged.
 				if targetPath, ok := parseSupervisorMountTargetNotEmpty(resp.Body); ok {
-					self.handleSupervisorMountTargetNotEmpty(ctx, *rmount.Name, share.Name, targetPath)
+					self.handleSupervisorMountTargetNotEmpty(ctx, sanitized, share.Name, targetPath)
 					return nil
 				}
 				// Attempt to remove the potentially stale mount
@@ -357,30 +393,25 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 					}
 					if retryResp.StatusCode() == 200 {
 						// Success on retry
-						self.dismissSupervisorMountTargetNotEmpty(ctx, *rmount.Name)
+						self.dismissSupervisorMountTargetNotEmpty(ctx, sanitized)
 						return nil
 					}
 					if targetPath, ok := parseSupervisorMountTargetNotEmpty(retryResp.Body); ok {
-						self.handleSupervisorMountTargetNotEmpty(ctx, *rmount.Name, share.Name, targetPath)
+						self.handleSupervisorMountTargetNotEmpty(ctx, sanitized, share.Name, targetPath)
 						return nil
 					}
 					// Retry also failed
 					rjson, _ := json.Marshal(rmount)
-					return errors.Errorf("Error creating mount %s from ha_supervisor after removing stale mount: %d \nReq:%#v\nResp:%#v", *rmount.Name, retryResp.StatusCode(), string(rjson), string(retryResp.Body))
+					return errors.Errorf("Error creating mount %s from ha_supervisor after removing stale mount: %d \nReq:%#v\nResp:%#v", sanitized, retryResp.StatusCode(), string(rjson), string(retryResp.Body))
 				}
 			}
 			// Original error or retry strategy didn't work
 			rjson, _ := json.Marshal(rmount)
-			return errors.Errorf("Error creating mount %s from ha_supervisor: %d \nReq:%#v\nResp:%#v", *rmount.Name, resp.StatusCode(), string(rjson), string(resp.Body))
+			return errors.Errorf("Error creating mount %s from ha_supervisor: %d \nReq:%#v\nResp:%#v", sanitized, resp.StatusCode(), string(rjson), string(resp.Body))
 		}
-		self.dismissSupervisorMountTargetNotEmpty(ctx, *rmount.Name)
+		self.dismissSupervisorMountTargetNotEmpty(ctx, sanitized)
 		return nil
-	} else if *rmount.State != "active" ||
-		(*useNfs && *rmount.Type == "cifs") ||
-		(!*useNfs && *rmount.Type == "nfs") ||
-		// A changed subfolder (issue #184) changes the export behind an
-		// active NFS mount: remount the new folder.
-		(nfsWanted && *rmount.Type == "nfs" && (rmount.Path == nil || *rmount.Path != haNFSMountPath(share))) {
+	} else if supervisorMountNeedsUpdate(ctx, share, &rmount, *useNfs, nfsWanted) {
 		if err := conv.SharedResourceToMount(share, &rmount); err != nil {
 			return errors.Wrap(err, "failed converting share to HA mount update payload")
 		}

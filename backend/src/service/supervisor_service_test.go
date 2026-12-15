@@ -1616,17 +1616,8 @@ func (suite *SupervisorServiceSuite) TestNetworkUnmountAllShares_ErrorLogRedacts
 	suite.NotContains(out, "leakcheckuser", "unmount error log must not contain user topology")
 }
 
-// activeNfsMounts is a GetMounts response with one active NFS mount of the
-// "test-share" share at nfsPath.
-func activeNfsMounts(nfsPath string) *mount.GetMountsResponse {
-	mounts := []mount.Mount{{
-		Name:   new("test_share"),
-		Server: new("172.30.32.1"),
-		Usage:  new(mount.MountUsage("media")),
-		State:  new("active"),
-		Type:   new(mount.MountType("nfs")),
-		Path:   new(nfsPath),
-	}}
+// supervisorMountsResponse builds a 200 GetMounts response carrying the given mounts.
+func supervisorMountsResponse(mounts []mount.Mount) *mount.GetMountsResponse {
 	resp := &mount.GetMountsResponse{HTTPResponse: &http.Response{StatusCode: 200}}
 	resp.JSON200 = &struct {
 		Data *struct {
@@ -1639,6 +1630,19 @@ func activeNfsMounts(nfsPath string) *mount.GetMountsResponse {
 		Mounts             *[]mount.Mount `json:"mounts,omitempty"`
 	}{Mounts: &mounts}}
 	return resp
+}
+
+// activeNfsMounts is a GetMounts response with one active NFS mount of the
+// "test-share" share at nfsPath.
+func activeNfsMounts(nfsPath string) *mount.GetMountsResponse {
+	return supervisorMountsResponse([]mount.Mount{{
+		Name:   new("test_share"),
+		Server: new("172.30.32.1"),
+		Usage:  new(mount.MountUsage("media")),
+		State:  new("active"),
+		Type:   new(mount.MountType("nfs")),
+		Path:   new(nfsPath),
+	}})
 }
 
 // TestNetworkMountShare_ActiveNfsMountFollowsSubfolder checks that an active
@@ -1684,4 +1688,160 @@ func (suite *SupervisorServiceSuite) TestNetworkMountShare_ActiveNfsMountFollows
 	captured := updateCaptor.Last()
 	suite.Require().NotNil(captured.Path)
 	suite.Equal("test/photos", *captured.Path, "the update uses the same path form as a create")
+}
+
+// newSupervisorMountTestApp rebuilds the suite app with a mocked SettingService and a
+// Supervisor URL that goes through the mount client, so mount-state tests can stub GetMounts.
+func (suite *SupervisorServiceSuite) newSupervisorMountTestApp() service.SettingServiceInterface {
+	suite.app.RequireStop()
+	var settingService service.SettingServiceInterface
+	suite.app = fxtest.New(suite.T(),
+		fx.Provide(
+			func() *matchers.MockController { return mock.NewMockController(suite.T()) },
+			func() (context.Context, context.CancelFunc) { return context.WithCancel(context.Background()) },
+			func() *dto.ContextState {
+				return &dto.ContextState{HACoreReady: true, SupervisorURL: "http://supervisor/", AddonIpAddress: "172.30.32.1"}
+			},
+			service.NewSupervisorService,
+			events.NewEventBus,
+			mock.Mock[mount.ClientWithResponsesInterface],
+			mock.Mock[service.ShareServiceInterface],
+			mock.Mock[service.DirtyDataServiceInterface],
+			mock.Mock[service.SettingServiceInterface],
+		),
+		fx.Populate(&suite.supervisorService),
+		fx.Populate(&suite.mountClient),
+		fx.Populate(&settingService),
+	)
+	suite.app.RequireStart()
+	return settingService
+}
+
+// existingSupervisorMount is a GetMounts entry for the "test-share" share with the
+// given State and Type, as the Supervisor reports an already known mount.
+func existingSupervisorMount(state *string, mountType *mount.MountType) mount.Mount {
+	return mount.Mount{
+		Name:   new("test_share"),
+		Server: new("172.30.32.1"),
+		Usage:  new(mount.MountUsage("media")),
+		State:  state,
+		Type:   mountType,
+		Path:   new("test"),
+	}
+}
+
+// TestNetworkMountShare_NilMountStateUpdatesInsteadOfPanicking covers SRAT-BACKEND-S:
+// a GetMounts entry with a nil State must never be dereferenced and is treated as
+// not active, so the mount is updated.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_NilMountStateUpdatesInsteadOfPanicking() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := true
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{existingSupervisorMount(nil, new(mount.MountType("nfs")))}), nil)
+	mock.When(suite.mountClient.UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.UpdateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	suite.NotPanics(func() {
+		suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	})
+	mock.Verify(suite.mountClient, matchers.Times(1)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
+}
+
+// TestNetworkMountShare_NilMountTypeNfsUpdatesInsteadOfPanicking covers SRAT-BACKEND-S
+// with HAUseNFS set: a nil Type must not be dereferenced and forces an update.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_NilMountTypeNfsUpdatesInsteadOfPanicking() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := true
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{existingSupervisorMount(new("active"), nil)}), nil)
+	mock.When(suite.mountClient.UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.UpdateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	suite.NotPanics(func() {
+		suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	})
+	mock.Verify(suite.mountClient, matchers.Times(1)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
+}
+
+// TestNetworkMountShare_NilMountTypeCifsUpdatesInsteadOfPanicking covers SRAT-BACKEND-S
+// without HAUseNFS: a nil Type must not be dereferenced and forces an update.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_NilMountTypeCifsUpdatesInsteadOfPanicking() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{existingSupervisorMount(new("active"), nil)}), nil)
+	mock.When(suite.mountClient.UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.UpdateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	suite.NotPanics(func() {
+		suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	})
+	mock.Verify(suite.mountClient, matchers.Times(1)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
+}
+
+// TestNetworkMountShare_NilMountNameSkippedAndCreated covers SRAT-BACKEND-S for a
+// GetMounts entry whose Name is nil: it cannot be indexed by name, so it is skipped
+// and the share is created as a new mount.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_NilMountNameSkippedAndCreated() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := false
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	malformed := existingSupervisorMount(new("active"), new(mount.MountType("cifs")))
+	malformed.Name = nil
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{malformed}), nil)
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	suite.NotPanics(func() {
+		suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	})
+	mock.Verify(suite.mountClient, matchers.Times(1)).CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())
+}
+
+// TestNetworkMountShare_ActiveMatchingMountIsNoOp is the well-formed regression:
+// an active mount with the wanted type and path is left alone.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_ActiveMatchingMountIsNoOp() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := true
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{existingSupervisorMount(new("active"), new(mount.MountType("nfs")))}), nil)
+
+	suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	mock.Verify(suite.mountClient, matchers.Times(0)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
+	mock.Verify(suite.mountClient, matchers.Times(0)).CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())
+}
+
+// TestNetworkMountShare_InactiveMountIsUpdated is the well-formed regression:
+// an inactive mount still goes through the update path.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_InactiveMountIsUpdated() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := true
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{existingSupervisorMount(new("failed"), new(mount.MountType("nfs")))}), nil)
+	mock.When(suite.mountClient.UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.UpdateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	mock.Verify(suite.mountClient, matchers.Times(1)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
+}
+
+// TestNetworkMountShare_MismatchedMountTypeIsUpdated is the well-formed regression:
+// an active mount of the wrong type still goes through the update path.
+func (suite *SupervisorServiceSuite) TestNetworkMountShare_MismatchedMountTypeIsUpdated() {
+	settingService := suite.newSupervisorMountTestApp()
+	useNfs := true
+	mock.When(settingService.Load()).ThenReturn(&dto.Settings{HAUseNFS: &useNfs}, nil)
+	mock.When(suite.mountClient.GetMountsWithResponse(mock.Any[context.Context]())).
+		ThenReturn(supervisorMountsResponse([]mount.Mount{existingSupervisorMount(new("active"), new(mount.MountType("cifs")))}), nil)
+	mock.When(suite.mountClient.UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.UpdateMountResponse{HTTPResponse: &http.Response{StatusCode: 200}, Body: []byte(`{"result":"ok"}`)}, nil)
+
+	suite.NoError(suite.supervisorService.NetworkMountShare(context.Background(), shareWithExportableFS(true)))
+	mock.Verify(suite.mountClient, matchers.Times(1)).UpdateMountWithResponse(mock.Any[context.Context](), mock.Any[string](), mock.Any[mount.Mount]())
 }
