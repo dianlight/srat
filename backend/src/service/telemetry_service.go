@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"regexp"
 	"runtime"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -502,6 +503,102 @@ func extractSentryStacktrace(err error) *sentry.Stacktrace {
 	return nil
 }
 
+// panicStackError carries the stack logged for a recovered panic so the Sentry
+// SDK attaches it to the captured exception. Without it, AttachStacktrace blames
+// the telemetry capture site instead of the panicking code (SRAT-BACKEND-S).
+type panicStackError struct {
+	message string
+	frames  []runtime.Frame
+}
+
+func (e *panicStackError) Error() string { return e.message }
+
+// StackTrace is read reflectively by sentry.ExtractStacktrace (it looks for
+// this exact method name). Frames are innermost first, as runtime.Callers
+// returns them.
+func (e *panicStackError) StackTrace() []runtime.Frame { return e.frames }
+
+// parseGoStackFrames converts the text of a Go panic stack (debug.Stack) into
+// runtime frames, innermost first. Lines that are not a function followed by a
+// tab-indented file:line location are ignored, so a partial or noisy stack is
+// safe to parse.
+func parseGoStackFrames(stack string) []runtime.Frame {
+	lines := strings.Split(stack, "\n")
+	frames := make([]runtime.Frame, 0, len(lines)/2)
+	for i := 0; i+1 < len(lines); i++ {
+		funcLine := strings.TrimSpace(lines[i])
+		locationLine := lines[i+1]
+		if funcLine == "" || !strings.HasPrefix(locationLine, "\t") {
+			continue
+		}
+		file, line, ok := parseGoStackLocation(strings.TrimSpace(locationLine))
+		if !ok {
+			continue
+		}
+		frames = append(frames, runtime.Frame{
+			Function: parseGoStackFunction(funcLine),
+			File:     file,
+			Line:     line,
+		})
+		i++ // the location line belongs to this frame
+	}
+	return trimGoPanicFrames(frames)
+}
+
+// trimGoPanicFrames drops the recovery machinery (debug.Stack and the deferred
+// recover closure) above runtime.gopanic, mirroring the Sentry SDK's own
+// trimPanicFrames for live panics, so the innermost frame is the panicking code.
+func trimGoPanicFrames(frames []runtime.Frame) []runtime.Frame {
+	for i, frame := range frames {
+		if frame.Function != "runtime.gopanic" {
+			continue
+		}
+		trimmed := frames[i+1:]
+		// The synthetic "panic" frame carries no package and renders empty.
+		if len(trimmed) > 0 && trimmed[0].Function == "panic" {
+			trimmed = trimmed[1:]
+		}
+		return trimmed
+	}
+	return frames
+}
+
+// parseGoStackLocation parses "path/to/file.go:123 +0x1a4" into file and line.
+func parseGoStackLocation(s string) (string, int, bool) {
+	if idx := strings.LastIndex(s, " +0x"); idx >= 0 {
+		s = s[:idx]
+	}
+	sep := strings.LastIndex(s, ":")
+	if sep <= 0 {
+		return "", 0, false
+	}
+	line, err := strconv.Atoi(s[sep+1:])
+	if err != nil {
+		return "", 0, false
+	}
+	return s[:sep], line, true
+}
+
+// parseGoStackFunction extracts the function name from a stack line such as
+// "pkg.(*Type).Method(0xc000, {0x1, 0x2})", keeping a method receiver but
+// dropping the call arguments.
+func parseGoStackFunction(s string) string {
+	open := strings.Index(s, "(")
+	if open < 0 {
+		return s
+	}
+	if open > 0 && s[open-1] == '.' {
+		// Method with a receiver: skip "(*Type)" and cut at the next "(".
+		if close := strings.Index(s[open:], ")"); close >= 0 {
+			rest := s[open+close+1:]
+			if next := strings.Index(rest, "("); next >= 0 {
+				return s[:open+close+1] + rest[:next]
+			}
+		}
+	}
+	return s[:open]
+}
+
 // registerTlogCallbacks registers callbacks to forward tlog Error/Fatal to Sentry
 func (ts *TelemetryService) registerTlogCallbacks() {
 	// Safety: avoid duplicate registrations
@@ -621,6 +718,16 @@ func (ts *TelemetryService) registerTlogCallbacks() {
 		}
 		if extractedErr == nil && isAlreadyMountedNoise(event.Record.Message) {
 			return
+		}
+		// A panic recovered by the event bus is logged with its original stack.
+		// Attach it to the exception so Sentry attributes the event to the
+		// panicking code instead of this telemetry capture site (SRAT-BACKEND-S).
+		if extractedErr != nil {
+			if stackText, ok := extraData["stack"].(string); ok {
+				if frames := parseGoStackFrames(stackText); len(frames) > 0 {
+					extractedErr = &panicStackError{message: extractedErr.Error(), frames: frames}
+				}
+			}
 		}
 		if extractedErr == nil {
 			if request != nil {
