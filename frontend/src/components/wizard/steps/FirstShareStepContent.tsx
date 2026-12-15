@@ -4,6 +4,7 @@ import {
   SelectElement,
   TextFieldElement,
 } from "react-hook-form-mui";
+
 import { Usage } from "../../../store/sratApi";
 import type { WizardPartitionOption } from "../utils";
 
@@ -14,6 +15,8 @@ interface FirstShareStepContentProps {
   selectedPartitionId: string;
   /** When true, the partition autocomplete is disabled (selection is pre-locked). */
   lockPartition?: boolean;
+  /** When true, mounting and share creation are blocked by protected mode. */
+  protectedMode?: boolean;
 }
 
 export function FirstShareStepContent({
@@ -22,6 +25,7 @@ export function FirstShareStepContent({
   isVolumesLoading,
   selectedPartitionId,
   lockPartition = false,
+  protectedMode = false,
 }: FirstShareStepContentProps) {
   return (
     <DialogContent>
@@ -29,6 +33,13 @@ export function FirstShareStepContent({
         Select a partition to mount, choose your first share name, and set how
         Home Assistant should use it.
       </Typography>
+      {protectedMode && (
+        <Alert severity="warning" sx={{ mb: 2 }}>
+          Protected mode is enabled, so mounting partitions and creating shares
+          is disabled. Skip this step and configure shares later in Settings
+          after disabling protected mode.
+        </Alert>
+      )}
       {!hasAvailablePartitions && !isVolumesLoading && (
         <Alert severity="info" sx={{ mb: 2 }}>
           No available partitions were found to mount. This usually means all
@@ -45,7 +56,7 @@ export function FirstShareStepContent({
         loading={isVolumesLoading}
         matchId
         autocompleteProps={{
-          disabled: !hasAvailablePartitions || lockPartition,
+          disabled: !hasAvailablePartitions || lockPartition || protectedMode,
           size: "small",
         }}
         textFieldProps={{
@@ -60,7 +71,7 @@ export function FirstShareStepContent({
         label="Share Name"
         fullWidth
         placeholder="e.g., Media"
-        disabled={!selectedPartitionId}
+        disabled={!selectedPartitionId || protectedMode}
         sx={{ mb: 2 }}
         rules={{
           validate: (value) =>
@@ -80,7 +91,9 @@ export function FirstShareStepContent({
           { id: Usage.Share, label: "File Share" },
         ]}
         required
-        disabled={!hasAvailablePartitions || !selectedPartitionId}
+        disabled={
+          !hasAvailablePartitions || !selectedPartitionId || protectedMode
+        }
         helperText="How this share is intended to be used in Home Assistant"
       />
     </DialogContent>

@@ -21,6 +21,7 @@ import {
 } from "react";
 import { useForm } from "react-hook-form";
 import { FormContainer } from "react-hook-form-mui";
+
 import { useHealth } from "../../hooks/healthHook";
 import {
   type DataDirtyTracker,
@@ -43,6 +44,7 @@ import {
   usePutApiSettingsMutation,
   usePutApiUseradminMutation,
 } from "../../store/sratApi";
+import { useGetServerEventsQuery } from "../../store/wsApi";
 import {
   buildWizardFailureExtras,
   buildWizardFailureMessage,
@@ -50,6 +52,7 @@ import {
   describeMutationError,
   normalizeSentryExtras,
 } from "../../utils/sentrySerialize";
+import { reportWizardError } from "./reportWizardError";
 import { SetupWizardActions } from "./SetupWizardActions";
 import { FirstShareStepContent } from "./steps/FirstShareStepContent";
 import { LabModeStepContent } from "./steps/LabModeStepContent";
@@ -139,6 +142,8 @@ export function SetupWizard({
   const [mountVolume] = usePostApiVolumeMountMutation();
   const [createShare] = usePostApiShareMutation();
   const { health } = useHealth();
+  const { data: evdata } = useGetServerEventsQuery();
+  const isProtectedMode = evdata?.hello?.protected_mode === true;
 
   const adminUser = useMemo(
     () => (isValidUsers(users) ? users.find((u) => u.is_admin) : undefined),
@@ -427,7 +432,9 @@ export function SetupWizard({
       }
 
       const sharePartitionId = allData.firstShare?.partitionId;
-      if (sharePartitionId) {
+      // Protected mode rejects mounts with 403 (backend guard), so skip the
+      // mount/share commits instead of surfacing an error the user cannot act on.
+      if (sharePartitionId && !isProtectedMode) {
         const selectedPartition = findPartitionById(
           volumes as Disk[] | undefined,
           sharePartitionId,
@@ -517,16 +524,14 @@ export function SetupWizard({
           response: failure.described.data,
         })),
       });
-      console.error(message, extras);
       // #1354: report wizard commit failures directly (which op failed +
       // backend detail) instead of relying on console forwarding alone.
+      // reportWizardError captures once (no console.error double report).
       const wizardError = new Error(message);
       (wizardError as { cause?: unknown }).cause = failures.map(
         (failure) => failure.reason,
       );
-      Sentry.captureException(wizardError, {
-        contexts: { wizard: extras },
-      });
+      reportWizardError(wizardError, extras);
       Sentry.addBreadcrumb({
         category: "wizard",
         message: "wizard finish failed",
@@ -554,12 +559,9 @@ export function SetupWizard({
         status: described.status,
         response: described.data,
       });
-      console.error(message, extras);
       const buildError = new Error(message);
       (buildError as { cause?: unknown }).cause = error;
-      Sentry.captureException(buildError, {
-        contexts: { wizard: extras },
-      });
+      reportWizardError(buildError, extras);
       setFinishError(
         `Failed to save some settings. You can configure them later in Settings. Error: ${described.detail}`,
       );
@@ -665,6 +667,7 @@ export function SetupWizard({
             hasAvailablePartitions={hasAvailablePartitions}
             isVolumesLoading={isVolumesLoading}
             selectedPartitionId={selectedPartitionId}
+            protectedMode={isProtectedMode}
           />
           <SetupWizardActions
             allowSkip={allowSkip}
