@@ -11,6 +11,44 @@ vi.mock("../../../../store/sratApi", () => {
     upsertQueryData: () => ({ type: "sratApi/util/upsertQueryData" }),
   });
 
+  // Mock the hook used by VolumeMountDialog. The flag lists repeat
+  // logical names on purpose (SRAT-FRONTEND-6D): backend default
+  // flags merged underneath user flags can duplicate uid/gid/fmask/dmask.
+  // The payload is a single stable reference, like RTK Query returns in
+  // production; a fresh object per call would retrigger the dialog's
+  // reset effect (which depends on the filesystems/mount_flags refs)
+  // on every render and loop forever.
+  const filesystemsData = {
+    filesystems: [
+      {
+        name: "ext4",
+        type: "ext4",
+        description: "EXT4 Filesystem",
+        custom_mount_flags: [],
+      },
+      {
+        name: "ntfs",
+        type: "ntfs",
+        description: "NTFS Filesystem",
+        custom_mount_flags: [
+          { name: "uid", needsValue: true },
+          { name: "gid", needsValue: true },
+          { name: "uid", needsValue: true },
+          { name: "fmask", needsValue: true },
+          { name: "fmask", needsValue: true },
+        ],
+      },
+    ],
+    mount_flags: [
+      { name: "rw" },
+      { name: "uid", needsValue: true },
+      { name: "uid", needsValue: true },
+      { name: "noexec" },
+      { name: "dmask", needsValue: true },
+      { name: "dmask", needsValue: true },
+    ],
+  };
+
   return {
     // Minimal RTK Query API object for store creation
     sratApi: {
@@ -19,40 +57,8 @@ vi.mock("../../../../store/sratApi", () => {
       middleware: makeMiddleware(),
       util: makeUtil(),
     },
-    // Mock the hook used by VolumeMountDialog. The flag lists repeat
-    // logical names on purpose (SRAT-FRONTEND-6D): backend default
-    // flags merged underneath user flags can duplicate uid/gid/fmask/dmask.
     useGetApiFilesystemsQuery: (_arg: any, _options?: any) => ({
-      data: {
-        filesystems: [
-          {
-            name: "ext4",
-            type: "ext4",
-            description: "EXT4 Filesystem",
-            custom_mount_flags: [],
-          },
-          {
-            name: "ntfs",
-            type: "ntfs",
-            description: "NTFS Filesystem",
-            custom_mount_flags: [
-              { name: "uid", needsValue: true },
-              { name: "gid", needsValue: true },
-              { name: "uid", needsValue: true },
-              { name: "fmask", needsValue: true },
-              { name: "fmask", needsValue: true },
-            ],
-          },
-        ],
-        mount_flags: [
-          { name: "rw" },
-          { name: "uid", needsValue: true },
-          { name: "uid", needsValue: true },
-          { name: "noexec" },
-          { name: "dmask", needsValue: true },
-          { name: "dmask", needsValue: true },
-        ],
-      },
+      data: filesystemsData,
       isLoading: false,
       error: null,
     }),
