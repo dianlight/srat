@@ -68,10 +68,10 @@
     "uuid": "^14.0.1"
   },
   "devDependencies": {
-    "@babel/core": "8.1.7",
-    "@babel/eslint-parser": "8.1.7",
+    "@babel/core": "8.1.8",
+    "@babel/eslint-parser": "8.1.8",
     "@babel/preset-react": "8.1.5",
-    "@babel/preset-typescript": "8.1.5",
+    "@babel/preset-typescript": "8.1.8",
     "@happy-dom/global-registrator": "21.0.4",
     "@hookform/devtools": "4.4.0",
     "@testing-library/dom": "10.4.2",
