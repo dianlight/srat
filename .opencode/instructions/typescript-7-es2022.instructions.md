@@ -15,7 +15,7 @@ applyTo: '**/\*.ts,**/\*.tsx'
 
 - **TypeScript Version**: 7.0 stable (Go-based `tsc` compiler)
 - **Target**: ES2022 with modern ECMAScript features
-- **Type Checking**: Uses `bun tsc --noEmit` command (the stable Go-based `tsc`)
+- **Type Checking**: Uses `bun check` command (Bun 1.5 built-in, port of typescript-go; ~3.7x faster than `tsc`)
 - **Migration Guide**: See `frontend/TYPESCRIPT_MIGRATION.md` for upgrade details
 - **Release**: TypeScript 7.0 - [Official Announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 
