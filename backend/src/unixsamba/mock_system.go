@@ -222,6 +222,11 @@ func (m *MockSystem) readPassword(stdinContent string) string {
 	return lines[0]
 }
 
+// RunCommandQuiet simulates command execution without broadcasting (mock: same as RunCommand).
+func (m *MockSystem) RunCommandQuiet(ctx context.Context, command string, args ...string) (string, error) {
+	return m.RunCommand(ctx, command, args...)
+}
+
 // RunCommand simulates command execution against in-memory state.
 func (m *MockSystem) RunCommand(ctx context.Context, command string, args ...string) (string, error) {
 	_ = ctx
@@ -360,6 +365,11 @@ func (m *MockSystem) RunCommand(ctx context.Context, command string, args ...str
 	default:
 		return "", m.commandError(command, "unsupported command")
 	}
+}
+
+// RunCommandWithInputQuiet simulates quiet command execution with stdin (mock: same as RunCommandWithInput).
+func (m *MockSystem) RunCommandWithInputQuiet(ctx context.Context, stdinContent string, command string, args ...string) (string, error) {
+	return m.RunCommandWithInput(ctx, stdinContent, command, args...)
 }
 
 // RunCommandWithInput simulates command execution with stdin against in-memory state.

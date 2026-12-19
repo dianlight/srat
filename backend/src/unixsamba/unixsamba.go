@@ -35,7 +35,9 @@ type UserInfo struct {
 // CommandExecutor defines an interface for running external commands.
 type CommandExecutor interface {
 	RunCommand(ctx context.Context, command string, args ...string) (string, error)
+	RunCommandQuiet(ctx context.Context, command string, args ...string) (string, error)
 	RunCommandWithInput(ctx context.Context, stdinContent string, command string, args ...string) (string, error)
+	RunCommandWithInputQuiet(ctx context.Context, stdinContent string, command string, args ...string) (string, error)
 }
 
 // OSUserLookuper defines an interface for looking up OS users.
@@ -257,12 +259,34 @@ func (d *defaultCommandExecutor) RunCommand(ctx context.Context, command string,
 	return executeUnixSambaCommand(ctx, "", command, args...)
 }
 
+// RunCommandQuiet is the quiet variant that does not broadcast lifecycle events.
+func (d *defaultCommandExecutor) RunCommandQuiet(ctx context.Context, command string, args ...string) (string, error) {
+	return executeUnixSambaCommandQuiet(ctx, "", command, args...)
+}
+
 // RunCommandWithInput is the actual implementation for running commands with stdin.
 func (d *defaultCommandExecutor) RunCommandWithInput(ctx context.Context, stdinContent string, command string, args ...string) (string, error) {
 	return executeUnixSambaCommand(ctx, stdinContent, command, args...)
 }
 
+// RunCommandWithInputQuiet is the quiet variant that does not broadcast lifecycle events.
+func (d *defaultCommandExecutor) RunCommandWithInputQuiet(ctx context.Context, stdinContent string, command string, args ...string) (string, error) {
+	return executeUnixSambaCommandQuiet(ctx, stdinContent, command, args...)
+}
+
 func executeUnixSambaCommand(ctx context.Context, stdinContent, command string, args ...string) (string, error) {
+	return executeUnixSambaCommandImpl(ctx, false, stdinContent, command, args...)
+}
+
+// executeUnixSambaCommandQuiet runs a command without broadcasting lifecycle
+// events to the UI. Use for probe-style commands whose failures are handled
+// by the caller.
+func executeUnixSambaCommandQuiet(ctx context.Context, stdinContent, command string, args ...string) (string, error) {
+	return executeUnixSambaCommandImpl(ctx, true, stdinContent, command, args...)
+}
+
+// executeUnixSambaCommandImpl is the shared implementation.
+func executeUnixSambaCommandImpl(ctx context.Context, quiet bool, stdinContent, command string, args ...string) (string, error) {
 	if err := validateUnixSambaCommand(command, args...); err != nil {
 		return "", err
 	}
@@ -280,9 +304,17 @@ func executeUnixSambaCommand(ctx context.Context, stdinContent, command string, 
 		err      error
 	)
 	if stdinContent != "" {
-		snapshot, err = runner.ExecuteWithInput(ctx, commandID, label, stdinContent, command, args...)
+		if quiet {
+			snapshot, err = runner.ExecuteWithInputQuiet(ctx, commandID, label, stdinContent, command, args...)
+		} else {
+			snapshot, err = runner.ExecuteWithInput(ctx, commandID, label, stdinContent, command, args...)
+		}
 	} else {
-		snapshot, err = runner.Execute(ctx, commandID, label, command, args...)
+		if quiet {
+			snapshot, err = runner.ExecuteQuiet(ctx, commandID, label, command, args...)
+		} else {
+			snapshot, err = runner.Execute(ctx, commandID, label, command, args...)
+		}
 	}
 
 	stdout := commandexec.JoinChannelOutput(snapshot.Lines, dto.CommandOutputChannelStdout)
@@ -332,7 +364,7 @@ func GetByUsername(ctx context.Context, username string) (*UserInfo, error) {
 		IsSambaUser: false,
 	}
 
-	pdbeditOutput, err := cmdExec.RunCommand(ctx, "pdbedit", "-L", "-v", "-u", NormalizeUsernameForUnixSamba(username))
+	pdbeditOutput, err := cmdExec.RunCommandQuiet(ctx, "pdbedit", "-L", "-v", "-u", NormalizeUsernameForUnixSamba(username))
 	if err == nil {
 		info.IsSambaUser = true
 		scanner := bufio.NewScanner(strings.NewReader(pdbeditOutput))
@@ -524,7 +556,7 @@ func RenameUsername(ctx context.Context, oldUsername string, newUsername string,
 
 	// Check Samba status directly. This must be independent from system user lookup
 	// because Samba users can exist without a resolvable system account.
-	pdbeditOutput, sambaErr := cmdExec.RunCommand(ctx, "pdbedit", "-L", "-v", "-u", NormalizeUsernameForUnixSamba(newUsername))
+	pdbeditOutput, sambaErr := cmdExec.RunCommandQuiet(ctx, "pdbedit", "-L", "-v", "-u", NormalizeUsernameForUnixSamba(newUsername))
 	if sambaErr == nil {
 		_ = pdbeditOutput
 		return errors.Errorf("new username '%s' already appears to be a Samba user", newUsername)
@@ -595,7 +627,7 @@ func RenameUsername(ctx context.Context, oldUsername string, newUsername string,
 func CheckSambaUser(ctx context.Context, username, password string) error {
 	username = NormalizeUsernameForUnixSamba(username)
 	// Step 1: Confirm the user exists in the Samba database and is active.
-	pdbeditOutput, err := cmdExec.RunCommand(ctx, "pdbedit", "-L", "-v", "-u", username)
+	pdbeditOutput, err := cmdExec.RunCommandQuiet(ctx, "pdbedit", "-L", "-v", "-u", username)
 	if err != nil {
 		if e, ok := errors.AsType[errors.E](err); ok {
 			if stderr, ok := e.Details()["stderr"].(string); ok {
@@ -632,7 +664,7 @@ func CheckSambaUser(ctx context.Context, username, password string) error {
 
 	// Step 2: Extract the stored NT hash via pdbedit smbpasswd format and
 	// compare it with the NT hash of the supplied password.
-	smbPasswdOut, err := cmdExec.RunCommand(ctx, "pdbedit", "-L", "-w", "-u", username)
+	smbPasswdOut, err := cmdExec.RunCommandQuiet(ctx, "pdbedit", "-L", "-w", "-u", username)
 	if err != nil {
 		return errors.Wrapf(err, "failed to read samba password hash for user '%s'", username)
 	}
