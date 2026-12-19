@@ -53,7 +53,7 @@ Scope: `frontend/` toolchain upgrade to Bun 1.5.0 (canary), adoption of `bun che
 
 - Async assertions in `bun test` need `await` — not applicable (we keep Vitest).
 - `Bun.serve()` / `bun build` default to production — verify `bun.build.ts` flags (no change needed, explicit NODE_ENV used).
-- `.env` auto-loading — no `.env` files in frontend; no impact.
+- `.env` auto loading — no `.env` files in frontend; no impact.
 
 ## Verification
 
