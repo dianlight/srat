@@ -47,6 +47,7 @@ Scope: `frontend/` toolchain upgrade to Bun 1.5.0 (canary), adoption of `bun che
 
 - **`bun test` native migration**: ran the full suite under `bun test --environment=happy-dom`; result was ~100 s (vs ~46 s on Vitest+Bun) with 321 failures due to missing setup files (happy-dom setup, MSW) and React transform differences. **Vitest stays.**
 - **MSW on Bun runtime**: still broken (`fetch` opens real sockets → `FETCH_ERROR`). MSW-backed tests must still run on Node runtime.
+- **ferrimock (Rust MSW drop-in)**: evaluated — own handlers work on Bun and are ~1.8x faster, but cannot consume MSW-generated handlers (napi type mismatch). No OpenAPI→ferrimock codegen exists. **Re-evaluate on next Bun/MSW/ferrimock update.**
 
 ## Breaking changes reviewed (Bun 1.4 → 1.5)
 

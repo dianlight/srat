@@ -17,3 +17,5 @@
 - 2026-12-06: Keep protocol choice single-source-of-truth; do not flip sender protocol in late message handlers after negotiation is resolved.
 - 2026-12-06: HA component WS client can support dual-stack by detecting JSON v2 envelope (`v==2,event`) before SSE fallback; reset per-connection seq on connect to allow dedup without replay.
 - 2026-12-06: Worktree backend validation in SRAT needs metadata generation; `mise run //backend:build` may fail without version arg, but targeted `go -C src vet/test -tags embedallowed_no` works after metadata exists.
+
+- 2026-12-19: Bun 1.5 migration — `bun check` 6.8x faster than tsc; coverage now works under `--bun`. `bun test` evaluated: 39s vs 28s (slower) + 121 MSW failures. ferrimock (Rust MSW drop-in) tested: own handlers work on Bun but cannot consume MSW-generated handlers (napi type mismatch). No OpenAPI→ferrimock codegen exists. Re-evaluate ferrimock on next Bun/MSW update.
