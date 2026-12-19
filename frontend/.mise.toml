@@ -153,11 +153,12 @@ quiet = true
 
 [tasks."test:ci"]
 env = { API_URL = "", GITHUB_ACTIONS = true }
-# Bun 1.5: coverage now works under Bun runtime (was crashing under 1.4).
+# Coverage runs on Node runtime: MSW interceptors break under Bun runtime
+# (getALPNNegotiatedProtocol not a function in @mswjs/interceptors).
 # Do not re-add --dangerouslyIgnoreUnhandledErrors: it let unhandled rejections pass CI.
 run = [
   "bun check",
-  "bun --bun x vitest run --coverage --bail=1 --reporter=dot --reporter=github-actions",
+  "bun x vitest run --coverage --bail=1 --reporter=dot --reporter=github-actions",
 ]
 quiet = true
 
