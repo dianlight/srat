@@ -10,7 +10,7 @@ enter = "mise run deps"
 
 [tasks]
 clean = "rm -rf out"
-dev = "mise run ensure-dev-port && bun tsc --noEmit && NODE_ENV=development bun --hot run bun.build.ts -w -s ./out"
+dev = "mise run ensure-dev-port && bun check && NODE_ENV=development bun --hot run bun.build.ts -w -s ./out"
 gowatch = "bun run gowatch"
 watch = "bun run watch"
 deps = "bun install"
@@ -85,7 +85,7 @@ quiet = true
 
 [tasks.generate]
 alias = ["gen", "gen:openapi", "gen:types"]
-run = ["rtk-query-codegen-openapi api.config.js", "bun tsc --noEmit"]
+run = ["rtk-query-codegen-openapi api.config.js", "bun check"]
 sources = ["api.config.js", "../backend/docs/openapi.json"]
 outputs = ["./src/store/sratApi.ts"]
 
@@ -95,10 +95,7 @@ arg "<url>" help="API URL" env="API_URL"
 '''
 env = { NODE_ENV = "remote" }
 depends = [{ task = "ensure-dev-port" }, { task = "generate" }]
-run = [
-  "bun tsc --noEmit",
-  "bun --hot run bun.build.ts -w -s ./out -a ${usage_url?}",
-]
+run = ["bun check", "bun --hot run bun.build.ts -w -s ./out -a ${usage_url?}"]
 quiet = true
 
 [tasks."debug:remote"]
@@ -108,7 +105,7 @@ arg "<url>" help="API URL" env="API_URL"
 env = { NODE_ENV = "remote" }
 depends = [{ task = "ensure-dev-port" }, { task = "generate" }]
 run = [
-  "bun tsc --noEmit",
+  "bun check",
   "copilot-debug bun --hot run bun.build.ts -w -s ./out -a ${usage_url?}",
 ]
 quiet = true
@@ -127,7 +124,7 @@ env = { API_URL = "http://localhost:3000" }
 # module import 60s -> 13s). Do NOT add --coverage here: @vitest/coverage-v8
 # report merging crashes under Bun (works on Node). Use test:ci for coverage.
 run = [
-  "bun tsc --noEmit",
+  "bun check",
   "AGENT=1 bun --bun x vitest run --reporter=verbose --maxWorkers=2",
 ]
 quiet = true
@@ -135,7 +132,7 @@ quiet = true
 [tasks."test:new"]
 env = { API_URL = "http://localhost:3000" }
 run = [
-  "bun tsc --noEmit",
+  "bun check",
   "AGENT=1 bun --bun x vitest run --reporter=verbose --changed --maxWorkers=1",
 ]
 quiet = true
@@ -149,17 +146,18 @@ arg "[files]" var=#true double_dash="optional" help="Specific test files or test
 env = { API_URL = "http://localhost:3000" }
 run = [
   "bun x playwright install --with-deps --only-shell chromium",
-  "bun tsc --noEmit",
+  "bun check",
   "AGENT=1 bun x vitest run --config=vitest.browser.config.ts ${usage_ui:+--browser.headless=false} ${usage_files}",
 ]
 quiet = true
 
 [tasks."test:ci"]
 env = { API_URL = "", GITHUB_ACTIONS = true }
-# Node runtime (no --bun): @vitest/coverage-v8 report merging crashes under Bun 1.4.
+# Coverage runs on Node runtime: MSW interceptors break under Bun runtime
+# (getALPNNegotiatedProtocol not a function in @mswjs/interceptors).
 # Do not re-add --dangerouslyIgnoreUnhandledErrors: it let unhandled rejections pass CI.
 run = [
-  "bun tsc --noEmit",
+  "bun check",
   "bun x vitest run --coverage --bail=1 --reporter=dot --reporter=github-actions",
 ]
 quiet = true

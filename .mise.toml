@@ -38,7 +38,8 @@ vale = "3.32.0"
 markdownlint-cli2 = "0.24.2"
 "npm:doctoc" = "2.5.0"
 "npm:@fission-ai/openspec" = "2.4.1"
-# Stable 1.4.5 does not ship the built-in `bun lint`; keep the canary channel until it does.
+# Bun 1.5 (canary channel) ships built-in `bun lint`, `bun fmt` and `bun check`.
+# Stable 1.5.0 not yet in mise registry; canary is 1.5.0.
 bun = "canary"
 jq = "1.8.2"
 pkl = "0.33.1"
