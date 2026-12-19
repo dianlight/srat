@@ -61,14 +61,18 @@ const gate = json(
       "1) Extract issue ref (shortId/id/url/title/project/release/version/environment) from payload.",
       "2) Fetch issue details from Sentry (get_sentry_resource/get_issue_details). Capture shortId,title,culprit,project,url,status,firstSeen,lastSeen,count,userCount,release,environment,platform.",
       '3) Version gate (SRAT): ELIGIBLE only if release/version is a released version or pre-release (contains "-rc."). NOT ELIGIBLE if missing/unknown/"0.0.0-dev.0"/contains "-dev.".',
-      '4) If NOT ELIGIBLE: call update_issue to ignore/archive it forever with reason "Auto-ignored: not released/pre-release (<version>)". Only this issue. Do not ignore other issues.',
-      '5) Return ONLY JSON: {"eligible":bool,"version":string|null,"versionReason":string,"issue":{shortId,id,title,culprit,project,url,status,firstSeen,lastSeen,count,userCount,release,environment,platform},"ignored":bool,"ignoreAction":string|null,"notes":[string]}',
+      "3a) Determine the EXPECTED release version of the project (latest released/pre-release version, e.g. from docs/RELEASE_PROCESS.md or backend/src/config/version.go EnvironmentFromVersion / git tags). Record it as expectedVersion.",
+      "3b) Record the version actually read from the Sentry issue/release as readVersion.",
+      '4) If NOT ELIGIBLE: call update_issue to ignore/archive it forever with reason "Auto-ignored: not released/pre-release (read=<readVersion>, expected=<expectedVersion>)". Only this issue. Do not ignore other issues.',
+      '5) Return ONLY JSON: {"eligible":bool,"version":string|null,"readVersion":string|null,"expectedVersion":string|null,"versionReason":string,"issue":{shortId,id,title,culprit,project,url,status,firstSeen,lastSeen,count,userCount,release,environment,platform},"ignored":bool,"ignoreAction":string|null,"notes":[string]}',
     ].join("\n"),
     { id: "gate", phase: "Gate", model: MODEL },
   ),
 ) || {
   eligible: false,
   version: null,
+  readVersion: null,
+  expectedVersion: null,
   versionReason: "gate parse failed",
   issue: {},
   ignored: false,
@@ -77,10 +81,18 @@ const gate = json(
 };
 
 if (!gate.eligible) {
+  log(
+    "Stop for version: read=" +
+      (gate.readVersion || gate.version || "n/a") +
+      " expected=" +
+      (gate.expectedVersion || "n/a"),
+  );
   return {
     status: "ignored-not-release",
     trigger: tmeta,
     version: gate.version,
+    readVersion: gate.readVersion || null,
+    expectedVersion: gate.expectedVersion || null,
     versionReason: gate.versionReason,
     issue: gate.issue,
     ignored: !!gate.ignored,
@@ -192,12 +204,11 @@ if (
     "",
     confirmLine,
   ].join("\n");
-  if (question.length > 1900) {
+  if (question.length > 1900)
     question =
       question.slice(0, 1800) +
       "\n… anteprima troncata; la bozza completa verrà usata se approvi.\n\n" +
       confirmLine;
-  }
   decision = await ask(question, {
     choices: ["Crea issue GitHub", "Non creare ora"],
   });
@@ -241,6 +252,8 @@ const report = {
   status: "triaged",
   trigger: tmeta,
   version: gate.version || null,
+  readVersion: gate.readVersion || null,
+  expectedVersion: gate.expectedVersion || null,
   issue: gate.issue || gather.mainIssue || null,
   groups: gather.groups || [],
   similarIssues: (gather.similarIssues || []).slice(0, 20),
