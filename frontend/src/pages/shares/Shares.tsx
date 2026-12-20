@@ -1,6 +1,7 @@
 /* eslint-disable */
 import AddIcon from "@mui/icons-material/Add";
 import {
+  Alert,
   Box,
   IconButton,
   Paper,
@@ -12,6 +13,7 @@ import { useConfirm } from "material-ui-confirm";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { toast } from "react-toastify";
+
 import { PreviewDialog } from "../../components/PreviewDialog";
 import { ResizableSplitView } from "../../components/ResizableSplitView";
 import { useShare } from "../../hooks/shareHook";
@@ -71,6 +73,7 @@ export function Shares() {
   });
   const [showPreview, setShowPreview] = useState<boolean>(false);
   const [showEdit, setShowEdit] = useState<boolean>(false);
+  const [shareEditError, setShareEditError] = useState<string | null>(null);
   const [initialNewShareData, setInitialNewShareData] = useState<
     ShareEditProps | undefined
   >(undefined);
@@ -290,73 +293,72 @@ export function Shares() {
     });
   }
 
-  function onSubmitEditShare(data: ShareEditProps) {
+  async function onSubmitEditShare(data: ShareEditProps) {
     if (process.env.NODE_ENV !== "production")
       console.debug("Edit Share", data, selectedShare);
     if (!data) return;
     if (data.disabled) {
-      disableShare({
-        shareName: encodeURIComponent(data.org_name || data.name || ""),
-      })
-        .unwrap()
-        .then(() => {
-          toast.info(`Share ${data.name} disabled successfully.`);
-          // Update local state with new data
-          if (selectedShareKey) {
-            setSelectedShare((prev) =>
-              prev ? { ...prev, disabled: true } : prev,
-            );
-          }
-        })
-        .catch((err) => {
-          dispatch(addMessage(JSON.stringify(err)));
-        });
+      try {
+        await disableShare({
+          shareName: encodeURIComponent(data.org_name || data.name || ""),
+        }).unwrap();
+        toast.info(`Share ${data.name} disabled successfully.`);
+        // Update local state with new data
+        if (selectedShareKey) {
+          setSelectedShare((prev) =>
+            prev ? { ...prev, disabled: true } : prev,
+          );
+        }
+      } catch (err) {
+        dispatch(addMessage(JSON.stringify(err)));
+        throw err;
+      }
       return;
     }
 
     if (!data.name || !data.mount_point_data?.path) {
       dispatch(addMessage("Unable to save share!"));
-      return;
+      throw new Error("Unable to save share!");
     }
 
     // Save Data
     if (data.org_name !== "" && data.org_name !== undefined) {
       // Existing share being updated
-      updateShare({
-        shareName: encodeURIComponent(data.org_name),
-        sharedResourcePostData: data,
-      })
-        .unwrap()
-        .then((res) => {
-          toast.info(
-            `Share ${(res as SharedResource).name} modified successfully.`,
-          );
-          // Update local state with new data
-          if (selectedShareKey) {
-            setSelectedShare(res as SharedResource);
-          }
-        })
-        .catch((err) => {
-          dispatch(addMessage(JSON.stringify(err)));
-        });
+      try {
+        const res = await updateShare({
+          shareName: encodeURIComponent(data.org_name),
+          sharedResourcePostData: data,
+        }).unwrap();
+        toast.info(
+          `Share ${(res as SharedResource).name} modified successfully.`,
+        );
+        // Update local state with new data
+        if (selectedShareKey) {
+          setSelectedShare(res as SharedResource);
+        }
+      } catch (err) {
+        dispatch(addMessage(JSON.stringify(err)));
+        throw err;
+      }
     } else {
       // New share being created
-      createShare({ sharedResourcePostData: data })
-        .unwrap()
-        .then((res) => {
-          toast.info(
-            `Share ${
-              (res as SharedResource).name || data.name
-            } created successfully.`,
-          );
-          setSelectedShareKey(undefined);
-          setSelectedShare(null);
-          setShowEdit(false);
-          setInitialNewShareData(undefined);
-        })
-        .catch((err) => {
-          dispatch(addMessage(JSON.stringify(err)));
-        });
+      try {
+        const res = await createShare({
+          sharedResourcePostData: data,
+        }).unwrap();
+        toast.info(
+          `Share ${
+            (res as SharedResource).name || data.name
+          } created successfully.`,
+        );
+        setSelectedShareKey(undefined);
+        setSelectedShare(null);
+        setShowEdit(false);
+        setInitialNewShareData(undefined);
+      } catch (err) {
+        dispatch(addMessage(JSON.stringify(err)));
+        throw err;
+      }
     }
   }
 
@@ -404,10 +406,8 @@ export function Shares() {
         }
         open={showEdit && !selectedShareKey} // Only show dialog for new shares without tree selection
         shares={shares ? Object.values(shares) : undefined} // Pass the shares data to the dialog
-        onClose={(data) => {
-          if (data) {
-            onSubmitEditShare(data);
-          }
+        onSave={onSubmitEditShare}
+        onClose={() => {
           setShowEdit(false);
           setInitialNewShareData(undefined); // Clear prefill data after dialog closes
         }}
@@ -496,15 +496,30 @@ export function Shares() {
                 isEditing={showEdit}
               >
                 {/* Embedded Edit Form */}
+                {shareEditError && (
+                  <Alert severity="error" sx={{ m: 2 }}>
+                    {shareEditError}
+                  </Alert>
+                )}
                 <ShareEditForm
                   shareData={{
                     ...selectedShare,
                     org_name: selectedShare.name || "",
                   }}
                   shares={shares}
-                  onSubmit={(data) => {
-                    onSubmitEditShare(data);
-                    setShowEdit(false);
+                  onSubmit={async (data) => {
+                    setShareEditError(null);
+                    try {
+                      await onSubmitEditShare(data);
+                      setShowEdit(false);
+                    } catch (err: any) {
+                      const message =
+                        err?.data?.detail ||
+                        err?.data?.title ||
+                        err?.message ||
+                        "Failed to save share.";
+                      setShareEditError(message);
+                    }
                   }}
                   onDelete={onSubmitDeleteShare}
                   disabled={evdata?.hello?.read_only === true}
