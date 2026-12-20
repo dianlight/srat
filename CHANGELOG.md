@@ -2,7 +2,7 @@
 
 # Changelog
 
-## [ 🚧 Unreleased ]
+## 2026.12.2
 
 ### ✨ Features
 
@@ -630,4 +630,4 @@ With your donations, we are able to continue developing and improving this proje
 
 - First Fully functional version ready for first merge.
 
-<!-- release-timestamp: 2026-12-01T13:03:43Z -->
+<!-- release-timestamp: 2026-12-20T15:49:58Z -->
