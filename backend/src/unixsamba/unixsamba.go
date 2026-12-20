@@ -519,6 +519,14 @@ func DeleteSambaUser(ctx context.Context, username string) error {
 	// Use CheckSambaUser to verify the new Samba user is deleted. If the user still exists in Samba, this will return an error which we can log but not fail on since the main deletion logic has already been attempted.
 	if err := CheckSambaUser(ctx, username, "invalidpasswordforsure"); err == nil {
 		slog.Warn("User still appears to exist in Samba after deletion attempt", "username", username)
+	} else {
+		// Distinguish an expected "user not found" from an inconclusive check
+		// (e.g. pdbedit failed for an operational reason) so the operator keeps
+		// visibility without re-introducing the spurious failure toast.
+		lwr := strings.ToLower(err.Error())
+		if !strings.Contains(lwr, "not found") && !strings.Contains(lwr, "username not found") {
+			slog.Warn("Could not conclusively verify Samba user deletion", "username", username, "error", err)
+		}
 	}
 
 	tlog.Debug("User deleted successfully", "username", username)
