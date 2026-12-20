@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Dialog,
   DialogActions,
@@ -6,6 +7,8 @@ import {
   DialogContentText,
   DialogTitle,
 } from "@mui/material";
+import { useEffect, useState } from "react";
+
 import type { SharedResource } from "../../store/sratApi";
 import { Usage } from "../../store/sratApi";
 import { ShareEditForm } from "./components/ShareEditForm";
@@ -14,6 +17,7 @@ import type { ShareEditProps } from "./types";
 interface ShareEditDialogProps {
   open: boolean;
   onClose: (data?: ShareEditProps) => void;
+  onSave?: (data: ShareEditProps) => void | Promise<void>;
   objectToEdit?: ShareEditProps;
   shares?: SharedResource[]; // Added to receive shares data
   onDeleteSubmit?: (shareName: string, shareData: SharedResource) => void; // Added for delete action
@@ -21,12 +25,44 @@ interface ShareEditDialogProps {
 }
 
 export function ShareEditDialog(props: ShareEditDialogProps) {
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (props.open) {
+      setSubmitError(null);
+    }
+  }, [props.open]);
+
+  async function handleSaveSubmit(data?: ShareEditProps) {
+    if (!data) {
+      props.onClose();
+      return;
+    }
+    setSubmitError(null);
+    try {
+      if (props.onSave) {
+        await props.onSave(data);
+      } else {
+        props.onClose(data);
+        return;
+      }
+      props.onClose(data);
+    } catch (err: any) {
+      const message =
+        err?.data?.detail ||
+        err?.data?.title ||
+        err?.message ||
+        "Failed to save share.";
+      setSubmitError(message);
+    }
+  }
+
   function handleCloseSubmit(data?: ShareEditProps) {
     if (!data) {
       props.onClose();
       return;
     }
-    props.onClose(data);
+    void handleSaveSubmit(data);
   }
 
   const handleDelete = (shareName: string, shareData: SharedResource) => {
@@ -57,6 +93,11 @@ export function ShareEditDialog(props: ShareEditDialogProps) {
         <DialogContentText sx={{ mb: 2 }}>
           Please enter share properties.
         </DialogContentText>
+        {submitError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {submitError}
+          </Alert>
+        )}
         <ShareEditForm
           shareData={props.objectToEdit}
           shares={props.shares}
