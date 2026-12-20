@@ -102,6 +102,15 @@ jobs:
             exit 0
           fi
           git commit -m "chore(release): $VERSION"
+
+          # Push with retry to handle concurrent updates to main (non-fast-forward).
+          for attempt in 1 2 3; do
+            if git push origin main; then
+              break
+            fi
+            echo "Push rejected (attempt $attempt) — rebasing onto latest main and retrying."
+            git pull --rebase origin main
+          done
           git push origin main
 
           echo "### Release prepared" >> "$GITHUB_STEP_SUMMARY"
