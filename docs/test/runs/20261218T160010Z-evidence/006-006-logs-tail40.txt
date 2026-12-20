@@ -1,0 +1,40 @@
+query_name_response: Multiple (3) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (4) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (5) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (6) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (2) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (3) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (4) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (5) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+query_name_response: Multiple (6) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+2026/12/19 07:45:09 socat[932] W exiting on signal 15
+2026/12/19 07:45:09 socat[752] W exiting on signal 15
+[33m          _      _      ______ _____ _______ _ 
+    /\   | |    | |    |  ____|  __ \__   __| |
+   /  \  | |    | |    | |__  | |__) | | |  | |
+  / /\ \ | |    | |    |  __| |  _  /  | |  | |
+ / ____ \| |____| |____| |____| | \ \  | |  |_|
+/_/    \_\______|______|______|_|  \_\ |_|  (_)
+                                               
+                                               [0m
+[07:45:10] WARNING: [33mAddon OPEN ACCESS PORT port is set to  3000->63644[0m
+[2m2026-12-19T07:46:40+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+[2m2026-12-19T07:46:40+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+[2m2026-12-19T07:46:44+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+[2m2026-12-19T07:46:51+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+[2m2026-12-19T07:46:51+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+[2m2026-12-19T07:46:52+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+Can't find pid for destination 'smbd'
+smbd version 4.23.8 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2025
+do_connect: Connection to localhost failed (Error NT_STATUS_CONNECTION_REFUSED)
+Anonymous login successful

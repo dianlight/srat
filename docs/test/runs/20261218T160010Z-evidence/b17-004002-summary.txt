@@ -1,0 +1,26 @@
+004.002_create-user-ui — PASS
+addon: 2026.11.0 (released image, srat-server-musl) | frontend: 2026.12.18-dev.1 (localhost:3080)
+API: http://192.168.0.68:3000/ | door open (leave_front_door_open=true, SecureMode off) | protected=false
+
+Preparation
+- addon started; /api/health 200; shares 9 (media used); no pre-existing user u71579.
+
+Execution
+- Users tab -> Create new user (button "Create new user") -> dialog "New User" (Username/Password/Repeat Password/Read-Write/Read-Only shares, Cancel, Create User).
+- Create User initially disabled (!isDirty); enabled after typing.
+- Validation (live): username "x" -> "Username must be at least 2 characters"; username "x!" -> "Username can only contain letters, numbers, spaces, underscores, and hyphens"; password "foo" -> "Password must be at least 4 characters"; repeat "bar" -> "Passwords do not match".
+- Filled u71579 / Aa71579! / Aa71579!; RW Autocomplete media -> chip rendered MuiChip-colorSuccess; RO Autocomplete shows media [disabled] (getOptionDisabled dedup OK).
+- Submit: POST /api/user -> 201 Created, duration 362ms, response body {"username":"u71579","password":null,"is_valid":true,"rw_shares":["media"]}; GET /api/users refetch 200.
+- Dialog auto-closed; tree "u71579 1 share" without reload; details panel heading u71579, "1 share(s) assigned", Edit User/Delete User, RW: media, RO: none.
+
+Backend ground truth
+- GET /api/users: {"username":"u71579","rw_shares":["media"],"is_admin":null}
+- docker exec app_local_sambanas2 pdbedit -L | grep u71579 -> u71579:1002:
+
+Negative
+- Duplicate: reopen create, same username -> POST /api/user 409 Conflict; toast "Error creating user u71579: User already exists"; dialog stays open (handled).
+- Empty password: cleared both password fields, submit -> "Password is required" + "Repeat Password is required"; no POST issued.
+
+Logs: no ERROR/panic in addon log during the flow; console 0 errors (1 unrelated Sentry double-init warning).
+Cleanup: DELETE /api/user/u71579 -> 204 (case text says 200; actual API returns 204 No Content); GET /api/users -> [admin]; tree no longer lists u71579 (live WS refresh).
+Deviation: API DELETE returns 204, not 200.

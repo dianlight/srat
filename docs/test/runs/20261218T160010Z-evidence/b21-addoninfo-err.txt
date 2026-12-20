@@ -1,0 +1,1 @@
+The use of 'addons' is deprecated, please use 'apps' instead!

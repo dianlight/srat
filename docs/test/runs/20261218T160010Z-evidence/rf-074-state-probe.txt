@@ -1,0 +1,3 @@
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Bad Request","status":400,"detail":"Unsupported filesystem type for this partition"}
+
+HTTP 400

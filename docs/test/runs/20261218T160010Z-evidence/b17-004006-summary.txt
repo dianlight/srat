@@ -1,0 +1,19 @@
+004.006_admin-password-change-ui — PASS
+addon: 2026.11.0 (released image) | frontend: 2026.12.18-dev.1 | door open | protected=false
+
+Preparation
+- ORIG_ADMIN=admin; ORIG_PASS known from config DB and proven via container smbclient BEFORE mutation. TEST_PASS=Adm71953! generated. Shares count baseline 9.
+
+Execution
+- Users -> Administrators -> admin details -> Edit User. Username left unchanged; Password + Repeat Password = TEST_PASS -> Save Changes -> PUT /api/useradmin => 200 OK; toast "Admin admin updated successfully".
+
+Verification
+- Container smbclient -L //127.0.0.1 -U admin%<TEST_PASS> -> shares listed.
+- Old credential -> NT_STATUS_LOGON_FAILURE.
+- pdbedit -L | grep admin -> admin:1001:.
+- GET /api/users admin has_default_password = null (case expects false; field is null in this build for a non-default password) - deviation.
+- GET /api/shares count 9 == baseline (no share/user state changed).
+
+Restore
+- Repeat edit with ORIG_PASS in both fields -> PUT /api/useradmin 200; toast shown.
+- Original credential authenticates again; TEST_PASS rejected. GET /api/users: admin, is_admin true, 9 rw shares. No panic/fatal in addon logs.

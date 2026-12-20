@@ -1,0 +1,23 @@
+# 007.010 alert-toggle-off-stale-dismissal - evidence (2026-12-19) - SKIP
+
+Baseline: experimental_lab_mode=true, alert_custom_component=true, problems: no custom_component_* keys.
+
+Preparation step 4 requires GET /api/settings/homeassistant/custom-component/status -> 200 to raise
+custom_component_missing. Actual:
+
+  GET /api/settings/homeassistant/custom-component/status
+  HTTP 403
+  {"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,
+   "detail":"alpha feature not available in release builds","errors":[null]}
+
+GET /api/lab_features (HTTP 200) lists only hdidle, smb_conf, ha_use_nfs, smb_over_quic, addon_mdns;
+ha_custom_component is absent. Source gate: backend/src/api/setting.go:58
+`feature.Status == service.StatusAlpha && config.Environment() == "production"` -> 403.
+This addon runs a production/release build, so the alpha custom-component lab surface is compiled out
+regardless of experimental_lab_mode.
+
+GET /api/problems -> no custom_component_missing row, so the toggle hook under test cannot be exercised.
+
+No settings changed for this case; baseline toggles remain intact.
+
+RESULT: SKIP (fixture cannot be created in a production build)

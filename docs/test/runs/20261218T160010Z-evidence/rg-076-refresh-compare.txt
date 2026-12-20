@@ -1,0 +1,15 @@
+== attribute identity pre vs post refresh ==
+PASS sensor.srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056 attributes identical after refresh (state=connected)
+PASS sensor.srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1 attributes identical after refresh (state=mounted)
+FAIL sensor.srat_global_disk_health attributes CHANGED after refresh: pre={"device_class":"frequency","friendly_name":"SRAT Global Disk Health","icon":"mdi:harddisk-plus","read_latency_ms":0,"total_iops":10.998290479619472,"unit_of_measurement":"IOPS","write_latency_ms":3.8727272727272726} post={"device_class":"frequency","friendly_name":"SRAT Global Disk Health","icon":"mdi:harddisk-plus","read_latency_ms":0,"total_iops":8.598768558316488,"unit_of_measurement":"IOPS","write_latency_ms":4.965116279069767}
+PASS sensor.srat_disk_io_sdd attributes identical after refresh (state=0.00)
+PASS sensor.srat_partition_health_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1 attributes identical after refresh (state=1072885760)
+
+== final consistency vs GET /api/volumes + /api/health ==
+PASS disk.size_bytes: expected=512110190592 actual=512110190592
+PASS part.device: expected='sdd1' actual='sdd1'
+PASS part.size_bytes: expected=1127219200 actual=1127219200
+PASS part.mount_path: expected='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1' actual='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1'
+PASS phealth.free: expected=1072885760 actual=1072885760
+PASS phealth.total: expected=1073184768 actual=1073184768
+PASS io.write_iops: expected=0.0 actual=0.0

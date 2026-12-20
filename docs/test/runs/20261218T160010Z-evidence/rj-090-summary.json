@@ -1,0 +1,236 @@
+{
+  "case": "090",
+  "started_at": "2026-12-19T16:41:25.913Z",
+  "finished_at": "2026-12-19T16:41:54.001Z",
+  "duration_s": 28,
+  "checks": [
+    {
+      "name": "NavBar has Settings tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search bar visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Setup Wizard button visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "left panel tree rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "General heading default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tree has >= 6 top-level items",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains General",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains Network",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains Devices",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains Access Control",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains Telemetry",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains HomeAssistant",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tree contains App Configuration",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "Network expanded by default",
+      "ok": true,
+      "detail": "aria-expanded=true"
+    },
+    {
+      "name": "General panel: Hostname field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "General panel: Workgroup field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "General panel: Local Master switch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "General panel: Compatibility Mode switch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Devices heading after click",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Devices panel: Bind All Interfaces",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Devices panel: Interfaces",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Devices panel: Multi Channel",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Devices panel: SMB over QUIC",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "localStorage srat_settings_selected=devices",
+      "ok": true,
+      "detail": "devices"
+    },
+    {
+      "name": "search 'telemetry' shows only Telemetry",
+      "ok": true,
+      "detail": "Telemetry"
+    },
+    {
+      "name": "clear search restores full tree",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "search 'network' shows Network + children",
+      "ok": true,
+      "detail": "Network | Devices | Access Control"
+    },
+    {
+      "name": "App Configuration heading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global Apply button absent on App Configuration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Apply App Configuration button present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "selection persists across reload",
+      "ok": true,
+      "detail": "app_configuration -> app_configuration"
+    },
+    {
+      "name": "reloaded panel heading matches selection",
+      "ok": true,
+      "detail": "selected=app_configuration"
+    },
+    {
+      "name": "WebSocket connected (open, hello seen)",
+      "ok": true,
+      "detail": "[{\"url\":\"ws://localhost:3080/_bun/hmr\",\"closed\":false,\"helloSeen\":false},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":false,\"helloSeen\":true},{\"url\":\"ws://localhost:3080/_bun/hmr\",\"closed\":false,\"helloSeen\":false},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":false,\"helloSeen\":true},{\"url\":\"ws://localhost:3080/_bun/hmr\",\"closed\":false,\"helloSeen\":false},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":false,\"helloSeen\":true}]"
+    },
+    {
+      "name": "/api/settings responded 200",
+      "ok": true,
+      "detail": "[{\"url\":\"http://192.168.0.68:3000/api/settings\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings/app-config\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings/app-config\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings/app-config/schema\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings/app-config\",\"status\":200,\"method\":\"GET\"},{\"url\":\"http://192.168.0.68:3000/api/settings/app-config/schema\",\"status\":200,\"method\":\"GET\"}]"
+    },
+    {
+      "name": "mobile hamburger appears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile drawer shows same tree",
+      "ok": true,
+      "detail": "General | Network | Devices | Access Control | Telemetry | HomeAssistant | Alerts | App Configuration"
+    },
+    {
+      "name": "tour anchor step0 exists (Settings tab)",
+      "ok": true,
+      "detail": "{\"step0\":true,\"step1\":true,\"step2\":true,\"step3\":true,\"step4\":true,\"step5\":false,\"step6\":false,\"step7\":true,\"step8\":false,\"step9\":true}"
+    },
+    {
+      "name": "tour anchors step2/step3 present (General)",
+      "ok": true,
+      "detail": "{\"step0\":true,\"step1\":true,\"step2\":true,\"step3\":true,\"step4\":true,\"step5\":false,\"step6\":false,\"step7\":true,\"step8\":false,\"step9\":true}"
+    },
+    {
+      "name": "tour anchor step5 present (Access Control)",
+      "ok": true,
+      "detail": "{\"step0\":true,\"step1\":true,\"step2\":true,\"step3\":false,\"step4\":false,\"step5\":true,\"step6\":true,\"step7\":false,\"step8\":false,\"step9\":true}"
+    },
+    {
+      "name": "tour anchor step8 present (Devices)",
+      "ok": true,
+      "detail": "{\"step0\":true,\"step1\":true,\"step2\":true,\"step3\":false,\"step4\":false,\"step5\":false,\"step6\":false,\"step7\":false,\"step8\":true,\"step9\":true}"
+    },
+    {
+      "name": "tour anchor step9 present (bottom bar on General)",
+      "ok": true,
+      "detail": "{\"step0\":true,\"step1\":true,\"step2\":true,\"step3\":true,\"step4\":true,\"step5\":false,\"step6\":false,\"step7\":true,\"step8\":false,\"step9\":true}"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no act warnings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "expand/collapse updates srat_settings_expanded",
+      "ok": true,
+      "detail": "null -> [\"update\",\"telemetry\"]"
+    }
+  ],
+  "passed": 44,
+  "failed": 0,
+  "result": "pass",
+  "notes": [
+    "DEVIATION: srat_settings_expanded is null at load (case text expects JSON array); DEFAULT_EXPANDED=[network,update,telemetry] is only persisted on first expand/collapse interaction - verified in Validation 5.",
+    "NOTE: step9 anchor (bottom Apply bar) is intentionally absent on App Configuration (bar replaced by Apply App Configuration) - matches source Settings.tsx:411."
+  ],
+  "version_under_test": "2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start)"
+}

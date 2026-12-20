@@ -1,0 +1,30 @@
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	ADDON_CONFIGS   Disk      
+	ADDONS          Disk      
+	APP_CONFIGS     Disk      
+	BACKUP          Disk      
+	CONFIG          Disk      
+	LOCAL_APPS      Disk      
+	MEDIA           Disk      
+	SHARE           Disk      
+	SSL             Disk      
+	IPC$            IPC       IPC Service (SambaNAS2 HomeAssistant)
+SMB1 disabled -- no workgroup available
+Can't find pid for destination 'nmbd'
+nmbd version 4.23.8 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2025
+Looking up status of 127.0.0.1
+	HOMEASSISTANT2  <00> -         B <ACTIVE> 
+	HOMEASSISTANT2  <03> -         B <ACTIVE> 
+	HOMEASSISTANT2  <20> -         B <ACTIVE> 
+	WORKGROUP       <00> - <GROUP> B <ACTIVE> 
+	WORKGROUP       <1e> - <GROUP> B <ACTIVE> 
+
+	MAC Address = 00-00-00-00-00-00
+
+query_name_response: Multiple (2) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.
+[2m2026-12-19T07:57:08+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""
+[2m2026-12-19T07:57:09+01:00[0m [33mWARN[0m [2mapi/ws.go:324[0m Ignoring unsupported inbound WebSocket message type [2mtype=[0m""

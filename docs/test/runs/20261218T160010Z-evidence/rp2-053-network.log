@@ -1,0 +1,3 @@
+GET http://192.168.0.68:3000/api/shares -> 200
+POST http://192.168.0.68:3000/api/share -> 201
+GET http://192.168.0.68:3000/api/shares -> 200

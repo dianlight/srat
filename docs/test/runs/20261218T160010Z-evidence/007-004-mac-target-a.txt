@@ -1,0 +1,10 @@
+# dns-sd -Q local-sambanas2.local 2026-12-19T07:09:52Z
+DATE: ---Sat 19 Dec 2026---
+ 8:09:52.736  ...STARTING...
+Timestamp     A/R  Flags         IF  Name                          Type   Class  Rdata
+ 8:09:52.736  Add  40000002      12  local-sambanas2.local.        Addr   IN     192.168.0.68
+# dns-sd -Q HOMEASSISTANT2.local 2026-12-19T07:10:02Z
+DATE: ---Sat 19 Dec 2026---
+ 8:10:02.769  ...STARTING...
+Timestamp     A/R  Flags         IF  Name                          Type   Class  Rdata
+ 8:10:04.909  Add  2             12  homeassistant2.local.         Addr   IN     192.168.0.68

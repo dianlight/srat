@@ -1,0 +1,389 @@
+{
+  "alive": true,
+  "aliveTime": 1797670374131,
+  "samba_process_status": {
+    "nmbd": {
+      "pid": 809,
+      "name": "nmbd",
+      "create_time": "2026-12-19T09:46:32+01:00",
+      "cpu_percent": 0.03547750417908517,
+      "memory_percent": 0.5136546,
+      "open_files": 26,
+      "connections": 16,
+      "status": ["sleep"],
+      "is_running": true,
+      "children": []
+    },
+    "smbd": {
+      "pid": 764,
+      "name": "smbd",
+      "create_time": "2026-12-19T09:46:30+01:00",
+      "cpu_percent": 0.035312304106800176,
+      "memory_percent": 0.6843245,
+      "open_files": 29,
+      "connections": 4,
+      "status": ["sleep"],
+      "is_running": true,
+      "children": [
+        {
+          "pid": 779,
+          "name": "smbd-notifyd",
+          "create_time": "2026-12-19T09:46:30+01:00",
+          "cpu_percent": 0,
+          "memory_percent": 0.12903054,
+          "open_files": 18,
+          "connections": 1,
+          "status": ["sleep"],
+          "is_running": true,
+          "children": []
+        },
+        {
+          "pid": 780,
+          "name": "smbd-cleanupd",
+          "create_time": "2026-12-19T09:46:30+01:00",
+          "cpu_percent": 0,
+          "memory_percent": 0.12358143,
+          "open_files": 19,
+          "connections": 1,
+          "status": ["sleep"],
+          "is_running": true,
+          "children": []
+        }
+      ]
+    },
+    "wsddn": {
+      "pid": 823,
+      "name": "wsddn",
+      "create_time": "2026-12-19T09:46:32+01:00",
+      "cpu_percent": 0.013649312529134332,
+      "memory_percent": 0.100654095,
+      "open_files": 7,
+      "connections": 0,
+      "status": ["sleep"],
+      "is_running": true,
+      "children": [
+        {
+          "pid": 854,
+          "name": "wsddn",
+          "create_time": "2026-12-19T09:46:32+01:00",
+          "cpu_percent": 0,
+          "memory_percent": 0.050070018,
+          "open_files": 0,
+          "connections": 0,
+          "status": ["sleep"],
+          "is_running": true,
+          "children": []
+        }
+      ]
+    }
+  },
+  "last_error": "",
+  "dirty_tracking": {
+    "shares": false,
+    "users": false,
+    "settings": false,
+    "app_config": false
+  },
+  "update_available": false,
+  "addon_stats": {
+    "blk_read": 36795392,
+    "blk_write": 19903488,
+    "cpu_percent": 0.11,
+    "memory_limit": 3983925248,
+    "memory_percent": 1,
+    "memory_usage": 39862272,
+    "network_rx": 0,
+    "network_tx": 0
+  },
+  "disk_health": {
+    "global": {
+      "total_iops": 0.29996194724731895,
+      "total_read_latency_ms": 0,
+      "total_write_latency_ms": 4.333333333333333
+    },
+    "per_disk_io": [
+      {
+        "device_name": "sda",
+        "device_description": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "read_iops": 0,
+        "write_iops": 0.29996194724731895,
+        "read_latency_ms": 0,
+        "write_latency_ms": 4.333333333333333
+      },
+      {
+        "device_name": "sdd",
+        "device_description": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+        "read_iops": 0,
+        "write_iops": 0,
+        "read_latency_ms": 0,
+        "write_latency_ms": 0
+      },
+      {
+        "device_name": "sdc",
+        "device_description": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+        "read_iops": 0,
+        "write_iops": 0,
+        "read_latency_ms": 0,
+        "write_latency_ms": 0
+      },
+      {
+        "device_name": "sdb",
+        "device_description": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+        "read_iops": 0,
+        "write_iops": 0,
+        "read_latency_ms": 0,
+        "write_latency_ms": 0
+      }
+    ],
+    "per_partition_info": {
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF": [
+        {
+          "name": "hassos-system0",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+          "fstype": "erofs",
+          "free_space_bytes": 0,
+          "total_space_bytes": 268435456
+        },
+        {
+          "name": "hassos-data",
+          "mount_point": "/config",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+          "fstype": "ext4",
+          "free_space_bytes": 186743529472,
+          "total_space_bytes": 235527151616,
+          "filesystem_state": {
+            "isClean": true,
+            "isMounted": true,
+            "hasErrors": false,
+            "stateDescription": "clean",
+            "additionalInfo": { "maxMountCount": "-1", "mountCount": "44" }
+          }
+        },
+        {
+          "name": "hassos-kernel0",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+          "fstype": "squashfs",
+          "free_space_bytes": 0,
+          "total_space_bytes": 25165824
+        },
+        {
+          "name": "hassos-overlay",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+          "fstype": "ext4",
+          "free_space_bytes": 0,
+          "total_space_bytes": 100663296,
+          "filesystem_state": {
+            "isClean": true,
+            "isMounted": false,
+            "hasErrors": false,
+            "stateDescription": "clean",
+            "additionalInfo": { "maxMountCount": "-1", "mountCount": "32" }
+          }
+        },
+        {
+          "name": "hassos-boot",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+          "fstype": "vfat",
+          "free_space_bytes": 0,
+          "total_space_bytes": 33554432,
+          "filesystem_state": {
+            "isClean": false,
+            "isMounted": false,
+            "hasErrors": true,
+            "stateDescription": "Has errors",
+            "additionalInfo": {
+              "fsckOutput": "fsck.fat 4.2 (2021-01-31)\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/dev/sda1: 13 files, 625/16343 clusters"
+            }
+          }
+        },
+        {
+          "name": "hassos-bootstate",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+          "fstype": "",
+          "free_space_bytes": 0,
+          "total_space_bytes": 0
+        },
+        {
+          "name": "hassos-system1",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+          "fstype": "erofs",
+          "free_space_bytes": 0,
+          "total_space_bytes": 268435456
+        },
+        {
+          "name": "hassos-kernel1",
+          "mount_point": "",
+          "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+          "fstype": "squashfs",
+          "free_space_bytes": 0,
+          "total_space_bytes": 25165824
+        }
+      ],
+      "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056": [
+        {
+          "mount_point": "/media/srat_transfer_back",
+          "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+          "fstype": "ext4",
+          "free_space_bytes": 186743529472,
+          "total_space_bytes": 235527151616,
+          "filesystem_state": {
+            "isClean": true,
+            "isMounted": false,
+            "hasErrors": false,
+            "stateDescription": "clean",
+            "additionalInfo": { "maxMountCount": "-1", "mountCount": "151" }
+          }
+        },
+        {
+          "name": "SRATLBL01",
+          "mount_point": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+          "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+          "fstype": "ext4",
+          "free_space_bytes": 1072885760,
+          "total_space_bytes": 1073184768,
+          "filesystem_state": {
+            "isClean": true,
+            "isMounted": false,
+            "hasErrors": false,
+            "stateDescription": "clean",
+            "additionalInfo": { "maxMountCount": "-1", "mountCount": "5" }
+          }
+        },
+        {
+          "name": "sdd3",
+          "mount_point": "",
+          "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+          "fstype": "LVM2_member",
+          "free_space_bytes": 0,
+          "total_space_bytes": 0
+        }
+      ],
+      "usb-Flash_Disk_3.0_7966051146147389472-0:0": [
+        {
+          "name": "FSTESTEXFAT",
+          "mount_point": "/media/srat_t23_1797628014",
+          "device": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+          "fstype": "exfat",
+          "free_space_bytes": 186743529472,
+          "total_space_bytes": 235527151616,
+          "filesystem_state": {
+            "isClean": true,
+            "isMounted": false,
+            "hasErrors": false,
+            "stateDescription": "Clean",
+            "additionalInfo": {
+              "checkOutput": "exfatprogs version : 1.4.1 (2026-05-28)\n/dev/sdb2: clean. directories 5, files 18"
+            }
+          }
+        },
+        {
+          "name": "FSTESTF2FS",
+          "mount_point": "/mnt/FSTESTF2FS",
+          "device": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+          "fstype": "f2fs",
+          "free_space_bytes": 0,
+          "total_space_bytes": 209715200,
+          "filesystem_state": {
+            "isClean": true,
+            "isMounted": false,
+            "hasErrors": false,
+            "stateDescription": "Clean",
+            "additionalInfo": {
+              "checkOutput": "Info: [/dev/sdb1] Disk Model: Disk 3.0        \nInfo: MKFS version\n  \"Linux version 6.18.52-haos (builder@9c926cae561c) (x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot -gd2b75e05) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT_DYNAMIC Fri Sep 18 08:21:07 UTC 2026\"\nInfo: FSCK version\n  from \"Linux version 6.18.52-haos (builder@9c926cae561c) (x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot -gd2b75e05) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT_DYNAMIC Fri Sep 18 08:21:07 UTC 2026\"\n    to \"Linux version 6.18.52-haos (builder@9c926cae561c) (x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot -gd2b75e05) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT_DYNAMIC Fri Sep 18 08:21:07 UTC 2026\"\nInfo: superblock features = 0 : \nInfo: superblock encrypt level = 0, salt = 00000000000000000000000000000000\nInfo: Segments per section = 1\nInfo: Sections per zone = 1\nInfo: total FS sectors = 409600 (200 MB)\nInfo: CKPT version = 72178763\nInfo: checkpoint state = 45 :  crc compacted_summary unmount\n\n[FSCK] Max image size: 20 MB, Free space: 180 MB\n[FSCK] Unreachable nat entries                        [Ok..] [0x0]\n[FSCK] SIT valid block bitmap checking                [Ok..]\n[FSCK] Hard link checking for regular file            [Ok..] [0x0]\n[FSCK] valid_block_count matching with CP             [Ok..] [0x10]\n[FSCK] valid_node_count matching with CP (de lookup)  [Ok..] [0xf]\n[FSCK] valid_node_count matching with CP (nat lookup) [Ok..] [0xf]\n[FSCK] valid_inode_count matched with CP              [Ok..] [0xa]\n[FSCK] free segment_count matched with CP             [Ok..] [0x56]\n[FSCK] next block offset is free                      [Ok..]\n[FSCK] fixing SIT types\n[FSCK] other corrupted bugs                           [Ok..]\n\nDone: 0.139656 secs"
+            }
+          }
+        }
+      ],
+      "usb-General_USB_Flash_Disk_0111607137301461-0:0": [
+        {
+          "name": "FSTESTNTFS",
+          "mount_point": "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1",
+          "device": "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+          "fstype": "ntfs",
+          "free_space_bytes": 61795319808,
+          "total_space_bytes": 61865951232,
+          "filesystem_state": {
+            "isClean": false,
+            "isMounted": false,
+            "hasErrors": true,
+            "stateDescription": "Has errors or inconsistencies",
+            "additionalInfo": {
+              "ntfsfixOutput": "Refusing to operate on read-write mounted device /dev/sdc1."
+            }
+          }
+        }
+      ]
+    },
+    "per_disk_info": {
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF": {
+        "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF"
+      },
+      "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056": {
+        "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+        "device_path": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056"
+      },
+      "usb-Flash_Disk_3.0_7966051146147389472-0:0": {
+        "device_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+        "device_path": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0"
+      },
+      "usb-General_USB_Flash_Disk_0111607137301461-0:0": {
+        "device_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+        "device_path": "/dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0"
+      }
+    },
+    "hdidle_running": false
+  },
+  "network_health": {
+    "perNicIO": [
+      {
+        "deviceName": "docker0",
+        "deviceMaxSpeed": 10000,
+        "inboundTraffic": 0,
+        "outboundTraffic": 0,
+        "ip": "172.30.232.1",
+        "netmask": "255.255.254.0"
+      },
+      {
+        "deviceName": "enp0s25",
+        "deviceMaxSpeed": 100,
+        "inboundTraffic": 1238.0758858138186,
+        "outboundTraffic": 577.4622410647843,
+        "ip": "192.168.0.68",
+        "netmask": "255.255.255.0"
+      },
+      {
+        "deviceName": "wlp2s0",
+        "deviceMaxSpeed": 0,
+        "inboundTraffic": 0,
+        "outboundTraffic": 0
+      },
+      {
+        "deviceName": "hassio",
+        "deviceMaxSpeed": 10000,
+        "inboundTraffic": 4290.782375892694,
+        "outboundTraffic": 4205.466132349101,
+        "ip": "172.30.32.1",
+        "netmask": "255.255.254.0"
+      }
+    ],
+    "global": {
+      "totalInboundTraffic": 5528.858261706513,
+      "totalOutboundTraffic": 4782.928373413885
+    }
+  },
+  "samba_status": {
+    "timestamp": "2026-12-19T09:52:39.12028+01:00",
+    "version": "4.23.8",
+    "smb_conf": "/etc/samba/smb.conf",
+    "sessions": {},
+    "tcons": {}
+  },
+  "uptime": 394942
+}

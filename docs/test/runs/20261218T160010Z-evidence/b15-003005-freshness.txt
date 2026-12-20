@@ -1,0 +1,2 @@
+t=5s volumes.name=SRATFMT02 label=SRATFMT02
+is_mounted=true path=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 fstype=ext4 disk_label=SRATFMT02

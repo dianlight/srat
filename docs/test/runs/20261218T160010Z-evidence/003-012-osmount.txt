@@ -1,0 +1,1 @@
+/dev/sdb2 on /mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2 type exfat (rw,relatime,fmask=0000,dmask=0000,allow_utime=0022,iocharset=utf8,errors=remount-ro)

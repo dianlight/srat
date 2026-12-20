@@ -1,0 +1,3 @@
+{"result":"ok","data":{}}{"protected":true,"state":"started"}
+[]
+[{"problem_key":"protected_mode","severity":"error","status":"created"}]

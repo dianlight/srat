@@ -1,0 +1,25 @@
+004.004_delete-user-ui — PASS
+addon: 2026.11.0 (released image) | frontend: 2026.12.18-dev.1 | door open | protected=false
+
+Preparation
+- Deletable test user u71580 (from 004.003, 2 shares, not admin). PRE_COUNT=2 (admin, u71580). Tree shows "u71580 2 shares".
+
+Execution
+- Select u71580 -> details panel heading + Delete User button.
+- Click Delete -> dialog "Delete u71580?" with description "Do you really want to delete this user?" and acknowledgement checkbox "I understand that deleting the user will remove it permanently."
+- Cancel path: Cancel -> dialog closed, NO network call, user still in tree.
+- Re-open -> tick acknowledgement -> "Ok" confirm -> DELETE /api/user/u71580 => 204 No Content.
+- Toast: "User u71580 deleted successfully".
+- Post-delete UI: details placeholder "Select a user from the list to view details"; localStorage users.selectedUserKey=null; tree only Administrators/admin.
+
+Backend / Samba
+- GET /api/users -> ["admin"], length 1 == PRE_COUNT-1.
+- Second DELETE /api/user/u71580 -> 404 {"title":"Not Found","status":404,"detail":"User not found"}.
+- docker exec app_local_sambanas2 pdbedit -L | grep u71580 -> NOT_FOUND_IN_PDBEDIT.
+- testparm -s -> TESTPARM_OK.
+
+Validation
+- Admin delete protection: admin selected -> details panel exposes only Edit User, no Delete User button (protected in UI).
+- Logs: no panic/fatal; only the single pre-existing Samba client line "do_connect: Connection to localhost failed".
+
+Deviation: DELETE /api/user/{username} returns 204, not 200 as written in the case.

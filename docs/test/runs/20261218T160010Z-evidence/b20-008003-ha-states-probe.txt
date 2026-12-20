@@ -1,0 +1,3 @@
+200
+73665 /tmp/ha_states.json
+[{"entity_id":"update.home_assistant_supervisor_update","state":"off","attributes":{"auto_update":true,"display_precision":0,"installed_version":"2026.12.4","in_progress":false,"latest_version":"2026.

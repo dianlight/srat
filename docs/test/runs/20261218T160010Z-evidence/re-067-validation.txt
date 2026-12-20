@@ -1,0 +1,15 @@
+== settings now:
+{"experimental_lab_mode":true,"smart_on":false,"standard_share_names":"both","mdns_registration":false}
+== lab_features now:
+[{"key":"ha_use_nfs","available":true},{"key":"ha_custom_component","available":true},{"key":"smb_over_quic","available":true},{"key":"addon_mdns","available":true},{"key":"share_subfolders","available":true},{"key":"hdidle","available":true},{"key":"smb_conf","available":true}]
+== addon ERROR last 15m:
+COUNT:0
+== HA core srat tracebacks last 15m:
+[36m2026-12-19 13:55:24.582+01:00 DEBUG (MainThread) [custom_components.srat.coordinator] Manually updated srat data[0m
+[36m2026-12-19 13:55:29.583+01:00 DEBUG (MainThread) [custom_components.srat.coordinator] Manually updated srat data[0m
+[36m2026-12-19 13:55:34.583+01:00 DEBUG (MainThread) [custom_components.srat.coordinator] Manually updated srat data[0m
+[36m2026-12-19 13:55:40.747+01:00 DEBUG (MainThread) [custom_components.srat.coordinator] Manually updated srat data[0m
+[36m2026-12-19 13:55:45.749+01:00 DEBUG (MainThread) [custom_components.srat.coordinator] Manually updated srat data[0m
+CORE_SRAT_HITS:0
+== health:
+200

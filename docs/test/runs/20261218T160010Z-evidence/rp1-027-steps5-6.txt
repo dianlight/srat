@@ -1,0 +1,28 @@
+== 5. EDIT (PUT) SHARE=media ==
+{"username":"testu0172","password":null,"is_valid":true,"rw_shares":["media"]}
+
+HTTP=200
+{
+  "rw_shares": [
+    "media"
+  ],
+  "is_admin": null
+}
+== 6a. PDBEDIT ==
+testu0172:1002:
+== waiting 14s for samba soft restart ==
+== 6b. SMB good pass ==
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	ADDON_CONFIGS   Disk      
+	ADDONS          Disk      
+	APP_CONFIGS     Disk      
+	BACKUP          Disk      
+	CONFIG          Disk      
+	LOCAL_APPS      Disk      
+	MEDIA           Disk      
+	SHARE           Disk      
+	SSL             Disk      
+== 6c. SMB wrong pass ==
+session setup failed: NT_STATUS_LOGON_FAILURE

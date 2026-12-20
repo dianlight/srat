@@ -1,0 +1,17 @@
+{
+  "addons": {
+    "row_found": true,
+    "badge_count": 1,
+    "badge_text": "Legacy"
+  },
+  "addon_configs": {
+    "row_found": true,
+    "badge_count": 1,
+    "badge_text": "Legacy"
+  },
+  "config": {
+    "row_found": true,
+    "badge_count": 0,
+    "badge_text": ""
+  }
+}

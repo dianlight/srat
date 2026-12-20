@@ -1,0 +1,20 @@
+16. [GET] http://192.168.0.68:3000/api/settings => [200] OK
+17. [GET] http://192.168.0.68:3000/api/problems => [200] OK
+18. [GET] http://192.168.0.68:3000/api/issues/template => [200] OK
+19. [GET] http://192.168.0.68:3000/api/update => [204] No Content
+20. [GET] http://192.168.0.68:3000/api/lab_features => [200] OK
+21. [GET] http://192.168.0.68:3000/api/users => [200] OK
+22. [GET] http://192.168.0.68:3000/api/volumes => [200] OK
+23. [GET] http://192.168.0.68:3000/api/hostname => [200] OK
+24. [GET] http://192.168.0.68:3000/api/nics => [200] OK
+25. [GET] http://192.168.0.68:3000/api/telemetry/internet-connection => [200] OK
+26. [GET] http://192.168.0.68:3000/api/health => [200] OK
+27. [GET] http://192.168.0.68:3000/api/settings/app-config => [200] OK
+28. [GET] http://192.168.0.68:3000/api/command_output?execution_id=eae1716f-1e92-4029-82c2-e0d11cc27d57 => [200] OK
+29. [GET] http://192.168.0.68:3000/api/command_output?execution_id=507281da-07b4-4dfb-8747-356d515b541c => [200] OK
+30. [GET] http://192.168.0.68:3000/api/volumes => [200] OK
+31. [POST] https://o4511403582291968.ingest.de.sentry.io/api/4511406176993361/envelope/?sentry_version=7&sentry_key=eed1578ea2c86f99b91f88a91825ebee&sentry_client=sentry.javascript.react%2F11.8.0 => [200] 
+32. [GET] http://192.168.0.68:3000/api/filesystem/state?partition_id=ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 => [200] OK
+33. [GET] http://192.168.0.68:3000/api/command_output?execution_id=a19c9440-588f-44cb-84f5-84f5ba78bc5b => [200] OK
+
+Note: 14 static requests not shown, run with "static" option to see them.

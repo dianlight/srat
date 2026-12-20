@@ -1,0 +1,5 @@
+# dns-sd -Q local-sambanas2.local A 2026-12-19T07:28:17Z
+DATE: ---Sat 19 Dec 2026---
+ 8:28:17.258  ...STARTING...
+Timestamp     A/R  Flags         IF  Name                          Type   Class  Rdata
+ 8:28:17.259  Add  40000002      12  local-sambanas2.local.        Addr   IN     192.168.0.68

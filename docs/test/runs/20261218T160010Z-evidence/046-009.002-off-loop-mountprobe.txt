@@ -1,0 +1,3 @@
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Not Acceptable","status":406,"detail":"DeviceId: \nPath: /mnt/srat_probe_009002\nMessage: Source device name is empty in request\n","errors":[{"message":"Invalid parameter"}]}
+
+mount_probe_http:406

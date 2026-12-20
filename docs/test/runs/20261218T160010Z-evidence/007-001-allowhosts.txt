@@ -1,0 +1,6 @@
+valid_http=200
+["192.168.1.0/24","::1","10.0.0.1"]
+invalid_http=422
+["invalid allow_hosts entry \"not-an-ip\": must be IPv4/IPv6/CIDR: Invalid parameter"]
+empty_http=200
+{"title":null,"detail":null,"errors":[]}

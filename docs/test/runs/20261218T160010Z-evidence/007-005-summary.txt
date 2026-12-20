@@ -1,0 +1,31 @@
+# 007.005 settings-readonly - summary (batch 19)
+
+Date: 2026-12-19
+Backend: addon local_sambanas2 2026.11.0 (a26410d1 2026-11-16T21:09:47)
+Frontend: http://localhost:3080/ dev build 2026.12.18-dev.1 (104e430)
+Baseline settings: 007-005-orig-settings.json
+
+Simulation method: /api/hello is 404 in this build, so read_only was mocked at the WebSocket
+hello frame with Playwright routeWebSocket('**/ws', ...) via browser_run_code_unsafe:
+every server frame containing "event: hello" was forwarded with
+`"read_only":false` replaced by `"read_only":true` (frame format from backend/src/api/ws.go:177
+`id: N\nevent: hello\ndata: {...}`; field json tag read_only from dto/welcome.go:12).
+
+Observed with read_only:true (verified via DOM evaluate + snapshot):
+- General: input[name=hostname] disabled (Mui-disabled), input[name=workgroup] disabled, Local Master switch input disabled.
+- Devices: Bind All Interfaces checkbox disabled, Multi Channel disabled, SMB over QUIC disabled, Interfaces select disabled.
+- Access Control: Allow Hosts chips all disabled, textbox "Allow Hosts" disabled, "add suggested default allow hosts" button not rendered.
+- Telemetry: Telemetry Mode combobox disabled.
+- HomeAssistant: Export Stats to HA / Advertise to HA / Use NFS / mDNS proxy switches all disabled.
+- Bottom bar: Reset disabled, Apply disabled.
+- Dirty attempt via native HTMLInputElement value setter + input event on hostname ("-bad-"): Apply/Reset stayed disabled.
+- No PUT /api/settings fired after the read-only reload (last PUT was #985 from 007.004).
+
+Re-enable (fresh browser context after removing the mock - page.unrouteAll does not remove
+routeWebSocket handlers in this Playwright version): hostname/workgroup enabled again,
+editing Workgroup to RWTEST re-enabled Apply, Reset reverted it.
+
+Screenshot: 007-005-readonly-general-disabled.png
+Console: only pre-existing Sentry double-init warnings, 0 errors. Addon logs: 0 ERROR.
+
+Result: PASS

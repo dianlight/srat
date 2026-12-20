@@ -1,0 +1,8 @@
+== API after remount ==
+{"is_mounted":true,"is_to_mount_at_startup":true,"path":"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1"}
+== host lsblk ==
+NAME MOUNTPOINT
+sdd1 
+== dmesg tail ==
+[2592544.467247] EXT4-fs (sdd1): unmounting filesystem 230e8c19-48a6-4c9c-ab2f-c8c58c047b49.
+[2592576.629100] EXT4-fs (sdd1): mounted filesystem 230e8c19-48a6-4c9c-ab2f-c8c58c047b49 r/w with ordered data mode. Quota mode: none.

@@ -1,0 +1,5 @@
+restore_http=200
+{
+  "equal": true,
+  "diff": []
+}

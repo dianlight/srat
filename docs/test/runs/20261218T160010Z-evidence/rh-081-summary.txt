@@ -1,0 +1,104 @@
+{
+ "testUser": "u36648",
+ "prepUsers": [
+  "admin"
+ ],
+ "prepShares": [
+  "addons",
+  "ssl",
+  "backup",
+  "addon_configs",
+  "app_configs",
+  "config",
+  "share",
+  "media",
+  "local_apps"
+ ],
+ "dialog": {
+  "title": "New User",
+  "labels": [
+   "Username *",
+   "Password *",
+   "Repeat Password *",
+   "Read/Write Shares",
+   "Read-Only Shares"
+  ],
+  "createDisabledPristine": true
+ },
+ "shortUsernameErrors": [
+  "Username must be at least 2 characters"
+ ],
+ "invalidCharsErrors": [
+  "Username can only contain letters, numbers, spaces, underscores, and hyphens"
+ ],
+ "mismatchErrors": [
+  "Password must be at least 4 characters",
+  "Passwords do not match"
+ ],
+ "rwChip": [
+  {
+   "text": "media",
+   "cls": "MuiChip-colorSuccess"
+  }
+ ],
+ "roOptionDisabled": [
+  {
+   "text": "media",
+   "ariaDisabled": "true",
+   "cls": "MuiAutocomplete-option"
+  }
+ ],
+ "createEnabledAfterDirty": true,
+ "createPost": [
+  {
+   "status": 201,
+   "method": "POST",
+   "url": "http://192.168.0.68:3000/api/user",
+   "body": null
+  }
+ ],
+ "createToast": [],
+ "dialogClosedAfterCreate": true,
+ "groupUsersPresent": 1,
+ "userInTree": 1,
+ "details": {
+  "heading": 1,
+  "assignedChip": 1,
+  "shareListed": true,
+  "excerpt": "u36648 created successfully\nUsers\nAdministrators\n1\n\nadmin\n\nAdmin\n9 shares\nUsers\n1\n\nu36648\n\n1 share\nu36648\n1 share(s) assigned\nUser Information\nRead/Write Shares\nmedia\nRead-Only Shares\n\nNo read-only shares assigned\n\nUser Type\n\nThis is a regular user account. Regular users can be edited or deleted.\n\n"
+ },
+ "apiUser": {
+  "username": "u36648",
+  "password": null,
+  "is_valid": true,
+  "rw_shares": [
+   "media"
+  ]
+ },
+ "dupPost": [
+  {
+   "status": 409,
+   "method": "POST",
+   "url": "http://192.168.0.68:3000/api/user",
+   "body": null
+  }
+ ],
+ "dupToast": [],
+ "emptyPassErrors": [
+  "Password is required",
+  "Repeat Password is required"
+ ],
+ "emptyPassNoPost": true,
+ "cleanupDeleteStatus": 204,
+ "consoleErrors": [
+  {
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "type": "error",
+   "text": "{status: 409, data: Object}"
+  }
+ ],
+ "actWarnings": []
+}

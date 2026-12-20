@@ -1,0 +1,71 @@
+== API share ==
+{"name":"wdtest8789","usage":"media","guest_ok":true,"mount_path":null,"enabled":null}
+== testparm ==
+[WDTEST8789]
+	create mask = 0664
+	directory mask = 0775
+	force create mode = 0664
+== share detail ==
+{
+  "name": "wdtest8789",
+  "users": [
+    {
+      "username": "admin",
+      "password": null,
+      "is_admin": true,
+      "is_valid": true
+    }
+  ],
+  "timemachine": false,
+  "recycle_bin_enabled": false,
+  "guest_ok": true,
+  "timemachine_max_size": "1 GB",
+  "usage": "media",
+  "mount_point_data": {
+    "disk_label": "SRATLBL01",
+    "disk_size": 1073184768,
+    "path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+    "root": "/",
+    "type": "ADDON",
+    "fstype": "ext4",
+    "flags": [
+      {
+        "name": "relatime"
+      },
+      {
+        "name": "rw"
+      }
+    ],
+    "custom_flags": [
+      {
+        "name": "rw"
+      }
+    ],
+    "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+    "is_mounted": true,
+    "is_to_mount_at_startup": true,
+    "is_write_supported": true,
+    "time_machine_support": "supported"
+  },
+  "status": {
+    "is_valid": true,
+    "is_hidden": false
+  }
+}
+== share by name ==
+no single endpoint
+== smb.conf block ==
+[WDTEST8789]
+   path = /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1
+   valid users =_ha_mount_user_ admin nobody
+DELETE: 204
+== shares after ==
+0
+== testparm after ==
+1
+== logs err ==
+0
+== WS shares frames ==
+frame@62: "no-shares-key"
+== raw wdtest occurrences in ws log ==
+1

@@ -1,0 +1,29 @@
+[NTFS_UI_1797683491]
+   browseable = yes
+   writeable = yes
+
+   create mask = 0666
+   force create mode = 0666
+   directory mask = 0777
+   force directory mode = 0777
+
+   path = /mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1
+   valid users =_ha_mount_user_ admin
+   read list = admin
+   
+   
+
+   
+
+   
+
+
+
+
+# TM:<no value> US:admin admin CL:media FS:ntfs3  
+# Note:"Setting vfs objects in a share will overwrite the globally configured option, it will NOT supplement them."
+   vfs objects = acl_xattr catia fruit
+
+
+
+[SHARE]

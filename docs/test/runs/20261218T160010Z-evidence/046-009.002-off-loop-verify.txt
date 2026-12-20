@@ -1,0 +1,11 @@
+== post-reset OFF ==
+seed_wg=RST241
+{"hostname":null,"workgroup":null,"telemetry_mode":"Ask"}
+0
+0
+[true]
+volumes_http:200
+"array"
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Unprocessable Entity","status":422,"detail":"validation failed","errors":[{"message":"expected required property is_mounted to be present","location":"body","value":{"path":"/mnt/srat_probe_009002","root":"/dev/srat-probe-nonexistent"}},{"message":"expected required property type to be present","location":"body","value":{"path":"/mnt/srat_probe_009002","root":"/dev/srat-probe-nonexistent"}}]}
+
+mount_probe_http:422

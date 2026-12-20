@@ -1,0 +1,181 @@
+=== ARIA SNAPSHOT ===
+- 'dialog "Mount Volume: FSTESTF2FS (usb-Flash_Disk_3.0_7966051146147389472-0:0-part1)"':
+  - 'heading "Mount Volume: FSTESTF2FS (usb-Flash_Disk_3.0_7966051146147389472-0:0-part1)" [level=2]'
+  - paragraph: Configure mount options for the volume.
+  - text: File System Type
+  - combobox "File System Type": Flash-Friendly File System (f2fs)
+  - paragraph: Leave blank to auto-detect
+  - text: Mount Flags
+  - button "relatime"
+  - combobox "Mount Flags"
+  - button "Open"
+  - text: FileSystem specific Mount Flags
+  - button "active_logs"
+  - button "background_gc"
+  - button "inline_data"
+  - button "inline_dentry"
+  - combobox "FileSystem specific Mount Flags"
+  - button "Open"
+  - paragraph: "Unknown Flags: acl, alloc_mode, barrier, checkpoint_merge, errors, extent_cache, flush_merge, fsync_mode, inline_xattr, lazytime, lookup_mode, memory, mode, nodiscard, nogc_merge, user_xattr"
+  - separator
+  - text: active_logs
+  - textbox "active_logs": "6"
+  - text: alloc_mode
+  - textbox "alloc_mode": reuse
+  - text: background_gc
+  - textbox "background_gc": "on"
+  - text: errors
+  - textbox "errors": continue
+  - text: fsync_mode
+  - textbox "fsync_mode": posix
+  - text: lookup_mode
+  - textbox "lookup_mode": perf
+  - text: memory
+  - textbox "memory": normal
+  - text: mode
+  - textbox "mode": adaptive
+  - switch "Automatic mount"
+  - text: Automatic mount
+  - button "Cancel"
+  - button "Mount"
+
+=== INNER TEXT ===
+DASHBOARD
+VOLUMES
+SHARES
+USERS
+SETTINGS
+SMB.CONF
+API DOCS
+0
+Volumes
+
+Hide system partitions
+
+KINGSTON SV300S37A240G
+8 partition(s)
+240.1 GB
+WD PC SN740 SDDPNQD-512G-2006
+3 partition(s)
+512.1 GB
+usb
+DISK 3.0
+2 partition(s)
+2.1 TB
+usb
+
+FSTESTEXFAT
+
+2 TB
+exfat
+
+FSTESTF2FS
+
+210 MB
+f2fs
+USB FLASH DISK
+1 partition(s)
+61.9 GB
+usb
+Disk Information
+Model
+
+Disk 3.0
+
+Vendor
+
+Flash
+
+Serial
+
+7966051146147389472
+
+Disk Type
+
+Unknown
+
+Size
+
+2.1 TB
+
+Connection
+
+usb
+
+Properties
+Removable
+2 Partition(s)
+Partition Information
+Name
+FSTESTF2FS
+Size
+
+209.7 MB
+
+File System
+
+f2fs
+
+Filesystem Status
+Not Mounted
+Flash-Friendly File System
+Device
+
+sdb1
+
+Partition ID
+
+usb-Flash_Disk_3.0_7966051146147389472-0:0-part1
+
+Status
+Not Mounted
+Mount Point
+/mnt/FSTESTF2FS
+Actions
+ENABLE AUTOMATIC MOUNT
+MOUNT PARTITION
+CHECK FILESYSTEM
+FORMAT PARTITION
+Version 2026.12.19-dev.1
+© 2024-2026 Copyright Lucio Tarantino
+nmbd 3191 | smbd 3143 | wsddn 3206
+Mount Volume: FSTESTF2FS (usb-Flash_Disk_3.0_7966051146147389472-0:0-part1)
+
+Configure mount options for the volume.
+
+File System Type
+File System Type
+
+Leave blank to auto-detect
+
+Mount Flags
+relatime
+Mount Flags
+FileSystem specific Mount Flags
+active_logs
+background_gc
+inline_data
+inline_dentry
+FileSystem specific Mount Flags
+
+Unknown Flags: acl, alloc_mode, barrier, checkpoint_merge, errors, extent_cache, flush_merge, fsync_mode, inline_xattr, lazytime, lookup_mode, memory, mode, nodiscard, nogc_merge, user_xattr
+
+active_logs *
+active_logs *
+alloc_mode *
+alloc_mode *
+background_gc *
+background_gc *
+errors *
+errors *
+fsync_mode *
+fsync_mode *
+lookup_mode *
+lookup_mode *
+memory *
+memory *
+mode *
+mode *
+Automatic mount
+CANCEL
+MOUNT

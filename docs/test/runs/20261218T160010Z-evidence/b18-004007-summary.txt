@@ -1,0 +1,8 @@
+004.007_user-share-chips-enabled-disabled-ui — PASS
+addon: local_sambanas2 2026.11.0 (released image local/amd64-addon-sambanas2:2026.11.0); frontend 2026.12.18-dev.1 at localhost:3080
+prep: scratch share wschip72353 created 201 on SRATLBL01 (mounted), auto-assigned admin, PUT disable 200 -> disabled=true; media moved rw->ro temporarily to exercise secondary color
+view mode: enabled RW chips MuiChip-colorSuccess (rgb(46,125,50)); RO media chip MuiChip-colorSecondary (rgb(156,39,176)); disabled wschip72353 chip MuiChip-colorDefault text 'wschip72353 (disabled)' (rgba(0,0,0,0.87))
+edit mode: selected tags follow same rule (RW success, RO secondary); dropdown offers disabled share 'wschip72353 (disabled)' muted color rgba(0,0,0,0.38) opacity 0.7; with standard_share_names=old (temporary) app_configs+local_apps (status.is_hidden=true) are ABSENT from dropdown options and from info-view chips after data load
+console: 0 errors, 1 unrelated Sentry double-init dev warning; GET /api/shares 200, GET /api/users 200
+cleanup: settings restored both (PUT 200), admin restored rw=9 ro=null, scratch share DELETE 204, shares count 9
+notes: PUT /api/useradmin with ro_shares:null does NOT clear RO assignments (needs ro_shares:[]) — cleaned with [] explicitly; transient pre-fetch render briefly shows unfiltered chips, settled state is correct

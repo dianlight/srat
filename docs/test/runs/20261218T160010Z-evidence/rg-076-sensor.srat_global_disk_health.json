@@ -1,0 +1,21 @@
+{
+  "entity_id": "sensor.srat_global_disk_health",
+  "state": "11.00",
+  "attributes": {
+    "device_class": "frequency",
+    "friendly_name": "SRAT Global Disk Health",
+    "icon": "mdi:harddisk-plus",
+    "read_latency_ms": 0,
+    "total_iops": 10.998290479619472,
+    "unit_of_measurement": "IOPS",
+    "write_latency_ms": 3.8727272727272726
+  },
+  "last_changed": "2026-12-19T13:34:22.070901+00:00",
+  "last_reported": "2026-12-19T13:34:22.070901+00:00",
+  "last_updated": "2026-12-19T13:34:22.070901+00:00",
+  "context": {
+    "id": "01MA785EVP9H366XQ5AWJAHQY7",
+    "parent_id": null,
+    "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+  }
+}

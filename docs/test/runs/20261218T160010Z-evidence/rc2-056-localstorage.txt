@@ -1,0 +1,4 @@
+Baseline (storage cleared): selectedShareKey=null expandedGroups=null
+Select share 'media': selectedShareKey=media expandedGroups=["group-internal"]
+Reload: selectedShareKey=media (row aria-selected=true) internal group still expanded -> persisted
+Click 'Create new share' (clears selection): selectedShareKey=null -> key removed

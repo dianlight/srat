@@ -1,0 +1,25 @@
+== ps args ==
+  583 root      0:01 /usr/local/bin/srat-server-musl -port 63644 -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel info -update-channel none -ip-address 172.30.32.1 -upgrade-data-dir /data/upgrade -auto-update -ipv4-only
+== direct api ==
+health: 200
+shares: 200
+== CORS preflight ==
+HTTP/1.1 204 No Content
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET
+Access-Control-Allow-Origin: https://evil.example
+Access-Control-Max-Age: 300
+Vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+Date: Sat, 19 Dec 2026 08:20:04 GMT
+
+== WS upgrade ==
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: HSmrc0sMlYUkAGmm5OPpG2HaGWk=
+
+Å~.id: 0
+event: hello
+data: {"message":"Welcome to SRAT WebSocket","active_clients":2,"supported_events":["hello","updating","volumes","heartbeat","shares","dirty_data_tracker","smart_test_status","filesystem_task","error","repair_command","problem","app_config_changed","mdns_register","command_started","command_output","command_terminated"],"update_channel":"None","machine_id":"00dd001fb86e4b3d92588d721fb0dcf0","build_version":"2026.11.0 (a26410d1 2026-11-16T21:09:47)","secure_mode":false,"protected_mode":false,"read_only":false,"startTime":1797668379}
+== pprof ==
+pprof: 404

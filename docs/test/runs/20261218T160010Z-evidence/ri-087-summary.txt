@@ -1,0 +1,23 @@
+087 / 006.001_ws-users-live-refresh
+SUBJECT: b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl (expected b0594302f04f71b6bf3a418f2ade8f86)
+health: 200
+BASE_COUNT users: 1
+background WS listener connected: true
+frontend WS instances: [{"url":"ws://localhost:3080/_bun/hmr","readyState":1},{"url":"ws://192.168.0.68:3000/ws","readyState":1}]
+tree visible, Administrators group: 1
+POST /api/user ws470818 -> 201
+UI create visible after 270ms (<10000 required)
+UI-vs-REST: REST has ws470818: true; UI shows: true
+details panel without reload: true
+DELETE /api/user/ws470818 -> 204
+UI delete gone after 4401ms (<10000 required)
+frontend WS reconnected after forced close in 1222ms
+POST /api/user ws20818 after reconnect -> 201
+UI post-reconnect create visible after 289ms
+DELETE ws20818 -> 204
+console errors: none
+WS frames recorded: 135 (events: hello,volumes,shares,dirty_data_tracker,heartbeat,command_started,command_terminated,command_output)
+final users count: 1 (base 1)
+addon logs ERROR/panic/FATAL since 15m: 6
+RESULT: {"wsConnected":true,"createLiveUnder10s":true,"createUiMatchesRest":true,"detailsPanel":true,"deleteLiveUnder10s":true,"deleteUiMatchesRest":true,"reconnect":true,"postReconnectLive":true,"noConsoleErrors":true}
+VERDICT: PASS

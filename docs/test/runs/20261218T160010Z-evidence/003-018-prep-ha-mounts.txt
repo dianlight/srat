@@ -1,0 +1,3 @@
+=== 003.018 PREP: HA mounts (expect empty) ===
+default_backup_mount: null
+mounts: []

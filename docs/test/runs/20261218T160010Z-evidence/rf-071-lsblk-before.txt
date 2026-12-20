@@ -1,0 +1,11 @@
+NAME     SIZE FSTYPE      TYPE MOUNTPOINT
+sdd    476.9G             disk 
+|-sdd1     1G ext4        part 
+|-sdd2     2G ext4        part 
+`-sdd3 473.9G LVM2_member part 
+NAME     SIZE FSTYPE      TYPE MOUNTPOINT
+sdd    476.9G             disk 
+├─sdd1     1G ext4        part /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1
+├─sdd2     2G ext4        part 
+└─sdd3 473.9G LVM2_member part 
+/dev/sdd1: LABEL="SRATLBL01" UUID="8d88fd07-bf85-4322-8b07-eeba9e077239" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="76dec7df-1c58-4f94-9182-e88b8ed6d42b"

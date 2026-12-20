@@ -1,0 +1,8 @@
+== delete share ==
+HTTP=204
+== delete HA mount ==
+Command completed successfully.
+{"result":"ok","data":{"default_backup_mount":null,"mounts":[]}}== volumes HA rows ==
+[]
+== shares ==
+addons,ssl,backup,addon_configs,app_configs,config,share,media,local_apps

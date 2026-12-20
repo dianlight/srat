@@ -1,0 +1,171 @@
+{
+  "case": "091",
+  "started_at": "2026-12-19T16:46:43.599Z",
+  "finished_at": "2026-12-19T16:47:53.767Z",
+  "duration_s": 70,
+  "checks": [
+    {
+      "name": "prep: API health 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prep: read_only false (WS hello; /api/hello 404)",
+      "ok": true,
+      "detail": "read_only not true in addon info protected=false; verified UI Apply visible"
+    },
+    {
+      "name": "initial: Reset clears load-time dirty state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edited Workgroup=TWG3658",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dirty: Apply enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dirty: Reset enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "after Reset: Workgroup reverted to ORIG",
+      "ok": true,
+      "detail": "WORKGROUP"
+    },
+    {
+      "name": "after Reset: Apply disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "after Reset: Reset disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Apply fired PUT /api/settings",
+      "ok": true,
+      "detail": "http://192.168.0.68:3000/api/settings"
+    },
+    {
+      "name": "PUT /api/settings -> 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PUT body carries workgroup and full settings object",
+      "ok": true,
+      "detail": "workgroup=TWG3658 keys=21"
+    },
+    {
+      "name": "after Apply: Apply disabled (form reset)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "after Apply: Reset disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET workgroup == TESTWG",
+      "ok": true,
+      "detail": "TWG3658"
+    },
+    {
+      "name": "GET hostname unchanged",
+      "ok": true,
+      "detail": "homeassistant2"
+    },
+    {
+      "name": "UI after reload shows TESTWG",
+      "ok": true,
+      "detail": "TWG3658"
+    },
+    {
+      "name": "post-restart: /api/health 200",
+      "ok": true,
+      "detail": "last=200"
+    },
+    {
+      "name": "post-restart: workgroup still TESTWG",
+      "ok": true,
+      "detail": "TWG3658"
+    },
+    {
+      "name": "post-restart: subject-under-test md5 unchanged",
+      "ok": true,
+      "detail": "b0594302f04f71b6bf3a418f2ade8f86"
+    },
+    {
+      "name": "cleanup: PUT ORIG -> 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "cleanup: GET equals ORIG (all keys)",
+      "ok": true,
+      "detail": "workgroup=WORKGROUP"
+    },
+    {
+      "name": "boolean round-trip: PUT local_master=false -> 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "boolean round-trip: GET has explicit local_master=false",
+      "ok": true,
+      "detail": "{\"has\":true,\"v\":false}"
+    },
+    {
+      "name": "boolean round-trip: ORIG restored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "App Configuration: no global Apply button",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "App Configuration: Apply App Configuration present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors (excluding WS-refused during addon restart)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "WS reconnect errors during restart are only connection-refused",
+      "ok": true,
+      "detail": "count=39"
+    },
+    {
+      "name": "PUT /api/settings responses all 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "addon logs: no ERROR during case",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 31,
+  "failed": 0,
+  "result": "pass",
+  "notes": [
+    "DEVIATION: Apply and Reset are ENABLED on first load with no user edit (smart_on=false on server vs defaultValues smart_on:true in Settings.tsx). Reset clears the state without any visible field change; save flow works. Prior run on 2026.11.0 did not see this (dirty gating observed disabled->enabled->disabled).",
+    "App Configuration bottom bar buttons: Reset [disabled] | Apply App Configuration [disabled]"
+  ],
+  "version_under_test": "2026.12.19-dev.1 (md5 verified before/after restart)"
+}

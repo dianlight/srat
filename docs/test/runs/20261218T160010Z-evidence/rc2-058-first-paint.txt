@@ -1,0 +1,6 @@
+Hard reload app (srat_tab forced to Dashboard), click Shares tab:
+  first share row visible after 152 ms (row: addon_configs)
+  no loading skeleton/progressbar needed (rows painted directly)
+  GET /api/shares requests on tab open: exactly 1 (count before=0, after=1)
+API timings (time_total, 5 consecutive): 0.162 0.032 0.030 0.063 0.033 s -> all < 1 s
+Share count baseline: 9 (> 0)

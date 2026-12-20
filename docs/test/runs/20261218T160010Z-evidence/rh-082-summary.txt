@@ -1,0 +1,142 @@
+{
+ "testUser": "u02938",
+ "testPass": "Aa2938!",
+ "newPass": "Bb2938!",
+ "createStatus": 201,
+ "createBody": {
+  "username": "u02938",
+  "password": null,
+  "is_valid": true,
+  "rw_shares": [
+   "media"
+  ]
+ },
+ "baselineUser": {
+  "username": "u02938",
+  "password": null,
+  "is_valid": true,
+  "rw_shares": [
+   "media"
+  ]
+ },
+ "details": {
+  "heading": 1,
+  "editBtn": 1,
+  "deleteBtn": 1,
+  "chips": [
+   "1",
+   "Admin",
+   "9 shares",
+   "2",
+   "1 share",
+   "1 share",
+   "1 share(s) assigned",
+   "media"
+  ]
+ },
+ "editForm": {
+  "usernameReadonly": true,
+  "usernameHelper": [
+   "Username cannot be changed for existing users",
+   "Choose shares with read/write access",
+   "Choose shares with read-only access"
+  ],
+  "passwordEmpty": "",
+  "repeatEmpty": "",
+  "saveDisabledPristine": true
+ },
+ "rwOptions": [
+  "addons",
+  "ssl",
+  "backup",
+  "addon_configs",
+  "app_configs",
+  "config",
+  "share",
+  "media",
+  "local_apps"
+ ],
+ "mismatchErrors": [
+  "Password must be at least 4 characters",
+  "Passwords do not match"
+ ],
+ "errorsAfterFix": [],
+ "roMediaOption": [
+  {
+   "text": "media",
+   "ariaDisabled": "true"
+  }
+ ],
+ "chipsInForm": [
+  {
+   "text": "1",
+   "cls": "MuiChip-colorDefault"
+  },
+  {
+   "text": "Admin",
+   "cls": "MuiChip-colorWarning"
+  },
+  {
+   "text": "9 shares",
+   "cls": "MuiChip-colorDefault"
+  },
+  {
+   "text": "2",
+   "cls": "MuiChip-colorDefault"
+  },
+  {
+   "text": "1 share",
+   "cls": "MuiChip-colorDefault"
+  },
+  {
+   "text": "1 share",
+   "cls": "MuiChip-colorDefault"
+  },
+  {
+   "text": "1 share(s) assigned",
+   "cls": "MuiChip-colorSuccess"
+  },
+  {
+   "text": "media",
+   "cls": "MuiChip-colorSuccess"
+  },
+  {
+   "text": "share",
+   "cls": "MuiChip-colorSuccess"
+  },
+  {
+   "text": "config",
+   "cls": "MuiChip-colorSecondary"
+  }
+ ],
+ "saveEnabledAfterDirty": true,
+ "putRequests": [
+  {
+   "status": 200,
+   "method": "PUT",
+   "url": "http://192.168.0.68:3000/api/user/u02938"
+  }
+ ],
+ "snackbar": [
+  "User u02938 updated successfully"
+ ],
+ "editFormGone": true,
+ "afterSave": {
+  "heading": 1,
+  "excerpt": "u02938 updated successfully\nUsers\nAdministrators\n1\n\nadmin\n\nAdmin\n9 shares\nUsers\n2\n\nu02938\n\n3 shares\n\nu49822\n\n1 share\nu02938\n3 share(s) assigned\nUser Information\nRead/Write Shares\nshare\nmedia\nRead-Only Shares\nconfig\nUser Type\n\nThis is a regular user account. Regular users can be edited or deleted.\n\n"
+ },
+ "apiAfter": {
+  "username": "u02938",
+  "password": null,
+  "is_valid": true,
+  "rw_shares": [
+   "share",
+   "media"
+  ],
+  "ro_shares": [
+   "config"
+  ]
+ },
+ "consoleErrors": [],
+ "actWarnings": []
+}

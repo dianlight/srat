@@ -1,0 +1,36 @@
+== Case 051 010.005 door-open-direct-access  2026-12-19T11:36:16Z ==
+== Subject: md5=b0594302f04f71b6bf3a418f2ade8f86 version=2026.12.19-dev.1 ==
+
+== Exec 1: direct API (no auth) ==
+GET /api/health : 200
+GET /api/shares : 200
+
+== Exec 2: CORS preflight Origin https://evil.example ==
+HTTP/1.1 204 No Content
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET
+Access-Control-Allow-Origin: https://evil.example
+Access-Control-Max-Age: 300
+Vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+Date: Sat, 19 Dec 2026 11:36:16 GMT
+
+
+== Exec 3: WS upgrade with evil origin ==
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+
+Å~9id: 0
+
+== Exec 4: pprof (pprof-enabled dev build) ==
+GET /debug/pprof/ : 200
+
+== Validation 1: options dump + state + error count ==
+{"state":"started","options":{"srat_update_channel":"develop","auto_update":true,"log_level":"info","leave_front_door_open":true,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false}}
+ERROR|FATAL|panic count since container start: 0
+
+== ps line (no -addon) ==
+/usr/local/bin/srat-server-musl -port 63644 -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel info -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only 
+
+duration_s=1

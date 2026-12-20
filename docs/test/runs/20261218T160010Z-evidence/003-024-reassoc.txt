@@ -1,0 +1,16 @@
+=== poll share path for ADDON_PATH (up to 30s) ===
+reassociated after 1s: {"name":"hatransfer-1797628165","path":"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2","status":{"is_valid":true,"is_hidden":false}}
+=== testparm section after switch ===
+[HATRANSFER_1797628165]
+	create mask = 0664
+	directory mask = 0775
+	force create mode = 0664
+	force directory mode = 0775
+	force group = root
+	force user = root
+	path = /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2
+	read only = No
+	valid users = _ha_mount_user_ admin htu28165
+
+=== mountinfo check for addon path ===
+870 822 8:50 / /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 rw,relatime - ext4 /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 rw

@@ -1,0 +1,8 @@
+{"result":"ok","data":{}}
+HTTP:200
+{"protected":true}
+restart rc=0
+health 200
+started
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+/usr/local/bin/srat-server-musl -port 63644 -protected-mode -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel warning -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only

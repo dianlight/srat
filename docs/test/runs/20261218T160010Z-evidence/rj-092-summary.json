@@ -1,0 +1,131 @@
+{
+  "case": "092",
+  "started_at": "2026-12-19T16:49:58.261Z",
+  "finished_at": "2026-12-19T16:50:28.925Z",
+  "duration_s": 31,
+  "checks": [
+    {
+      "name": "prep: API health 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hostname required error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hostname regex error",
+      "ok": true,
+      "detail": "Invalid hostname. Use alphanumeric characters and hyphens (not at start/end). Max 63 chars."
+    },
+    {
+      "name": "hostname 64 chars: browser truncates or max-length error",
+      "ok": true,
+      "detail": "valueLen=64 maxlengthAttr=null errorVisible=true"
+    },
+    {
+      "name": "workgroup regex error",
+      "ok": true,
+      "detail": "Invalid workgroup name. Use alphanumeric characters and hyphens (not at start/end). Max 15 chars."
+    },
+    {
+      "name": "valid workgroup TEST-WG1 accepted (no error)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Access Control heading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid chip not-an-ip rejected",
+      "ok": true,
+      "detail": "chips 7->7 helperVisible=false"
+    },
+    {
+      "name": "valid chips 192.168.1.0/24 and ::1 accepted",
+      "ok": true,
+      "detail": "10.0.0.0/8 | 100.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16 | 169.254.0.0/16 | fe80::/10 | fc00::/7 | 192.168.1.0/24 | ::1"
+    },
+    {
+      "name": "empty Allow Hosts shows required error on submit",
+      "ok": true,
+      "detail": "remaining=0 errorVisible=true"
+    },
+    {
+      "name": "Telemetry heading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Telemetry panel: options available and selectable",
+      "ok": true,
+      "detail": "before=Errors options=[All,Errors,Disabled] after=All"
+    },
+    {
+      "name": "Interfaces disabled while Bind All Interfaces checked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unchecking Bind All Interfaces enables Interfaces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Devices change dirties form (Apply enabled)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid hostname: Apply fires no PUT",
+      "ok": true,
+      "detail": "puts 0->0"
+    },
+    {
+      "name": "valid Apply -> PUT /api/settings 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "GET reflects TEST-WG1",
+      "ok": true,
+      "detail": "TEST-WG1"
+    },
+    {
+      "name": "cleanup: PUT ORIG -> 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "cleanup: GET equals ORIG",
+      "ok": true,
+      "detail": "WORKGROUP"
+    },
+    {
+      "name": "no act warnings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "addon logs: no ERROR during case",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 23,
+  "failed": 0,
+  "result": "pass",
+  "notes": [
+    "Read-only part of this case is covered by 007.005 (case 094) per case text.",
+    "Boolean false round-trip verified in 007.002 (case 091)."
+  ],
+  "version_under_test": "2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start)"
+}

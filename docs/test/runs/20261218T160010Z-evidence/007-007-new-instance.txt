@@ -1,0 +1,1 @@
+NEW_HOST=mdns-rename-test NEW_INSTANCE=MDNS-RENAME-TES

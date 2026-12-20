@@ -1,0 +1,38 @@
+{
+  "legacy": {
+    "addons": {
+      "row_found": true,
+      "badge_count": 1,
+      "badge_text": "Legacy"
+    },
+    "addon_configs": {
+      "row_found": true,
+      "badge_count": 1,
+      "badge_text": "Legacy"
+    },
+    "config": {
+      "row_found": true,
+      "badge_count": 0,
+      "badge_text": ""
+    }
+  },
+  "localStorage_before_reload": {
+    "selected": "histm-1797762751",
+    "expanded": "[\"group-media\",\"group-internal\"]"
+  },
+  "after_reload": {
+    "internalExpanded": "true",
+    "mediaExpanded": "true",
+    "selectedInDetails": true,
+    "selectedKey": "histm-1797762751"
+  },
+  "delete_status": 204,
+  "selected_after_clear": null,
+  "create_share_row": "hassos-boot/34 MB/vfat",
+  "create_share_available": true,
+  "dialog_opened": true,
+  "dialog_title": "Edit Share",
+  "dialog_has_name_input": false,
+  "history_state_after_open": "{\"usr\":{},\"key\":\"ftff56qz\",\"idx\":1}",
+  "history_state_after_cancel": "{\"usr\":{},\"key\":\"ftff56qz\",\"idx\":1}"
+}

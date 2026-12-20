@@ -1,0 +1,95 @@
+{
+  "count": 15,
+  "items": [
+    {
+      "problem_key": "protected_mode",
+      "severity": "error",
+      "status": "updated",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_hatransfer_1797628165",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_rwtest_1797628014",
+      "severity": "warning",
+      "status": "updated",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_sgate_1797611623",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_sbob_1797611582",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_sroot_1797611582",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_sfam_1797611582",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_ntfs_ui_1797611522",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_parity_1797611309",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_protvis_1797611265",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_booltest_1797611169",
+      "severity": "warning",
+      "status": "updated",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_nonint_test_1797611127",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_prot_test_1797610902",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_ui_test_share_1797610201",
+      "severity": "warning",
+      "status": "updated",
+      "ignored": false
+    },
+    {
+      "problem_key": "supervisor_mount_activation_test_share_1797610108",
+      "severity": "warning",
+      "status": "created",
+      "ignored": false
+    }
+  ]
+}

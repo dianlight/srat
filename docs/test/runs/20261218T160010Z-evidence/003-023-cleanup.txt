@@ -1,0 +1,10 @@
+=== cleanup: HA mount remove ===
+Command completed successfully.
+=== cleanup: delete user/share ===
+
+HTTP:204
+
+HTTP:204
+=== verify deletions ===
+[]
+[]

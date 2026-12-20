@@ -1,0 +1,21 @@
+085 / 004.006_admin-password-change-ui
+SUBJECT: b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl (expected b0594302f04f71b6bf3a418f2ade8f86)
+health: 200
+shares count baseline: 9
+admin user: admin is_admin=true rw=9 ro=0 has_default_password=undefined
+baseline smbclient with ORIG_PASS: shares listed OK
+Users tab: Administrators group with admin: true
+UI change PUT /api/useradmin -> 200; toast: Admin admin updated successfully
+TEST_PASS used: Adm24796!
+smbclient with TEST_PASS: shares listed OK
+smbclient with ORIG_PASS (old): rejected (NT_STATUS_LOGON_FAILURE)
+GET /api/users admin: has_default_password=undefined is_admin=true rw=9
+pdbedit -L | grep admin: admin:1001:
+shares count after change: 9 (baseline 9) -> unchanged
+UI restore PUT /api/useradmin -> 200; toast: Admin admin updated successfully
+smbclient with ORIG_PASS (restored): shares listed OK
+smbclient with TEST_PASS after restore: rejected (NT_STATUS_LOGON_FAILURE)
+GET /api/users admin after restore: username=admin has_default_password=undefined is_admin=true rw=9
+shares count after restore: 9 (baseline 9)
+browser console errors: none
+addon logs panic/FATAL count (15m): 0

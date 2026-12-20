@@ -1,0 +1,28 @@
+== protection POST (idempotent false) ==
+{"result":"ok","data":{}}
+HTTP:200
+{"protected":false}
+== stop addon ==
+stop rc=0
+stopped
+== delete DB (3 explicit files) ==
+ls: /addon_configs/local_sambanas2/config.db3-shm: No such file or directory
+ls: /addon_configs/local_sambanas2/config.db3-wal: No such file or directory
+-rw-r--r--    1 root     root        208896 Dec 19 12:04 /addon_configs/local_sambanas2/config.db3
+after delete:
+total 1244
+drwxr-xr-x    3 root     root          4096 Dec 19 12:05 .
+drwxr-xr-x    9 root     root          4096 Nov 25 14:37 ..
+-rw-r--r--    1 root     root         32768 Dec 19 12:03 backup-ra009-config.db3-shm
+-rw-r--r--    1 root     root         57712 Dec 19 12:03 backup-ra009-config.db3-wal
+-rw-r--r--    1 root     root        176128 Dec  1 08:00 config.db3.pre-009-001.bak
+-rw-r--r--    1 root     root        176128 Dec  1 09:14 config.db3.pre-009-002.bak
+-rw-r--r--    1 root     root        208896 Dec 19 09:00 config.db3.pre-009-002b.bak
+-rw-r--r--    1 root     root        208896 Dec 19 09:00 config.db3.pre-009-002c-seeded.bak
+-rw-r--r--    1 root     root        188416 Dec 18 17:00 config.db3.pre-fullrun.bak
+-rw-r--r--    1 root     root        208896 Dec 19 12:03 config.db3.pre-ra-009.bak
+drwxr-xr-x    2 root     root          4096 Dec 19 11:44 upgrade
+== start addon ==
+start rc=0
+health 200 after 10s-ish
+started

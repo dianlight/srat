@@ -1,0 +1,4 @@
+# dns-sd -L negative (pty) 2026-12-19T07:24:10Z
+^DLookup HOMEASSISTANT2._smb._tcp.local.
+DATE: ---Sat 19 Dec 2026---
+ 8:24:10.124  ...STARTING...

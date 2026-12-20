@@ -1,0 +1,11 @@
+{
+ "user": "u08584",
+ "createStatus": 201,
+ "toasts": [
+  "User u08584 deleted successfully",
+  "Command failed for unixsamba:pdbedit\n\nOPEN OUTPUT"
+ ],
+ "toastBodies": [],
+ "outputDialog": "Command Output: Unix Samba pdbedit\n\nExecution: 21b56928-9492-412c-9c6f-ed70c8a59914\n\nStatus: Failed (exit 255)\n\n[stderr]Username not found!\n[stderr]exit status 255\nDOWNLOAD\nCLOSE",
+ "apiGone": true
+}

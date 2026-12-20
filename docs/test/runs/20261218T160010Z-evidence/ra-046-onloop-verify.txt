@@ -1,0 +1,15 @@
+== seed gone + defaults (ON) ==
+workgroup: null
+seed user count: 0
+admin_default_pw: true
+needsBaseConfig: true
+== reads ==
+volumes:200
+"array"
+== ON mount probe (expect 403) ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Operation not permitted in protected mode","errors":[{"message":"Operation not permitted in Protected mode"}]}
+
+HTTP:403
+== problems ==
+{"id":1,"key":"Addon in Protected Mode","status":"created"}
+panic/fatal rc=1

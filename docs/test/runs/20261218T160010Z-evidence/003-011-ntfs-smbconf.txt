@@ -1,0 +1,4 @@
+[NTFSTEST]
+   browseable = yes
+   writeable = yes
+

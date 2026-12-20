@@ -1,0 +1,50 @@
+{
+  "case": "008.006_dashboard-ignore-persists-backend",
+  "id": 102,
+  "started": "2026-12-19T17:49:07.855Z",
+  "steps": {
+    "wsHelloMs": 0,
+    "baseBadge": 1,
+    "cardVisibleBefore": true,
+    "putsFromClick": [
+      {
+        "method": "PUT",
+        "url": "http://192.168.0.68:3000/api/problems/protected_mode",
+        "idx": 1,
+        "status": 200
+      }
+    ],
+    "putCountFromClick": 1,
+    "ignoreToBackendMs": 13,
+    "backendAfterIgnore": {
+      "id": 81,
+      "status": "ignored",
+      "ignored": true
+    },
+    "badgeAfterIgnore": {
+      "found": true,
+      "text": "0",
+      "invisible": true
+    },
+    "toastGoneMs": 2,
+    "cardVisibleAfterReload": false,
+    "ignoredChipAfterReload": 0,
+    "cardBackMs": 309,
+    "badgeBackMs": 2,
+    "badgeAfterReenable": {
+      "found": true,
+      "text": "1",
+      "invisible": false
+    },
+    "finalProblem": {
+      "id": 81,
+      "status": "created",
+      "ignored": false
+    },
+    "health": 200
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": "pass",
+  "finished": "2026-12-19T17:49:18.356Z"
+}

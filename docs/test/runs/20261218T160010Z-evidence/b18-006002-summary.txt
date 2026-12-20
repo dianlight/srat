@@ -1,0 +1,10 @@
+006.002_ws-volumes-live-refresh — PASS (with payload deviation)
+addon: local_sambanas2 2026.11.0; frontend 2026.12.18-dev.1; protection OFF (addon info protected=false, never toggled)
+target: FSTESTF2FS (usb-Flash_Disk_3.0_7966051146147389472-0:0-part1) at /mnt/FSTESTF2FS, baseline is_mounted=false
+mount: first POST with the case's minimal payload {path,root,type,device_id,is_mounted} -> 422 'no suitable filesystem' (fstype missing); retried with the full flat MountPointData from GET /api/volumes (fstype:f2fs) -> 200, REST is_mounted=true
+live mount: UI tree row flipped to 'Mounted' with unmount/force-unmount buttons (aria-labels) within an upper bound of 7.3s after T_MOUNT (<10s); exact flip time not instrumented in that first attempt (text-based watcher missed aria-labeled buttons)
+WS freshness mount: volumes frame t=1797672842210 (+210ms after T3_MOUNT) carried /mnt/FSTESTF2FS is_mounted=true; REST read back true
+unmount: DELETE /api/volume?mount_path=/mnt/FSTESTF2FS&force=true -> 204; UI row back to mount partition in 354ms (aria-based watcher, <10s); REST is_mounted=false
+WS freshness unmount: volumes frame t=1797672845541 (+541ms after T3_UNMOUNT) carried is_mounted=false; REST false
+final: GET /api/volumes is_mounted=false == pre-run baseline; addon logs no panic/FATAL; no new console errors
+notes: WS volumes payload is a JSON ARRAY of disks with partitions as a keyed map (not an object) - parser must handle array; two extra mount/unmount cycles were run for instrumentation and both ended unmounted

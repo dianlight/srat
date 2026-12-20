@@ -1,0 +1,2 @@
+parity-1797763369	/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1	media
+ui-parity-1797763404	/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1	media

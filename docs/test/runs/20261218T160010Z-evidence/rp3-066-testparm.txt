@@ -1,0 +1,5 @@
+	path = /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1/family/ui-1797763888
+	read list = admin
+	read only = No
+	valid users = _ha_mount_user_ admin
+

@@ -1,0 +1,23 @@
+004.003_edit-user-ui — PASS
+addon: 2026.11.0 (released image) | frontend: 2026.12.18-dev.1 | door open | protected=false
+
+Preparation
+- TEST_USER u71580 created via POST /api/user (rw media, is_admin:false) -> 201; 9 shares available (SHARE_A=media, SHARE_B=share).
+- Baseline GET /api/users u71580: {"username":"u71580","rw_shares":["media"]}.
+
+Execution
+- Users tab -> Users group (1) expanded -> click u71580 -> details panel: heading u71580, "1 share(s) assigned", Edit User + Delete User buttons, RW chip media, RO none.
+- Edit User -> inline form: Username input value=u71580 readOnly=true (DOM check), helper "Username cannot be changed for existing users"; Password/Repeat empty; RW/RO Autocompletes present; Save Changes [disabled] (!isDirty).
+- Cross-field validation: Password foo / Repeat bar -> "Passwords do not match" (+ min-length); fixed to matching Bb71580! -> errors cleared, Save Changes enabled.
+- Dedup: RO listbox while media in RW -> option media [disabled]; after removing media from RW chip and adding share to RW, RO listbox -> option share [disabled], media selectable.
+- Final assignment: RW=share (media removed), RO=media via autocomplete (type + Enter).
+- Submit: PUT /api/user/u71580 -> 200 OK; toast "User u71580 updated successfully".
+- UI: edit mode exited; details RW: share, RO: media; tree "u71580 2 shares".
+
+Backend / Samba
+- GET /api/users: {"username":"u71580","rw_shares":["share"],"ro_shares":["media"]}.
+- Container smbclient -L //127.0.0.1 -U u71580%<NEW_PASS> -> shares listed; old password -> NT_STATUS_LOGON_FAILURE.
+- testparm -s: 0 ERROR/panic lines.
+
+Logs: 1 Samba client line "do_connect: Connection to localhost failed (Error NT_STATUS_CONNECTION_REFUSED)" (single occurrence, not from the test flow); no srat ERROR/panic. Console: 2 errors only from the earlier intentional 409 duplicate test.
+Notes: admin-path sub-case (step 8) covered by 004.005. User kept for 004.004 delete test.

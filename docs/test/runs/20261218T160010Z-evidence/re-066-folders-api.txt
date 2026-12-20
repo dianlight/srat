@@ -1,0 +1,4 @@
+== root:
+{"$schema":"https://192.168.0.68:3000/schemas/VolumeFolders.json","mount_path":"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1","path":"","folders":["family"],"truncated":false}
+== family:
+{"$schema":"https://192.168.0.68:3000/schemas/VolumeFolders.json","mount_path":"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1","path":"family","folders":["alice","bob"],"truncated":false}

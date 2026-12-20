@@ -1,0 +1,98 @@
+[
+  {
+    "step": "step1-subfolder-field",
+    "visible": true,
+    "scienceIcon": 1
+  },
+  {
+    "step": "step1-volume-options",
+    "count": 7,
+    "hasWD": true,
+    "wdDisabled": "false"
+  },
+  {
+    "step": "step2-dialog",
+    "title": "Choose a folder"
+  },
+  {
+    "step": "step2-root-folders",
+    "items": ["family"]
+  },
+  {
+    "step": "step2-family-folders",
+    "items": ["alice", "bob"]
+  },
+  {
+    "step": "step2-filtered",
+    "items": ["alice"]
+  },
+  {
+    "step": "step2-new-folder-alert",
+    "text": "This folder does not exist yet. It is created when you save the share.",
+    "breadcrumbs": "SRATLBL01\n/\nfamily\n/\n\ncarol"
+  },
+  {
+    "step": "step2-subfolder-value",
+    "value": "family/alice"
+  },
+  {
+    "step": "step3-traversal",
+    "helperErrors": ["Folder names \".\" and \"..\" are not allowed"],
+    "newApiCalls": []
+  },
+  {
+    "step": "step4-duplicate",
+    "helperErrors": ["Another share already exposes this folder"],
+    "newApiCalls": []
+  },
+  {
+    "step": "step5-create",
+    "name": "UI-1797684722",
+    "postShare": ["POST /api/share", "GET /api/shares"],
+    "toast": [
+      "Supervisor mount not reachable\nSupervisor mount not reachable\nShare UI-1797684722 created successfully.",
+      "Supervisor mount not reachable\nSupervisor mount not reachable\nShare UI-1797684722 created successfully.",
+      "Supervisor mount not reachable",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Supervisor mount not reachable",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Share UI-1797684722 created successfully.",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "step": "step5-tree-without-reload",
+    "marker": "kept",
+    "group": "Share Shares (3)",
+    "count": 0
+  },
+  {
+    "step": "FATAL",
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=treeitem]').filter({ hasText: 'UI-1797684722' }).first()\u001b[22m\n"
+  },
+  {
+    "step": "console",
+    "messages": [
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.",
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again."
+    ]
+  },
+  {
+    "step": "step6-shared-folder-row",
+    "hasSharedFolderLabel": true,
+    "hasFullPath": true,
+    "hasPathRow": true
+  }
+]

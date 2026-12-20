@@ -1,0 +1,4 @@
+ORIG_PROTECTED=false
+protected ON: 'Addon in Protected Mode' card visible with explanation; per-partition Mount/Hide buttons 12 total, 12 disabled; GET /api/volumes 200
+protected OFF: card absent (0 matches); 8 visible Mount/Hide buttons, 0 disabled; GET /api/volumes 200; no alert banners
+SUT md5 after both restarts: b0594302f04f71b6bf3a418f2ade8f86; health 200; final protected=false (ORIG)

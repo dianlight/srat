@@ -1,0 +1,8 @@
+{
+  "problem_key": "addon_config_changed",
+  "status": "created",
+  "severity": "warning",
+  "title": "Addon configuration changed externally",
+  "description": "The addon options file was modified outside of SRAT. Reload the configuration to apply the new settings.",
+  "ignored": false
+}

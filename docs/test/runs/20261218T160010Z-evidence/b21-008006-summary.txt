@@ -1,0 +1,10 @@
+008.006_dashboard-ignore-persists-backend (addon 2026.11.0, frontend 2026.12.18-dev.1) - regression srat#1302
+Prep: protected_mode problem active ignored:false; card "Addon in Protected Mode" with Ignore button present in Actionable Items; BASE_BADGE=1; toast present.
+Execution: clicked the card's Ignore button (Actionable Items, ref e806) at 10:27:44Z. Playwright network log filtered /api/problems:
+  17. [GET] /api/problems => 200   (baseline, before click)
+  33. [PUT] /api/problems/protected_mode => 200   (exactly one PUT, from the click)
+  34. [GET] /api/problems => 200   (refetch)
+Backend within 5s: GET /api/problems/protected_mode -> {id:58, status:"ignored", ignored:true, severity:"error"}.
+UI after click: badge 0 (invisible), toast list empty, card hidden - bell never opened.
+Validation: reload http://localhost:3080/ -> card still hidden, badge 0, toast gone (persisted server-side, not local state).
+Cleanup/round-trip: PUT full payload ignored=false status=created -> 200; GET -> {status:created, ignored:false}; badge restored to 1, toast back, card back. Console errors: 0. Addon logs: 0 ERROR/0 FATAL/0 panic.

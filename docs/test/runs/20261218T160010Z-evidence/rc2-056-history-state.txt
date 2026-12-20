@@ -1,0 +1,8 @@
+Volumes -> part SRATLBL01 -> CREATE SHARE:
+  navigated to Shares tab, Edit Share dialog opened
+  suggested name heading = ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1 (uppercased basename)
+  Usage=None (org_name sentinel ""), Volume=SRATLBL01
+  history.state.usr = {} while dialog open (replaceState after consuming newShareData)
+Cancel dialog -> usr={}
+Reload -> dialogOpen=false (no reopen loop)
+Existing-share edit path: pencil toggles inline edit (no dialog), usr stays {}

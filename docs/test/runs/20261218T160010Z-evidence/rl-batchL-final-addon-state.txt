@@ -1,0 +1,2 @@
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+state: started protected: False options: {"srat_update_channel": "develop", "auto_update": true, "log_level": "warning", "leave_front_door_open": true, "disable_ipv6": true, "clean_upgrade_dir": false, "factory_reset": false, "use_external_kernel_modules": false}

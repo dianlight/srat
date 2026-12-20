@@ -1,0 +1,51 @@
+[
+  {
+    "step": "pre-state",
+    "is_mounted": true,
+    "is_to_mount_at_startup": true,
+    "path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1"
+  },
+  {
+    "step": "step2-detail",
+    "mounted": true,
+    "autoMount": true,
+    "hasMountPoint": true,
+    "disableBtn": 3
+  },
+  {
+    "step": "step3-disable",
+    "toast": ["Automount updated for SRATLBL01."],
+    "api": {
+      "is_to_mount_at_startup": false,
+      "is_mounted": true
+    }
+  },
+  {
+    "step": "step5-ws-after-disable",
+    "latency_ms": 492,
+    "matched": true,
+    "frameCount": 1,
+    "snippet": "id: 5535\nevent: volumes\ndata: [{\"legacy_device_name\":\"sdd\",\"legacy_device_path\":\"/dev/sdd\",\"device_path\":\"/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056\",\"connection_bus\":\"usb\",\"ejectable\":false,\"partitions\":{\"ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\":{\"legacy_device_path\":\"/dev/sdd1\",\"legacy_device_name\":\"sdd1\",\"device_path\":\"/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\",\"id\":\"ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\",\"uuid\":\"by-id-ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\",\"disk_id\":\"ata-WD_PC_SN740_SDDPNQD-512G-2006_"
+  },
+  {
+    "step": "cleanup-enable",
+    "toast": ["Automount updated for SRATLBL01."],
+    "api": {
+      "is_to_mount_at_startup": true,
+      "is_mounted": true
+    }
+  },
+  {
+    "step": "cleanup-ws",
+    "latency_ms": 354,
+    "matched": true,
+    "frameCount": 1
+  },
+  {
+    "step": "console",
+    "messages": [
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.",
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again."
+    ]
+  }
+]

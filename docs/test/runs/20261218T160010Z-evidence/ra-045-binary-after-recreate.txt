@@ -1,0 +1,10 @@
+== running binary after recreate ==
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+  630  0:18   /usr/local/bin/srat-server-musl -port 63644 -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel warning -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only
+== staged upgrade file ==
+total 113876
+drwxr-xr-x    2 root     root          4096 Dec 19 11:44 .
+drwxr-xr-x    3 root     root          4096 Dec 19 12:05 ..
+-rwxr-xr-x    1 root     root      54341792 Dec 19 11:43 srat-cli
+-rwxr-xr-x    1 root     root      62244048 Dec 19 11:44 srat-server-musl
+b0594302f04f71b6bf3a418f2ade8f86  /addon_configs/local_sambanas2/upgrade/srat-server-musl

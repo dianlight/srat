@@ -1,0 +1,1731 @@
+{
+  "result": "ok",
+  "data": {
+    "name": "Samba NAS2",
+    "slug": "local_sambanas2",
+    "hostname": "local-sambanas2",
+    "dns": ["local-sambanas2.local.hass.io"],
+    "description": "Expose Home Assistant disc with SMB/CIFS",
+    "long_description": "# Home Assistant Add-on: Samba NAS 2 ![Logo](https://github.com/dianlight/hassio-addons/raw/devrelease/sambanas2/sambanas2/docs/full_logo.png)\n\nThe next generation addon for \nshare your disks over the network using Windows file sharing.\n\n\n![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]\n\n2026.10.1 is the first stable release of Samba NAS2, closing the 2026.10 release candidate series.\n\n2026.11.0 updates SRAT to v2026.11.0 (HA 2026.11 native USB mounting compatibility) and the Home Assistant CLI to v6.0.0.\n\nThe `srat` startup script now correctly detects single-dash flags (`-auto-update`, `-ipv4-only`) from `srat-server --help` output, so the `auto_update` and `disable_ipv6` options are properly passed to the SRAT binary.\n\nStale `bashio` caches are removed from the image and flushed at startup, so ingress port and add-on options always come from the live Supervisor. Binary self-upgrade accepts 4-part versions (`YYYY.MM.DD.PATCH`).\n\n\nThe `init-smbd` startup script now initializes bashio's cache directory and falls back to the default hostname when the supervisor hostname cannot be read, so SSL certificate generation no longer aborts on a fresh container.\n\n## Installations\n\n![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Faddons.json&query=%24.1a32f091_sambanas2.total&label=SambaNas2%20Installations&link=https%3A%2F%2Faddonstats.poeschl.xyz%2F%23)\n![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Faddons.json&query=%24.c9a35110_sambanas2.total&label=SambaNas2%20β%20Installations&link=https%3A%2F%2Faddonstats.poeschl.xyz%2F%23)\n\n## Help Me!\n\n[![](https://img.shields.io/github/sponsors/dianlight?label=Sponsor&logo=GitHub)](https://github.com/sponsors/dianlight)\n\n<a href=\"https://www.buymeacoffee.com/ypKZ2I0\"><img src=\"https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=ypKZ2I0&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff\" /></a>\n\n\n## About\n\nThis Add-on allows you to enable file sharing across different operating systems over a network.\n\n\n\n[aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg\n[amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg\n[armhf-shield]: https://img.shields.io/badge/armhf-yes-green.svg\n[armv7-shield]: https://img.shields.io/badge/armv7-yes-green.svg\n[discord]: https://discord.gg/c5DvZ4e\n[forum]: https://community.home-assistant.io\n[i386-shield]: https://img.shields.io/badge/i386-yes-green.svg\n[issue]: https://github.com/dianlight/hassio-addons/issues\n[reddit]: https://reddit.com/r/homeassistant\n[repository]: https://github.com/dianlight/hassio-addons\n",
+    "stage": "stable",
+    "repository": "local",
+    "version_latest": "2026.11.0",
+    "protected": false,
+    "rating": 1,
+    "boot_config": "auto",
+    "boot": "auto",
+    "options": {
+      "srat_update_channel": "none",
+      "auto_update": true,
+      "log_level": "warning",
+      "leave_front_door_open": false,
+      "disable_ipv6": true,
+      "clean_upgrade_dir": false,
+      "factory_reset": false,
+      "use_external_kernel_modules": false
+    },
+    "schema": [
+      {
+        "name": "srat_update_channel",
+        "optional": true,
+        "type": "select",
+        "options": ["none", "release", "prerelease", "develop"]
+      },
+      { "name": "auto_update", "optional": true, "type": "boolean" },
+      {
+        "name": "log_level",
+        "optional": true,
+        "type": "select",
+        "options": [
+          "trace",
+          "debug",
+          "info",
+          "notice",
+          "warning",
+          "error",
+          "fatal"
+        ]
+      },
+      { "name": "leave_front_door_open", "optional": true, "type": "boolean" },
+      { "name": "disable_ipv6", "optional": true, "type": "boolean" },
+      { "name": "clean_upgrade_dir", "optional": true, "type": "boolean" },
+      { "name": "factory_reset", "optional": true, "type": "boolean" },
+      {
+        "name": "use_external_kernel_modules",
+        "optional": true,
+        "type": "boolean"
+      }
+    ],
+    "arch": ["aarch64", "amd64"],
+    "machine": [],
+    "homeassistant": "2026.4.0",
+    "url": "https://github.com/dianlight/hassio-addons/tree/master/sambanas2",
+    "detached": false,
+    "available": true,
+    "build": true,
+    "network": {
+      "3000/tcp": 3000,
+      "3702/udp": 3702,
+      "5357/tcp": 5357,
+      "443/udp": 443,
+      "445/tcp": 445
+    },
+    "network_description": {
+      "3000/tcp": "Web interface",
+      "3702/udp": "WS Discovery for auto-discovery in Home Assistant",
+      "5357/tcp": "Wsdapi interface",
+      "443/udp": "SMB over QUIC",
+      "445/tcp": "SMB/CIFS"
+    },
+    "host_network": true,
+    "host_pid": false,
+    "host_ipc": true,
+    "host_uts": false,
+    "host_dbus": true,
+    "privileged": ["SYS_ADMIN", "SYS_RAWIO", "SYS_RESOURCE", "SYS_MODULE"],
+    "full_access": true,
+    "apparmor": "profile",
+    "icon": true,
+    "logo": true,
+    "changelog": true,
+    "documentation": true,
+    "stdin": false,
+    "hassio_api": true,
+    "hassio_role": "admin",
+    "auth_api": true,
+    "homeassistant_api": true,
+    "gpio": false,
+    "usb": false,
+    "uart": false,
+    "kernel_modules": true,
+    "devicetree": false,
+    "udev": true,
+    "docker_api": false,
+    "video": false,
+    "audio": false,
+    "startup": "application",
+    "services": [],
+    "discovery": ["srat"],
+    "translations": {
+      "el": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Κανάλι ενημέρωσης SRAT",
+            "description": "Επιλέξτε πώς ενημερώνεται το SRAT (Samba REST Administration Tool): none, release, prerelease ή develop."
+          },
+          "auto_update": {
+            "name": "Αυτόματες ενημερώσεις",
+            "description": "Αυτόματη λήψη και εγκατάσταση ενημερώσεων SRAT όταν είναι διαθέσιμες στο επιλεγμένο κανάλι ενημερώσεων. Απαιτεί το srat_update_channel να έχει οριστεί σε κάτι διαφορετικό από 'none'."
+          },
+          "log_level": {
+            "name": "Επίπεδο καταγραφής",
+            "description": "Ορίστε το επίπεδο λεπτομέρειας των καταγραφών του πρόσθετου (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Απενεργοποίηση ελέγχου ταυτότητας SRAT",
+            "description": "Όταν είναι ενεργό, η διεπαφή ιστού είναι προσβάσιμη χωρίς σύνδεση. Χρησιμοποιήστε μόνο σε αξιόπιστα δίκτυα."
+          },
+          "disable_ipv6": {
+            "name": "Απενεργοποίηση στοίβας IPv6",
+            "description": "Όταν ενεργοποιηθεί (προεπιλογή), το πρόσθετο απενεργοποιεί το IPv6 και αναγκάζει τις υπηρεσίες να συνδεθούν μόνο σε IPv4. Ορίστε σε false για να επιτρέψετε IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Καθαρισμός καταλόγου αναβάθμισης",
+            "description": "Αφαιρεί όλες τις ληφθείσες ενημερώσεις δυαδικών αρχείων SRAT από τον κατάλογο δεδομένων του πρόσθετου. Χρησιμοποιήστε μόνο σε καταστάσεις έκτακτης ανάγκης για να καθαρίσετε κατεστραμμένα αρχεία ενημέρωσης. Αυτή η ενέργεια είναι μόνιμη και δεν μπορεί να αναιρεθεί."
+          },
+          "factory_reset": {
+            "name": "Επαναφορά εργοστασιακών ρυθμίσεων",
+            "description": "⚠️ ΚΙΝΔΥΝΟΣ - ΚΑΤΑΣΤΡΟΦΙΚΗ ΕΝΕΡΓΕΙΑ ⚠️ Εκτελεί πλήρη επαναφορά εργοστασιακών ρυθμίσεων διαγράφοντας τη βάση δεδομένων SQL, όλες τις διαμορφώσεις, τις ρυθμίσεις και τα αρχεία ενημέρωσης. Αυτό θα διαγράψει μόνιμα όλες τις διαμορφώσεις κοινόχρηστων Samba, τους λογαριασμούς χρηστών, τους κωδικούς πρόσβασης και τις προσαρμοσμένες ρυθμίσεις. Το πρόσθετο θα επανεκκινήσει με τις προεπιλεγμένες ρυθμίσεις. Αυτή η ενέργεια είναι μη αναστρέψιμη και δεν μπορεί να αναιρεθεί. Χρησιμοποιήστε με εξαιρετική προσοχή."
+          },
+          "use_external_kernel_modules": {
+            "name": "Χρήση εξωτερικών μονάδων πυρήνα (Πειραματικό)",
+            "description": "⚠️ ΠΕΙΡΑΜΑΤΙΚΟ - ΜΟΝΟ ΓΙΑ ΠΡΟΧΩΡΗΜΕΝΟΥΣ ΧΡΗΣΤΕΣ ⚠️ Όταν ενεργοποιηθεί, λαμβάνει επιπλέον μονάδες πυρήνα από https://github.com/dianlight/hasos_more_modules που αντιστοιχούν στην έκδοση HAOS και την πλακέτα σας, και τις φορτώνει στον πυρήνα. Κάθε μονάδα είναι ξεχωριστό αρχείο .ko.xz αποθηκευμένο στο /config/extra_modules. Οι ήδη ληφθείσες μονάδες επαναχρησιμοποιούνται. Λείπουσες ή ασύμβατες μονάδες παράγουν προειδοποίηση, όχι σφάλμα."
+          }
+        },
+        "network": { "3000/tcp": "Διεπαφή ιστού (χωρίς Home Assistant)" }
+      },
+      "sl": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Kanal posodobitev SRAT",
+            "description": "Izberite, kako se SRAT (Samba REST Administration Tool) posodablja: none, release, prerelease ali develop."
+          },
+          "auto_update": {
+            "name": "Samodejne posodobitve",
+            "description": "Samodejno prenesi in namesti posodobitve SRAT, ko so na voljo na izbranem posodobitvenim kanalu. Zahteva, da je srat_update_channel nastavljen na kaj drugega kot 'none'."
+          },
+          "log_level": {
+            "name": "Raven beleženja",
+            "description": "Nastavite podrobnost dnevnikov dodatka (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Onemogoči preverjanje pristnosti SRAT",
+            "description": "Ko je omogočeno, je spletni vmesnik dostopen brez prijave. Uporabljajte le v zaupanja vrednih omrežjih."
+          },
+          "disable_ipv6": {
+            "name": "Onemogoči IPv6 sklad",
+            "description": "Ko je omogočeno (privzeto), dodatek onemogoči IPv6 in prisili storitve, da se vežejo samo na IPv4. Nastavite na false za omogočanje IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Počisti imenik za nadgradnjo",
+            "description": "Odstrani vse prenesene binarne posodobitve SRAT iz imenika podatkov dodatka. Uporabite samo v nujnih primerih za čiščenje poškodovanih datotek posodobitev. To dejanje je trajno in ga ni mogoče razveljaviti."
+          },
+          "factory_reset": {
+            "name": "Tovarniška ponastavitev",
+            "description": "⚠️ NEVARNOST - DESTRUKTIVNO DEJANJE ⚠️ Izvede popolno tovarniško ponastavitev z brisanjem podatkovne baze SQL, vseh konfiguracij, nastavitev in datotek posodobitev. To bo trajno izbrisalo vse konfiguracije souporabe Samba, uporabniške račune, gesla in po meri prilagojene nastavitve. Dodatek se bo znova zagnal z privzetimi nastavitvami. To dejanje je nepreklicno in ga ni mogoče razveljaviti. Uporabite z izredno previdnostjo."
+          },
+          "use_external_kernel_modules": {
+            "name": "Uporabi zunanje module jedra (Eksperimentalno)",
+            "description": "⚠️ EKSPERIMENTALNO - SAMO ZA NAPREDNE UPORABNIKE ⚠️ Ko je omogočeno, prenese dodatne module jedra iz https://github.com/dianlight/hasos_more_modules, ki ustrezajo vaši različici HAOS in plošči, ter jih naloži v jedro. Vsak modul je ločena datoteka .ko.xz shranjena v /config/extra_modules. Že preneseni moduli se ponovno uporabijo. Manjkajoči ali nezdružljivi moduli ustvarijo opozorilo, ne napako."
+          }
+        },
+        "network": { "3000/tcp": "Spletni vmesnik (brez Home Assistant)" }
+      },
+      "bg": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Канал за обновяване на SRAT",
+            "description": "Изберете как SRAT (Samba REST Administration Tool) се обновява: none, release, prerelease или develop."
+          },
+          "auto_update": {
+            "name": "Автоматични актуализации",
+            "description": "Автоматично изтегляне и инсталиране на SRAT актуализации, когато са налични в избрания канал за актуализации. Изисква srat_update_channel да е зададен на нещо различно от 'none'."
+          },
+          "log_level": {
+            "name": "Ниво на журналите",
+            "description": "Задайте подробността на журналите на добавката (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Изключи удостоверяване на SRAT",
+            "description": "При включване уеб интерфейсът е достъпен без вход. Използвайте само в доверени мрежи."
+          },
+          "disable_ipv6": {
+            "name": "Деактивиране на IPv6 стек",
+            "description": "Когато е активирано (по подразбиране), добавката деактивира IPv6 и принудава услугите да се свързват само с IPv4. Задайте false, за да разрешите IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Изчисти директорията за актуализация",
+            "description": "Премахва всички изтеглени двоични актуализации на SRAT от директорията с данни на добавката. Използвайте само в спешни ситуации за изчистване на повредени файлове за актуализация. Това действие е необратимо."
+          },
+          "factory_reset": {
+            "name": "Фабрично нулиране",
+            "description": "⚠️ ОПАСНОСТ - ДЕСТРУКТИВНО ДЕЙСТВИЕ ⚠️ Извършва пълно фабрично нулиране чрез изтриване на SQL базата данни, всички конфигурации, настройки и файлове за актуализация. Това ще изтрие постоянно всички конфигурации на Samba споделяния, потребителски акаунти, пароли и персонализирани настройки. Добавката ще се рестартира с настройки по подразбиране. Това действие е необратимо и не може да бъде отменено. Използвайте с изключителна предпазливост."
+          },
+          "use_external_kernel_modules": {
+            "name": "Използване на външни ядрени модули (Експериментално)",
+            "description": "⚠️ ЕКСПЕРИМЕНТАЛНО - САМО ЗА НАПРЕДНАЛИ ПОТРЕБИТЕЛИ ⚠️ При активиране изтегля допълнителни ядрени модули от https://github.com/dianlight/hasos_more_modules, съответстващи на вашата версия HAOS и платка, и ги зарежда в ядрото. Всеки модул е отделен .ko.xz файл, съхранен в /config/extra_modules. Вече изтеглените модули се преизползват. Липсващите или несъвместими модули генерират предупреждение, а не грешка."
+          }
+        },
+        "network": { "3000/tcp": "Уеб интерфейс (без Home Assistant)" }
+      },
+      "sk": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Kanál aktualizácií SRAT",
+            "description": "Vyberte, ako sa SRAT (Samba REST Administration Tool) aktualizuje: none, release, prerelease alebo develop."
+          },
+          "auto_update": {
+            "name": "Automatické aktualizácie",
+            "description": "Automaticky sťahovať a inštalovať aktualizácie SRAT, keď sú k dispozícii na vybranom kanáli aktualizácií. Vyžaduje nastavenie srat_update_channel na inú hodnotu ako 'none'."
+          },
+          "log_level": {
+            "name": "Úroveň logovania",
+            "description": "Nastavte podrobnosť logov doplnku (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Vypnúť overovanie SRAT",
+            "description": "Po zapnutí je webové rozhranie dostupné bez prihlásenia. Používajte len v dôveryhodných sieťach."
+          },
+          "disable_ipv6": {
+            "name": "Zakázať IPv6 zásobník",
+            "description": "Keď je povolené (predvolené), doplnok zakáže IPv6 a prinúti služby, aby sa viazali len na IPv4. Nastavte na false pre povolenie IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Vyčistiť zložku aktualizácií",
+            "description": "Odstráni všetky stiahnuté binárne aktualizácie SRAT z dátovej zložky doplnku. Používajte len v núdzových situáciách na vyčistenie poškodených aktualizačných súborov. Táto akcia je trvalá a nedá sa vrátiť späť."
+          },
+          "factory_reset": {
+            "name": "Obnova na výrobné nastavenia",
+            "description": "⚠️ NEBEZPEČENSTVO - DEŠTRUKTÍVNA AKCIA ⚠️ Vykoná úplnú obnovu na výrobné nastavenia odstránením SQL databázy, všetkých konfigurácií, nastavení a súborov aktualizácie. Tým trvalo vymažete všetky konfigurácie zdielania Samba, užívateľské účty, heslá a vlastné nastavenia. Doplnok sa reštartuje s predvolenými nastaveniami. Táto akcia je nezvratná a nemôže byť vrátená. Používajte s mimoriadnou opatrnosťou."
+          },
+          "use_external_kernel_modules": {
+            "name": "Použiť externé moduly jadra (Experimentálne)",
+            "description": "⚠️ EXPERIMENTÁLNE - IBA PRE POKROČILÝCH POUŽÍVATEĽOV ⚠️ Ak je povolené, stiahne dodatočné moduly jadra z https://github.com/dianlight/hasos_more_modules zodpovedajúce vašej verzii HAOS a doske a načíta ich do jadra. Každý modul je samostatný súbor .ko.xz uložený v /config/extra_modules. Už stiahnuté moduly sa znovu použijú. Chýbajúce alebo nekompatibilné moduly vygenerujú varovanie, nie chybu."
+          }
+        },
+        "network": { "3000/tcp": "Webové rozhranie (bez Home Assistant)" }
+      },
+      "ro": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canal de actualizare SRAT",
+            "description": "Alegeți cum se actualizează SRAT (Samba REST Administration Tool): none, release, prerelease sau develop."
+          },
+          "auto_update": {
+            "name": "Actualizări automate",
+            "description": "Descărcați și instalați automat actualizări SRAT atunci când sunt disponibile pe canalul de actualizare selectat. Necesită ca srat_update_channel să fie setat la altceva decât 'none'."
+          },
+          "log_level": {
+            "name": "Nivel jurnal",
+            "description": "Stabiliți nivelul de detaliu al jurnalelor add-on-ului (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Dezactivați autentificarea SRAT",
+            "description": "Când este activată, interfața web este accesibilă fără autentificare. Folosiți doar în rețele de încredere."
+          },
+          "disable_ipv6": {
+            "name": "Dezactivează stiva IPv6",
+            "description": "Când este activat (implicit), add-on-ul dezactivează IPv6 și forțează serviciile să se lege doar de IPv4. Setați la false pentru a permite IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Curățați directorul de actualizare",
+            "description": "Elimină toate actualizările binare SRAT descărcate din directorul de date al add-on-ului. Utilizați doar în situații de urgență pentru a șterge fișierele de actualizare corupte. Această acțiune este permanentă și nu poate fi anulată."
+          },
+          "factory_reset": {
+            "name": "Resetare din fabrică",
+            "description": "⚠️ PERICOL - ACȚIUNE DESTRUCTIVĂ ⚠️ Efectuează o resetare completă din fabrică prin ștergerea bazei de date SQL, a tuturor configurațiilor, setărilor și fișierelor de actualizare. Aceasta va șterge permanent toate configurațiile de partajare Samba, conturile de utilizator, parolele și setările personalizate. Suplimentul va reporni cu setările implicite. Această acțiune este ireversibilă și nu poate fi anulată. Utilizați cu prudență extremă."
+          },
+          "use_external_kernel_modules": {
+            "name": "Utilizați module externe de nucleu (Experimental)",
+            "description": "⚠️ EXPERIMENTAL - NUMAI PENTRU UTILIZATORI AVANSAȚI ⚠️ Când este activat, descarcă module suplimentare de nucleu de la https://github.com/dianlight/hasos_more_modules care corespund versiunii HAOS și plăcii dvs. și le încarcă în nucleu. Fiecare modul este un fișier .ko.xz separat stocat în /config/extra_modules. Modulele deja descărcate sunt reutilizate. Modulele lipsă sau incompatibile generează un avertisment, nu o eroare."
+          }
+        },
+        "network": { "3000/tcp": "Interfață web (fără Home Assistant)" }
+      },
+      "de": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-Aktualisierungskanal",
+            "description": "Wählen Sie, wie sich SRAT (Samba REST Administration Tool) aktualisiert: none, release, prerelease oder develop."
+          },
+          "auto_update": {
+            "name": "Automatische Updates",
+            "description": "SRAT-Updates automatisch herunterladen und installieren, wenn sie auf dem ausgewählten Update-Kanal verfügbar sind. Erfordert, dass srat_update_channel auf etwas anderes als 'none' gesetzt ist."
+          },
+          "log_level": {
+            "name": "Protokollierungsstufe",
+            "description": "Legen Sie die Ausführlichkeit der Add-on-Logs fest (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "SRAT-Authentifizierung deaktivieren",
+            "description": "Wenn aktiviert, ist die Weboberfläche ohne Anmeldung zugänglich. Nur in vertrauenswürdigen Netzwerken verwenden."
+          },
+          "disable_ipv6": {
+            "name": "IPv6-Stack deaktivieren",
+            "description": "Wenn aktiviert (Standard), deaktiviert das Add-on IPv6 und zwingt Dienste, nur IPv4 zu verwenden. Auf false setzen, um IPv6 zu erlauben."
+          },
+          "clean_upgrade_dir": {
+            "name": "Upgrade-Verzeichnis bereinigen",
+            "description": "Entfernt alle heruntergeladenen SRAT-Binär-Updates aus dem Datenverzeichnis des Add-ons. Nur in Notfällen verwenden, um beschädigte Update-Dateien zu löschen. Diese Aktion ist dauerhaft und kann nicht rückgängig gemacht werden."
+          },
+          "factory_reset": {
+            "name": "Werksreset",
+            "description": "⚠️ GEFAHR - DESTRUKTIVE AKTION ⚠️ Führt einen vollständigen Werksreset durch, indem die SQL-Datenbank, alle Konfigurationen, Einstellungen und Update-Dateien gelöscht werden. Dadurch werden dauerhaft alle Samba-Freigabekonfigurationen, Benutzerkonten, Passwörter und benutzerdefinierten Einstellungen gelöscht. Das Add-on wird mit Standardeinstellungen neu gestartet. Diese Aktion ist irreversibel und kann nicht rückgängig gemacht werden. Mit äußerster Vorsicht verwenden."
+          },
+          "use_external_kernel_modules": {
+            "name": "Externe Kernel-Module verwenden (Experimentell)",
+            "description": "⚠️ EXPERIMENTELL - NUR FÜR ERFAHRENE BENUTZER ⚠️ Wenn aktiviert, werden zusätzliche Kernel-Module von https://github.com/dianlight/hasos_more_modules heruntergeladen, die zu Ihrer HAOS-Version und Ihrem Board passen, und in den Kernel geladen. Jedes Modul ist eine separate .ko.xz-Datei in /config/extra_modules. Bereits heruntergeladene Module werden wiederverwendet. Fehlende oder inkompatible Module erzeugen eine Warnung, keinen Fehler."
+          }
+        },
+        "network": { "3000/tcp": "Weboberfläche (ohne Home Assistant)" }
+      },
+      "pl": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Kanał aktualizacji SRAT",
+            "description": "Wybierz, jak SRAT (Samba REST Administration Tool) ma się aktualizować: none, release, prerelease lub develop."
+          },
+          "auto_update": {
+            "name": "Automatyczne aktualizacje",
+            "description": "Automatyczne pobieranie i instalowanie aktualizacji SRAT, gdy są dostępne na wybranym kanale aktualizacji. Wymaga ustawienia srat_update_channel na wartość inną niż 'none'."
+          },
+          "log_level": {
+            "name": "Poziom logowania",
+            "description": "Ustaw szczegółowość logów dodatku (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Wyłącz uwierzytelnianie SRAT",
+            "description": "Po włączeniu interfejs WWW jest dostępny bez logowania. Używaj tylko w zaufanych sieciach."
+          },
+          "disable_ipv6": {
+            "name": "Wyłącz stos IPv6",
+            "description": "Gdy włączone (domyślnie), dodatek wyłącza IPv6 i zmusza usługi do wiązania się tylko z IPv4. Ustaw na false, aby zezwolić na IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Wyczyść katalog aktualizacji",
+            "description": "Usuwa wszystkie pobrane aktualizacje binarne SRAT z katalogu danych dodatku. Używaj tylko w sytuacjach awaryjnych do czyszczenia uszkodzonych plików aktualizacji. Ta akcja jest trwała i nieodwracalna."
+          },
+          "factory_reset": {
+            "name": "Resetowanie do ustawień fabrycznych",
+            "description": "⚠️ NIEBEZPIECZEŃSTWO - DESTRUKCYJNA AKCJA ⚠️ Wykonuje całkowite resetowanie do ustawień fabrycznych przez usunięcie bazy danych SQL, wszystkich konfiguracji, ustawień i plików aktualizacji. Spowoduje to trwałe usunięcie wszystkich konfiguracji udziałów Samba, kont użytkowników, haseł i niestandardowych ustawień. Dodatek zostanie uruchomiony ponownie z domyślnymi ustawieniami. Ta akcja jest nieodwracalna i nie można jej cofnąć. Używaj z najwyższą ostrożnością."
+          },
+          "use_external_kernel_modules": {
+            "name": "Użyj zewnętrznych modułów jądra (Eksperymentalne)",
+            "description": "⚠️ EKSPERYMENTALNE - TYLKO DLA ZAAWANSOWANYCH UŻYTKOWNIKÓW ⚠️ Po włączeniu pobiera dodatkowe moduły jądra z https://github.com/dianlight/hasos_more_modules pasujące do wersji HAOS i płyty, a następnie ładuje je do jądra. Każdy moduł to osobny plik .ko.xz zapisany w /config/extra_modules. Już pobrane moduły są ponownie używane. Brakujące lub niekompatybilne moduły generują ostrzeżenie, a nie błąd."
+          }
+        },
+        "network": { "3000/tcp": "Interfejs WWW (bez Home Assistant)" }
+      },
+      "ru": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Канал обновлений SRAT",
+            "description": "Выберите, как SRAT (Samba REST Administration Tool) обновляется: none, release, prerelease или develop."
+          },
+          "auto_update": {
+            "name": "Автоматические обновления",
+            "description": "Автоматически загружать и устанавливать обновления SRAT, когда они доступны в выбранном канале обновлений. Требует, чтобы srat_update_channel был установлен на значение, отличное от 'none'."
+          },
+          "log_level": {
+            "name": "Уровень логирования",
+            "description": "Задайте подробность журналов аддона (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Отключить аутентификацию SRAT",
+            "description": "Если включено, веб-интерфейс доступен без входа. Используйте только в доверенных сетях."
+          },
+          "disable_ipv6": {
+            "name": "Отключить стек IPv6",
+            "description": "Когда включено (по умолчанию), дополнение отключает IPv6 и заставляет службы привязываться только к IPv4. Установите в false, чтобы разрешить IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Очистить каталог обновлений",
+            "description": "Удаляет все загруженные бинарные обновления SRAT из каталога данных аддона. Используйте только в чрезвычайных ситуациях для очистки поврежденных файлов обновлений. Это действие необратимо."
+          },
+          "factory_reset": {
+            "name": "Сброс до заводских настроек",
+            "description": "⚠️ ОПАСНОСТЬ - РАЗРУШИТЕЛЬНОЕ ДЕЙСТВИЕ ⚠️ Выполняет полный сброс до заводских настроек, удаляя базу данных SQL, все конфигурации, настройки и файлы обновления. Это навсегда удалит все конфигурации общих папок Samba, учетные записи пользователей, пароли и пользовательские настройки. Дополнение перезапустится с настройками по умолчанию. Это действие необратимо и не может быть отменено. Используйте с крайней осторожностью."
+          },
+          "use_external_kernel_modules": {
+            "name": "Использовать внешние модули ядра (Экспериментально)",
+            "description": "⚠️ ЭКСПЕРИМЕНТАЛЬНО - ТОЛЬКО ДЛЯ ОПЫТНЫХ ПОЛЬЗОВАТЕЛЕЙ ⚠️ При включении загружает дополнительные модули ядра с https://github.com/dianlight/hasos_more_modules, соответствующие версии HAOS и плате, и загружает их в ядро. Каждый модуль — отдельный файл .ko.xz, хранящийся в /config/extra_modules. Уже загруженные модули используются повторно. Отсутствующие или несовместимые модули генерируют предупреждение, а не ошибку."
+          }
+        },
+        "network": { "3000/tcp": "Веб-интерфейс (без Home Assistant)" }
+      },
+      "hu": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT frissítési csatorna",
+            "description": "Válassza ki, hogyan frissüljön a SRAT (Samba REST Administration Tool): none, release, prerelease vagy develop."
+          },
+          "auto_update": {
+            "name": "Automatikus frissítések",
+            "description": "SRAT frissítések automatikus letöltése és telepítése, ha elérhetők a kiválasztott frissítési csatornán. Megköveteli, hogy a srat_update_channel a 'none'-tól eltérő értékre legyen állítva."
+          },
+          "log_level": {
+            "name": "Naplózási szint",
+            "description": "Állítsa be a kiegészítő naplóinak részletességét (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "SRAT-hitelesítés kikapcsolása",
+            "description": "Engedélyezéskor a webes felület bejelentkezés nélkül elérhető. Csak megbízható hálózatokon használja."
+          },
+          "disable_ipv6": {
+            "name": "IPv6 verem letiltása",
+            "description": "Amikor engedélyezett (alapértelmezett), a bővítmény letiltja az IPv6-ot és a szolgáltatásokat arra kényszeríti, hogy csak IPv4-hez kötődjenek. Állítsa false-ra az IPv6 engedélyezéséhez."
+          },
+          "clean_upgrade_dir": {
+            "name": "Frissítési könyvtár törlése",
+            "description": "Eltávolítja az összes letöltött SRAT bináris frissítést a kiegészítő adatkönyvtárából. Csak vészhelyzetben használja a sérült frissítési fájlok törléséhez. Ez a művelet végleges és nem vonható vissza."
+          },
+          "factory_reset": {
+            "name": "Gyári visszaállítás",
+            "description": "⚠️ VESZÉLY - PUSZTÍTÓ MŰVELET ⚠️ Teljes gyári visszaállítást hajt végre az SQL adatbázis, az összes konfiguráció, beállítás és frissítési fájl törlésével. Ez véglegesen törli az összes Samba megosztási konfigurációt, felhasználói fiókot, jelszót és egyéni beállítást. A kiegészítő az alapértelmezett beállításokkal indul újra. Ez a művelet visszafordíthatatlan és nem vonható vissza. Rendkívüli óvatossággal használja."
+          },
+          "use_external_kernel_modules": {
+            "name": "Külső kernelmodulok használata (Kísérleti)",
+            "description": "⚠️ KÍSÉRLETI - CSAK HALADÓ FELHASZNÁLÓKNAK ⚠️ Ha engedélyezve van, letölti a https://github.com/dianlight/hasos_more_modules oldalról az HAOS-verziójához és lapjához illeszkedő extra kernelmodulokat, és betölti azokat a kernelbe. Minden modul egy külön .ko.xz fájl, amely a /config/extra_modules könyvtárban van tárolva. A már letöltött modulok újra felhasználásra kerülnek. A hiányzó vagy inkompatibilis modulok figyelmeztetést, nem hibát okoznak."
+          }
+        },
+        "network": { "3000/tcp": "Webes felület (Home Assistant nélkül)" }
+      },
+      "sv": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-uppdateringskanal",
+            "description": "Välj hur SRAT (Samba REST Administration Tool) uppdaterar sig: none, release, prerelease eller develop."
+          },
+          "auto_update": {
+            "name": "Automatiska uppdateringar",
+            "description": "Ladda ner och installera SRAT-uppdateringar automatiskt när de är tillgängliga på den valda uppdateringskanalen. Kräver att srat_update_channel är inställd på något annat än 'none'."
+          },
+          "log_level": {
+            "name": "Loggnivå",
+            "description": "Ställ in detaljnivå för tilläggets loggar (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Inaktivera SRAT-autentisering",
+            "description": "När aktiverat är webbgränssnittet tillgängligt utan inloggning. Använd bara på betrodda nätverk."
+          },
+          "disable_ipv6": {
+            "name": "Inaktivera IPv6-stack",
+            "description": "När aktiverat (standard), inaktiverar tillägget IPv6 och tvingar tjänster att binda endast till IPv4. Ställ in på false för att tillåta IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Rensa uppgraderingsmapp",
+            "description": "Tar bort alla nedladdade SRAT-binära uppdateringar från tilläggets datamapp. Använd endast i nödsituationer för att rensa skadade uppdateringsfiler. Denna åtgärd är permanent och kan inte ångras."
+          },
+          "factory_reset": {
+            "name": "Fabriksåterställning",
+            "description": "⚠️ FARA - DESTRUKTIV ÅTGÄRD ⚠️ Utför en fullständig fabriksåterställning genom att radera SQL-databasen, alla konfigurationer, inställningar och uppdateringsfiler. Detta kommer permanent radera alla Samba-delningskonfigurationer, användarkonton, lösenord och anpassade inställningar. Tillägget kommer att startas om med standardinställningar. Denna åtgärd är irreversibel och kan inte ångras. Använd med extrem försiktighet."
+          },
+          "use_external_kernel_modules": {
+            "name": "Använd externa kärnmoduler (Experimentell)",
+            "description": "⚠️ EXPERIMENTELL - ENBART FÖR AVANCERADE ANVÄNDARE ⚠️ När aktiverat laddas extra kärnmoduler ner från https://github.com/dianlight/hasos_more_modules som matchar din HAOS-version och ditt kort, och laddas in i kärnan. Varje modul är en separat .ko.xz-fil lagrad i /config/extra_modules. Redan nedladdade moduler återanvänds. Saknade eller inkompatibla moduler genererar en varning, inte ett fel."
+          }
+        },
+        "network": { "3000/tcp": "Webbgränssnitt (utan Home Assistant)" }
+      },
+      "it": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canale di aggiornamento SRAT",
+            "description": "Scegli come SRAT (Samba REST Administration Tool) si aggiorna: none, release, prerelease o develop."
+          },
+          "auto_update": {
+            "name": "Aggiornamenti automatici",
+            "description": "Scarica e installa automaticamente gli aggiornamenti SRAT quando disponibili sul canale di aggiornamento selezionato. Richiede che srat_update_channel sia impostato su qualcosa di diverso da 'none'."
+          },
+          "log_level": {
+            "name": "Livello di log",
+            "description": "Imposta il livello di dettaglio dei log dell'add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Disabilita l'autenticazione SRAT",
+            "description": "Se attivato, l'interfaccia web è accessibile senza login. Usare solo su reti fidate."
+          },
+          "disable_ipv6": {
+            "name": "Disabilita stack IPv6",
+            "description": "Quando abilitato (predefinito), l'add-on disabilita IPv6 e forza i servizi a legarsi solo a IPv4. Impostare su false per consentire IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Pulisci directory di aggiornamento",
+            "description": "Rimuove tutti gli aggiornamenti binari SRAT scaricati dalla directory dati dell'add-on. Usare solo in situazioni di emergenza per eliminare file di aggiornamento corrotti. Questa azione è permanente e irreversibile."
+          },
+          "factory_reset": {
+            "name": "Ripristino di fabbrica",
+            "description": "⚠️ PERICOLO - AZIONE DISTRUTTIVA ⚠️ Esegue un ripristino completo di fabbrica eliminando il database SQL, tutte le configurazioni, le impostazioni e i file di aggiornamento. Questo cancellerà permanentemente tutte le configurazioni di condivisione Samba, gli account utente, le password e le impostazioni personalizzate. L'add-on si riavvierà con le impostazioni predefinite. Questa azione è irreversibile e non può essere annullata. Utilizzare con estrema cautela."
+          },
+          "use_external_kernel_modules": {
+            "name": "Usa moduli kernel esterni (Sperimentale)",
+            "description": "⚠️ SPERIMENTALE - SOLO PER UTENTI AVANZATI ⚠️ Se abilitato, scarica moduli kernel aggiuntivi da https://github.com/dianlight/hasos_more_modules corrispondenti alla versione HAOS e alla scheda, e li carica nel kernel. Ogni modulo è un file .ko.xz separato memorizzato in /config/extra_modules. I moduli già scaricati vengono riutilizzati. I moduli mancanti o incompatibili generano un avviso, non un errore."
+          }
+        },
+        "network": { "3000/tcp": "Interfaccia web (senza Home Assistant)" }
+      },
+      "ja": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT 更新チャネル",
+            "description": "SRAT (Samba REST Administration Tool) がどのように更新されるかを選択します: none、release、prerelease、develop。"
+          },
+          "auto_update": {
+            "name": "自動更新",
+            "description": "選択した更新チャネルで利用可能な場合、SRAT の更新を自動的にダウンロードして インストールします。srat_update_channel を 'none' 以外に設定する必要があります。"
+          },
+          "log_level": {
+            "name": "ログレベル",
+            "description": "アドオンのログ詳細度を設定します (trace, debug, info, notice, warning, error, fatal)。"
+          },
+          "leave_front_door_open": {
+            "name": "SRAT 認証を無効化",
+            "description": "有効にすると、ログインなしで Web インターフェースにアクセスできます。 信頼できるネットワークでのみ使用してください。"
+          },
+          "disable_ipv6": {
+            "name": "IPv6スタックを無効化",
+            "description": "有効にすると（デフォルト）、アドオンは IPv6 を無効にし、サービスを IPv4 のみに バインドするよう強制します。IPv6 を許可するには false に設定してください。"
+          },
+          "clean_upgrade_dir": {
+            "name": "アップグレードディレクトリをクリーン",
+            "description": "アドオンのデータディレクトリからダウンロードされたすべてのSRAT バイナリ アップデートを削除します。破損したアップデートファイルをクリアする緊急 時にのみ使用してください。この操作は永久的で元に戻せません。"
+          },
+          "factory_reset": {
+            "name": "工場出荷時にリセット",
+            "description": "⚠️ 危険 - 破壊的な操作 ⚠️ SQLデータベース、すべての構成、設定、更新ファイルを削除して 完全な工場出荷時リセットを実行します。これにより、すべてのSamba共有構成、ユーザー アカウント、パスワード、カスタム設定が完全に削除されます。アドオンはデフォルト 設定で再起動します。この操作は元に戻すことができず、元に戻すこともできません。 細心の注意を払って使用してください。"
+          },
+          "use_external_kernel_modules": {
+            "name": "外部カーネルモジュールを使用する（実験的）",
+            "description": "⚠️ 実験的 - 上級ユーザーのみ ⚠️ 有効にすると、https://github.com/dianlight/hasos_more_modules からお使いのHAOSバージョンとボードに一致する追加カーネルモジュールをダウンロードし、カーネルに読み込みます。各モジュールは /config/extra_modules に保存された個別の .ko.xz ファイルです。既にダウンロード済みのモジュールは再利用されます。見つからないまたは互換性のないモジュールは警告を生成しますが、エラーにはなりません。"
+          }
+        },
+        "network": {
+          "3000/tcp": "Web インターフェース (Home Assistant なしで使用)"
+        }
+      },
+      "nb": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-oppdateringskanal",
+            "description": "Velg hvordan SRAT (Samba REST Administration Tool) oppdaterer seg: none, release, prerelease eller develop."
+          },
+          "auto_update": {
+            "name": "Automatiske oppdateringer",
+            "description": "Last ned og installer SRAT-oppdateringer automatisk når de er tilgjengelige på den valgte oppdateringskanalen. Krever at srat_update_channel er satt til noe annet enn 'none'."
+          },
+          "log_level": {
+            "name": "Loggnivå",
+            "description": "Angi detaljnivået for tilleggets logger (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Deaktiver SRAT-autentisering",
+            "description": "Når aktivert er webgrensesnittet tilgjengelig uten innlogging. Bruk kun på betrodde nettverk."
+          },
+          "disable_ipv6": {
+            "name": "Deaktiver IPv6-stakk",
+            "description": "Når aktivert (standard), deaktiverer tillegget IPv6 og tvinger tjenester til å binde seg kun til IPv4. Sett til false for å tillate IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Rydd oppgraderingsmappe",
+            "description": "Fjerner alle nedlastede SRAT-binære oppdateringer fra tilleggets datamappe. Bruk kun i nødsituasjoner for å rydde ødelagte oppdateringsfiler. Denne handlingen er permanent og kan ikke angres."
+          },
+          "factory_reset": {
+            "name": "Fabrikktilbakestilling",
+            "description": "⚠️ FARE - DESTRUKTIV HANDLING ⚠️ Utfører en fullstendig fabrikktilbakestilling ved å slette SQL-databasen, alle konfigurasjoner, innstillinger og oppdateringsfiler. Dette vil permanent slette alle Samba-delingskonfigurasjoner, brukerkontoer, passord og tilpassede innstillinger. Tillegget vil starte på nytt med standardinnstillinger. Denne handlingen er irreversibel og kan ikke angres. Bruk med ekstrem forsiktighet."
+          },
+          "use_external_kernel_modules": {
+            "name": "Bruk eksterne kjernemoduler (Eksperimentell)",
+            "description": "⚠️ EKSPERIMENTELL - KUN FOR AVANSERTE BRUKERE ⚠️ Når aktivert, lastes ekstra kjernemoduler ned fra https://github.com/dianlight/hasos_more_modules som samsvarer med HAOS-versjonen og kortet ditt, og lastes inn i kjernen. Hver modul er en separat .ko.xz-fil lagret i /config/extra_modules. Allerede nedlastede moduler gjenbrukes. Manglende eller inkompatible moduler gir en advarsel, ikke en feil."
+          }
+        },
+        "network": { "3000/tcp": "Webgrensesnitt (uten Home Assistant)" }
+      },
+      "hr": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Kanal ažuriranja SRAT-a",
+            "description": "Odaberite kako se SRAT (Samba REST Administration Tool) ažurira: none, release, prerelease ili develop."
+          },
+          "auto_update": {
+            "name": "Automatska ažuriranja",
+            "description": "Automatski preuzmi i instaliraj SRAT ažuriranja kada su dostupna na odabranom kanalu ažuriranja. Zahtijeva da srat_update_channel bude postavljen na nešto drugo osim 'none'."
+          },
+          "log_level": {
+            "name": "Razina zapisnika",
+            "description": "Postavite razinu detalja dnevnika dodatka (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Onemogući SRAT autentikaciju",
+            "description": "Kad je omogućeno, web-sučelje je dostupno bez prijave. Koristite samo na pouzdanim mrežama."
+          },
+          "disable_ipv6": {
+            "name": "Onemogući IPv6 stog",
+            "description": "Kada je omogućeno (zadano), dodatak onemogućuje IPv6 i prisiljava usluge da se vežu samo na IPv4. Postavite na false da dopustite IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Očisti direktorij nadogradnje",
+            "description": "Uklanja sve preuzete SRAT binarne ažuriranja iz direktorija podataka dodatka. Koristite samo u hitnim situacijama za čišćenje oštećenih datoteka ažuriranja. Ova radnja je trajna i ne može se poništiti."
+          },
+          "factory_reset": {
+            "name": "Tvorničko resetiranje",
+            "description": "⚠️ OPASNOST - DESTRUKTIVNA RADNJA ⚠️ Izvršava potpuno tvorničko resetiranje brisanjem SQL baze podataka, svih konfiguracija, postavki i datoteka ažuriranja. Ovo će trajno izbrisati sve konfiguracije Samba dijeljenja, korisničke račune, lozinke i prilagođene postavke. Dodatak će se ponovno pokrenuti sa zadanim postavkama. Ova radnja je nepovratna i ne može se poništiti. Koristite s krajnjim oprezom."
+          },
+          "use_external_kernel_modules": {
+            "name": "Koristi vanjske module jezgre (Eksperimentalno)",
+            "description": "⚠️ EKSPERIMENTALNO - SAMO ZA NAPREDNE KORISNIKE ⚠️ Kada je omogućeno, preuzima dodatne module jezgre s https://github.com/dianlight/hasos_more_modules koji odgovaraju vašoj verziji HAOS-a i ploči, te ih učitava u jezgru. Svaki modul je zasebna .ko.xz datoteka pohranjena u /config/extra_modules. Već preuzeti moduli se ponovo koriste. Nedostajući ili nekompatibilni moduli generiraju upozorenje, ne pogrešku."
+          }
+        },
+        "network": { "3000/tcp": "Web sučelje (bez Home Assistant-a)" }
+      },
+      "ar": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "قناة تحديث SRAT",
+            "description": "اختر كيفية تحديث SRAT (Samba REST Administration Tool): none، release، prerelease أو develop."
+          },
+          "auto_update": {
+            "name": "التحديثات التلقائية",
+            "description": "تنزيل وتثبيت تحديثات SRAT تلقائيًا عند توفرها على قناة التحديث المحددة. يتطلب تعيين srat_update_channel على قيمة غير 'none'."
+          },
+          "log_level": {
+            "name": "مستوى السجل",
+            "description": "اضبط تفصيل سجلات الإضافة (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "تعطيل مصادقة SRAT",
+            "description": "عند التمكين يصبح الواجهة متاحة بدون تسجيل دخول. استخدمه فقط في الشبكات الموثوقة."
+          },
+          "disable_ipv6": {
+            "name": "تعطيل مجموعة IPv6",
+            "description": "عند التفعيل (الافتراضي)، يعطل الإضافة IPv6 ويجبر الخدمات على الارتباط بـ IPv4 فقط. عيّن إلى false للسماح بـ IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "تنظيف دليل الترقية",
+            "description": "يزيل جميع تحديثات SRAT الثنائية المحملة من دليل بيانات الإضافة. استخدم فقط في حالات الطوارئ لمسح ملفات التحديث التالفة. هذا الإجراء دائم ولا يمكن التراجع عنه."
+          },
+          "factory_reset": {
+            "name": "إعادة تعيين المصنع",
+            "description": "⚠️ خطر - إجراء مدمر ⚠️ يقوم بإعادة تعيين كاملة للمصنع عن طريق حذف قاعدة بيانات SQL وجميع التكوينات والإعدادات وملفات التحديث. سيؤدي هذا إلى مسح جميع تكوينات مشاركة Samba وحسابات المستخدمين وكلمات المرور والإعدادات المخصصة بشكل دائم. ستتم إعادة تشغيل الوظيفة الإضافية بالإعدادات الافتراضية. هذا الإجراء لا رجعة فيه ولا يمكن التراجع عنه. استخدم بحذر شديد."
+          },
+          "use_external_kernel_modules": {
+            "name": "استخدام وحدات النواة الخارجية (تجريبي)",
+            "description": "⚠️ تجريبي - للمستخدمين المتقدمين فقط ⚠️ عند التفعيل، يتم تنزيل وحدات نواة إضافية من https://github.com/dianlight/hasos_more_modules المطابقة لإصدار HAOS ولوحتك، وتحميلها في النواة. كل وحدة هي ملف .ko.xz منفصل مخزن في /config/extra_modules. الوحدات التي تم تنزيلها مسبقاً يتم إعادة استخدامها. الوحدات المفقودة أو غير المتوافقة تُنتج تحذيراً، وليس خطأً."
+          }
+        },
+        "network": { "3000/tcp": "واجهة ويب (دون Home Assistant)" }
+      },
+      "bn": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT আপডেট চ্যানেল",
+            "description": "SRAT (Samba REST Administration Tool) কীভাবে আপডেট হবে তা বেছে নিন: none, release, prerelease বা develop."
+          },
+          "auto_update": {
+            "name": "স্বয়ংক্রিয় আপডেট",
+            "description": "নির্বাচিত আপডেট চ্যানেলে উপলব্ধ হলে স্বয়ংক্রিয়ভাবে SRAT আপডেট ডাউনলোড এবং ইনস্টল করুন। srat_update_channel 'none' ব্যতীত অন্য কিছুতে সেট করা প্রয়োজন।"
+          },
+          "log_level": {
+            "name": "লগ স্তর",
+            "description": "অ্যাড-অন লগের বিশদ মাত্রা ঠিক করুন (trace, debug, info, notice, warning, error, fatal)।"
+          },
+          "leave_front_door_open": {
+            "name": "SRAT প্রমাণীকরণ বন্ধ করুন",
+            "description": "সক্রিয় থাকলে ওয়েব ইন্টারফেস লগইন ছাড়াই প্রবেশযোগ্য। শুধুমাত্র বিশ্বস্ত নেটওয়ার্কে ব্যবহার করুন।"
+          },
+          "disable_ipv6": {
+            "name": "IPv6 স্ট্যাক অক্ষম করুন",
+            "description": "সক্রিয় করা হলে (ডিফল্ট), এড-অন IPv6 অক্ষম করে এবং সেবাগুলিকে শুধুমাত্র IPv4 এ বাইন্ড করতে বাধ্য করে। IPv6 অনুমতি দিতে false সেট করুন।"
+          },
+          "clean_upgrade_dir": {
+            "name": "আপগ্রেড ডিরেক্টরি পরিষ্কার করুন",
+            "description": "অ্যাড-অনের ডেটা ডিরেক্টরি থেকে সমস্ত ডাউনলোড করা SRAT বাইনারি আপডেট মুছে দেয়। শুধুমাত্র জরুরী পরিস্থিতিতে ব্যবহার করুন দূষিত আপডেট ফাইল পরিষ্কার করতে। এই কাজটি স্থায়ী এবং পূর্বাবস্থায় ফেরানো যায় না।"
+          },
+          "factory_reset": {
+            "name": "ফ্যাক্টরি রিসেট",
+            "description": "⚠️ বিপদ - ধ্বংসাত্মক ক্রিয়া ⚠️ SQL ডাটাবেস, সমস্ত কনফিগারেশন, সেটিংস এবং আপডেট ফাইল মুছে সম্পূর্ণ ফ্যাক্টরি রিসেট সম্পাদন করে। এটি স্থায়ীভাবে সমস্ত Samba শেয়ার কনফিগারেশন, ব্যবহারকারী অ্যাকাউন্ট, পাসওয়ার্ড এবং কাস্টম সেটিংস মুছে ফেলবে। অ্যাড-অন ডিফল্ট সেটিংস দিয়ে পুনরায় চালু হবে। এই ক্রিয়াটি অপরিবর্তনীয় এবং পূর্বাবস্থায় ফেরানো যাবে না। অত্যন্ত সতর্কতার সাথে ব্যবহার করুন।"
+          },
+          "use_external_kernel_modules": {
+            "name": "বাহ্যিক কার্নেল মডিউল ব্যবহার করুন (পরীক্ষামূলক)",
+            "description": "⚠️ পরীক্ষামূলক - শুধুমাত্র উন্নত ব্যবহারকারীদের জন্য ⚠️ সক্ষম হলে, https://github.com/dianlight/hasos_more_modules থেকে আপনার HAOS সংস্করণ এবং বোর্ডের সাথে মিলে এমন অতিরিক্ত কার্নেল মডিউল ডাউনলোড করে কার্নেলে লোড করে। প্রতিটি মডিউল /config/extra_modules-এ সংরক্ষিত একটি পৃথক .ko.xz ফাইল। ইতিমধ্যে ডাউনলোড করা মডিউলগুলি পুনরায় ব্যবহার করা হয়। অনুপস্থিত বা অসামঞ্জস্যপূর্ণ মডিউলগুলি একটি সতর্কতা তৈরি করে, ত্রুটি নয়।"
+          }
+        },
+        "network": { "3000/tcp": "ওয়েব ইন্টারফেস (Home Assistant ছাড়া)" }
+      },
+      "fr": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canal de mise à jour SRAT",
+            "description": "Choisissez comment SRAT (Samba REST Administration Tool) se met à jour : none, release, prerelease ou develop."
+          },
+          "auto_update": {
+            "name": "Mises à jour automatiques",
+            "description": "Télécharger et installer automatiquement les mises à jour SRAT lorsqu'elles sont disponibles sur le canal de mise à jour sélectionné. Nécessite que srat_update_channel soit défini sur autre chose que 'none'."
+          },
+          "log_level": {
+            "name": "Niveau de journalisation",
+            "description": "Définissez la verbosité des journaux de l'add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Désactiver l'authentification SRAT",
+            "description": "Une fois activée, l'interface web est accessible sans connexion. À utiliser uniquement sur des réseaux de confiance."
+          },
+          "disable_ipv6": {
+            "name": "Désactiver la pile IPv6",
+            "description": "Lorsque activé (par défaut), le module désactive IPv6 et force les services à utiliser uniquement IPv4. Mettez false pour autoriser IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Nettoyer le répertoire de mise à jour",
+            "description": "Supprime toutes les mises à jour binaires SRAT téléchargées du répertoire de données de l'add-on. À utiliser uniquement en cas d'urgence pour effacer les fichiers de mise à jour corrompus. Cette action est permanente et irréversible."
+          },
+          "factory_reset": {
+            "name": "Réinitialisation d'usine",
+            "description": "⚠️ DANGER - ACTION DESTRUCTIVE ⚠️ Effectue une réinitialisation complète d'usine en supprimant la base de données SQL, toutes les configurations, paramètres et fichiers de mise à jour. Cela effacera définitivement toutes les configurations de partages Samba, comptes utilisateurs, mots de passe et paramètres personnalisés. Le module redémarrera avec les paramètres par défaut. Cette action est irréversible et ne peut pas être annulée. À utiliser avec une extrême prudence."
+          },
+          "use_external_kernel_modules": {
+            "name": "Utiliser des modules noyau externes (Expérimental)",
+            "description": "⚠️ EXPÉRIMENTAL - RÉSERVÉ AUX UTILISATEURS AVANCÉS ⚠️ Lorsqu'activé, télécharge des modules noyau supplémentaires depuis https://github.com/dianlight/hasos_more_modules correspondant à votre version HAOS et carte, puis les charge dans le noyau. Chaque module est un fichier .ko.xz séparé stocké dans /config/extra_modules. Les modules déjà téléchargés sont réutilisés. Les modules manquants ou incompatibles génèrent un avertissement, pas une erreur."
+          }
+        },
+        "network": { "3000/tcp": "Interface web (sans Home Assistant)" }
+      },
+      "zh-Hant": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT 更新通道",
+            "description": "選擇 SRAT (Samba REST Administration Tool) 的更新方式：none、release、 prerelease 或 develop。"
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "日誌層級",
+            "description": "設定附加元件日誌的詳細程度（trace、debug、info、notice、warning、 error、fatal）。"
+          },
+          "leave_front_door_open": {
+            "name": "停用 SRAT 驗證",
+            "description": "啟用後，網頁介面可在無登入的情況下使用。僅在可信任的網路中使用。"
+          },
+          "disable_ipv6": {
+            "name": "停用 IPv6 堆疊",
+            "description": "啟用時（預設），外掛程式會停用 IPv6 並強制服務僅綁定到 IPv4。設定為 false 以允許 IPv6。"
+          },
+          "clean_upgrade_dir": {
+            "name": "清理升級目錄",
+            "description": "從附加元件的資料目錄中刪除所有已下載的 SRAT 二進位更新。僅在緊急情況下 使用以清除損壞的更新檔案。此操作是永久性的且無法撤銷。"
+          },
+          "factory_reset": {
+            "name": "恢復原廠設定",
+            "description": "⚠️ 危險 - 破壞性操作 ⚠️ 透過刪除 SQL 資料庫、所有設定、配置和更新檔案來執行完整的 恢復原廠設定。這將永久刪除所有 Samba 共用設定、使用者帳戶、密碼和自訂設定。 附加元件將使用預設設定重新啟動。此操作不可逆且無法復原。請極度謹慎使用。"
+          },
+          "use_external_kernel_modules": {
+            "name": "使用外部核心模組（實驗性）",
+            "description": "⚠️ 實驗性 - 僅限進階使用者 ⚠️ 啟用後，從 https://github.com/dianlight/hasos_more_modules 下載與您的 HAOS 版本和主機板相符的額外核心模組，並將其載入核心。每個模組是一個單獨的 .ko.xz 檔案，儲存在 /config/extra_modules 中。已下載的模組會被重複使用。遺失或不相容的模組會產生警告，而不是錯誤。"
+          }
+        },
+        "network": { "3000/tcp": "網頁介面（無需 Home Assistant）" }
+      },
+      "es": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canal de actualización de SRAT",
+            "description": "Elige cómo se actualiza SRAT (Samba REST Administration Tool): none, release, prerelease o develop."
+          },
+          "auto_update": {
+            "name": "Actualizaciones automáticas",
+            "description": "Descargar e instalar automáticamente las actualizaciones de SRAT cuando estén disponibles en el canal de actualización seleccionado. Requiere que srat_update_channel esté configurado en algo distinto a 'none'."
+          },
+          "log_level": {
+            "name": "Nivel de registro",
+            "description": "Define la verbosidad de los registros del add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Desactivar la autenticación de SRAT",
+            "description": "Al habilitarlo, la interfaz web es accesible sin inicio de sesión. Úsalo solo en redes de confianza."
+          },
+          "disable_ipv6": {
+            "name": "Desactivar pila IPv6",
+            "description": "Cuando está habilitado (predeterminado), el complemento desactiva IPv6 y obliga a los servicios a usar solo IPv4. Establécelo en false para permitir IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Limpiar directorio de actualización",
+            "description": "Elimina todas las actualizaciones binarias de SRAT descargadas del directorio de datos del complemento. Úsalo solo en situaciones de emergencia para limpiar archivos de actualización corruptos. Esta acción es permanente e irreversible."
+          },
+          "factory_reset": {
+            "name": "Restablecimiento de fábrica",
+            "description": "⚠️ PELIGRO - ACCIÓN DESTRUCTIVA ⚠️ Realiza un restablecimiento completo de fábrica eliminando la base de datos SQL, todas las configuraciones, ajustes y archivos de actualización. Esto eliminará permanentemente todas las configuraciones de recursos compartidos de Samba, cuentas de usuario, contraseñas y ajustes personalizados. El complemento se reiniciará con la configuración predeterminada. Esta acción es irreversible y no se puede deshacer. Usar con extrema precaución."
+          },
+          "use_external_kernel_modules": {
+            "name": "Usar módulos de núcleo externos (Experimental)",
+            "description": "⚠️ EXPERIMENTAL - SOLO PARA USUARIOS AVANZADOS ⚠️ Cuando se activa, descarga módulos de núcleo adicionales de https://github.com/dianlight/hasos_more_modules que coinciden con su versión HAOS y placa, y los carga en el núcleo. Cada módulo es un archivo .ko.xz separado almacenado en /config/extra_modules. Los módulos ya descargados se reutilizan. Los módulos ausentes o incompatibles generan una advertencia, no un error."
+          }
+        },
+        "network": { "3000/tcp": "Interfaz web (sin Home Assistant)" }
+      },
+      "id": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Saluran pembaruan SRAT",
+            "description": "Pilih bagaimana SRAT (Samba REST Administration Tool) memperbarui dirinya: none, release, prerelease, atau develop."
+          },
+          "auto_update": {
+            "name": "Pembaruan otomatis",
+            "description": "Unduh dan instal pembaruan SRAT secara otomatis saat tersedia di saluran pembaruan yang dipilih. Memerlukan srat_update_channel disetel ke sesuatu selain 'none'."
+          },
+          "log_level": {
+            "name": "Tingkat log",
+            "description": "Atur tingkat verbositas log add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Nonaktifkan autentikasi SRAT",
+            "description": "Saat diaktifkan, antarmuka web bisa diakses tanpa login. Gunakan hanya di jaringan tepercaya."
+          },
+          "disable_ipv6": {
+            "name": "Nonaktifkan tumpukan IPv6",
+            "description": "Saat diaktifkan (default), add-on menonaktifkan IPv6 dan memaksa layanan untuk mengikat hanya ke IPv4. Setel ke false untuk mengizinkan IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Bersihkan direktori pembaruan",
+            "description": "Menghapus semua pembaruan biner SRAT yang diunduh dari direktori data add-on. Gunakan hanya dalam situasi darurat untuk membersihkan file pembaruan yang rusak. Tindakan ini permanen dan tidak dapat dibatalkan."
+          },
+          "factory_reset": {
+            "name": "Reset pabrik",
+            "description": "⚠️ BAHAYA - TINDAKAN DESTRUKTIF ⚠️ Melakukan reset pabrik lengkap dengan menghapus database SQL, semua konfigurasi, pengaturan, dan file pembaruan. Ini akan menghapus secara permanen semua konfigurasi berbagi Samba, akun pengguna, kata sandi, dan pengaturan khusus. Add-on akan dimulai ulang dengan pengaturan default. Tindakan ini tidak dapat dibatalkan dan tidak dapat dikembalikan. Gunakan dengan sangat hati-hati."
+          },
+          "use_external_kernel_modules": {
+            "name": "Gunakan modul kernel eksternal (Eksperimental)",
+            "description": "⚠️ EKSPERIMENTAL - HANYA UNTUK PENGGUNA TINGKAT LANJUT ⚠️ Saat diaktifkan, mengunduh modul kernel tambahan dari https://github.com/dianlight/hasos_more_modules yang sesuai dengan versi HAOS dan board Anda, lalu memuatnya ke dalam kernel. Setiap modul adalah file .ko.xz terpisah yang disimpan di /config/extra_modules. Modul yang sudah diunduh digunakan kembali. Modul yang hilang atau tidak kompatibel menghasilkan peringatan, bukan kesalahan."
+          }
+        },
+        "network": { "3000/tcp": "Antarmuka web (tanpa Home Assistant)" }
+      },
+      "cs": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Kanál aktualizací SRAT",
+            "description": "Zvolte, jak se SRAT (Samba REST Administration Tool) aktualizuje: none, release, prerelease nebo develop."
+          },
+          "auto_update": {
+            "name": "Automatické aktualizace",
+            "description": "Automaticky stahovat a instalovat aktualizace SRAT, když jsou k dispozici na vybraném kanálu aktualizací. Vyžaduje nastavení srat_update_channel na jinou hodnotu než 'none'."
+          },
+          "log_level": {
+            "name": "Úroveň logování",
+            "description": "Nastavte podrobnost logů doplňku (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Vypnout ověřování SRAT",
+            "description": "Při povolení je webové rozhraní dostupné bez přihlášení. Používejte jen v důvěryhodných sítích."
+          },
+          "disable_ipv6": {
+            "name": "Zakázat IPv6 zásobník",
+            "description": "Pokud je povoleno (výchozí), doplněk zakáže IPv6 a donutí služby, aby se vázaly pouze na IPv4. Nastavte na false pro povolení IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Vyčistit složku aktualizací",
+            "description": "Odebere všechny stažené binární aktualizace SRAT ze složky dat doplňku. Používejte pouze v nouzových situacích k vyčištění poškozených aktualizačních souborů. Tato akce je trvalá a nelze ji vrátit zpět."
+          },
+          "factory_reset": {
+            "name": "Tovární reset",
+            "description": "⚠️ NEBEZPEČÍ - DESTRUKTIVNÍ AKCE ⚠️ Provádí kompletní tovární reset smazáním SQL databáze, všech konfigurací, nastavení a souborů aktualizací. Tímto trvale smažete všechny konfigurace sdílení Samba, uživatelské účty, hesla a vlastní nastavení. Doplněk se restartuje s výchozím nastavením. Tato akce je nevratná a nelze ji vrátit zpět. Používejte s maximální opatrností."
+          },
+          "use_external_kernel_modules": {
+            "name": "Použít externí moduly jádra (Experimentální)",
+            "description": "⚠️ EXPERIMENTÁLNÍ - POUZE PRO POKROČILÉ UŽIVATELE ⚠️ Pokud je povoleno, stáhne další moduly jádra z https://github.com/dianlight/hasos_more_modules odpovídající vaší verzi HAOS a desce a načte je do jádra. Každý modul je samostatný soubor .ko.xz uložený v /config/extra_modules. Již stažené moduly jsou znovu použity. Chybějící nebo nekompatibilní moduly vytvoří varování, nikoli chybu."
+          }
+        },
+        "network": { "3000/tcp": "Webové rozhraní (bez Home Assistant)" }
+      },
+      "fa": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "کانال به‌روزرسانی SRAT",
+            "description": "انتخاب کنید SRAT (Samba REST Administration Tool) چگونه به‌روزرسانی شود: none، release، prerelease یا develop."
+          },
+          "auto_update": {
+            "name": "به‌روزرسانی‌های خودکار",
+            "description": "دانلود و نصب خودکار به‌روزرسانی‌های SRAT زمانی که در کانال به‌روزرسانی انتخاب شده موجود باشد. نیاز به تنظیم srat_update_channel روی چیزی غیر از 'none' دارد."
+          },
+          "log_level": {
+            "name": "سطح لاگ",
+            "description": "دقت لاگ‌های افزونه را تنظیم کنید (trace، debug، info، notice، warning، error، fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "غیرفعال کردن احراز هویت SRAT",
+            "description": "با فعال‌سازی، رابط وب بدون ورود در دسترس است. فقط در شبکه‌های مطمئن استفاده کنید."
+          },
+          "disable_ipv6": {
+            "name": "غیرفعال کردن پشته IPv6",
+            "description": "هنگامی که فعال باشد (پیش‌فرض)، افزونه IPv6 را غیرفعال می‌کند و سرویس‌ها را مجبور می‌کند فقط به IPv4 متصل شوند. برای مجاز کردن IPv6 روی false تنظیم کنید."
+          },
+          "clean_upgrade_dir": {
+            "name": "پاکسازی دایرکتوری ارتقا",
+            "description": "همه به‌روزرسانی‌های باینری SRAT دانلود شده را از دایرکتوری داده افزونه حذف می‌کند. فقط در شرایط اضطراری برای پاکسازی فایل‌های به‌روزرسانی خراب استفاده کنید. این عملیات دائمی است و قابل بازگشت نیست."
+          },
+          "factory_reset": {
+            "name": "بازنشانی کارخانه",
+            "description": "⚠️ خطر - اقدام مخرب ⚠️ بازنشانی کامل کارخانه را با حذف پایگاه داده SQL، تمام پیکربندی‌ها، تنظیمات و فایل‌های به‌روزرسانی انجام می‌دهد. این کار به طور دائم تمام پیکربندی‌های اشتراک‌گذاری Samba، حساب‌های کاربری، رمزهای عبور و تنظیمات سفارشی را پاک می‌کند. افزونه با تنظیمات پیش‌فرض راه‌اندازی مجدد می‌شود. این اقدام غیرقابل بازگشت است و نمی‌توان آن را لغو کرد. با احتیاط فوق‌العاده استفاده کنید."
+          },
+          "use_external_kernel_modules": {
+            "name": "استفاده از ماژول‌های هسته خارجی (آزمایشی)",
+            "description": "⚠️ آزمایشی - فقط برای کاربران پیشرفته ⚠️ در صورت فعال‌سازی، ماژول‌های هسته اضافی از https://github.com/dianlight/hasos_more_modules که با نسخه HAOS و برد شما مطابقت دارند دانلود شده و در هسته بارگذاری می‌شوند. هر ماژول یک فایل .ko.xz جداگانه ذخیره‌شده در /config/extra_modules است. ماژول‌های از قبل دانلود شده مجدداً استفاده می‌شوند. ماژول‌های مفقود یا ناسازگار یک هشدار تولید می‌کنند، نه خطا."
+          }
+        },
+        "network": { "3000/tcp": "رابط وب (بدون Home Assistant)" }
+      },
+      "he": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "ערוץ עדכוני SRAT",
+            "description": "בחרו כיצד SRAT (Samba REST Administration Tool) מעדכן את עצמו: none, release, prerelease או develop."
+          },
+          "auto_update": {
+            "name": "עדכונים אוטומטיים",
+            "description": "הורדה והתקנה אוטומטית של עדכוני SRAT כאשר זמינים בערוץ העדכונים הנבחר. דורש הגדרת srat_update_channel למשהו שונה מ-'none'."
+          },
+          "log_level": {
+            "name": "רמת יומן",
+            "description": "קבעו את רמת הפירוט של יומני ההרחבה (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "השבת אימות SRAT",
+            "description": "כאשר מופעל, הממשק זמין ללא התחברות. השתמשו רק ברשתות מהימנות."
+          },
+          "disable_ipv6": {
+            "name": "השבת ערימת IPv6",
+            "description": "כאשר מופעל (ברירת מחדל), התוסף משבית את IPv6 ומאלץ שירותים להתחבר רק ל-IPv4. הגדר ל-false כדי לאפשר IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "נקה ספריית שדרוגים",
+            "description": "מסיר את כל עדכוני הבינאריים של SRAT שהורדו מספריית הנתונים של ההרחבה. השתמש רק במצבי חירום לניקוי קבצי עדכון פגומים. פעולה זו קבועה ולא ניתנת לביטול."
+          },
+          "factory_reset": {
+            "name": "איפוס לברירת מחדל",
+            "description": "⚠️ סכנה - פעולה הרסנית ⚠️ מבצע איפוס מלא לברירת מחדל על ידי מחיקת מסד הנתונים SQL, כל התצורות, ההגדרות וקבצי העדכון. פעולה זו תמחק לצמיתות את כל תצורות השיתוף של Samba, חשבונות המשתמשים, הסיסמאות וההגדרות המותאמות אישית. התוסף יופעל מחדש עם הגדרות ברירת המחדל. פעולה זו היא בלתי הפיכה ולא ניתן לבטלה. השתמש בזהירות רבה."
+          },
+          "use_external_kernel_modules": {
+            "name": "שימוש במודולי גרעין חיצוניים (ניסיוני)",
+            "description": "⚠️ ניסיוני - למשתמשים מתקדמים בלבד ⚠️ כאשר מופעל, מוריד מודולי גרעין נוספים מ-https://github.com/dianlight/hasos_more_modules התואמים לגרסת HAOS והלוח שלך, וטוען אותם לגרעין. כל מודול הוא קובץ .ko.xz נפרד המאוחסן ב-/config/extra_modules. מודולים שהורדו כבר נעשה בהם שימוש חוזר. מודולים חסרים או לא תואמים מייצרים אזהרה, לא שגיאה."
+          }
+        },
+        "network": { "3000/tcp": "ממשק ווב (ללא Home Assistant)" }
+      },
+      "tr": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT güncelleme kanalı",
+            "description": "SRAT (Samba REST Administration Tool) nasıl güncellenecek: none, release, prerelease veya develop."
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "Günlük seviyesi",
+            "description": "Eklenti günlüklerinin ayrıntı düzeyini ayarlayın (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "SRAT kimlik doğrulamayı devre dışı bırak",
+            "description": "Etkinleştirildiğinde web arayüzüne giriş yapmadan erişilebilir. Yalnızca güvenilir ağlarda kullanın."
+          },
+          "disable_ipv6": {
+            "name": "IPv6 yığınını devre dışı bırak",
+            "description": "Etkinleştirildiğinde (varsayılan), eklenti IPv6'yı devre dışı bırakır ve hizmetleri yalnızca IPv4'e bağlanmaya zorlar. IPv6'ya izin vermek için false olarak ayarlayın."
+          },
+          "clean_upgrade_dir": {
+            "name": "Güncelleme dizinini temizle",
+            "description": "Eklentinin veri dizininden indirilen tüm SRAT ikili güncellemelerini kaldırır. Yalnızca acil durumlarda bozuk güncelleme dosyalarını temizlemek için kullanın. Bu işlem kalıcıdır ve geri alınamaz."
+          },
+          "factory_reset": {
+            "name": "Fabrika sıfırlaması",
+            "description": "⚠️ TEHLİKE - YIKICI EYLEm ⚠️ SQL veritabanını, tüm yapılandırmaları, ayarları ve güncelleme dosyalarını silerek tam bir fabrika sıfırlaması gerçekleştirir. Bu, tüm Samba paylaşım yapılandırmalarını, kullanıcı hesaplarını, şifreleri ve özel ayarları kalıcı olarak silecektir. Eklenti varsayılan ayarlarla yeniden başlayacaktır. Bu eylem geri alınamaz ve geri döndürülemez. Son derece dikkatli kullanın."
+          },
+          "use_external_kernel_modules": {
+            "name": "Harici çekirdek modülleri kullan (Deneysel)",
+            "description": "⚠️ DENEYSEL - YALNIZCA GELİŞMİŞ KULLANICILAR İÇİN ⚠️ Etkinleştirildiğinde, https://github.com/dianlight/hasos_more_modules adresinden HAOS sürümünüz ve kartınızla eşleşen ek çekirdek modüllerini indirir ve çekirdeğe yükler. Her modül, /config/extra_modules içinde saklanan ayrı bir .ko.xz dosyasıdır. Zaten indirilen modüller yeniden kullanılır. Eksik veya uyumsuz modüller hata değil, uyarı oluşturur."
+          }
+        },
+        "network": {
+          "3000/tcp": "Web arayüzü (Home Assistant olmadan kullanın)"
+        }
+      },
+      "ko": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT 업데이트 채널",
+            "description": "SRAT (Samba REST Administration Tool)가 업데이트되는 방식을 선택하세요: none, release, prerelease 또는 develop."
+          },
+          "auto_update": {
+            "name": "자동 업데이트",
+            "description": "선택한 업데이트 채널에서 사용 가능한 경우 SRAT 업데이트를 자동으로 다운로드하고 설치합니다. srat_update_channel이 'none'이 아닌 다른 값으로 설정되어야 합니다."
+          },
+          "log_level": {
+            "name": "로그 수준",
+            "description": "애드온 로그의 상세 정도를 설정합니다 (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "SRAT 인증 비활성화",
+            "description": "활성화하면 로그인 없이 웹 인터페이스에 접근할 수 있습니다. 신뢰할 수 있는 네트워크에서만 사용하세요."
+          },
+          "disable_ipv6": {
+            "name": "IPv6 스택 비활성화",
+            "description": "활성화되면(기본값), 애드온은 IPv6을 비활성화하고 서비스가 IPv4에만 바인딩되도록 강제합니다. IPv6을 허용하려면 false로 설정하세요."
+          },
+          "clean_upgrade_dir": {
+            "name": "업그레이드 디렉토리 정리",
+            "description": "애드온의 데이터 디렉토리에서 다운로드된 모든 SRAT 바이너리 업데이트를 제거합니다. 손상된 업데이트 파일을 정리하기 위한 긴급 상황에서만 사용하세요. 이 작업은 영구적이며 되돌릴 수 없습니다."
+          },
+          "factory_reset": {
+            "name": "공장 초기화",
+            "description": "⚠️ 위험 - 파괴적 작업 ⚠️ SQL 데이터베이스, 모든 구성, 설정 및 업데이트 파일을 삭제하여 완전한 공장 초기화를 수행합니다. 이는 모든 Samba 공유 구성, 사용자 계정, 비밀번호 및 사용자 지정 설정을 영구적으로 지웁니다. 추가 기능은 기본 설정으로 다시 시작됩니다. 이 작업은 되돌릴 수 없으며 취소할 수 없습니다. 극도로 조심해서 사용하십시오."
+          },
+          "use_external_kernel_modules": {
+            "name": "외부 커널 모듈 사용 (실험적)",
+            "description": "⚠️ 실험적 - 고급 사용자 전용 ⚠️ 활성화하면 https://github.com/dianlight/hasos_more_modules에서 HAOS 버전과 보드에 맞는 추가 커널 모듈을 다운로드하여 커널에 로드합니다. 각 모듈은 /config/extra_modules에 저장된 별도의 .ko.xz 파일입니다. 이미 다운로드된 모듈은 재사용됩니다. 누락되거나 호환되지 않는 모듈은 오류가 아닌 경고를 생성합니다."
+          }
+        },
+        "network": { "3000/tcp": "웹 인터페이스 (Home Assistant 없이 사용)" }
+      },
+      "pt-BR": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canal de atualização do SRAT",
+            "description": "Escolha como o SRAT (Samba REST Administration Tool) se atualiza: none, release, prerelease ou develop."
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "Nível de log",
+            "description": "Defina a verbosidade dos logs do add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Desativar autenticação do SRAT",
+            "description": "Quando ativado, a interface web fica acessível sem login. Use somente em redes confiáveis."
+          },
+          "disable_ipv6": {
+            "name": "Desativar pilha IPv6",
+            "description": "Quando ativado (padrão), o add-on desativa IPv6 e força os serviços a vincular apenas ao IPv4. Defina como false para permitir IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Limpar diretório de atualização",
+            "description": "Remove todas as atualizações binárias do SRAT baixadas do diretório de dados do add-on. Use apenas em situações de emergência para limpar arquivos de atualização corrompidos. Esta ação é permanente e irreversível."
+          },
+          "factory_reset": {
+            "name": "Restauração de fábrica",
+            "description": "⚠️ PERIGO - AÇÃO DESTRUTIVA ⚠️ Executa uma restauração completa de fábrica excluindo o banco de dados SQL, todas as configurações, ajustes e arquivos de atualização. Isso apagará permanentemente todas as configurações de compartilhamento Samba, contas de usuário, senhas e configurações personalizadas. O complemento será reiniciado com as configurações padrão. Esta ação é irreversível e não pode ser desfeita. Use com extrema cautela."
+          },
+          "use_external_kernel_modules": {
+            "name": "Usar módulos de kernel externos (Experimental)",
+            "description": "⚠️ EXPERIMENTAL - APENAS PARA USUÁRIOS AVANÇADOS ⚠️ Quando ativado, baixa módulos de kernel extras de https://github.com/dianlight/hasos_more_modules que correspondem à sua versão HAOS e placa, e os carrega no kernel. Cada módulo é um arquivo .ko.xz separado armazenado em /config/extra_modules. Módulos já baixados são reutilizados. Módulos ausentes ou incompatíveis geram um aviso, não um erro."
+          }
+        },
+        "network": { "3000/tcp": "Interface web (sem Home Assistant)" }
+      },
+      "ca": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canal d'actualització SRAT",
+            "description": "Tria com s'actualitza SRAT (Samba REST Administration Tool): none, release, prerelease o develop."
+          },
+          "auto_update": {
+            "name": "Actualitzacions automàtiques",
+            "description": "Descarregar i instal·lar automàticament les actualitzacions de SRAT quan estiguin disponibles al canal d'actualització seleccionat. Requereix que srat_update_channel estigui configurat amb un valor diferent de 'none'."
+          },
+          "log_level": {
+            "name": "Nivell de registre",
+            "description": "Defineix la verbositat dels registres del complement (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Desactiva l'autenticació de SRAT",
+            "description": "Quan està activat, la interfície web és accessible sense iniciar sessió. Fes servir només en xarxes de confiança."
+          },
+          "disable_ipv6": {
+            "name": "Desactivar pila IPv6",
+            "description": "Quan està activat (per defecte), el complement desactiva IPv6 i obliga els serveis a vincular-se només a IPv4. Estableix a fals per permetre IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Neteja el directori d'actualització",
+            "description": "Elimina totes les actualitzacions binàries de SRAT descarregades del directori de dades del complement. Utilitza només en situacions d'emergència per netejar fitxers d'actualització corromputs. Aquesta acció és permanent i no es pot desfer."
+          },
+          "factory_reset": {
+            "name": "Restabliment de fàbrica",
+            "description": "⚠️ PERILL - ACCIÓ DESTRUCTIVA ⚠️ Realitza un restabliment complet de fàbrica eliminant la base de dades SQL, totes les configuracions, paràmetres i fitxers d'actualització. Això esborrarà permanentment totes les configuracions de comparticions Samba, comptes d'usuari, contrasenyes i configuracions personalitzades. El complement es reiniciarà amb la configuració predeterminada. Aquesta acció és irreversible i no es pot desfer. Utilitzeu amb extrema precaució."
+          },
+          "use_external_kernel_modules": {
+            "name": "Usa mòduls de nucli externs (Experimental)",
+            "description": "⚠️ EXPERIMENTAL - NOMÉS PER A USUARIS AVANÇATS ⚠️ Quan s'activa, descarrega mòduls de nucli addicionals de https://github.com/dianlight/hasos_more_modules que coincideixen amb la vostra versió HAOS i placa, i els carrega al nucli. Cada mòdul és un fitxer .ko.xz separat emmagatzemat a /config/extra_modules. Els mòduls ja descarregats es reutilitzen. Els mòduls absents o incompatibles generen un avís, no un error."
+          }
+        },
+        "network": { "3000/tcp": "Interfície web (sense Home Assistant)" }
+      },
+      "lt": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT atnaujinimų kanalas",
+            "description": "Pasirinkite, kaip SRAT (Samba REST Administration Tool) atnaujinamas: none, release, prerelease arba develop."
+          },
+          "auto_update": {
+            "name": "Automatiniai atnaujinimai",
+            "description": "Automatiškai atsisiųsti ir įdiegti SRAT atnaujinimus, kai jie pasiekiami pasirinktame atnaujinimų kanale. Reikalauja, kad srat_update_channel būtų nustatytas į ką nors kita nei 'none'."
+          },
+          "log_level": {
+            "name": "Žurnalo lygis",
+            "description": "Nustatykite priedo žurnalų išsamumą (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Išjungti SRAT autentifikavimą",
+            "description": "Įjungus, žiniatinklio sąsaja prieinama be prisijungimo. Naudokite tik patikimuose tinkluose."
+          },
+          "disable_ipv6": {
+            "name": "Išjungti IPv6 krūvą",
+            "description": "Kai įjungta (numatytasis), papildinys išjungia IPv6 ir priverčia paslaugas susieti tik su IPv4. Nustatykite false, kad leistumėte IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Išvalyti atnaujinimo katalogą",
+            "description": "Pašalina visus atsisiųstus SRAT dvejetainių failų atnaujinimus iš priedo duomenų katalogo. Naudokite tik ekstremaliose situacijose, kad išvalytumėte sugadintus atnaujinimo failus. Šis veiksmas yra galutinis ir negalimas atšaukti."
+          },
+          "factory_reset": {
+            "name": "Gamyklinis atstatymas",
+            "description": "⚠️ PAVOJUS - NAIKINAMA VEIKLA ⚠️ Atlieka visišką gamyklinį atstatymą ištrinant SQL duomenų bazę, visas konfigūracijas, nustatymus ir atnaujinimo failus. Tai nuolat ištrins visas Samba bendrinimo konfigūracijas, vartotojų paskyras, slaptažodžius ir pasirinktinius nustatymus. Priedas bus paleistas iš naujo su numatytaisiais nustatymais. Šis veiksmas yra neatitaisomas ir negali būti atliktas atšauktas. Naudokite su didelės atsargumo."
+          },
+          "use_external_kernel_modules": {
+            "name": "Naudoti išorinius branduolio modulius (Eksperimentinis)",
+            "description": "⚠️ EKSPERIMENTINIS - TIK PAŽENGUSIEMS VARTOTOJAMS ⚠️ Kai įjungta, atsisiunčia papildomus branduolio modulius iš https://github.com/dianlight/hasos_more_modules atitinkančius jūsų HAOS versiją ir plokštę, ir juos įkelia į branduolį. Kiekvienas modulis yra atskiras .ko.xz failas, saugomas /config/extra_modules. Jau atsisiųsti moduliai naudojami pakartotinai. Trūkstami ar nesuderinami moduliai sukuria įspėjimą, o ne klaidą."
+          }
+        },
+        "network": { "3000/tcp": "Žiniatinklio sąsaja (be Home Assistant)" }
+      },
+      "fi": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-päivityskanava",
+            "description": "Valitse miten SRAT (Samba REST Administration Tool) päivittyy: none, release, prerelease tai develop."
+          },
+          "auto_update": {
+            "name": "Automaattiset päivitykset",
+            "description": "Lataa ja asenna SRAT-päivitykset automaattisesti, kun niitä on saatavilla valitulla päivityskanavalla. Edellyttää, että srat_update_channel on asetettu johonkin muuhun kuin 'none'."
+          },
+          "log_level": {
+            "name": "Lokitaso",
+            "description": "Aseta lisäosan lokien tarkkuus (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Poista SRAT-todennus käytöstä",
+            "description": "Kun käytössä, verkkokäyttöliittymä on käytettävissä ilman kirjautumista. Käytä vain luotetuissa verkoissa."
+          },
+          "disable_ipv6": {
+            "name": "Poista IPv6-pino käytöstä",
+            "description": "Kun käytössä (oletus), lisäosa poistaa IPv6:n käytöstä ja pakottaa palvelut sitoutumaan vain IPv4:ään. Aseta arvoksi false salliaksesi IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Tyhjennä päivityshakemisto",
+            "description": "Poistaa kaikki ladatut SRAT-binääripäivitykset lisäosan datahakemistosta. Käytä vain hätätilanteissa vioittuneiden päivitystiedostojen tyhjentämiseen. Tämä toiminto on pysyvä eikä sitä voi peruuttaa."
+          },
+          "factory_reset": {
+            "name": "Tehdasasetusten palautus",
+            "description": "⚠️ VAARA - TUHOAVA TOIMINTO ⚠️ Suorittaa täydellisen tehdasasetusten palautuksen poistamalla SQL-tietokannan, kaikki määritykset, asetukset ja päivitystiedostot. Tämä poistaa pysyvästi kaikki Samba-jakojen määritykset, käyttäjätilit, salasanat ja mukautetut asetukset. Lisäosa käynnistyy uudelleen oletusasetuksilla. Tämä toiminto on peruuttamaton eikä sitä voi kumota. Käytä äärimmäisellä varovaisuudella."
+          },
+          "use_external_kernel_modules": {
+            "name": "Käytä ulkoisia ytimen moduuleja (Kokeellinen)",
+            "description": "⚠️ KOKEELLINEN - VAIN KOKENEILLE KÄYTTÄJILLE ⚠️ Kun käytössä, ladataan ylimääräisiä ytimen moduuleja osoitteesta https://github.com/dianlight/hasos_more_modules HAOS-versiosi ja levysi mukaan ja ladataan ne ytimeen. Jokainen moduuli on erillinen .ko.xz-tiedosto, joka on tallennettu hakemistoon /config/extra_modules. Jo ladatut moduulit käytetään uudelleen. Puuttuvat tai yhteensopimattomat moduulit tuottavat varoituksen, ei virhettä."
+          }
+        },
+        "network": { "3000/tcp": "Web-käyttöliittymä (ilman Home Assistantia)" }
+      },
+      "et": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT uuenduskanal",
+            "description": "Vali, kuidas SRAT (Samba REST Administration Tool) end uuendab: none, release, prerelease või develop."
+          },
+          "auto_update": {
+            "name": "Automaatsed uuendused",
+            "description": "SRAT-i uuenduste automaatne allalaadimine ja installimine, kui need on valitud uuenduskanalil saadaval. Nõuab, et srat_update_channel oleks seatud millelegi muule kui 'none'."
+          },
+          "log_level": {
+            "name": "Logi tase",
+            "description": "Määra lisandmooduli logide detailsus (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Keela SRAT autentimine",
+            "description": "Kui lubatud, on veebiliides ligipääsetav ilma sisselogimiseta. Kasuta ainult usaldusväärsetes võrkudes."
+          },
+          "disable_ipv6": {
+            "name": "Keela IPv6 virn",
+            "description": "Kui lubatud (vaikimisi), keelab lisandmoodul IPv6 ja sunnib teenuseid seonduma ainult IPv4-ga. Määra väärtuseks false, et lubada IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Puhasta uuenduskataloog",
+            "description": "Eemaldab kõik allalaaditud SRAT binaarsed uuendused lisandmooduli andmekataloogi. Kasuta ainult hädaolukordades, et puhastada rikutud uuendusfaile. See toiming on püsiv ja seda ei saa tagasi võtta."
+          },
+          "factory_reset": {
+            "name": "Tehaseseadete taastamine",
+            "description": "⚠️ OHT - HÄVITAV TEGEVUS ⚠️ Teostab täieliku tehaseseadete taastamise, kustutades SQL-andmebaasi, kõik konfiguratsioonid, seaded ja värskenduste failid. See kustutab püsivalt kõik Samba jagamise konfiguratsioonid, kasutajakontod, paroolid ja kohandatud seaded. Pistikprogramm taaskäivitub vaikeseadetega. See tegevus on pöördumatu ja seda ei saa tagasi võtta. Kasutage äärmise ettevaatusega."
+          },
+          "use_external_kernel_modules": {
+            "name": "Kasuta väliseid tuumamooduleid (Eksperimentaalne)",
+            "description": "⚠️ EKSPERIMENTAALNE - AINULT KOGENUD KASUTAJATELE ⚠️ Lubamise korral laaditakse alla lisatuum mooduleid aadressilt https://github.com/dianlight/hasos_more_modules, mis vastavad teie HAOS-i versioonile ja plaadile, ning laaditakse need tuuma. Iga moodul on eraldi .ko.xz-fail, mis on salvestatud asukohta /config/extra_modules. Juba allalaaditud mooduleid kasutatakse uuesti. Puuduvad või ühildumatud moodulid annavad hoiatuse, mitte vea."
+          }
+        },
+        "network": { "3000/tcp": "Veebiliides (ilma Home Assistantita)" }
+      },
+      "af": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-bywerkingskanaal",
+            "description": "Kies hoe SRAT (Samba REST Administration Tool) homself bywerk: none, release, prerelease of develop."
+          },
+          "auto_update": {
+            "name": "Outomatiese bywerkings",
+            "description": "Laai outomaties SRAT-bywerkings af en installeer dit wanneer beskikbaar op die gekose bywerkingskanaal. Vereis dat srat_update_channel ingestel word op iets anders as 'none'."
+          },
+          "log_level": {
+            "name": "Logvlak",
+            "description": "Stel die geselsheid van die byvoegsel se logs in (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Skakel SRAT-verifikasie af",
+            "description": "Wanneer geaktiveer, is die webkoppelvlak toeganklik sonder aanmelding. Gebruik dit net op vertroude netwerke."
+          },
+          "disable_ipv6": {
+            "name": "Deaktiveer IPv6-stapel",
+            "description": "Wanneer geaktiveer (verstek), deaktiveer die byvoegsel IPv6 en dwing dienste om slegs aan IPv4 te bind. Stel op vals om IPv6 toe te laat."
+          },
+          "clean_upgrade_dir": {
+            "name": "Maak opgradering gids skoon",
+            "description": "Verwyder alle afgelaaide SRAT binêre opdaterings uit die byvoegsel se data gids. Gebruik slegs in noodgevalle om korrupte opdateringslêers skoon te maak. Hierdie aksie is permanent en kan nie ongedaan gemaak word nie."
+          },
+          "factory_reset": {
+            "name": "Fabrieksherstel",
+            "description": "⚠️ GEVAAR - DESTRUKTIEWE AKSIE ⚠️ Voer 'n volledige fabrieksherstel uit deur die SQL-databasis, alle konfigurasies, instellings en opdateringleers te verwyder. Dit sal permanent alle Samba-deel konfigurasies, gebruikersrekeninge, wagwoorde en aangepaste instellings uitvee. Die byvoegsel sal met verstek instellings herbegin. Hierdie aksie is onomkeerbaar en kan nie ongedaan gemaak word nie. Gebruik met uiterste versigtigheid."
+          },
+          "use_external_kernel_modules": {
+            "name": "Gebruik eksterne kernelmodules (Eksperimenteel)",
+            "description": "⚠️ EKSPERIMENTEEL - SLEGS VIR GEVORDERDE GEBRUIKERS ⚠️ Wanneer geaktiveer, laai ekstra kernelmodules af van https://github.com/dianlight/hasos_more_modules wat ooreenstem met jou HAOS-weergawe en bord, en laai dit in die kernel. Elke module is 'n aparte .ko.xz-lêer wat in /config/extra_modules gestoor word. Reeds afgelaaide modules word hergebruik. Ontbrekende of onversoenbare modules gee 'n waarskuwing, nie 'n fout nie."
+          }
+        },
+        "network": { "3000/tcp": "Webkoppelvlak (sonder Home Assistant)" }
+      },
+      "lb": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT Aktualiséierungskanal",
+            "description": "Wielt wéi SRAT (Samba REST Administration Tool) sech aktualiséiert: none, release, prerelease oder develop."
+          },
+          "auto_update": {
+            "name": "Automatesch Aktualiséierungen",
+            "description": "SRAT Aktualiséierungen automatesch eroflueden an installéieren wann se op dem ausgewielten Aktualiséierungskanal verfügbar sinn. Erfuerdert datt srat_update_channel op eppes anescht wéi 'none' agestallt ass."
+          },
+          "log_level": {
+            "name": "Log-Niveau",
+            "description": "Setzt d'Verbositéit vun den Add-on-Logger (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "SRAT-Authentifikatioun desaktivéieren",
+            "description": "Wann aktiv, ass d'Web-Interface ouni Login zougänglech. Nëmmen op vertrauenswürdege Netzwierker benotzen."
+          },
+          "disable_ipv6": {
+            "name": "IPv6-Stack desaktivéieren",
+            "description": "Wann aktivéiert (Standard), desaktivéiert den Add-on IPv6 a zwéngt Servicer sech nëmme mat IPv4 ze verbinden. Setzt op false fir IPv6 z'erlaaben."
+          },
+          "clean_upgrade_dir": {
+            "name": "Upgrade-Verzeechnes botzen",
+            "description": "Läscht all erofgelueden SRAT Binär-Aktualiséierungen aus dem Daten-Verzeechnes vum Add-on. Benotzt nëmmen an Noutfall-Situatiounen fir korrupte Aktualiséierungs- Fichieren ze botzen. Dës Aktioun ass permanent a kann net réckgängeg gemaach ginn."
+          },
+          "factory_reset": {
+            "name": "Fabrikszorécksetzen",
+            "description": "⚠️ GEFOR - DESTRUKTIV AKTIOUN ⚠️ Féiert e komplett Fabrikszorécksetzen duerch, andeems d'SQL Datebank, all Configuratiounen, Astellungen an Update-Fichieren geläscht ginn. Daat läscht permanent all Samba Share Configuratiounen, Benotzerkonten, Passwäerder a personaliséiert Astellungen. Den Add-on geet mat Standardastellungen nees lass. Dës Aktioun ass onréckgängeg a kann net réckgängeg gemaach ginn. Benotzt mat extremer Virsiicht."
+          },
+          "use_external_kernel_modules": {
+            "name": "Extern Kernel-Moduler benotzen (Experimentell)",
+            "description": "⚠️ EXPERIMENTELL - NÄR FIR ERFUERENE BENOTZER ⚠️ Wann aktivéiert, ginn zousätzlech Kernel-Moduler vun https://github.com/dianlight/hasos_more_modules erof gelueden, déi zu Ärer HAOS-Versioun a Ärem Board passen, a ginn an de Kernel gelueden. All Modul ass eng separat .ko.xz-Datei, déi an /config/extra_modules gespäichert ass. Scho erof gelueden Moduler gi rëmbenotzt. Fehlend oder inkompatibel Moduler produzéieren eng Warnung, keen Fehler."
+          }
+        },
+        "network": { "3000/tcp": "Web-Interface (ouni Home Assistant)" }
+      },
+      "pt": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Canal de atualização do SRAT",
+            "description": "Escolha como o SRAT (Samba REST Administration Tool) se atualiza: none, release, prerelease ou develop."
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "Nível de log",
+            "description": "Defina a verbosidade dos registos do add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Desativar autenticação SRAT",
+            "description": "Quando ativado, a interface web fica acessível sem login. Use apenas em redes de confiança."
+          },
+          "disable_ipv6": {
+            "name": "Desativar pilha IPv6",
+            "description": "Quando ativado (padrão), o extra desativa IPv6 e força os serviços a vincular apenas ao IPv4. Defina como false para permitir IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Limpar diretório de atualização",
+            "description": "Remove todas as atualizações binárias do SRAT descarregadas do diretório de dados do add-on. Use apenas em situações de emergência para limpar ficheiros de atualização corrompidos. Esta ação é permanente e irreversível."
+          },
+          "factory_reset": {
+            "name": "Reposição de fábrica",
+            "description": "⚠️ PERIGO - AÇÃO DESTRUTIVA ⚠️ Executa uma reposição completa de fábrica eliminando a base de dados SQL, todas as configurações, definições e ficheiros de atualização. Isto apagará permanentemente todas as configurações de partilha Samba, contas de utilizador, palavras-passe e definições personalizadas. O extra reiniciará com as definições predefinidas. Esta ação é irreversível e não pode ser anulada. Use com extrema cautela."
+          },
+          "use_external_kernel_modules": {
+            "name": "Usar módulos de kernel externos (Experimental)",
+            "description": "⚠️ EXPERIMENTAL - APENAS PARA UTILIZADORES AVANÇADOS ⚠️ Quando ativado, transfere módulos de kernel extra de https://github.com/dianlight/hasos_more_modules que correspondem à sua versão HAOS e placa, e carrega-os no kernel. Cada módulo é um ficheiro .ko.xz separado armazenado em /config/extra_modules. Os módulos já transferidos são reutilizados. Módulos ausentes ou incompatíveis geram um aviso, não um erro."
+          }
+        },
+        "network": { "3000/tcp": "Interface web (sem Home Assistant)" }
+      },
+      "ms": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Saluran kemas kini SRAT",
+            "description": "Pilih cara SRAT (Samba REST Administration Tool) dikemas kini: none, release, prerelease atau develop."
+          },
+          "auto_update": {
+            "name": "Kemas kini automatik",
+            "description": "Muat turun dan pasang kemas kini SRAT secara automatik apabila tersedia pada saluran kemas kini yang dipilih. Memerlukan srat_update_channel ditetapkan kepada sesuatu selain 'none'."
+          },
+          "log_level": {
+            "name": "Tahap log",
+            "description": "Tetapkan perincian log add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Nyahdaya pengesahan SRAT",
+            "description": "Apabila diaktifkan, antara muka web boleh diakses tanpa log masuk. Guna hanya pada rangkaian dipercayai."
+          },
+          "disable_ipv6": {
+            "name": "Lumpuhkan tindanan IPv6",
+            "description": "Apabila didayakan (lalai), tambahan melumpuhkan IPv6 dan memaksa perkhidmatan untuk mengikat hanya kepada IPv4. Tetapkan kepada false untuk membenarkan IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Bersihkan direktori naik taraf",
+            "description": "Membuang semua kemas kini binari SRAT yang dimuat turun dari direktori data add-on. Gunakan hanya dalam situasi kecemasan untuk membersihkan fail kemas kini yang rosak. Tindakan ini kekal dan tidak boleh dibatalkan."
+          },
+          "factory_reset": {
+            "name": "Tetapan semula kilang",
+            "description": "⚠️ BAHAYA - TINDAKAN PEMUSNAH ⚠️ Melakukan tetapan semula kilang lengkap dengan memadam pangkalan data SQL, semua konfigurasi, tetapan dan fail kemas kini. Ini akan memadam secara kekal semua konfigurasi perkongsian Samba, akaun pengguna, kata laluan dan tetapan tersuai. Tambahan akan dimulakan semula dengan tetapan lalai. Tindakan ini tidak boleh diterbalikkan dan tidak boleh dibatalkan. Gunakan dengan berhati-hati."
+          },
+          "use_external_kernel_modules": {
+            "name": "Gunakan modul kernel luaran (Eksperimental)",
+            "description": "⚠️ EKSPERIMENTAL - HANYA UNTUK PENGGUNA LANJUTAN ⚠️ Apabila diaktifkan, memuat turun modul kernel tambahan daripada https://github.com/dianlight/hasos_more_modules yang sepadan dengan versi HAOS dan papan anda, dan memuatnya ke dalam kernel. Setiap modul ialah fail .ko.xz berasingan yang disimpan dalam /config/extra_modules. Modul yang telah dimuat turun digunakan semula. Modul yang hilang atau tidak serasi menghasilkan amaran, bukan ralat."
+          }
+        },
+        "network": { "3000/tcp": "Antara muka web (tanpa Home Assistant)" }
+      },
+      "lv": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT atjaunināšanas kanāls",
+            "description": "Izvēlieties, kā SRAT (Samba REST Administration Tool) atjauninās sevi: none, release, prerelease vai develop."
+          },
+          "auto_update": {
+            "name": "Automātiskie atjauninājumi",
+            "description": "Automātiski lejupielādēt un instalēt SRAT atjauninājumus, kad tie ir pieejami izvēlētajā atjaunināšanas kanālā. Nepieciešams iestatīt srat_update_channel uz kaut ko citu nekā 'none'."
+          },
+          "log_level": {
+            "name": "Žurnāla līmenis",
+            "description": "Iestatiet papildinājuma žurnālu detalizāciju (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Atspējot SRAT autentifikāciju",
+            "description": "Kad ieslēgts, tīmekļa saskarne ir pieejama bez pieteikšanās. Lietojiet tikai uzticamos tīklos."
+          },
+          "disable_ipv6": {
+            "name": "Atspējot IPv6 kaudzi",
+            "description": "Kad iespējots (noklusējums), papildinājums atspējo IPv6 un piespiež pakalpojumus saistīties tikai ar IPv4. Iestatiet uz false, lai atļautu IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Notīrīt jaunināšanas direktoriju",
+            "description": "Noņem visus lejupielādētos SRAT bināros jauninājumus no papildinājuma datu direktorijas. Lietojiet tikai ārkārtas situācijās, lai notīrītu bojātus jaunināšanas failus. Šī darbība ir neatgriezeniska."
+          },
+          "factory_reset": {
+            "name": "Rūpnīcas atiestatīšana",
+            "description": "⚠️ BRIESMAS - DESTRUKTĪVA DARBĪBA ⚠️ Veic pilnīgu rūpnīcas atiestatīšanu, dzēšot SQL datubāzi, visas konfigurācijas, iestatījumus un atjauninājumu failus. Tas pastāvīgi izdzēsīs visas Samba koplietojuma konfigurācijas, lietotāju kontus, paroles un pielāgotus iestatījumus. Papildinājums tiks pārstartēts ar noklusējuma iestatījumiem. Šī darbība ir neatgriezeniska un to nevar atsaukt. Izmantojiet ar ārkārtēju pārsardzību."
+          },
+          "use_external_kernel_modules": {
+            "name": "Izmantot ārējos kodola moduļus (Eksperimentāls)",
+            "description": "⚠️ EKSPERIMENTĀLS - TIKAI PIEREDZĒJUŠIEM LIETOTĀJIEM ⚠️ Kad iespējots, lejupielādē papildu kodola moduļus no https://github.com/dianlight/hasos_more_modules, kas atbilst jūsu HAOS versijai un platei, un ielādē tos kodolā. Katrs modulis ir atsevišķs .ko.xz fails, kas saglabāts /config/extra_modules. Jau lejupielādētie moduļi tiek izmantoti atkārtoti. Trūkstošie vai nesaderīgie moduļi ģenerē brīdinājumu, nevis kļūdu."
+          }
+        },
+        "network": { "3000/tcp": "Tīmekļa saskarne (bez Home Assistant)" }
+      },
+      "vi": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Kênh cập nhật SRAT",
+            "description": "Chọn cách SRAT (Samba REST Administration Tool) tự cập nhật: none, release, prerelease hoặc develop."
+          },
+          "auto_update": {
+            "name": "Cập nhật tự động",
+            "description": "Tự động tải xuống và cài đặt các bản cập nhật SRAT khi có sẵn trên kênh cập nhật đã chọn. Yêu cầu srat_update_channel được đặt thành giá trị khác 'none'."
+          },
+          "log_level": {
+            "name": "Mức ghi log",
+            "description": "Đặt độ chi tiết log của add-on (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Tắt xác thực SRAT",
+            "description": "Khi bật, giao diện web truy cập được mà không cần đăng nhập. Chỉ dùng trên mạng tin cậy."
+          },
+          "disable_ipv6": {
+            "name": "Vô hiệu hóa ngăn xếp IPv6",
+            "description": "Khi được bật (mặc định), add-on vô hiệu hóa IPv6 và buộc các dịch vụ chỉ liên kết với IPv4. Đặt thành false để cho phép IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Dọn dẹp thư mục nâng cấp",
+            "description": "Xóa tất cả các bản cập nhật nhị phân SRAT đã tải xuống khỏi thư mục dữ liệu của add-on. Chỉ sử dụng trong trường hợp khẩn cấp để xóa các tệp cập nhật bị hỏng. Hành động này là vĩnh viễn và không thể hoàn tác."
+          },
+          "factory_reset": {
+            "name": "Khôi phục cài đặt gốc",
+            "description": "⚠️ NGUY HIỂM - HÀNH ĐỘNG PHÁ HỦY ⚠️ Thực hiện khôi phục cài đặt gốc hoàn toàn bằng cách xóa cơ sở dữ liệu SQL, tất cả cấu hình, cài đặt và tệp cập nhật. Điều này sẽ xóa vĩnh viễn tất cả cấu hình chia sẻ Samba, tài khoản người dùng, mật khẩu và cài đặt tùy chỉnh. Tiện ích bổ sung sẽ khởi động lại với cài đặt mặc định. Hành động này không thể đảo ngược và không thể hoàn tác. Sử dụng với sự thận trọng tối đa."
+          },
+          "use_external_kernel_modules": {
+            "name": "Sử dụng module nhân ngoài (Thử nghiệm)",
+            "description": "⚠️ THỬ NGHIỆM - CHỈ DÀNH CHO NGƯỜI DÙNG NÂNG CAO ⚠️ Khi được bật, tải xuống các module nhân bổ sung từ https://github.com/dianlight/hasos_more_modules phù hợp với phiên bản HAOS và bo mạch của bạn, sau đó tải chúng vào nhân. Mỗi module là một tệp .ko.xz riêng được lưu trong /config/extra_modules. Các module đã tải xuống được tái sử dụng. Các module bị thiếu hoặc không tương thích tạo ra cảnh báo, không phải lỗi."
+          }
+        },
+        "network": { "3000/tcp": "Giao diện web (không cần Home Assistant)" }
+      },
+      "da": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-opdateringskanal",
+            "description": "Vælg hvordan SRAT (Samba REST Administration Tool) opdaterer sig: none, release, prerelease eller develop."
+          },
+          "auto_update": {
+            "name": "Automatiske opdateringer",
+            "description": "Download og installer automatisk SRAT-opdateringer, når de er tilgængelige på den valgte opdateringskanal. Kræver at srat_update_channel er sat til noget andet end 'none'."
+          },
+          "log_level": {
+            "name": "Logniveau",
+            "description": "Angiv detaljeringsgrad for add-on-logger (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Deaktiver SRAT-godkendelse",
+            "description": "Når aktiveret er webgrænsefladen tilgængelig uden login. Brug kun på betroede netværk."
+          },
+          "disable_ipv6": {
+            "name": "Deaktiver IPv6-stak",
+            "description": "Når aktiveret (standard), deaktiverer tilføjelsen IPv6 og tvinger tjenester til kun at binde til IPv4. Indstil til falsk for at tillade IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Ryd opdateringsmappe",
+            "description": "Fjerner alle downloadede SRAT-binære opdateringer fra tilføjelsens datamappe. Brug kun i nødsituationer for at rydde beskadigede opdateringsfiler. Denne handling er permanent og kan ikke fortrydes."
+          },
+          "factory_reset": {
+            "name": "Fabriksnulstilling",
+            "description": "⚠️ FARE - DESTRUKTIV HANDLING ⚠️ Udfører en komplet fabriksnulstilling ved at slette SQL-databasen, alle konfigurationer, indstillinger og opdateringsfiler. Dette vil permanent slette alle Samba-delkonfigurationer, brugerkonti, adgangskoder og brugerdefinerede indstillinger. Tilføjelsen genstarter med standardindstillinger. Denne handling er irreversibel og kan ikke fortrydes. Brug med ekstrem forsigtighed."
+          },
+          "use_external_kernel_modules": {
+            "name": "Brug eksterne kernemodeller (Eksperimentel)",
+            "description": "⚠️ EKSPERIMENTEL - KUN FOR AVANCEREDE BRUGERE ⚠️ Når aktiveret, downloades ekstra kernemodeller fra https://github.com/dianlight/hasos_more_modules, der matcher din HAOS-version og dit board, og indlæses i kernen. Hvert modul er en separat .ko.xz-fil gemt i /config/extra_modules. Allerede downloadede moduler genbruges. Manglende eller inkompatible moduler giver en advarsel, ikke en fejl."
+          }
+        },
+        "network": { "3000/tcp": "Webgrænseflade (uden Home Assistant)" }
+      },
+      "nl": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT-updatekanaal",
+            "description": "Kies hoe SRAT (Samba REST Administration Tool) zichzelf bijwerkt: none, release, prerelease of develop."
+          },
+          "auto_update": {
+            "name": "Automatische updates",
+            "description": "SRAT-updates automatisch downloaden en installeren wanneer beschikbaar op het geselecteerde updatekanaal. Vereist dat srat_update_channel is ingesteld op iets anders dan 'none'."
+          },
+          "log_level": {
+            "name": "Logniveau",
+            "description": "Stel de detailgraad van de add-on-logs in (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "SRAT-authenticatie uitschakelen",
+            "description": "Als ingeschakeld is de webinterface toegankelijk zonder login. Gebruik alleen op vertrouwde netwerken."
+          },
+          "disable_ipv6": {
+            "name": "IPv6-stack uitschakelen",
+            "description": "Wanneer ingeschakeld (standaard), schakelt de add-on IPv6 uit en dwingt services om alleen aan IPv4 te binden. Zet op false om IPv6 toe te staan."
+          },
+          "clean_upgrade_dir": {
+            "name": "Upgrade-directory opschonen",
+            "description": "Verwijdert alle gedownloade SRAT binaire updates uit de gegevensdirectory van de add-on. Gebruik alleen in noodsituaties om corrupte update-bestanden op te schonen. Deze actie is permanent en onherroepelijk."
+          },
+          "factory_reset": {
+            "name": "Fabrieksinstellingen herstellen",
+            "description": "⚠️ GEVAAR - DESTRUCTIEVE ACTIE ⚠️ Voert een volledige fabrieksinstellingen herstel uit door de SQL-database, alle configuraties, instellingen en updatebestanden te verwijderen. Dit zal permanent alle Samba-share configuraties, gebruikersaccounts, wachtwoorden en aangepaste instellingen wissen. De add-on zal opnieuw opstarten met standaardinstellingen. Deze actie is onomkeerbaar en kan niet ongedaan worden gemaakt. Gebruik met uiterste voorzichtigheid."
+          },
+          "use_external_kernel_modules": {
+            "name": "Gebruik externe kernelmodules (Experimenteel)",
+            "description": "⚠️ EXPERIMENTEEL - ALLEEN VOOR GEVORDERDE GEBRUIKERS ⚠️ Indien ingeschakeld, worden extra kernelmodules gedownload van https://github.com/dianlight/hasos_more_modules die overeenkomen met uw HAOS-versie en bord, en in de kernel geladen. Elke module is een apart .ko.xz-bestand opgeslagen in /config/extra_modules. Al gedownloade modules worden hergebruikt. Ontbrekende of incompatibele modules genereren een waarschuwing, geen fout."
+          }
+        },
+        "network": { "3000/tcp": "Webinterface (zonder Home Assistant)" }
+      },
+      "en": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT update channel",
+            "description": "Choose how SRAT (Samba REST Administration Tool) updates itself: none, release, prerelease, or develop."
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "Log level",
+            "description": "Set the verbosity for the add-on logs (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Disable SRAT authentication",
+            "description": "When enabled, the web interface is accessible without login. Only use this on trusted networks."
+          },
+          "disable_ipv6": {
+            "name": "Disable IPv6 stack",
+            "description": "When enabled (default), the add-on disables IPv6 and forces services to bind to IPv4 only. Set to false to allow IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Clean upgrade directory",
+            "description": "Removes all downloaded SRAT binary updates from the add-on's data directory. Use only in emergency situations to clear corrupted update files. This action is permanent and cannot be undone."
+          },
+          "factory_reset": {
+            "name": "Factory reset",
+            "description": "⚠️ DANGER - DESTRUCTIVE ACTION ⚠️ Performs a complete factory reset by deleting the SQL database, all configurations, settings, and update files. This will permanently erase all Samba share configurations, user accounts, passwords, and custom settings. The add-on will restart with default settings. This action is irreversible and cannot be undone. Use with extreme caution."
+          },
+          "use_external_kernel_modules": {
+            "name": "Use external kernel modules (Experimental)",
+            "description": "⚠️ EXPERIMENTAL - ADVANCED USERS ONLY ⚠️ When enabled, downloads extra kernel modules from https://github.com/dianlight/hasos_more_modules matching your HAOS version and board, and loads them into the kernel. Each module is a separate .ko.xz file stored in /config/extra_modules. Already downloaded modules are reused. Missing or incompatible modules produce a warning, not an error."
+          }
+        },
+        "network": {
+          "3000/tcp": "Web interface (to use without Home Assistant)"
+        }
+      },
+      "sr": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Канал ажурирања SRAT",
+            "description": "Изаберите како се SRAT (Samba REST Administration Tool) ажурира: none, release, prerelease или develop."
+          },
+          "auto_update": {
+            "name": "Аутоматска ажурирања",
+            "description": "Аутоматски преузми и инсталирај SRAT ажурирања када су доступна на изабраном каналу ажурирања. Захтева да srat_update_channel буде постављен на нешто друго осим 'none'."
+          },
+          "log_level": {
+            "name": "Ниво логовања",
+            "description": "Подесите детаљност логова додатка (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Искључи SRAT аутентикацију",
+            "description": "Када је укључено, веб интерфејс је доступан без пријаве. Користите само у поузданим мрежама."
+          },
+          "disable_ipv6": {
+            "name": "Онемогући IPv6 стог",
+            "description": "Када је омогућено (подразумевано), додатак онемогућује IPv6 и приморава сервисе да се вежу само за IPv4. Подесите на false да дозволите IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Очисти директоријум надоградње",
+            "description": "Уклања све преузете SRAT бинарне ажурирања из директоријума података додатка. Користите само у хитним ситуацијама за чишћење оштећених датотека ажурирања. Ова акција је трајна и не може се поништити."
+          },
+          "factory_reset": {
+            "name": "Фабричко ресетовање",
+            "description": "⚠️ ОПАСНОСТ - ДЕСТРУКТИВНА АКЦИЈА ⚠️ Извршава потпуно фабричко ресетовање брисањем SQL базе података, свих конфигурација, подешавања и датотека ажурирања. Ово ће трајно избрисати све конфигурације Samba делидбе, корисничке налоге, лозинке и прилагођена подешавања. Додатак ће се поново покренути са подразумеваним подешавањима. Ова акција је неповратна и не може се поништити. Користите са изузетном опрезношћу."
+          },
+          "use_external_kernel_modules": {
+            "name": "Коришћење спољних модула језгра (Експериментално)",
+            "description": "⚠️ ЕКСПЕРИМЕНТАЛНО - САМО ЗА НАПРЕДНЕ КОРИСНИКЕ ⚠️ Када је омогућено, преузима додатне модуле језгра са https://github.com/dianlight/hasos_more_modules који одговарају вашој верзији HAOS и плочи, и учитава их у језгро. Сваки модул је посебна .ko.xz датотека сачувана у /config/extra_modules. Већ преузети модули се поново користе. Недостајући или некомпатибилни модули генеришу упозорење, не грешку."
+          }
+        },
+        "network": { "3000/tcp": "Веб интерфејс (без Home Assistant)" }
+      },
+      "th": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "ช่องอัปเดต SRAT",
+            "description": "เลือกวิธีที่ SRAT (Samba REST Administration Tool) อัปเดตตัวเอง: none, release, prerelease หรือ develop"
+          },
+          "auto_update": {
+            "name": "การอัปเดตอัตโนมัติ",
+            "description": "ดาวน์โหลดและติดตั้งการอัปเดต SRAT โดยอัตโนมัติเมื่อมีในช่องทางการอัปเดตที่เลือก ต้องตั้งค่า srat_update_channel เป็นค่าอื่นที่ไม่ใช่ 'none'"
+          },
+          "log_level": {
+            "name": "ระดับบันทึก",
+            "description": "ตั้งค่าระดับรายละเอียดของบันทึกส่วนเสริม (trace, debug, info, notice, warning, error, fatal)"
+          },
+          "leave_front_door_open": {
+            "name": "ปิดการยืนยันตัวตน SRAT",
+            "description": "เมื่อเปิดใช้งาน อินเทอร์เฟซเว็บจะเข้าถึงได้โดยไม่ต้องล็อกอิน ใช้เฉพาะ บนเครือข่ายที่เชื่อถือได้"
+          },
+          "disable_ipv6": {
+            "name": "ปิดการใช้งานสแตก IPv6",
+            "description": "เมื่อเปิดใช้งาน (ค่าเริ่มต้น) ส่วนเสริมจะปิดการใช้งาน IPv6 และบังคับให้บริการ ผูกเฉพาะกับ IPv4 เท่านั้น ตั้งค่าเป็น false เพื่ออนุญาต IPv6"
+          },
+          "clean_upgrade_dir": {
+            "name": "ล้างไดเรกทอรีอัปเกรด",
+            "description": "ลบการอัปเดตไบนารี SRAT ที่ดาวน์โหลดทั้งหมดออกจากไดเรกทอรีข้อมูลของส่วนเสริม ใช้เฉพาะในสถานการณ์ฉุกเฉินเท่านั้นเพื่อล้างไฟล์อัปเดตที่เสียหาย การดำเนินการ นี้เป็นการถาวรและไม่สามารถยกเลิกได้"
+          },
+          "factory_reset": {
+            "name": "รีเซ็ตเป็นค่าจากโรงงาน",
+            "description": "⚠️ อันตราย - การกระทำที่ทำลายล้าง ⚠️ ดำเนินการรีเซ็ตเป็นค่าจากโรงงานอย่างสมบูรณ์โดย การลบฐานข้อมูล SQL การกำหนดค่าทั้งหมด การตั้งค่า และไฟล์อัปเดต สิ่งนี้จะลบ การกำหนดค่าการแชร์ Samba ทั้งหมด บัญชีผู้ใช้ รหัสผ่าน และการตั้งค่าที่กำหนดเอง อย่างถาวร ส่วนเสริมจะรีสตาร์ทด้วยการตั้งค่าเริ่มต้น การกระทำนี้ไม่สามารถย้อนกลับได้ และไม่สามารถยกเลิกได้ ใช้ด้วยความระมัดระวังอย่างยิ่ง"
+          },
+          "use_external_kernel_modules": {
+            "name": "ใช้โมดูลเคอร์เนลภายนอก (ทดลอง)",
+            "description": "⚠️ ทดลอง - สำหรับผู้ใช้ขั้นสูงเท่านั้น ⚠️ เมื่อเปิดใช้งาน จะดาวน์โหลดโมดูลเคอร์เนลเพิ่มเติมจาก https://github.com/dianlight/hasos_more_modules ที่ตรงกับเวอร์ชัน HAOS และบอร์ดของคุณ แล้วโหลดลงในเคอร์เนล แต่ละโมดูลคือไฟล์ .ko.xz แยกต่างหากที่จัดเก็บใน /config/extra_modules โมดูลที่ดาวน์โหลดแล้วจะถูกนำมาใช้ซ้ำ โมดูลที่ขาดหายไปหรือเข้ากันไม่ได้จะสร้างคำเตือน ไม่ใช่ข้อผิดพลาด"
+          }
+        },
+        "network": {
+          "3000/tcp": "อินเทอร์เฟซเว็บ (ใช้โดยไม่มี Home Assistant)"
+        }
+      },
+      "zh-Hans": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "SRAT 更新通道",
+            "description": "选择 SRAT (Samba REST Administration Tool) 的更新方式：none、release、 prerelease 或 develop。"
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "日志级别",
+            "description": "设置附加组件日志的详细程度（trace、debug、info、notice、warning、error、 fatal）。"
+          },
+          "leave_front_door_open": {
+            "name": "禁用 SRAT 认证",
+            "description": "启用后，网页界面无需登录即可访问。仅在可信网络中使用。"
+          },
+          "disable_ipv6": {
+            "name": "禁用 IPv6 堆栈",
+            "description": "启用时（默认），插件将禁用 IPv6 并强制服务仅绑定到 IPv4。设置为 false 以允许 IPv6。"
+          },
+          "clean_upgrade_dir": {
+            "name": "清理升级目录",
+            "description": "从附加组件的数据目录中删除所有已下载的 SRAT 二进制更新。仅在紧急情况下 使用以清除损坏的更新文件。此操作是永久性的且无法撤消。"
+          },
+          "factory_reset": {
+            "name": "恢复出厂设置",
+            "description": "⚠️ 危险 - 破坏性操作 ⚠️ 通过删除 SQL 数据库、所有配置、设置和更新文件来执行完整的 恢复出厂设置。这将永久删除所有 Samba 共享配置、用户帐户、密码和自定义设置。 插件将使用默认设置重新启动。此操作不可逆且无法撤消。请极其谨慎使用。"
+          },
+          "use_external_kernel_modules": {
+            "name": "使用外部内核模块（实验性）",
+            "description": "⚠️ 实验性 - 仅限高级用户 ⚠️ 启用后，从 https://github.com/dianlight/hasos_more_modules 下载与您的 HAOS 版本和主板匹配的额外内核模块，并将其加载到内核中。每个模块是一个单独的 .ko.xz 文件，存储在 /config/extra_modules 中。已下载的模块会被重用。缺失或不兼容的模块会产生警告，而不是错误。"
+          }
+        },
+        "network": { "3000/tcp": "Web 界面（无需 Home Assistant）" }
+      },
+      "uk": {
+        "configuration": {
+          "srat_update_channel": {
+            "name": "Канал оновлення SRAT",
+            "description": "Виберіть, як SRAT (Samba REST Administration Tool) оновлюється: none, release, prerelease або develop."
+          },
+          "auto_update": {
+            "name": "Automatic updates",
+            "description": "Automatically download and install SRAT updates when available on the selected update channel. Requires srat_update_channel to be set to something other than 'none'."
+          },
+          "log_level": {
+            "name": "Рівень журналу",
+            "description": "Встановіть деталізацію журналів додатка (trace, debug, info, notice, warning, error, fatal)."
+          },
+          "leave_front_door_open": {
+            "name": "Вимкнути автентифікацію SRAT",
+            "description": "Якщо ввімкнено, вебінтерфейс доступний без входу. Використовуйте лише в довірених мережах."
+          },
+          "disable_ipv6": {
+            "name": "Вимкнути стек IPv6",
+            "description": "Коли увімкнено (за замовчуванням), доповнення вимикає IPv6 і змушує служби прив'язуватися лише до IPv4. Встановіть значення false, щоб дозволити IPv6."
+          },
+          "clean_upgrade_dir": {
+            "name": "Очистити каталог оновлень",
+            "description": "Видаляє всі завантажені двійкові оновлення SRAT з каталогу даних додатка. Використовуйте лише в надзвичайних ситуаціях для очищення пошкоджених файлів оновлень. Ця дія є незворотною."
+          },
+          "factory_reset": {
+            "name": "Скидання до заводських налаштувань",
+            "description": "⚠️ НЕБЕЗПЕКА - РУЙНІВНА ДІЯ ⚠️ Виконує повне скидання до заводських налаштувань шляхом видалення бази даних SQL, усіх конфігурацій, налаштувань і файлів оновлення. Це назавжди видалить усі конфігурації спільних ресурсів Samba, облікові записи користувачів, паролі та користувацькі налаштування. Додаток перезапуститься з налаштуваннями за замовчуванням. Ця дія є незворотною і не може бути скасована. Використовуйте з надзвичайною обережністю."
+          },
+          "use_external_kernel_modules": {
+            "name": "Використовувати зовнішні модулі ядра (Експериментально)",
+            "description": "⚠️ ЕКСПЕРИМЕНТАЛЬНО - ЛИШЕ ДЛЯ ДОСВІДЧЕНИХ КОРИСТУВАЧІВ ⚠️ Коли увімкнено, завантажує додаткові модулі ядра з https://github.com/dianlight/hasos_more_modules, що відповідають вашій версії HAOS та платі, і завантажує їх у ядро. Кожен модуль — це окремий файл .ko.xz, збережений у /config/extra_modules. Вже завантажені модулі використовуються повторно. Відсутні або несумісні модулі генерують попередження, а не помилку."
+          }
+        },
+        "network": { "3000/tcp": "Вебінтерфейс (без Home Assistant)" }
+      }
+    },
+    "ingress": true,
+    "signed": false,
+    "state": "started",
+    "webui": null,
+    "ingress_entry": "/api/hassio_ingress/LysWe5RT0hXZmDWd31x9L2KOxqa54LBUkB04H-iXpik",
+    "ingress_url": "/api/hassio_ingress/LysWe5RT0hXZmDWd31x9L2KOxqa54LBUkB04H-iXpik/index.html",
+    "ingress_port": 63644,
+    "ingress_panel": true,
+    "audio_input": null,
+    "audio_output": null,
+    "auto_update": false,
+    "ip_address": "172.30.32.1",
+    "version": "2026.11.0",
+    "update_available": false,
+    "watchdog": false,
+    "devices": [],
+    "system_managed": false,
+    "system_managed_config_entry": null,
+    "log_format": "plain",
+    "advanced": false
+  }
+}

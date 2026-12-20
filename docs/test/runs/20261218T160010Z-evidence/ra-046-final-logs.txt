@@ -1,0 +1,3 @@
+panic/fatal rc=1
+permdenied done
+core rc=0

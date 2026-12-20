@@ -1,0 +1,2 @@
+{"id":56,"status":"ignored","ignored":true}
+persistent_notifications:0

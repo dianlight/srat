@@ -1,0 +1,303 @@
+[
+  {
+    "name": "addons",
+    "disabled": false,
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "",
+      "path": "/addons",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:addons",
+      "is_mounted": false,
+      "invalid": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": false,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "ssl",
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/ssl",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:ssl",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "backup",
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/backup",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:backup",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "addon_configs",
+    "disabled": false,
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "",
+      "path": "/addon_configs",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:addon_configs",
+      "is_mounted": false,
+      "invalid": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": false,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "app_configs",
+    "disabled": false,
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/app_configs",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:app_configs",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "config",
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/config",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:config",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "share",
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/share",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:share",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "media",
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/media",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:media",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  },
+  {
+    "name": "local_apps",
+    "disabled": false,
+    "users": [
+      {
+        "username": "admin",
+        "password": null,
+        "is_admin": true,
+        "is_valid": true
+      }
+    ],
+    "timemachine": false,
+    "recycle_bin_enabled": false,
+    "guest_ok": false,
+    "timemachine_max_size": "",
+    "usage": "internal",
+    "subfolder": "",
+    "mount_point_data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/local_apps",
+      "root": "/",
+      "type": "ADDON",
+      "fstype": "",
+      "flags": null,
+      "custom_flags": null,
+      "device_id": "internal:local_apps",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "unknown"
+    },
+    "status": { "is_valid": true, "is_hidden": false }
+  }
+]

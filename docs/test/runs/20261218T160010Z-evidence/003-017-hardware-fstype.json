@@ -1,0 +1,58 @@
+[
+  {
+    "name": "sda1",
+    "ID_FS_TYPE": "vfat"
+  },
+  {
+    "name": "sda2",
+    "ID_FS_TYPE": "squashfs"
+  },
+  {
+    "name": "sda3",
+    "ID_FS_TYPE": "erofs"
+  },
+  {
+    "name": "sda4",
+    "ID_FS_TYPE": "squashfs"
+  },
+  {
+    "name": "sda5",
+    "ID_FS_TYPE": "erofs"
+  },
+  {
+    "name": "sda6",
+    "ID_FS_TYPE": null
+  },
+  {
+    "name": "sda7",
+    "ID_FS_TYPE": "ext4"
+  },
+  {
+    "name": "sda8",
+    "ID_FS_TYPE": "ext4"
+  },
+  {
+    "name": "sdd1",
+    "ID_FS_TYPE": "ext4"
+  },
+  {
+    "name": "sdd2",
+    "ID_FS_TYPE": "ext4"
+  },
+  {
+    "name": "sdd3",
+    "ID_FS_TYPE": "LVM2_member"
+  },
+  {
+    "name": "sdc1",
+    "ID_FS_TYPE": "ntfs"
+  },
+  {
+    "name": "sdb1",
+    "ID_FS_TYPE": "f2fs"
+  },
+  {
+    "name": "sdb2",
+    "ID_FS_TYPE": "exfat"
+  }
+]

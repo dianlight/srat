@@ -1,0 +1,2 @@
+FIRST GET after save: {'addons': True, 'addon_configs': True, 'app_configs': False, 'local_apps': False}
+FIRST GET after restore: {'addons': False, 'addon_configs': False, 'app_configs': False, 'local_apps': False}

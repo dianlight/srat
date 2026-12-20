@@ -1,0 +1,4 @@
+[SHARE]
+   browseable = yes
+   writeable = yes
+

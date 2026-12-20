@@ -1,0 +1,3 @@
+is_mounted=true path=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 fstype=ext4 disk_label=SRATLBL01 auto=true
+/dev/sdd1: LABEL="SRATLBL01" UUID="8d88fd07-bf85-4322-8b07-eeba9e077239" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="76dec7df-1c58-4f94-9182-e88b8ed6d42b"
+hello

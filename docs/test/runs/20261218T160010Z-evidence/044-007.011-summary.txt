@@ -1,0 +1,16 @@
+# 007.011 custom-component-zip-layout - evidence (2026-12-19) - SKIP
+
+Preparation step 3 requires the ha_custom_component lab feature:
+  GET /api/lab_features -> ha_custom_component absent from the list (only hdidle, smb_conf,
+  ha_use_nfs, smb_over_quic, addon_mdns). GET /api/settings/homeassistant/custom-component/status -> 403
+  "alpha feature not available in release builds" (production build gate, api/setting.go:58).
+
+Required artifact probe (upgrade dir):
+  ssh root@192.168.0.68 -p 22222 'test -f /mnt/data/supervisor/app_configs/local_sambanas2/upgrade/srat.zip'
+  -> ZIP_MISSING
+  upgrade dir contains only: srat-cli, srat-server-musl
+  find /mnt/data/supervisor/app_configs -maxdepth 4 -name "*srat*.zip" -> no results
+
+No srat.zip to inspect and the internal install endpoints are unavailable in this build.
+
+RESULT: SKIP

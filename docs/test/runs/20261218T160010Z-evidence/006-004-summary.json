@@ -1,0 +1,5 @@
+{
+  "repair_command_frames": 4,
+  "actions": { "upsert": 3, "delete": 1 },
+  "problem_reappeared": true
+}

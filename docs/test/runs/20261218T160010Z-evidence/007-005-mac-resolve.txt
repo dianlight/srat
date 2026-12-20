@@ -1,0 +1,6 @@
+# dns-sd -L 2026-12-19T07:15:47Z
+Lookup HOMEASSISTANT2._smb._tcp.local.
+DATE: ---Sat 19 Dec 2026---
+ 8:15:47.293  ...STARTING...
+ 8:15:47.294  HOMEASSISTANT2._smb._tcp.local. can be reached at local-sambanas2.local.:445 (interface 12)
+ path=/

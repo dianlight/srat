@@ -1,0 +1,20 @@
+# 007.009 alert-settings-api - evidence summary (2026-12-19)
+
+Baseline: alert_protected_mode=true, alert_addon_config_changed=true, alert_custom_component=true,
+hostname=homeassistant2, protected=false (Supervisor).
+
+1. GET /api/settings -> all three alert_* present and true. PASS
+2. PUT alert_protected_mode=false -> HTTP 200; raw body contains "alert_protected_mode":false. PASS
+3. GET /api/settings -> alert_protected_mode=false persisted. PASS
+4. protected=true (Supervisor security API) + toggle OFF + restart -> GET /api/problems has no
+   protected_mode key (emission suppressed at source). PASS
+5. PUT alert_protected_mode=true + restart -> protected_mode present: {"ignored":false,"status":"updated","id":49}. PASS
+6. PUT /api/problems/protected_mode {"ignored":true,"status":"ignored"} -> 200, ignored=true;
+   restart -> still {"ignored":true,"status":"ignored","repeating":3} (re-emit did not clear ignore). PASS
+7. PUT alert_protected_mode=false -> protected_mode count=0 without DELETE. PASS
+8. Restore: alert_protected_mode=true, hostname round-trip PUT 200 (homeassistant2),
+   DELETE /api/problems/protected_mode -> 204, protected=false, restart.
+   Final: alert_* all true, protected_mode count 0, Supervisor protected=False, health 200.
+   Addon logs tail: no panic/FATAL (grep exit 1).
+
+RESULT: PASS

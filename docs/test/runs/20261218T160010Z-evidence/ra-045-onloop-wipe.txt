@@ -1,0 +1,9 @@
+== ON loop: stop + wipe DB ==
+stopped
+0
+start rc=1
+health 200
+{"state":"startup","protected":true}
+{"options":{"srat_update_channel":"develop","auto_update":true,"log_level":"warning","leave_front_door_open":false,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false}}
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+/usr/local/bin/srat-server-musl -port 63644 -protected-mode -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel warning -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only

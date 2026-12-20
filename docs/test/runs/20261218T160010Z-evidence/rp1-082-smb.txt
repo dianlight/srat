@@ -1,0 +1,11 @@
+== pdbedit ==
+u60263:1002:
+== smbclient NEW pass ==
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	ADDON_CONFIGS   Disk      
+	ADDONS          Disk      
+	APP_CONFIGS     Disk      
+== smbclient OLD pass ==
+session setup failed: NT_STATUS_LOGON_FAILURE

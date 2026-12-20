@@ -1,0 +1,16 @@
+{
+  "disk_label": "SRATLBL01",
+  "disk_size": 1073184768,
+  "path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+  "root": "/",
+  "type": "ADDON",
+  "fstype": "ext4",
+  "flags": [{ "name": "relatime" }, { "name": "rw" }, { "name": "relatime" }],
+  "custom_flags": [{ "name": "rw" }, { "name": "rw" }],
+  "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+  "is_mounted": true,
+  "is_to_mount_at_startup": true,
+  "is_write_supported": true,
+  "time_machine_support": "supported",
+  "refresh_version": 5
+}

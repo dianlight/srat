@@ -1,0 +1,40 @@
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mservice/hardware_service.go:601[0m Anomalous partition count increase without local partitioning action [2mdisk_key=[0m7966051146147389472 [2mserial=[0m7966051146147389472 [2mdisk_id=[0musb-Flash_Disk_3.0_7966051146147389472-0:0 [2mprevious_partition_count=[0m1 [2mcurrent_partition_count=[0m2 [2mnew_partitions=[0msdb1,sdb2
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0musb-Flash_Disk_3.0_7966051146147389472-0:0-part2 [2mpath=[0m/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 [2mpath=[0m/mnt/test_wd_part2
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 [2mpath=[0m/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mservice/hardware_service.go:601[0m Anomalous partition count increase without local partitioning action [2mdisk_key=[0m23482W805056 [2mserial=[0m23482W805056 [2mdisk_id=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056 [2mprevious_partition_count=[0m2 [2mcurrent_partition_count=[0m3 [2mnew_partitions=[0msdd3
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 [2mpath=[0m/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 [2mpath=[0m/mnt/test_wd_part2
+[2m2026-12-19T10:44:13+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0musb-Flash_Disk_3.0_7966051146147389472-0:0-part2 [2mpath=[0m/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2
+[2m2026-12-19T10:44:14+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 [2mpath=[0m/mnt/test_wd_part2
+[2m2026-12-19T10:44:14+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0mata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2 [2mpath=[0m/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2
+[2m2026-12-19T10:44:14+01:00[0m [33mWARN[0m [2mvolume/mount_repository.go:256[0m Failed to delete stale mount point row [2mdevice=[0musb-Flash_Disk_3.0_7966051146147389472-0:0-part2 [2mpath=[0m/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2
+nmbd version 4.23.8 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2025
+Looking up status of 127.0.0.1
+	HOMEASSISTANT2  <00> -         B <ACTIVE> 
+	HOMEASSISTANT2  <03> -         B <ACTIVE> 
+	HOMEASSISTANT2  <20> -         B <ACTIVE> 
+	TWG1909         <00> - <GROUP> B <ACTIVE> 
+	TWG1909         <1e> - <GROUP> B <ACTIVE> 
+
+	MAC Address = 00-00-00-00-00-00
+
+do_connect: Connection to localhost failed (Error NT_STATUS_CONNECTION_REFUSED)
+smbd version 4.23.8 started.
+Copyright Andrew Tridgell and the Samba Team 1992-2025
+Anonymous login successful
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	ADDON_CONFIGS   Disk      
+	ADDONS          Disk      
+	APP_CONFIGS     Disk      
+	BACKUP          Disk      
+	CONFIG          Disk      
+	LOCAL_APPS      Disk      
+	MEDIA           Disk      
+	SHARE           Disk      
+	SSL             Disk      
+	IPC$            IPC       IPC Service (SambaNAS2 HomeAssistant)
+SMB1 disabled -- no workgroup available

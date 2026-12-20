@@ -1,0 +1,20 @@
+{"result":"ok","data":{}}
+HTTP:200
+== option check ==
+{"factory_reset":true}
+== restart for factory reset (OFF) ==
+rc=0
+health 200
+state=started
+{"factory_reset":false,"protected":false}
+s6-rc: info: service factory-reset: starting
+[31m║                       ⚠️  FACTORY RESET IN PROGRESS  ⚠️                       ║[0m
+[12:15:48] WARNING: [33mStarting factory reset process...[0m
+[32m║                      ✅  FACTORY RESET COMPLETED  ✅                         ║[0m
+s6-rc: info: service factory-reset successfully started
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+total 113876
+drwxr-xr-x    2 root     root          4096 Dec 19 11:44 .
+drwxr-xr-x    3 root     root          4096 Dec 19 12:15 ..
+-rwxr-xr-x    1 root     root      54341792 Dec 19 11:43 srat-cli
+-rwxr-xr-x    1 root     root      62244048 Dec 19 11:44 srat-server-musl

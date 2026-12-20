@@ -1,0 +1,73 @@
+2026-12-19 17:27:40.254+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection lost (WebSocket closed) after 4268.7s, reconnecting immediately
+2026-12-19 17:27:40.264+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:27:40.266+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: 503, message='Invalid response status', url='ws
+2026-12-19 17:27:40.266+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:27:40.269+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: 503, message='Invalid response status', url='
+2026-12-19 17:27:40.269+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:27:43.289+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:27:43.290+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [Timeout while c
+2026-12-19 17:27:48.303+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:27:48.305+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:27:48.306+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:27:48.308+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:27:48.308+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:27:48.312+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:27:48.312+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:27:53.325+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:27:53.327+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:27:53.327+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:27:53.330+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:27:53.330+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:27:53.333+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:27:53.334+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:27:58.347+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:27:58.349+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:27:58.350+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:27:58.352+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:27:58.353+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:27:58.355+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:27:58.356+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:28:03.369+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:03.372+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:28:03.372+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:28:03.374+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:28:03.374+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:28:03.378+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:28:03.378+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:28:08.391+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:08.393+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:28:08.394+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:28:08.396+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:28:08.396+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:28:08.399+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:28:08.399+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:28:13.412+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:13.415+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:28:13.415+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:28:13.418+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:28:13.418+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:28:13.421+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:28:13.421+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:28:18.435+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:18.437+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:28:18.437+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:28:18.440+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:28:18.440+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:28:18.443+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:28:18.443+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:28:23.454+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:23.456+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:28:23.456+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:28:23.457+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:28:23.457+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:28:23.460+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:28:23.461+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [DNS server retu
+2026-12-19 17:28:28.468+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:28.469+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://127.0.0.1:63644/ws: Cannot connect to host 127.0.0.1:63644 ssl:defa
+2026-12-19 17:28:28.469+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://172.30.32.1:63644/ws
+2026-12-19 17:28:28.470+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://172.30.32.1:63644/ws: Cannot connect to host 172.30.32.1:63644 ssl:
+2026-12-19 17:28:28.470+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://local-sambanas2:63644/ws
+2026-12-19 17:28:28.472+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed for ws://local-sambanas2:63644/ws: Cannot connect to host local-sambanas2:63
+2026-12-19 17:28:28.472+01:00 WARNING (MainThread) [custom_components.srat.websocket_client] SRAT WebSocket connection failed (Cannot connect to host local-sambanas2:63644 ssl:default [Connect call fa
+2026-12-19 17:28:33.481+01:00 DEBUG (MainThread) [custom_components.srat.websocket_client] Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws
+2026-12-19 17:28:33.593+01:00 INFO (MainThread) [custom_components.srat.websocket_client] Connected to SRAT WebSocket at ws://127.0.0.1:63644/ws

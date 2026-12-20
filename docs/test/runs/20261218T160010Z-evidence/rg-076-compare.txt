@@ -1,0 +1,24 @@
+PASS disk.size_bytes: expected=512110190592 actual=512110190592
+PASS disk.partition_count: expected=3 actual=3
+PASS disk.model: expected='WD PC SN740 SDDPNQD-512G-2006' actual='WD PC SN740 SDDPNQD-512G-2006'
+PASS disk.serial: expected='23482W805056' actual='23482W805056'
+PASS disk.connection_bus: expected='usb' actual='usb'
+PASS disk.removable: expected=True actual=True
+PASS part.device: expected='sdd1' actual='sdd1'
+PASS part.disk_id: expected='ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056' actual='ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056'
+PASS part.size_bytes: expected=1127219200 actual=1127219200
+PASS part.mounted_count: expected=1 actual=1
+PASS part.mount_path: expected='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1' actual='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1'
+PASS part.system: expected=False actual=False
+PASS io.device_name: expected='sdd' actual='sdd'
+PASS io.read_iops: expected=0.0 actual=0.0
+PASS io.write_iops: expected=0.0 actual=0.0
+PASS io.read_latency_ms: expected=0.0 actual=0.0
+PASS io.write_latency_ms: expected=0.0 actual=0.0
+PASS phealth.fstype: expected='ext4' actual='ext4'
+PASS phealth.mount_point: expected='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1' actual='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1'
+PASS phealth.free_space_bytes: expected=1072885760 actual=1072885760
+PASS phealth.total_space_bytes: expected=1073184768 actual=1073184768
+
+SUMMARY 21/21 checks passed
+entities: disk=connected partition=mounted io=0.00 phealth=1072885760 global=11.00

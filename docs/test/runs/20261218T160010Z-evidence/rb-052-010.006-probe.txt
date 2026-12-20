@@ -1,0 +1,71 @@
+== Case 052 010.006 hacs-nested-zip-rejected  2026-12-19T11:36:52Z ==
+== Subject: md5=b0594302f04f71b6bf3a418f2ade8f86 version=2026.12.19-dev.1 ==
+
+== Prep 1: addon started ==
+started
+== Prep 2: health ==
+200
+== Prep 3: zip exists ==
+-rw-r--r--    1 root     root        290674 Dec 19 12:36 /addon_configs/local_sambanas2/upgrade/srat.zip
+
+== Exec 1: unzip -l ==
+Archive:  /addon_configs/local_sambanas2/upgrade/srat.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     5693  2026-11-07 18:05   coordinator.py
+     5216  2026-11-07 18:05   mdns_service.py
+    26170  2026-11-07 18:05   sensor.py
+     1856  2026-11-07 18:05   sse_parser.py
+    16149  2026-12-10 12:46   websocket_client.py
+        0  2026-11-07 18:05   brand/
+    34150  2026-11-07 18:05   brand/icon.png
+   102607  2026-08-22 23:44   brand/icon@2x.png
+    32860  2026-08-22 23:44   brand/logo.png
+    91574  2026-08-22 23:44   brand/logo@2x.png
+     7810  2026-11-07 18:05   __init__.py
+     2894  2026-11-07 18:05   connection.py
+     7603  2026-12-06 08:43   repairs.py
+      498  2026-12-19 11:42   manifest.json
+     2454  2026-11-07 18:05   strings.json
+        0  2026-11-07 18:05   translations/
+      808  2026-08-22 23:44   translations/nl.json
+      954  2026-08-22 23:44   translations/ja.json
+      843  2026-08-22 23:44   translations/de.json
+     1094  2026-08-22 23:44   translations/ru.json
+      819  2026-08-22 23:44   translations/pl.json
+      821  2026-08-22 23:44   translations/pt.json
+== Exec 2: nested srat/ entries (must be empty) ==
+grep_rc=1
+== Exec 3: manifest.json at root ==
+      498  2026-12-19 11:42   manifest.json
+== Exec 4: __init__.py at root ==
+     7810  2026-11-07 18:05   __init__.py
+
+== Validation 1: install endpoint ==
+install: 200
+== Validation 2: filesystem layout ==
+/homeassistant/custom_components/srat/manifest.json
+rc=0
+ls: /homeassistant/custom_components/srat/srat/manifest.json: No such file or directory
+nested_rc=1
+== Validation 3: cleanup DELETE ==
+delete: 200
+== Validation 4: logs tail ==
+panic_fatal_grep_rc=1
+
+duration_s=2
+== post-case env restore: status after DELETE ==
+{"installed":false,"installed_version":null,"connected":false}
+== reinstall to restore baseline (was installed at case start) ==
+install: 200
+{"installed":true,"installed_version":"2026.12.19-dev.1","connected":false}
+== watcher reaction to srat.zip in upgrade dir ==
+/__/|_|  \__,_| \__|     \__||_||_|[0m[96;1mupgrade[0;22m
+[2m2026-12-19T12:35:20+01:00[0m [32mINFO[0m [2mservice/upgrade_service.go:197[0m Starting file watcher for develop channel updates using fsnotify [2mwatch_dir=[0m/config/upgrade
+[2m2026-12-19T12:35:22+01:00[0m [32mINFO[0m [2mservice/upgrade_service.go:197[0m Starting file watcher for develop channel updates using fsnotify [2mwatch_dir=[0m/config/upgrade
+== remove srat.zip from upgrade dir ==
+total 113876
+drwxr-xr-x    2 root     root          4096 Dec 19 12:37 .
+drwxr-xr-x    3 root     root          4096 Dec 19 12:35 ..
+-rwxr-xr-x    1 root     root      54341792 Dec 19 11:43 srat-cli
+-rwxr-xr-x    1 root     root      62244048 Dec 19 11:44 srat-server-musl

@@ -1,0 +1,6 @@
+{"disk_label":"FSTESTF2FS","disk_size":207618048,"path":"/mnt/FSTESTF2FS","root":"/","type":"ADDON","fstype":"f2fs","flags":[],"custom_flags":[],"device_id":"usb-Flash_Disk_3.0_7966051146147389472-0:0-part1","is_mounted":true,"is_to_mount_at_startup":false,"is_write_supported":true,"time_machine_support":"unknown"}
+
+HTTP:200
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Not Acceptable","status":406,"detail":"\"path cannot be empty\"","errors":[{"message":"Umount Fail"}]}
+
+HTTP:406

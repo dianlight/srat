@@ -1,0 +1,30 @@
+options:
+  auto_update: true
+  clean_upgrade_dir: false
+  disable_ipv6: true
+  factory_reset: false
+  leave_front_door_open: false
+  log_level: warning
+  srat_update_channel: none
+  use_external_kernel_modules: false
+privileged:
+- SYS_ADMIN
+- SYS_RAWIO
+- SYS_RESOURCE
+- SYS_MODULE
+protected: false
+rating: 1
+repository: local
+schema:
+  options:
+  - none
+  - release
+  - prerelease
+  - develop
+  type: select
+- name: auto_update
+  optional: true
+  type: boolean
+- name: log_level
+  optional: true
+  options:

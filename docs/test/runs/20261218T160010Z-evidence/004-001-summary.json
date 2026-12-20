@@ -1,0 +1,12 @@
+{
+  "base_count": 1,
+  "final_count": 1,
+  "create": 201,
+  "duplicate": 409,
+  "empty_pw": 422,
+  "edit": 200,
+  "delete": 204,
+  "second_delete": 404,
+  "samba_good": "OK",
+  "samba_wrong": "NT_STATUS_LOGON_FAILURE"
+}

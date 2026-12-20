@@ -1,0 +1,9 @@
+# dns-sd -B 2026-12-19T07:08:56Z
+Browsing for _smb._tcp.local.
+DATE: ---Sat 19 Dec 2026---
+ 8:08:56.337  ...STARTING...
+Timestamp     A/R    Flags  if Domain               Service Type         Instance Name
+ 8:08:56.338  Add        2  12 local.               _smb._tcp.           HOMEASSISTANT2
+ 8:08:56.451  Add        3   1 local.               _smb._tcp.           M1 MacBook Pro (46165)
+ 8:08:56.451  Add        3  12 local.               _smb._tcp.           M1 MacBook Pro (46165)
+ 8:08:56.451  Add        2  27 local.               _smb._tcp.           M1 MacBook Pro (46165)

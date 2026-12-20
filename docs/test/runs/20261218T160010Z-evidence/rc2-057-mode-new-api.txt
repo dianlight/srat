@@ -1,0 +1,4 @@
+addons hidden= True disabled= False
+addon_configs hidden= True disabled= False
+app_configs hidden= False disabled= False
+local_apps hidden= False disabled= False

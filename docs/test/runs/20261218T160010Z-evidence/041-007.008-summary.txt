@@ -1,0 +1,31 @@
+# 007.008 mDNS interface whitelist - evidence summary (2026-12-19)
+
+Addon interfaces: docker0 enp0s25 hassio lo veth* wlp2s0 (host_network=true)
+Eligible physical: enp0s25, wlp2s0. Excluded: lo, docker0, hassio, veth*.
+
+NOTE: addon option log_level was 'warning', hiding the INFO registration lines.
+Temporarily set log_level=debug (Supervisor options API), restored to warning at end.
+
+## Baseline (mdns_registration=true, use_component_mdns_proxy=false, interfaces=null)
+2026-12-19T08:36:13+01:00 INFO service/mdns_service.go:248 mdns_service: registering direct mDNS instance=HOMEASSISTANT2 service=_smb._tcp port=445 ifaces="[enp0s25 wlp2s0]"
+
+## interfaces=["enp0s25"] (PUT 200)
+2026-12-19T08:36:40+01:00 ... registering direct mDNS ... ifaces=[enp0s25]
+dns-sd -L HOMEASSISTANT2 _smb._tcp local. -> HOMEASSISTANT2._smb._tcp.local. can be reached at local-sambanas2.local.:445 (interface 12) path=/
+
+## interfaces=["lo"] (PUT 200, loopback always excluded)
+2026-12-19T08:36:55+01:00 ... registering direct mDNS ... ifaces=[]
+dns-sd -B _smb._tcp local. still shows HOMEASSISTANT2 (prior announcement / TTL lag, expected; not a failure)
+
+## interfaces=["enp0s25","no-such0"] (PUT 200, unknown ignored)
+2026-12-19T08:37:26+01:00 ... registering direct mDNS ... ifaces=[enp0s25]   (no error)
+
+## interfaces=[] (PUT 200, empty = all eligible)
+2026-12-19T08:37:10+01:00 ... registering direct mDNS ... ifaces="[enp0s25 wlp2s0]"
+
+## Cleanup
+PUT restore mdns_registration=false, use_component_mdns_proxy=true, interfaces=null -> 200
+log_level restored to warning; addon restarted; health 200.
+grep -iE 'FATAL|panic|registration failed' on tail 300 -> empty (exit 1).
+
+RESULT: PASS

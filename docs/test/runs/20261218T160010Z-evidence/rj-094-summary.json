@@ -1,0 +1,146 @@
+{
+  "case": "094",
+  "started_at": "2026-12-19T16:54:08.932Z",
+  "finished_at": "2026-12-19T16:54:29.854Z",
+  "duration_s": 21,
+  "checks": [
+    {
+      "name": "prep: API health 200",
+      "ok": true,
+      "detail": "read_only is not exposed by /api/hello (404); hello read_only is false by default (protected=false)"
+    },
+    {
+      "name": "WS hello frame was mocked read_only=true",
+      "ok": true,
+      "detail": "mock count=1 (separator 'event: hello')"
+    },
+    {
+      "name": "read-only: General Hostname disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: General Workgroup disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Local Master switch disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Compatibility Mode switch disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Devices Bind All Interfaces disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Devices Multi Channel disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Devices SMB over QUIC disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Access Control Allow Hosts input disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: add suggested button not rendered (hidden, not just disabled)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "read-only: Telemetry Mode select disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: HA Export Stats switch disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: HA Use NFS switch disabled",
+      "ok": true,
+      "detail": "count=1 disabled=true"
+    },
+    {
+      "name": "read-only: Apply disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "read-only: Reset disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "native-setter dirty attempt kept Apply disabled",
+      "ok": true,
+      "detail": "hostname now=-bad-"
+    },
+    {
+      "name": "native-setter dirty attempt kept Reset disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "read-only: no PUT /api/settings fired",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "read-only: no console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "read-only: no act warnings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no-mock: Hostname enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-mock: Workgroup enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-mock: Local Master switch enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-mock: dirty enables Apply",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no-mock: no PUT fired (nothing saved)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 26,
+  "failed": 0,
+  "result": "pass",
+  "notes": [
+    "Simulation method: Playwright routeWebSocket on **/ws, forwarding both directions and replacing \"read_only\":false with true in the hello frame (event: hello with a space). Fresh context used for the no-mock half (routeWebSocket cannot be removed by unrouteAll).",
+    "Addon read_only is not exposed by /api/hello (404); nothing was persisted, so no restore was needed."
+  ],
+  "version_under_test": "2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start; no restart in this case)"
+}

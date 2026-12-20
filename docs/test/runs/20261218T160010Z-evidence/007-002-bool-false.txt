@@ -1,0 +1,3 @@
+bool-false-put http=200
+{"local_master":false,"allow_guest":false,"has_local_master":true,"has_allow_guest":true}
+1

@@ -1,0 +1,15 @@
+== door-open CORS preflight evil ==
+HTTP/1.1 204 No Content
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET
+Access-Control-Allow-Origin: https://evil.example
+Access-Control-Max-Age: 300
+Vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+Date: Sat, 19 Dec 2026 08:14:54 GMT
+
+== door-open WS evil ==
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+

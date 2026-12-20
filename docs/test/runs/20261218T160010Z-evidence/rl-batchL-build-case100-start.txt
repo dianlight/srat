@@ -1,0 +1,2 @@
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+started=2026-12-19T17:37:32.023257875Z status=running

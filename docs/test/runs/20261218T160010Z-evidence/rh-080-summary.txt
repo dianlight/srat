@@ -1,0 +1,90 @@
+{
+ "tabs": [
+  "DASHBOARD",
+  "VOLUMES",
+  "SHARES",
+  "USERS",
+  "SETTINGS",
+  "SMB.CONF",
+  "API DOCS"
+ ],
+ "usersTitleCount": 2,
+ "treeCount": 1,
+ "treeItems": [
+  {
+   "id": "_r_4a_-group-admin",
+   "expanded": "true",
+   "text": "Administrators | 1 |  | admin |  | Admin | 9 shares"
+  },
+  {
+   "id": "_r_4a_-admin",
+   "expanded": null,
+   "text": "admin |  | Admin | 9 shares"
+  }
+ ],
+ "placeholderVisible": true,
+ "details": {
+  "adminHeading": 1,
+  "administratorChip": 1,
+  "avatarAdminIcon": 3,
+  "shareChips": [
+   "1",
+   "Admin",
+   "9 shares",
+   "Administrator",
+   "9 share(s) assigned",
+   "addons",
+   "ssl",
+   "backup",
+   "addon_configs",
+   "app_configs",
+   "config",
+   "share",
+   "media",
+   "local_apps"
+  ],
+  "panelExcerpt": "Users\nAdministrators\n1\n\nadmin\n\nAdmin\n9 shares\nadmin\nAdministrator\n9 share(s) assigned\nUser Information\nRead/Write Shares\naddons\nssl\nbackup\naddon_configs\napp_configs\nconfig\nshare\nmedia\nlocal_apps\nRead-Only Shares\n\nNo read-only shares assigned\n\nUser Type\n\nThis is the administrator account. The admin user can be renamed but not deleted. There can only be one admin user.\n\n",
+  "adminNotePresent": true
+ },
+ "localStorage": {
+  "selected": "admin",
+  "expanded": "[\"group-admin\",\"group-users\"]"
+ },
+ "afterReload": {
+  "detailsVisible": true,
+  "placeholderVisible": false,
+  "localStorage": {
+   "selected": "admin",
+   "expanded": "[\"group-admin\",\"group-users\"]"
+  }
+ },
+ "afterCollapse": "[\"group-users\"]",
+ "afterExpand": "[\"group-admin\",\"group-users\"]",
+ "consoleErrors": [],
+ "actWarnings": [],
+ "apiUsersNet": [
+  {
+   "status": 200,
+   "method": "GET",
+   "url": "http://192.168.0.68:3000/api/users"
+  },
+  {
+   "status": 200,
+   "method": "GET",
+   "url": "http://192.168.0.68:3000/api/users"
+  },
+  {
+   "status": 200,
+   "method": "GET",
+   "url": "http://192.168.0.68:3000/api/users"
+  }
+ ],
+ "websockets": [
+  "ws://localhost:3080/_bun/hmr",
+  "ws://192.168.0.68:3000/ws",
+  "ws://localhost:3080/_bun/hmr",
+  "ws://192.168.0.68:3000/ws",
+  "ws://localhost:3080/_bun/hmr",
+  "ws://192.168.0.68:3000/ws"
+ ]
+}

@@ -1,0 +1,35 @@
+# Case 071 / 003.005_format-partition-label-and-mount (DESTRUCTIVE)
+Run: 20261218T160010Z remote batch F (MAIN)
+Subject: srat-server-musl md5 b0594302f04f71b6bf3a418f2ade8f86, version 2026.12.19-dev.1 (verified at case start)
+Environment: HA 192.168.0.68, addon local_sambanas2, frontend http://localhost:3080 (private Chrome over CDP :9333)
+
+Preparation
+- Addon started; GET /api/health -> 200 alive:true.
+- TEST_PARTITION_ID=ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 (/mnt/...-part1), non-system data partition.
+- SAFETY precheck (lsblk host :22222 + container before format, rf-071-lsblk-before.txt):
+  sdd1 1G ext4 part (target), sdd2 2G ext4 part, sdd3 473.9G LVM2_member part -> target is NOT system and NOT an LVM member.
+- TEST_FSTYPE=ext4, TEST_LABEL=SRATFMT02. GET /filesystem/support?fstype=ext4 -> canFormat:true, labelRule ^[^\x00/]{1,16}$.
+- Baseline label recorded: SRATLBL01 (ext4), mounted.
+- Format requires unmounted: DELETE /api/volume?mount_path=...&force=true -> 204 BUT the volume was immediately remounted because automatic mount was enabled (mount | grep sdd1 still present).
+  -> UI DISABLE AUTOMATIC MOUNT first, then DELETE force -> 204 and mount table no longer contains sdd1; API is_mounted:false. (Deviation/observation: automount re-mounts after unmount.)
+
+Execution (UI)
+- VOLUMES -> WD disk -> select SRATFMT02/SRATLBL01 leaf: detail "Not Mounted", Actions include FORMAT PARTITION (and MOUNT PARTITION). Screenshot rf-071-unmounted-detail.png.
+- FORMAT PARTITION -> dialog "Format Partition: SRATLBL01": filesystem type EXT4, label field, Force OFF, Verbose -> ON -> FORMAT.
+- Progress reached SUCCESS 100%: "Format operation completed successfully for /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1". Screenshots rf-071-format-dialog-filled.png, rf-071-format-result.png.
+- Volumes tree node re-selected: shows SRATFMT02 (rf-071-tree-new-label.png).
+- Mount via UI: select SRATFMT02 leaf -> MOUNT PARTITION -> "Mount Volume: SRATFMT02 (...)" dialog -> MOUNT -> toast "Volume /mnt/...-part1 mounted successfully." Screenshot rf-071-mounted-ui.png.
+
+Verification
+- Freshness assertion (within 30s): t+5s GET /api/volumes partition name=SRATFMT02 == GET /filesystem/label label=SRATFMT02, filesystem_info.type=ext4. No #1063-style staleness.
+- Container blkid /dev/sdd1 -> LABEL="SRATFMT02" TYPE="ext4"; lsblk sdd1 ext4 SRATFMT02 <mountpoint>.
+- GET /api/volumes mount_point_data {is_mounted:true, path:/mnt/...-part1, fstype:ext4, disk_label:SRATFMT02}.
+- Write/read smoke in container: echo hello > /mnt/<pid>/.srat_fmt_test && cat -> "hello" and file removed.
+
+Validation
+- WS freshness (rf-071-ws-volumes.log): 14s capture during unmount+mount toggle; last volumes frames is_mounted=[True,False,True] matching the transitions; final WS state == concurrent REST (true).
+- Addon logs (last 15m): 0 ERROR/panic/FATAL (excluding known mount_activation_error noise; count 0 overall).
+- Partition left mounted with the new label SRATFMT02 (per test objective).
+
+Result: PASS.
+Deviations: automount had to be disabled before unmount (re-mounted immediately otherwise); UI log viewer repeats the same mke2fs lines (cosmetic); confirm dialog UNMOUNT stays disabled until the acknowledgement checkbox is ticked (material-ui-confirm behavior).

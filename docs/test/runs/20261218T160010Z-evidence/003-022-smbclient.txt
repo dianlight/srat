@@ -1,0 +1,21 @@
+=== mount_smbfs external write test ===
+mount_rc=
+put_rc=0
+total 4704
+drwx------   1 ltarantino  staff  16384 Dec 18 22:07 .
+drwxr-xr-x@ 11 ltarantino  staff    352 Dec 18 22:07 ..
+-rwx------   1 ltarantino  staff   4096 Dec 18 22:07 ._srat-rw-1797628014.txt
+-rwx------   1 ltarantino  staff     23 Nov 19 11:17 a24-1795083314.txt
+drwx------   1 ltarantino  staff  16384 Nov  1 11:40 admin-exfat
+-rwx------   1 ltarantino  staff     17 Nov 19 11:13 b2-1795083202.txt
+-rwx------   1 ltarantino  staff     19 Nov 19 11:16 b24-1795083314.txt
+-rwx------   1 ltarantino  staff     26 Nov 19 10:03 back-1795078980.txt
+-rwx------   1 ltarantino  staff     26 Nov 19 10:08 back-1795079239.txt
+get_rc=0
+ROUNDTRIP_OK
+=== wrong password (expect failure) ===
+mount_smbfs: mount error: //rwu28014:WrongPass@192.168.0.68/RWTEST_1797628014: File exists
+badpass_rc=
+=== retry wrong password ===
+mount_smbfs: server rejected the connection: Authentication error
+badpass_rc=

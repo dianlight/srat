@@ -1,0 +1,1481 @@
+[
+  {
+    "legacy_device_name": "sdc",
+    "legacy_device_path": "/dev/sdc",
+    "device_path": "/dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0",
+    "connection_bus": "usb",
+    "ejectable": true,
+    "partitions": {
+      "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1": {
+        "legacy_device_path": "/dev/sdc1",
+        "legacy_device_name": "sdc1",
+        "device_path": "/dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+        "id": "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+        "uuid": "by-uuid-6E82BC48762CE82E",
+        "disk_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+        "fs_type": "ntfs",
+        "filesystem_info": {
+          "name": "ntfs",
+          "type": "ntfs3",
+          "description": "NTFS Filesystem",
+          "custom_mount_flags": [
+            {
+              "name": "uid",
+              "description": "Set owner of all files to user ID",
+              "needsValue": true,
+              "value_description": "User ID (numeric)",
+              "value_validation_regex": "^[0-9]+$"
+            },
+            {
+              "name": "gid",
+              "description": "Set group of all files to group ID",
+              "needsValue": true,
+              "value_description": "Group ID (numeric)",
+              "value_validation_regex": "^[0-9]+$"
+            },
+            {
+              "name": "fmask",
+              "description": "Set file permissions mask (octal)",
+              "needsValue": true,
+              "value_description": "Octal permission mask (e.g., 0022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "dmask",
+              "description": "Set directory permissions mask (octal)",
+              "needsValue": true,
+              "value_description": "Octal permission mask (e.g., 0022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "permissions",
+              "description": "Respect NTFS permissions"
+            },
+            {
+              "name": "acl",
+              "description": "Enable POSIX Access Control Lists support"
+            },
+            {
+              "name": "exec",
+              "description": "Allow executing files (use with caution)"
+            },
+            {
+              "name": "iocharset",
+              "description": "I/O character set (e.g., utf8)",
+              "needsValue": true,
+              "value_description": "Character set name (e.g., utf8)",
+              "value_validation_regex": "^[a-zA-Z0-9_-]+$"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": false,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,32}$",
+            "alpinePackage": "ntfs-3g-progs"
+          }
+        },
+        "name": "FSTESTNTFS",
+        "size": 61865951744,
+        "system": false,
+        "host_mount_point_data": {},
+        "mount_point_data": {
+          "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1": {
+            "disk_label": "FSTESTNTFS",
+            "disk_size": 61865951232,
+            "path": "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1",
+            "root": "/",
+            "type": "ADDON",
+            "fstype": "ntfs3",
+            "flags": [{ "name": "rw" }, { "name": "relatime" }],
+            "custom_flags": [
+              { "name": "dmask", "needsValue": true, "value": "000" },
+              { "name": "fmask", "needsValue": true, "value": "000" },
+              { "name": "gid", "needsValue": true, "value": "0" },
+              { "name": "uid", "needsValue": true, "value": "0" },
+              { "name": "dmask", "needsValue": true, "value": "0000" },
+              { "name": "fmask", "needsValue": true, "value": "0000" },
+              { "name": "iocharset", "needsValue": true, "value": "utf8" },
+              { "name": "rw" },
+              { "name": "uid", "needsValue": true, "value": "0" },
+              { "name": "gid", "needsValue": true, "value": "0" }
+            ],
+            "device_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+            "is_mounted": true,
+            "is_to_mount_at_startup": true,
+            "is_write_supported": true,
+            "time_machine_support": "experimental",
+            "refresh_version": 4
+          }
+        }
+      }
+    },
+    "id": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+    "model": "USB Flash Disk",
+    "removable": true,
+    "revision": "1100",
+    "seat": "seat0",
+    "serial": "0111607137301461",
+    "size": 61865984000,
+    "vendor": "General",
+    "smart_info": {
+      "disk_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "supported": false,
+      "enabled": false,
+      "disk_type": "Unknown"
+    },
+    "hdidle_device": {
+      "supported": true,
+      "supports_scsi": true,
+      "supports_ata": false,
+      "recommended_command": "scsi",
+      "device_path": "/dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "idle_time": 60000000000,
+      "command_type": "scsi",
+      "power_condition": 0,
+      "enabled": "no",
+      "suggestion_ignored": false,
+      "force_enabled": false
+    },
+    "refresh_version": 4
+  },
+  {
+    "legacy_device_name": "sdb",
+    "legacy_device_path": "/dev/sdb",
+    "device_path": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0",
+    "connection_bus": "usb",
+    "ejectable": true,
+    "partitions": {
+      "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1": {
+        "legacy_device_path": "/dev/sdb1",
+        "legacy_device_name": "sdb1",
+        "device_path": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+        "id": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+        "uuid": "by-uuid-96035d55-7b80-46dc-a8db-4238970c782e",
+        "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+        "fs_type": "f2fs",
+        "filesystem_info": {
+          "name": "f2fs",
+          "type": "f2fs",
+          "description": "Flash-Friendly File System",
+          "custom_mount_flags": [
+            {
+              "name": "background_gc",
+              "description": "Background garbage collection mode",
+              "needsValue": true,
+              "value_description": "One of: on, off, sync",
+              "value_validation_regex": "^(on|off|sync)$"
+            },
+            {
+              "name": "disable_roll_forward",
+              "description": "Disable roll-forward recovery"
+            },
+            { "name": "discard", "description": "Enable discard/TRIM support" },
+            {
+              "name": "no_heap",
+              "description": "Disable heap-style segment allocation"
+            },
+            {
+              "name": "nouser_xattr",
+              "description": "Disable user extended attributes"
+            },
+            {
+              "name": "noacl",
+              "description": "Disable POSIX Access Control Lists"
+            },
+            {
+              "name": "active_logs",
+              "description": "Number of active logs",
+              "needsValue": true,
+              "value_description": "2, 4, or 6",
+              "value_validation_regex": "^[246]$"
+            },
+            { "name": "inline_data", "description": "Enable inline data" },
+            {
+              "name": "inline_dentry",
+              "description": "Enable inline directory entries"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": true,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": false,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,512}$",
+            "alpinePackage": "f2fs-tools"
+          }
+        },
+        "name": "FSTESTF2FS",
+        "size": 209715200,
+        "system": false,
+        "host_mount_point_data": {},
+        "mount_point_data": {
+          "/mnt/FSTESTF2FS": {
+            "disk_label": "",
+            "path": "/mnt/FSTESTF2FS",
+            "root": "/",
+            "type": "ADDON",
+            "fstype": "f2fs",
+            "flags": null,
+            "custom_flags": null,
+            "device_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+            "is_mounted": false,
+            "invalid": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": false,
+            "time_machine_support": "unknown"
+          }
+        }
+      },
+      "usb-Flash_Disk_3.0_7966051146147389472-0:0-part2": {
+        "legacy_device_path": "/dev/sdb2",
+        "legacy_device_name": "sdb2",
+        "device_path": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+        "id": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+        "uuid": "by-uuid-EEF7-D688",
+        "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+        "fs_type": "exfat",
+        "filesystem_info": {
+          "name": "exfat",
+          "type": "exfat",
+          "description": "Extended File Allocation Table",
+          "custom_mount_flags": [
+            {
+              "name": "uid",
+              "description": "User ID for files",
+              "needsValue": true,
+              "value_description": "User ID",
+              "value_validation_regex": "^\\d+$"
+            },
+            {
+              "name": "gid",
+              "description": "Group ID for files",
+              "needsValue": true,
+              "value_description": "Group ID",
+              "value_validation_regex": "^\\d+$"
+            },
+            {
+              "name": "umask",
+              "description": "File mode creation mask",
+              "needsValue": true,
+              "value_description": "Octal mask (e.g., 022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "dmask",
+              "description": "Directory mode creation mask",
+              "needsValue": true,
+              "value_description": "Octal mask (e.g., 022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "fmask",
+              "description": "File mode creation mask (alternative to umask)",
+              "needsValue": true,
+              "value_description": "Octal mask (e.g., 022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "iocharset",
+              "description": "Character set for filename conversion",
+              "needsValue": true,
+              "value_description": "Charset name (e.g., utf8)",
+              "value_validation_regex": "^[a-zA-Z0-9_-]+$"
+            },
+            {
+              "name": "errors",
+              "description": "Behavior on error (remount-ro, continue, panic)",
+              "needsValue": true,
+              "value_description": "One of: continue, remount-ro, panic",
+              "value_validation_regex": "^(continue|remount-ro|panic)$"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": false,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,15}$",
+            "alpinePackage": "exfatprogs"
+          }
+        },
+        "name": "FSTESTEXFAT",
+        "size": 2096940187648,
+        "system": false,
+        "host_mount_point_data": {},
+        "mount_point_data": {
+          "/media/srat_t23_1797628014": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/media/srat_t23_1797628014",
+            "root": "/",
+            "type": "HOST",
+            "fstype": "exfat",
+            "flags": [{ "name": "relatime" }, { "name": "rw" }],
+            "custom_flags": [
+              { "name": "allow_utime", "needsValue": true, "value": "0022" },
+              { "name": "dmask", "needsValue": true, "value": "0000" },
+              { "name": "errors", "needsValue": true, "value": "remount-ro" },
+              { "name": "fmask", "needsValue": true, "value": "0000" },
+              { "name": "iocharset", "needsValue": true, "value": "utf8" },
+              { "name": "rw" }
+            ],
+            "device_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+            "is_mounted": false,
+            "is_ha_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "unsupported"
+          }
+        }
+      }
+    },
+    "id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+    "model": "Disk 3.0",
+    "removable": true,
+    "revision": "2.00",
+    "seat": "seat0",
+    "serial": "7966051146147389472",
+    "size": 2097152000000,
+    "vendor": "Flash",
+    "smart_info": {
+      "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "supported": false,
+      "enabled": false,
+      "disk_type": "Unknown"
+    },
+    "hdidle_device": {
+      "supported": true,
+      "supports_scsi": true,
+      "supports_ata": false,
+      "recommended_command": "scsi",
+      "device_path": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "idle_time": 60000000000,
+      "command_type": "scsi",
+      "power_condition": 0,
+      "enabled": "no",
+      "suggestion_ignored": false,
+      "force_enabled": false
+    },
+    "refresh_version": 4
+  },
+  {
+    "legacy_device_name": "sda",
+    "legacy_device_path": "/dev/sda",
+    "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+    "connection_bus": "",
+    "ejectable": false,
+    "partitions": {
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1": {
+        "legacy_device_path": "/dev/sda1",
+        "legacy_device_name": "sda1",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "vfat",
+        "filesystem_info": {
+          "name": "vfat",
+          "type": "vfat",
+          "description": "FAT32 Filesystem",
+          "custom_mount_flags": [
+            {
+              "name": "uid",
+              "description": "Set owner of all files to user ID",
+              "needsValue": true,
+              "value_description": "User ID (numeric)",
+              "value_validation_regex": "^[0-9]+$"
+            },
+            {
+              "name": "gid",
+              "description": "Set group of all files to group ID",
+              "needsValue": true,
+              "value_description": "Group ID (numeric)",
+              "value_validation_regex": "^[0-9]+$"
+            },
+            {
+              "name": "fmask",
+              "description": "Set file permissions mask (octal)",
+              "needsValue": true,
+              "value_description": "Octal permission mask (e.g., 0022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "dmask",
+              "description": "Set directory permissions mask (octal)",
+              "needsValue": true,
+              "value_description": "Octal permission mask (e.g., 0022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "umask",
+              "description": "Set umask (octal) - overrides fmask/dmask",
+              "needsValue": true,
+              "value_description": "Octal permission mask (e.g., 0022)",
+              "value_validation_regex": "^[0-7]{3,4}$"
+            },
+            {
+              "name": "iocharset",
+              "description": "I/O character set (e.g., utf8)",
+              "needsValue": true,
+              "value_description": "Character set name (e.g., utf8)",
+              "value_validation_regex": "^[a-zA-Z0-9_-]+$"
+            },
+            {
+              "name": "codepage",
+              "description": "Codepage for short filenames (e.g., 437)",
+              "needsValue": true,
+              "value_description": "Codepage number (e.g., 437)",
+              "value_validation_regex": "^[0-9]+$"
+            },
+            {
+              "name": "shortname",
+              "description": "Shortname case (lower, win95, winnt, mixed)",
+              "needsValue": true,
+              "value_description": "One of: lower, win95, winnt, mixed",
+              "value_validation_regex": "^(lower|win95|winnt|mixed)$"
+            },
+            {
+              "name": "errors",
+              "description": "Behavior on error (remount-ro, continue, panic)",
+              "needsValue": true,
+              "value_description": "One of: continue, remount-ro, panic",
+              "value_validation_regex": "^(continue|remount-ro|panic)$"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": false,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[A-Za-z0-9 ]{1,11}$",
+            "alpinePackage": "dosfstools"
+          }
+        },
+        "name": "hassos-boot",
+        "size": 33554432,
+        "system": true,
+        "host_mount_point_data": {
+          "/mnt/boot": {
+            "path": "/mnt/boot",
+            "type": "HOST",
+            "fstype": "vfat",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+            "is_mounted": true
+          }
+        }
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2": {
+        "legacy_device_path": "/dev/sda2",
+        "legacy_device_name": "sda2",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "squashfs",
+        "filesystem_info": { "name": "", "type": "" },
+        "name": "hassos-kernel0",
+        "size": 25165824,
+        "system": true,
+        "host_mount_point_data": {}
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3": {
+        "legacy_device_path": "/dev/sda3",
+        "legacy_device_name": "sda3",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "erofs",
+        "filesystem_info": { "name": "", "type": "" },
+        "name": "hassos-system0",
+        "size": 268435456,
+        "system": true,
+        "host_mount_point_data": {
+          "/": {
+            "path": "/",
+            "type": "HOST",
+            "fstype": "",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+            "is_mounted": true
+          }
+        }
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4": {
+        "legacy_device_path": "/dev/sda4",
+        "legacy_device_name": "sda4",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "squashfs",
+        "filesystem_info": { "name": "", "type": "" },
+        "name": "hassos-kernel1",
+        "size": 25165824,
+        "system": true,
+        "host_mount_point_data": {}
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5": {
+        "legacy_device_path": "/dev/sda5",
+        "legacy_device_name": "sda5",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "erofs",
+        "filesystem_info": { "name": "", "type": "" },
+        "name": "hassos-system1",
+        "size": 268435456,
+        "system": true,
+        "host_mount_point_data": {}
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6": {
+        "legacy_device_path": "/dev/sda6",
+        "legacy_device_name": "sda6",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "filesystem_info": {
+          "name": "",
+          "type": "",
+          "support": {
+            "canMount": false,
+            "isExportable": false,
+            "canFormat": true,
+            "canCheck": false,
+            "canSetLabel": false,
+            "canGetState": false,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": ""
+          }
+        },
+        "name": "hassos-bootstate",
+        "system": true,
+        "host_mount_point_data": {}
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7": {
+        "legacy_device_path": "/dev/sda7",
+        "legacy_device_name": "sda7",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "ext4",
+        "filesystem_info": {
+          "name": "ext4",
+          "type": "ext4",
+          "description": "EXT4 Filesystem",
+          "custom_mount_flags": [
+            {
+              "name": "data",
+              "description": "Data journaling mode (ordered, writeback, journal)",
+              "needsValue": true,
+              "value_description": "One of: journal, ordered, writeback",
+              "value_validation_regex": "^(journal|ordered|writeback)$"
+            },
+            {
+              "name": "errors",
+              "description": "Behavior on error (remount-ro, continue, panic)",
+              "needsValue": true,
+              "value_description": "One of: continue, remount-ro, panic",
+              "value_validation_regex": "^(continue|remount-ro|panic)$"
+            },
+            { "name": "discard", "description": "Enable discard/TRIM support" },
+            {
+              "name": "barrier",
+              "description": "Enable/disable write barriers (0, 1)",
+              "needsValue": true,
+              "value_description": "0 or 1",
+              "value_validation_regex": "^[01]$"
+            },
+            {
+              "name": "noauto_da_alloc",
+              "description": "Disable delayed allocation"
+            },
+            {
+              "name": "journal_checksum",
+              "description": "Enable journal checksumming"
+            },
+            {
+              "name": "journal_async_commit",
+              "description": "Commit data blocks asynchronously"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": true,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,16}$",
+            "alpinePackage": "e2fsprogs"
+          }
+        },
+        "name": "hassos-overlay",
+        "size": 100663296,
+        "system": true,
+        "host_mount_point_data": {
+          "/etc/NetworkManager/system-connections": {
+            "path": "/etc/NetworkManager/system-connections",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/default": {
+            "path": "/etc/default",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/dropbear": {
+            "path": "/etc/dropbear",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/hostname": {
+            "path": "/etc/hostname",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/hosts": {
+            "path": "/etc/hosts",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/modprobe.d": {
+            "path": "/etc/modprobe.d",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/modules-load.d": {
+            "path": "/etc/modules-load.d",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/sysctl.d": {
+            "path": "/etc/sysctl.d",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/systemd/timesyncd.conf.d": {
+            "path": "/etc/systemd/timesyncd.conf.d",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/udev/rules.d": {
+            "path": "/etc/udev/rules.d",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/etc/usb_modeswitch.d": {
+            "path": "/etc/usb_modeswitch.d",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/mnt/overlay": {
+            "path": "/mnt/overlay",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/root/.docker": {
+            "path": "/root/.docker",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/root/.ssh": {
+            "path": "/root/.ssh",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/var/lib/NetworkManager": {
+            "path": "/var/lib/NetworkManager",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/var/lib/bluetooth": {
+            "path": "/var/lib/bluetooth",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          },
+          "/var/lib/systemd": {
+            "path": "/var/lib/systemd",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+            "is_mounted": true
+          }
+        }
+      },
+      "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8": {
+        "legacy_device_path": "/dev/sda8",
+        "legacy_device_name": "sda8",
+        "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+        "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+        "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+        "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+        "fs_type": "ext4",
+        "filesystem_info": {
+          "name": "ext4",
+          "type": "ext4",
+          "description": "EXT4 Filesystem",
+          "custom_mount_flags": [
+            {
+              "name": "data",
+              "description": "Data journaling mode (ordered, writeback, journal)",
+              "needsValue": true,
+              "value_description": "One of: journal, ordered, writeback",
+              "value_validation_regex": "^(journal|ordered|writeback)$"
+            },
+            {
+              "name": "errors",
+              "description": "Behavior on error (remount-ro, continue, panic)",
+              "needsValue": true,
+              "value_description": "One of: continue, remount-ro, panic",
+              "value_validation_regex": "^(continue|remount-ro|panic)$"
+            },
+            { "name": "discard", "description": "Enable discard/TRIM support" },
+            {
+              "name": "barrier",
+              "description": "Enable/disable write barriers (0, 1)",
+              "needsValue": true,
+              "value_description": "0 or 1",
+              "value_validation_regex": "^[01]$"
+            },
+            {
+              "name": "noauto_da_alloc",
+              "description": "Disable delayed allocation"
+            },
+            {
+              "name": "journal_checksum",
+              "description": "Enable journal checksumming"
+            },
+            {
+              "name": "journal_async_commit",
+              "description": "Commit data blocks asynchronously"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": true,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,16}$",
+            "alpinePackage": "e2fsprogs"
+          }
+        },
+        "name": "hassos-data",
+        "size": 239326535168,
+        "system": true,
+        "host_mount_point_data": {
+          "/mnt/data": {
+            "path": "/mnt/data",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true
+          },
+          "/var/lib/docker": {
+            "path": "/var/lib/docker",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true
+          },
+          "/var/log/journal": {
+            "path": "/var/log/journal",
+            "type": "HOST",
+            "fstype": "ext4",
+            "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true
+          }
+        },
+        "mount_point_data": {
+          "/app_configs": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/app_configs",
+            "root": "/supervisor/app_configs",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/backup": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/backup",
+            "root": "/supervisor/backup",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/config": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/config",
+            "root": "/supervisor/app_configs/local_sambanas2",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/data": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/data",
+            "root": "/supervisor/apps/data/local_sambanas2",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/etc/hostname": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/etc/hostname",
+            "root": "/docker/containers/7290afa218e0bb6b0e9c4c703a3b039ce2938febea734c075f03542d269744cb/hostname",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "relatime" },
+              { "name": "rw" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/etc/hosts": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/etc/hosts",
+            "root": "/docker/containers/7290afa218e0bb6b0e9c4c703a3b039ce2938febea734c075f03542d269744cb/hosts",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "relatime" },
+              { "name": "rw" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/etc/resolv.conf": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/etc/resolv.conf",
+            "root": "/docker/containers/7290afa218e0bb6b0e9c4c703a3b039ce2938febea734c075f03542d269744cb/resolv.conf",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/homeassistant": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/homeassistant",
+            "root": "/supervisor/homeassistant",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/local_apps": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/local_apps",
+            "root": "/supervisor/apps/local",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/media": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/media",
+            "root": "/supervisor/media",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/run/cid": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/run/cid",
+            "root": "/supervisor/cid_files/app_local_sambanas2.cid",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "ro" },
+              { "name": "ro" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": false,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/share": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/share",
+            "root": "/supervisor/share",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          },
+          "/ssl": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/ssl",
+            "root": "/supervisor/ssl",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "relatime" },
+              { "name": "rw" }
+            ],
+            "custom_flags": [
+              { "name": "commit", "needsValue": true, "value": "30" },
+              { "name": "rw" },
+              { "name": "rw" },
+              { "name": "commit", "needsValue": true, "value": "30" }
+            ],
+            "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+            "is_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          }
+        }
+      }
+    },
+    "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+    "model": "KINGSTON SV300S37A240G",
+    "removable": false,
+    "revision": "603ABBF0",
+    "seat": "seat0",
+    "serial": "50026B77560145CF",
+    "size": 240057409536,
+    "vendor": "",
+    "smart_info": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "supported": true,
+      "enabled": true,
+      "disk_type": "SSD",
+      "model_family": "SandForce Driven SSDs",
+      "model_name": "KINGSTON SV300S37A240G",
+      "serial_number": "50026B77560145CF",
+      "firmware_version": "603ABBF0"
+    },
+    "hdidle_device": {
+      "supported": true,
+      "supports_scsi": true,
+      "supports_ata": true,
+      "recommended_command": "ata",
+      "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "idle_time": 60000000000,
+      "command_type": "ata",
+      "power_condition": 0,
+      "enabled": "no",
+      "suggestion_ignored": false,
+      "force_enabled": false
+    },
+    "is_rotational": false,
+    "refresh_version": 4
+  },
+  {
+    "legacy_device_name": "sdd",
+    "legacy_device_path": "/dev/sdd",
+    "device_path": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+    "connection_bus": "usb",
+    "ejectable": false,
+    "partitions": {
+      "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1": {
+        "legacy_device_path": "/dev/sdd1",
+        "legacy_device_name": "sdd1",
+        "device_path": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+        "id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+        "uuid": "by-id-ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+        "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+        "fs_type": "ext4",
+        "filesystem_info": {
+          "name": "ext4",
+          "type": "ext4",
+          "description": "EXT4 Filesystem",
+          "custom_mount_flags": [
+            {
+              "name": "data",
+              "description": "Data journaling mode (ordered, writeback, journal)",
+              "needsValue": true,
+              "value_description": "One of: journal, ordered, writeback",
+              "value_validation_regex": "^(journal|ordered|writeback)$"
+            },
+            {
+              "name": "errors",
+              "description": "Behavior on error (remount-ro, continue, panic)",
+              "needsValue": true,
+              "value_description": "One of: continue, remount-ro, panic",
+              "value_validation_regex": "^(continue|remount-ro|panic)$"
+            },
+            { "name": "discard", "description": "Enable discard/TRIM support" },
+            {
+              "name": "barrier",
+              "description": "Enable/disable write barriers (0, 1)",
+              "needsValue": true,
+              "value_description": "0 or 1",
+              "value_validation_regex": "^[01]$"
+            },
+            {
+              "name": "noauto_da_alloc",
+              "description": "Disable delayed allocation"
+            },
+            {
+              "name": "journal_checksum",
+              "description": "Enable journal checksumming"
+            },
+            {
+              "name": "journal_async_commit",
+              "description": "Commit data blocks asynchronously"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": true,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,16}$",
+            "alpinePackage": "e2fsprogs"
+          }
+        },
+        "name": "SRATLBL01",
+        "size": 1127219200,
+        "system": false,
+        "host_mount_point_data": {},
+        "mount_point_data": {
+          "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1": {
+            "disk_label": "SRATLBL01",
+            "disk_size": 1073184768,
+            "path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+            "root": "/",
+            "type": "ADDON",
+            "fstype": "ext4",
+            "flags": [
+              { "name": "relatime" },
+              { "name": "rw" },
+              { "name": "relatime" }
+            ],
+            "custom_flags": [{ "name": "rw" }, { "name": "rw" }],
+            "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+            "is_mounted": true,
+            "is_to_mount_at_startup": true,
+            "is_write_supported": true,
+            "time_machine_support": "supported",
+            "refresh_version": 4
+          }
+        }
+      },
+      "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2": {
+        "legacy_device_path": "/dev/sdd2",
+        "legacy_device_name": "sdd2",
+        "device_path": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+        "id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+        "uuid": "by-id-ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+        "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+        "fs_type": "ext4",
+        "filesystem_info": {
+          "name": "ext4",
+          "type": "ext4",
+          "description": "EXT4 Filesystem",
+          "custom_mount_flags": [
+            {
+              "name": "data",
+              "description": "Data journaling mode (ordered, writeback, journal)",
+              "needsValue": true,
+              "value_description": "One of: journal, ordered, writeback",
+              "value_validation_regex": "^(journal|ordered|writeback)$"
+            },
+            {
+              "name": "errors",
+              "description": "Behavior on error (remount-ro, continue, panic)",
+              "needsValue": true,
+              "value_description": "One of: continue, remount-ro, panic",
+              "value_validation_regex": "^(continue|remount-ro|panic)$"
+            },
+            { "name": "discard", "description": "Enable discard/TRIM support" },
+            {
+              "name": "barrier",
+              "description": "Enable/disable write barriers (0, 1)",
+              "needsValue": true,
+              "value_description": "0 or 1",
+              "value_validation_regex": "^[01]$"
+            },
+            {
+              "name": "noauto_da_alloc",
+              "description": "Disable delayed allocation"
+            },
+            {
+              "name": "journal_checksum",
+              "description": "Enable journal checksumming"
+            },
+            {
+              "name": "journal_async_commit",
+              "description": "Commit data blocks asynchronously"
+            }
+          ],
+          "support": {
+            "canMount": true,
+            "isExportable": true,
+            "canFormat": true,
+            "canCheck": true,
+            "canSetLabel": true,
+            "canGetState": true,
+            "isFormatReportProgress": false,
+            "isCheckReportProgress": false,
+            "labelRule": "^[^\\x00/]{1,16}$",
+            "alpinePackage": "e2fsprogs"
+          }
+        },
+        "name": "",
+        "size": 2147483648,
+        "system": false,
+        "host_mount_point_data": {},
+        "mount_point_data": {
+          "/media/srat_t21_1797627940": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/media/srat_t21_1797627940",
+            "root": "/",
+            "type": "HOST",
+            "fstype": "ext4",
+            "flags": [{ "name": "relatime" }, { "name": "rw" }],
+            "custom_flags": [{ "name": "rw" }],
+            "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+            "is_mounted": false,
+            "is_ha_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported"
+          },
+          "/media/srat_t24_1797628165": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/media/srat_t24_1797628165",
+            "root": "/",
+            "type": "HOST",
+            "fstype": "ext4",
+            "flags": [{ "name": "relatime" }, { "name": "rw" }],
+            "custom_flags": [{ "name": "rw" }],
+            "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+            "is_mounted": false,
+            "is_ha_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported"
+          },
+          "/media/srat_transfer_back": {
+            "disk_label": "hassos-data",
+            "disk_size": 235527151616,
+            "path": "/media/srat_transfer_back",
+            "root": "/",
+            "type": "HOST",
+            "fstype": "ext4",
+            "flags": null,
+            "custom_flags": null,
+            "device_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+            "is_mounted": false,
+            "is_ha_mounted": true,
+            "is_to_mount_at_startup": false,
+            "is_write_supported": true,
+            "time_machine_support": "supported"
+          }
+        }
+      },
+      "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3": {
+        "legacy_device_path": "/dev/sdd3",
+        "legacy_device_name": "sdd3",
+        "device_path": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+        "id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+        "uuid": "by-id-ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+        "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+        "fs_type": "LVM2_member",
+        "filesystem_info": { "name": "", "type": "" },
+        "name": "sdd3",
+        "system": false,
+        "host_mount_point_data": {}
+      }
+    },
+    "id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+    "model": "WD PC SN740 SDDPNQD-512G-2006",
+    "removable": true,
+    "revision": "HPS1",
+    "seat": "seat0",
+    "serial": "23482W805056",
+    "size": 512110190592,
+    "vendor": "",
+    "smart_info": {
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "supported": true,
+      "enabled": true,
+      "disk_type": "NVMe",
+      "model_name": "WD PC SN740 SDDPNQD-512G-2006",
+      "serial_number": "23482W805056",
+      "firmware_version": "HPS1"
+    },
+    "hdidle_device": {
+      "supported": true,
+      "supports_scsi": true,
+      "supports_ata": false,
+      "recommended_command": "scsi",
+      "device_path": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "idle_time": 60000000000,
+      "command_type": "scsi",
+      "power_condition": 0,
+      "enabled": "no",
+      "suggestion_ignored": false,
+      "force_enabled": false
+    },
+    "refresh_version": 4
+  }
+]

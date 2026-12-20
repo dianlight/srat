@@ -1,0 +1,5 @@
+Mode old  (PUT 200): internal Shares (7); rows addons+addon_configs (legacy badge), local_apps/app_configs absent
+Mode new  (PUT 200): internal Shares (7); rows local_apps+app_configs (no badge), addons/addon_configs absent
+Mode both (PUT 200): internal Shares (9); all four present, badge only on addons/addon_configs
+Each reload: GET /api/shares 200; WS indicator green; no console errors
+Settings restored to ORIG (both) after case.

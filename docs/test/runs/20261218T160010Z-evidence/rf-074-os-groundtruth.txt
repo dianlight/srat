@@ -1,0 +1,11 @@
+## host :22222
+/dev/sdd3: UUID="jPXEsW-UAXZ-Oct6-RWNU-1iLU-Lqr6-J7wMQZ" TYPE="LVM2_member" PARTUUID="03f40bf3-771b-4bbe-a0ba-498cc50099eb"
+sdd    476.9G                                         
+|-sdd1     1G ext4        SRATLBL01                   6993c9cd-e497-4348-b407-84274254202b
+|-sdd2     2G ext4                                    ea09616d-8732-425a-9332-31720f92997d
+`-sdd3 473.9G LVM2_member                             jPXEsW-UAXZ-Oct6-RWNU-1iLU-Lqr6-J7wMQZ
+## container
+/dev/sdd3: UUID="jPXEsW-UAXZ-Oct6-RWNU-1iLU-Lqr6-J7wMQZ" TYPE="LVM2_member" PARTUUID="03f40bf3-771b-4bbe-a0ba-498cc50099eb"
+└─sdd3 473.9G LVM2_member                                                                           jPXEsW-UAXZ-Oct6-RWNU-1iLU-Lqr6-J7wMQZ
+## API partition entry
+{"name":"sdd3","fs_type":"LVM2_member","filesystem_info_type":"","legacy_device_path":"/dev/sdd3","support":null}

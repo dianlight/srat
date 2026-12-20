@@ -1,0 +1,1 @@
+{"has_export":true,"export_stats_to_ha":false,"telemetry_mode":"Disabled"}

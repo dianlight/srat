@@ -1,0 +1,7 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/ErrorModel.json",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "problem not found",
+  "errors": [{ "message": "Problem not found" }]
+}

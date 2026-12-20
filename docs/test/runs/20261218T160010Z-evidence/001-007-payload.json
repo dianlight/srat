@@ -1,0 +1,32 @@
+{
+  "name": "prot-test-1797610889",
+  "mount_point_data": {
+    "disk_label": "hassos-data",
+    "disk_size": 235527151616,
+    "path": "/share",
+    "root": "/supervisor/share",
+    "type": "ADDON",
+    "fstype": "ext4",
+    "flags": [
+      { "name": "relatime" },
+      { "name": "rw" },
+      { "name": "rw" },
+      { "name": "relatime" }
+    ],
+    "custom_flags": [
+      { "name": "commit", "needsValue": true, "value": "30" },
+      { "name": "rw" },
+      { "name": "rw" },
+      { "name": "commit", "needsValue": true, "value": "30" }
+    ],
+    "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+    "is_mounted": true,
+    "is_to_mount_at_startup": false,
+    "is_write_supported": true,
+    "time_machine_support": "supported",
+    "refresh_version": 1
+  },
+  "usage": "media",
+  "guest_ok": true,
+  "timemachine": false
+}

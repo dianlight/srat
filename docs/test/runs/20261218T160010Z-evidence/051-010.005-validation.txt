@@ -1,0 +1,6 @@
+== options ==
+{"state":"started","options":{"srat_update_channel":"none","auto_update":true,"log_level":"info","leave_front_door_open":true,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false},"protected":false}
+== telemetry ==
+[2m2026-12-19T09:19:41+01:00[0m [32mINFO[0m [2mservice/telemetry_service.go:302[0m Sentry telemetry configured [2mmode=[0mErrors [2menvironment=[0mproduction [2mversion=[0m2026.11.0
+== err count ==
+0

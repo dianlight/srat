@@ -1,0 +1,14 @@
+users count: 1
+u60263 in API: 0
+== second DELETE ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Not Found","status":404,"detail":"User not found"}
+
+HTTP=404
+== pdbedit ==
+PDBEDIT_GONE
+== testparm ==
+0
+== API DELETE admin ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Not Found","status":404,"detail":"User not found"}
+
+HTTP=404

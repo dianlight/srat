@@ -1,0 +1,9 @@
+== stop for DB restore ==
+stopped
+-rw-r--r--    1 root     root        208896 Dec 19 12:12 /addon_configs/local_sambanas2/config.db3
+-rw-r--r--    1 root     root         32768 Dec 19 12:12 /addon_configs/local_sambanas2/config.db3-shm
+-rw-r--r--    1 root     root         57712 Dec 19 12:12 /addon_configs/local_sambanas2/config.db3-wal
+== start ==
+start rc=1
+health 200
+state=started

@@ -1,0 +1,7 @@
+RUNNING_VERSION: 2026.12.19-dev.1 (WS hello build_version '2026.12.19-dev.1 (104e4306a 2026-12-19T11:42:41)')
+GitHub discussions API: 14 entries, type=array true
+Independently computed expected set (semver.gt gate, 92d cutoff, non-empty body):
+  SambaNas2 2026.10.1 - First stable release: what's new vs SambaNAS
+UI probe: {abstracts:[1 non-empty plain text], releaseIcons:0, announcementIcons:1, seeAll:{href:https://github.com/dianlight/srat/discussions/categories/announcements, target:_blank}, items:['SambaNas2 2026.10.1 - First stable release: what's new vs SambaNAS -> https://github.com/dianlight/srat/discussions/1498']}
+Reload re-probe: {n:1, rel:0, ann:1, seeAll:same}
+Console: last ERROR at 716s (addon restart window, WS connection refused), none after; 0 failed requests in requests list

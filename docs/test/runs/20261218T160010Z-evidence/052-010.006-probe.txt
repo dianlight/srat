@@ -1,0 +1,5 @@
+== host upgrade dir ==
+ls: /mnt/data/supervisor/app_configs/local_sambanas2/: No such file or directory
+--- zip search ---
+--- container search ---
+/homeassistant/custom_components/srat/manifest.json

@@ -1,0 +1,13 @@
+PATCH automount=false:
+200
+{"disk_label":"FSTESTF2FS","disk_size":207618048,"path":"/mnt/FSTESTF2FS","root":"/","type":"ADDON","fstype":"f2fs","flags":[{"name":"relatime"},{"name":"rw"}],"custom_flags":[{"name":"acl"},{"name":"active_logs","needsValue":true,"value":"6"},{"name":"alloc_mode","needsValue":true,"value":"reuse"},
+DELETE (unmount) force:
+204
+
+state now:
+{
+  "path": "/mnt/FSTESTF2FS",
+  "is_mounted": false,
+  "is_to_mount_at_startup": false
+}
+health: 200

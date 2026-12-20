@@ -1,0 +1,15 @@
+== 1. LIST ==
+true
+== 2. CREATE ==
+{"username":"testu0172","password":null,"is_valid":true}
+
+HTTP=201
+testu0172
+== 3. DUPLICATE ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Conflict","status":409,"detail":"User already exists"}
+
+HTTP=409
+== 4. EMPTY PASSWORD ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Unprocessable Entity","status":422,"detail":"Password is required"}
+
+HTTP=422

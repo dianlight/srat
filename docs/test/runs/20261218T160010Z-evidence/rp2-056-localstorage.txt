@@ -1,0 +1,13 @@
+{
+  "before_reload": {
+    "selected": "histm-1797762751",
+    "expanded": "[\"group-media\",\"group-internal\"]"
+  },
+  "after_reload": {
+    "internalExpanded": "true",
+    "mediaExpanded": "true",
+    "selectedInDetails": true,
+    "selectedKey": "histm-1797762751"
+  },
+  "after_clear": null
+}

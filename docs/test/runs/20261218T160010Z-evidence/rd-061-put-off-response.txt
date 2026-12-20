@@ -1,0 +1,1 @@
+PUT /api/share/srat-d-scratch-1797682823 (guest_ok:false) -> 200; response body guest_ok:false (#1191 assertion)

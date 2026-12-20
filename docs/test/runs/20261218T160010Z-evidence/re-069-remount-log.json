@@ -1,0 +1,35 @@
+[
+  {
+    "step": "details-mount-visible",
+    "count": 1,
+    "enabled": true
+  },
+  {
+    "step": "mount-dialog",
+    "title": "Mount Volume: SRATLBL01 (ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1)",
+    "autoCount": 1,
+    "autoChecked": false
+  },
+  {
+    "step": "automatic-mount-checked",
+    "checked": true
+  },
+  {
+    "step": "remount-api",
+    "is_mounted": true,
+    "is_to_mount_at_startup": true
+  },
+  {
+    "step": "remount-ws",
+    "latency_ms": 2404,
+    "matched": true,
+    "frameCount": 1
+  },
+  {
+    "step": "console",
+    "messages": [
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.",
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again."
+    ]
+  }
+]

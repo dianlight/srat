@@ -1,0 +1,14 @@
+SEED_WG2=RSO013 SEED_USER2=raseedb013
+settings PUT HTTP:422
+null
+user POST HTTP:201
+{"username":"raseedb013"}
+89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362  /config/config.db3
+89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362  /config/config.db3.pre-ra-009002b.bak
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Unprocessable Entity","status":422,"detail":"Invalid settings","errors":[{"message":"hostname is required: Invalid parameter"}]}
+
+HTTP:422
+settings PUT retry HTTP:200
+{"hostname":"homeassistant2","workgroup":"RSO013"}
+89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362  /config/config.db3
+89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362  /config/config.db3.pre-ra-009002b.bak

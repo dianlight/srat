@@ -1,0 +1,8 @@
+SEED_WG=RST906 SEED_USER=raseed8906
+RST906
+{"username":"raseed8906","password":null,"is_valid":true}
+
+HTTP:201
+{"username":"raseed8906","is_admin":null}
+2318bf414b0dc01dcc2d54ac37adbc5f5d9f4e3ba2721e8dc8e1144ccd37495f  /config/config.db3
+2318bf414b0dc01dcc2d54ac37adbc5f5d9f4e3ba2721e8dc8e1144ccd37495f  /config/config.db3.pre-ra-009002.bak

@@ -1,0 +1,6 @@
+after-off settings: {"alert_protected_mode":false,"alert_addon_config_changed":true,"alert_custom_component":true,"experimental_lab_mode":true}
+after-off protected_mode problems: 
+health: 200
+sut md5: b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+after-restart settings: {"alert_protected_mode":false,"alert_addon_config_changed":true,"alert_custom_component":true,"experimental_lab_mode":true}
+after-restart protected_mode problems: []

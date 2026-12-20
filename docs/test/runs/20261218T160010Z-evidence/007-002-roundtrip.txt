@@ -1,0 +1,3 @@
+roundtrip-put http=200
+{"hostname":"valid-host-1","workgroup":"WGVALID"}
+roundtrip-restore http=200

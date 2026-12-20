@@ -1,0 +1,8 @@
+Case 063 (001.011 share-name dash parity UI/API)
+Subject: 2026.12.19-dev.1 md5 b0594302f04f71b6bf3a418f2ade8f86
+API: POST /api/share {name:"parity-1797683368"} -> 201; GET /api/shares contains it; testparm shows [PARITY_1797683368].
+UI: Create New Share dialog -> Share Name "parity-1797683368" typed slowly -> aria-invalid=false, no helper error, Create button enabled. No "can only contain letters, numbers, and underscores" rejection.
+Parity: both surfaces ACCEPT dash names (no divergence).
+Round-trip: after deleting the API share, the same dash name was re-created through the UI dialog (Volume SRATLBL01 + subfolder parity-ui-1797683368 + Usage Media + Guest Access) -> present in GET /api/shares and smb.conf [PARITY_1797683368].
+Cleanup: DELETE /api/share/parity-1797683368 -> 204; API residue 0; smb.conf section gone; subfolder removed from volume.
+Logs: no panic/FATAL.

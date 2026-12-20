@@ -1,0 +1,506 @@
+=== ARIA SNAPSHOT ===
+- banner:
+  - img "SRAT -- Samba Rest Adminitration Tool"
+  - tablist "Section Tabs":
+    - tab "Dashboard" [selected]
+    - tab "Volumes"
+    - tab "Shares"
+    - tab "Users"
+    - tab "Settings"
+    - tab "smb.conf"
+    - tab "API Docs"
+  - button "Start Guided Tour"
+  - button
+  - button
+  - button "Support this project"
+  - button "Notifications"
+  - region "Notifications Alt+T"
+- tabpanel "Dashboard":
+  - text: Welcome to SRAT
+  - button "collapse"
+  - paragraph: This is your storage management dashboard. Here you can get a quick overview of your system's storage health and perform common actions.
+  - paragraph:
+    - strong: "Latest News:"
+  - list:
+    - listitem:
+      - 'link "SambaNas2 2026.10.1 — First stable release: what''s new vs SambaNAS"':
+        - /url: https://github.com/dianlight/srat/discussions/1498
+      - text: "SambaNas2 2026.10.1 — First stable release 2026.10.1 is the first stable release of SambaNas2 (SRAT). This announcement focuses on what changed compared to the original SambaNAS addon: the move from…"
+  - link "See all news":
+    - /url: https://github.com/dianlight/srat/discussions/categories/announcements
+  - heading "Actionable Items Show Ignored" [level=3]:
+    - button "Actionable Items Show Ignored" [expanded]:
+      - heading "Actionable Items" [level=6]
+      - switch "Show Ignored"
+      - text: Show Ignored
+  - region "Actionable Items Show Ignored":
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"UI-1797684722\" could not be activated because the host is not reachable: Mount UI_1797684722 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/19/2026, 1:52:29 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"srat-re-sub-1797684084\" could not be activated because the host is not reachable: Mount srat_re_sub_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/19/2026, 1:44:07 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"srat-re-base-1797684084\" could not be activated because the host is not reachable: Mount srat_re_base_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/19/2026, 1:41:30 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"UI-1797684084\" could not be activated because the host is not reachable: Mount UI_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/19/2026, 1:50:09 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"histt-1797681350\" could not be activated because the host is not reachable: Mount histt_1797681350 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/19/2026, 12:55:56 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"ui-edit-share-680429\" could not be activated because the host is not reachable: Mount ui_edit_share_680429 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/19/2026, 12:41:53 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"hatransfer-1797628165\" could not be activated because the host is not reachable: Mount hatransfer_1797628165 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 10:10:11 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"rwtest-1797628014\" could not be activated because the host is not reachable: Mount rwtest_1797628014 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 10:07:08 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"sgate-1797611623\" could not be activated because the host is not reachable: Mount sgate_1797611623 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:34:43 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"sbob-1797611582\" could not be activated because the host is not reachable: Mount sbob_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:33:11 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"sroot-1797611582\" could not be activated because the host is not reachable: Mount sroot_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:33:11 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"sfam-1797611582\" could not be activated because the host is not reachable: Mount sfam_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:33:10 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"ntfs-ui-1797611522\" could not be activated because the host is not reachable: Mount ntfs_ui_1797611522 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:32:08 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"parity-1797611309\" could not be activated because the host is not reachable: Mount parity_1797611309 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:28:35 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"protvis-1797611265\" could not be activated because the host is not reachable: Mount protvis_1797611265 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:27:50 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"booltest-1797611169\" could not be activated because the host is not reachable: Mount booltest_1797611169 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:26:15 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"nonint-test-1797611127\" could not be activated because the host is not reachable: Mount nonint_test_1797611127 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:25:33 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"prot-test-1797610902\" could not be activated because the host is not reachable: Mount prot_test_1797610902 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:21:48 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"ui-test-share-1797610201\" could not be activated because the host is not reachable: Mount ui_test_share_1797610201 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:10:43 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - text: Supervisor mount not reachable Warning
+    - paragraph: "Share \"test-share-1797610108\" could not be activated because the host is not reachable: Mount test_share_1797610108 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically."
+    - text: 12/18/2026, 5:08:34 PM
+    - button "Resolve"
+    - button "Ignore"
+    - button "Dismiss"
+    - paragraph: You have volumes that are ready for use. Take action to make them available to the system.
+    - list:
+      - listitem:
+        - text: FSTESTF2FS
+        - paragraph: This partition is not mounted.
+        - group:
+          - button "Mount"
+          - button "Hide"
+      - listitem:
+        - text: FSTESTEXFAT
+        - paragraph: This partition is not mounted.
+        - group:
+          - button "Mount"
+          - button "Hide"
+      - listitem:
+        - text: SRATFMT02
+        - paragraph: This partition is mounted but not shared.
+        - group:
+          - button "Create Share"
+          - button "Hide"
+      - listitem:
+        - text: ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2
+        - paragraph: This partition is not mounted.
+        - group:
+          - button "Mount"
+          - button "Hide"
+      - listitem:
+        - text: sdd3
+        - paragraph: This partition is not mounted.
+        - group:
+          - button "Mount"
+          - button "Hide"
+      - listitem:
+        - text: FSTESTNTFS
+        - paragraph: This partition is mounted but not shared.
+        - group:
+          - button "Create Share"
+          - button "Hide"
+  - heading "System Metrics show metrics menu" [level=3]:
+    - button "System Metrics show metrics menu" [expanded]:
+      - heading "System Metrics" [level=6]
+      - button "show metrics menu"
+  - region "System Metrics show metrics menu":
+    - text: Server Uptime 1 hour Addon CPU
+    - button "Show Details"
+    - text: 0.4%
+    - status
+    - text: Addon Memory
+    - button "Show Details"
+    - text: 1.8%
+    - status
+    - paragraph: 71.33 MB / 3.98 GB
+    - text: Global Disk I/O IOPS
+    - button "Show Details"
+    - text: "0.0"
+    - status
+    - paragraph: "Latency (r/w): 0.00ms / 0.00ms"
+    - text: Global Network I/O per second
+    - button "Show Details"
+    - text: 13.05 kB/s
+    - status
+    - paragraph: "In: 5.67 kB/s | Out: 7.38 kB/s"
+    - text: Samba Sessions
+    - button "Show Details"
+    - text: "0"
+    - status
+  - 'heading "Process Metrics CPU: 0.0% Mem: 1.3% Conns: 20" [level=3]':
+    - 'button "Process Metrics CPU: 0.0% Mem: 1.3% Conns: 20"':
+      - heading "Process Metrics" [level=6]
+      - paragraph: "CPU: 0.0%"
+      - paragraph: "Mem: 1.3%"
+      - paragraph: "Conns: 20"
+  - heading "Disk Health" [level=3]:
+    - button "Disk Health":
+      - heading "Disk Health" [level=6]
+  - heading "Network Health" [level=3]:
+    - button "Network Health":
+      - heading "Network Health" [level=6]
+  - 'heading "Samba Status (v4.23.8) Sessions: 0 Tcons: 0" [level=3]':
+    - 'button "Samba Status (v4.23.8) Sessions: 0 Tcons: 0"':
+      - text: Samba Status (v4.23.8)
+      - paragraph: "Sessions: 0"
+      - paragraph: "Tcons: 0"
+- contentinfo:
+  - link "Version 2026.12.19-dev.1":
+    - /url: "https://github.com/dianlight/srat/commit/553dead3304f7484dbc629076a0ec8227c4c5618\n"
+  - text: © 2024-2026 Copyright Lucio Tarantino nmbd 3191 | smbd 3143 | wsddn 3206
+
+=== INNER TEXT ===
+DASHBOARD
+VOLUMES
+SHARES
+USERS
+SETTINGS
+SMB.CONF
+API DOCS
+0
+Welcome to SRAT
+
+This is your storage management dashboard. Here you can get a quick overview of your system's storage health and perform common actions.
+
+Latest News:
+
+SambaNas2 2026.10.1 — First stable release: what's new vs SambaNAS
+SambaNas2 2026.10.1 — First stable release 2026.10.1 is the first stable release of SambaNas2 (SRAT). This announcement focuses on what changed compared to the original SambaNAS addon: the move from…
+See all news
+Actionable Items
+Show Ignored
+Supervisor mount not reachable
+Warning
+
+Share "UI-1797684722" could not be activated because the host is not reachable: Mount UI_1797684722 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/19/2026, 1:52:29 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "srat-re-sub-1797684084" could not be activated because the host is not reachable: Mount srat_re_sub_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/19/2026, 1:44:07 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "srat-re-base-1797684084" could not be activated because the host is not reachable: Mount srat_re_base_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/19/2026, 1:41:30 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "UI-1797684084" could not be activated because the host is not reachable: Mount UI_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/19/2026, 1:50:09 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "histt-1797681350" could not be activated because the host is not reachable: Mount histt_1797681350 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/19/2026, 12:55:56 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "ui-edit-share-680429" could not be activated because the host is not reachable: Mount ui_edit_share_680429 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/19/2026, 12:41:53 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "hatransfer-1797628165" could not be activated because the host is not reachable: Mount hatransfer_1797628165 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 10:10:11 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "rwtest-1797628014" could not be activated because the host is not reachable: Mount rwtest_1797628014 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 10:07:08 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "sgate-1797611623" could not be activated because the host is not reachable: Mount sgate_1797611623 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:34:43 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "sbob-1797611582" could not be activated because the host is not reachable: Mount sbob_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:33:11 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "sroot-1797611582" could not be activated because the host is not reachable: Mount sroot_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:33:11 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "sfam-1797611582" could not be activated because the host is not reachable: Mount sfam_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:33:10 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "ntfs-ui-1797611522" could not be activated because the host is not reachable: Mount ntfs_ui_1797611522 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:32:08 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "parity-1797611309" could not be activated because the host is not reachable: Mount parity_1797611309 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:28:35 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "protvis-1797611265" could not be activated because the host is not reachable: Mount protvis_1797611265 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:27:50 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "booltest-1797611169" could not be activated because the host is not reachable: Mount booltest_1797611169 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:26:15 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "nonint-test-1797611127" could not be activated because the host is not reachable: Mount nonint_test_1797611127 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:25:33 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "prot-test-1797610902" could not be activated because the host is not reachable: Mount prot_test_1797610902 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:21:48 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "ui-test-share-1797610201" could not be activated because the host is not reachable: Mount ui_test_share_1797610201 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:10:43 PM
+RESOLVE
+IGNORE
+Supervisor mount not reachable
+Warning
+
+Share "test-share-1797610108" could not be activated because the host is not reachable: Mount test_share_1797610108 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.
+
+12/18/2026, 5:08:34 PM
+RESOLVE
+IGNORE
+
+You have volumes that are ready for use. Take action to make them available to the system.
+
+FSTESTF2FS
+
+This partition is not mounted.
+
+MOUNT
+HIDE
+FSTESTEXFAT
+
+This partition is not mounted.
+
+MOUNT
+HIDE
+SRATFMT02
+
+This partition is mounted but not shared.
+
+CREATE SHARE
+HIDE
+ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2
+
+This partition is not mounted.
+
+MOUNT
+HIDE
+sdd3
+
+This partition is not mounted.
+
+MOUNT
+HIDE
+FSTESTNTFS
+
+This partition is mounted but not shared.
+
+CREATE SHARE
+HIDE
+System Metrics
+Server Uptime
+1 hour
+Addon CPU
+0.4%
+Addon Memory
+1.8%
+
+71.33 MB / 3.98 GB
+
+Global Disk I/O
+IOPS
+0.0
+
+Latency (r/w): 0.00ms / 0.00ms
+
+Global Network I/O
+per second
+13.05 kB/s
+
+In: 5.67 kB/s | Out: 7.38 kB/s
+
+Samba Sessions
+0
+Process Metrics
+
+CPU: 0.0%
+
+Mem: 1.3%
+
+Conns: 20
+
+Disk Health
+Network Health
+Samba Status (v4.23.8)
+
+Sessions: 0
+
+Tcons: 0
+
+Version 2026.12.19-dev.1
+© 2024-2026 Copyright Lucio Tarantino
+nmbd 3191 | smbd 3143 | wsddn 3206

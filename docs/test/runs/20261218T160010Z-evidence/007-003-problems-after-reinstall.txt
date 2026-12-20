@@ -1,0 +1,1 @@
+custom_component_restart_required status=created ignored=false

@@ -1,0 +1,6 @@
+The use of 'addons' is deprecated, please use 'apps' instead!
+Command completed successfully.
+stop_rc=0
+0
+cp: can't stat 'config.db3-shm.pre-009-002c-seeded.bak': No such file or directory
+{"hostname":"homeassistant2","workgroup":"WORKGROUP"}

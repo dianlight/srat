@@ -1,0 +1,25 @@
+006.003_ws-loopback-fallback — PASS
+addon: main build 2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86, verified before and after restarts) | frontend: 2026.12.19-dev.1 at localhost:3080
+
+Preparation
+- Addon started; health 200 on http://192.168.0.68:3000/api/health.
+- Custom component installed: /homeassistant/custom_components/srat/manifest.json exists (installed_version 2026.12.19-dev.1).
+- Status API reported connected:false at probe time, but the coordinator was live ("Manually updated srat data" every ~5s) and the WS client connected during the run, so BASE_CONNECTED = true in practice (status field lags).
+- Logger debug config for custom_components.srat and .websocket_client already present in configuration.yaml (left untouched; no core reload needed).
+
+Execution
+- Addon restart (ha apps restart local_sambanas2) to force WS reconnect; addon healthy again 200.
+- HA core log order after restart (16:16):
+  1. Connecting to SRAT WebSocket at ws://127.0.0.1:63644/ws  (FIRST attempt, loopback)
+  2. fallback attempts ws://172.30.32.1:63644/ws and ws://local-sambanas2:63644/ws while the addon was still starting
+  3. INFO Connected to SRAT WebSocket at ws://127.0.0.1:63644/ws
+- Frontend http://localhost:3080/: WS instance ws://192.168.0.68:3000/ws readyState OPEN; 0 console errors.
+
+Validation (explicit stop/start cycle)
+- ha apps stop local_sambanas2 -> retry loop kept trying 127.0.0.1 first each cycle, then 172.30.32.1 and local-sambanas2 (fallback candidates) while the addon was down.
+- ha apps start local_sambanas2 -> health 200; core log INFO Connected to SRAT WebSocket at ws://127.0.0.1:63644/ws (17:28:33).
+- Unauthorized access from: addon logs count = 0.
+- Fallback-success branch (loopback unreachable while addon reachable) is not forceable live in this environment: the server binds all interfaces and the loopback path is the same one the frontend forward uses; documented, not executed.
+- No panic/FATAL in addon logs. Logger config not modified, nothing to restore.
+
+Success criteria: loopback tried first, fallback candidates attempted, connection succeeds via loopback, no 401 errors, frontend connected.

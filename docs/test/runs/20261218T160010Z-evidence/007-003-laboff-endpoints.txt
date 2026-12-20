@@ -1,0 +1,16 @@
+== GET status ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component endpoints require Lab Mode (set experimental_lab_mode=true in settings)","errors":[{"message":"Lab Mode is required for this operation"}]}
+
+HTTP:403
+== POST install ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component endpoints require Lab Mode (set experimental_lab_mode=true in settings)","errors":[{"message":"Lab Mode is required for this operation"}]}
+
+HTTP:403
+== POST upgrade ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component endpoints require Lab Mode (set experimental_lab_mode=true in settings)","errors":[{"message":"Lab Mode is required for this operation"}]}
+
+HTTP:403
+== DELETE custom-component ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component endpoints require Lab Mode (set experimental_lab_mode=true in settings)","errors":[{"message":"Lab Mode is required for this operation"}]}
+
+HTTP:403

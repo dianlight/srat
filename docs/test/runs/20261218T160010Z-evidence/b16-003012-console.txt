@@ -1,0 +1,21 @@
+Total messages: 19 (Errors: 1, Warnings: 3)
+
+[INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:366688
+[DEBUG] ✅ Hot Module Replacement (HMR) is enabled! @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:91
+[DEBUG] 🌐 Running in remote mode: http://192.168.0.68:3000/ @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:103
+[INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555
+[WARNING] [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again. @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555
+[DEBUG] Edit Share {org_name: , name: ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1, mount_point_data: Object, users: Array(0), ro_users: Array(0)} null @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:25304
+[DEBUG] Edit Share {org_name: undefined, name: ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1, mount_point_data: Object, users: Array(0), ro_users: Array(1)} null @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:25304
+[ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://192.168.0.68:3000/api/share:1
+[DEBUG] Umount Request {legacy_device_path: /dev/sdb1, legacy_device_name: sdb1, device_path: /dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part1, id: usb-Flash_Disk_3.0_7966051146147389472-0:0-part1, uuid: by-uuid-96035d55-7b80-46dc-a8db-4238970c782e} Force: false @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:25304
+[INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:366688
+[DEBUG] ✅ Hot Module Replacement (HMR) is enabled! @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:91
+[DEBUG] 🌐 Running in remote mode: http://192.168.0.68:3000/ @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:103
+[INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555
+[WARNING] [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again. @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555
+[INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:366688
+[DEBUG] ✅ Hot Module Replacement (HMR) is enabled! @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:91
+[DEBUG] 🌐 Running in remote mode: http://192.168.0.68:3000/ @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:103
+[INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555
+[WARNING] [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again. @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555

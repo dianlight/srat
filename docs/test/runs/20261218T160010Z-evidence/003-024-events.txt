@@ -1,0 +1,37 @@
+=== 003.024 prep ===
+health: 200
+DEVICE_EXISTS
+[{"path":"/media/srat_t21_1797627940","fstype":"ext4","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"},{"path":"/media/srat_transfer_back","fstype":"ext4","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"}]
+TS24=1797628165
+SHARE24=hatransfer-1797628165
+USER24=htu28165
+=== leftovers ===
+HA_MOUNT24=srat_t24_1797628165 (deviation: fresh name instead of srat_transfer_back due to stale row)
+=== HA mount add ===
+Command completed successfully.
+=== discover HA path ===
+HA_PATH=/media/srat_t24_1797628165 after 1s
+effective HA_PATH=/media/srat_t24_1797628165
+=== create user/share/RW ===
+{"username":"htu28165","password":null,"is_valid":true}
+
+HTTP:201
+{"$schema":"https://192.168.0.68:3000/schemas/SharedResource.json","name":"hatransfer-1797628165","users":[{"username":"admin","password":null,"is_admin":true,"is_valid":true}],"timemachine":false,"recycle_bin_enabled":false,"guest_ok":false,"timemachine_max_size":"","usage":"media","subfolder":"","mount_point_data":{"disk_size":2040373248,"path":"/media/srat_t24_1797628165","root":"/","type":"HOST","fstype":"ext4","device_id":"ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2","is_mounted":true,"is_ha_mounted":true,"is_to_mount_at_startup":false,"is_write_supported":true,"time_machine_support":"supported"},"status":{"is_valid":true,"is_ha_mounted":true,"is_hidden":false}}
+
+HTTP:201
+{"username":"htu28165","password":null,"is_valid":true,"rw_shares":["hatransfer-1797628165"]}
+
+HTTP:200
+=== wait 12s then verify share ===
+{"name":"hatransfer-1797628165","path":"/media/srat_t24_1797628165","status":{"is_valid":true,"is_ha_mounted":true,"is_hidden":false}}
+=== baseline external write on HA path ===
+baseline_put_rc=0
+=== step3: HA unmount ===
+Command completed successfully.
+[{"path":"/media/srat_t21_1797627940","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"},{"path":"/media/srat_t24_1797628165","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"},{"path":"/media/srat_transfer_back","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"}]
+=== step4: SRAT addon mount ===
+{"disk_label":"","disk_size":2040373248,"path":"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2","root":"/","type":"ADDON","fstype":"ext4","flags":[],"custom_flags":[],"device_id":"ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2","is_mounted":true,"is_to_mount_at_startup":false,"is_write_supported":true,"time_machine_support":"supported"}
+
+HTTP:200
+=== post addon mount volumes ===
+[{"path":"/media/srat_t21_1797627940","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"},{"path":"/media/srat_t24_1797628165","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"},{"path":"/media/srat_transfer_back","is_mounted":false,"is_ha_mounted":null,"type":"ADDON"},{"path":"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2","is_mounted":true,"is_ha_mounted":null,"type":"ADDON"}]

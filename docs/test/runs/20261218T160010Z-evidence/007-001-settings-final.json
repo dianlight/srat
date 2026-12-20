@@ -1,0 +1,18 @@
+{
+  "hostname": "homeassistant2",
+  "workgroup": "WORKGROUP",
+  "allow_hosts": [
+    "10.0.0.0/8",
+    "100.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16",
+    "169.254.0.0/16",
+    "fe80::/10",
+    "fc00::/7"
+  ],
+  "local_master": true,
+  "standard_share_names": "both",
+  "smart_on": false,
+  "experimental_lab_mode": true,
+  "mdns_registration": false
+}

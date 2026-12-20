@@ -1,0 +1,22 @@
+PASS  disk sensor entity maps to D.id: sensor.srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056 == sensor.srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056 (no id attribute exposed)
+PASS  disk size_bytes: sensor=512110190592 api=512110190592
+PASS  disk model: sensor='WD PC SN740 SDDPNQD-512G-2006' api='WD PC SN740 SDDPNQD-512G-2006'
+PASS  disk serial: sensor='23482W805056' api='23482W805056'
+PASS  disk vendor: sensor='' api=''
+PASS  disk connection_bus: sensor='usb' api='usb'
+PASS  disk removable: sensor=True api=True
+PASS  disk partition_count: sensor=3 api=3
+PASS  disk size_gb: sensor='476.94' expected=476.94
+PASS  disk device: sensor='sdd' api.legacy_device_name='sdd'
+PASS  partition disk_id: sensor='ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056' api='ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056'
+PASS  partition device: sensor='sdd1' api.legacy_device_name='sdd1'
+PASS  partition size_bytes: sensor=1127219200 api=1127219200
+PASS  partition system: sensor=False api=False
+PASS  partition mounted_count: sensor=1 api.mount_entries=1
+PASS  partition mount_path: sensor='/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1' api.paths=['/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1']
+PASS  disk_io sdd matches heartbeat (<=1e-6 rel): max abs delta=0.0; hb={'read_iops': 0, 'write_iops': 0, 'read_latency_ms': 0, 'write_latency_ms': 0} sensor={'read_iops': 0, 'write_iops': 0, 'read_latency_ms': 0, 'write_latency_ms': 0}
+PASS  partition health sdd1 matches heartbeat (exact for static fields): max abs delta=0.0; fstype hb/sensor=ext4/ext4; mount hb/sensor=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1//mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1; total hb/sensor=1073184768/1073184768; free hb/sensor=1072885760/1072885760
+PASS  disk attributes identical after refresh cycles: {'size_bytes': 512110190592, 'model': 'WD PC SN740 SDDPNQD-512G-2006', 'serial': '23482W805056', 'partition_count': 3} vs {'size_bytes': 512110190592, 'model': 'WD PC SN740 SDDPNQD-512G-2006', 'serial': '23482W805056', 'partition_count': 3}
+PASS  global disk health numeric: state=17.40 attrs={'device_class': 'frequency', 'friendly_name': 'SRAT Global Disk Health', 'icon': 'mdi:harddisk-plus', 'read_latency_ms': 5, 'total_iops': 17.397362479040428, 'unit_of_measurement': 'IOPS', 'write_latency_ms': 0.9653179190751445}
+
+SUMMARY: 20/20 checks passed

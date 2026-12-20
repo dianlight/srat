@@ -1,0 +1,16 @@
+{
+  "disk_label": "FSTESTNTFS",
+  "disk_size": 61865951232,
+  "path": "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1",
+  "root": "/",
+  "type": "ADDON",
+  "fstype": "ntfs3",
+  "flags": [],
+  "custom_flags": [],
+  "device_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+  "is_mounted": true,
+  "is_to_mount_at_startup": true,
+  "is_write_supported": true,
+  "time_machine_support": "experimental",
+  "refresh_version": 16
+}

@@ -1,0 +1,32 @@
+# 007.006 custom-component-lab-gating-ui - summary (batch 19)
+
+Date: 2026-12-19
+Backend: addon local_sambanas2 2026.11.0 (a26410d1 2026-11-16T21:09:47)
+Frontend: http://localhost:3080/ dev build 2026.12.18-dev.1 (104e430)
+
+Backend gate preflight (007-006-backend-gate.txt):
+- /api/lab_features keys: hdidle, smb_conf, ha_use_nfs, smb_over_quic, addon_mdns -> ha_custom_component ABSENT
+  (this addon runs the RELEASED production binary).
+- GET /api/settings/homeassistant/custom-component/status -> 403
+- POST .../install -> 403, POST .../upgrade -> 403, DELETE .../custom-component -> 403
+- /api/problems custom_component_* keys: 0
+
+UI:
+- Dashboard -> Actionable Items: no card "Home Assistant SRAT custom component missing and disconnected";
+  no toast with that title (DOM toast scan empty). Only pre-existing "Supervisor mount not reachable" item.
+- Settings -> HomeAssistant: no "SRAT custom component" install/upgrade panel.
+- Network: zero requests matching /custom/ (query skipped entirely; case allows none or a single 403).
+- Lab-on positive path: NOT RUN - the case restricts it to dev/prerelease builds and the feature is
+  absent from /api/lab_features in this production build (settings experimental_lab_mode was already
+  true at baseline, so this is a build gate, not a lab-mode gate).
+
+Validation:
+- Settings final: 007-006-final-settings.txt (experimental_lab_mode=true, hostname/workgroup/telemetry/export at baseline).
+- Problems contain only pre-existing supervisor_mount_activation_* keys.
+- Console: 0 errors (only Sentry double-init warnings).
+- Raw WS curl capture attempt returned 0 bytes (inconclusive, 007-006-ws-capture.txt); WS silence is
+  covered by the UI absence of problem events and the clean problems list.
+
+Screenshot: 007-006-actionable-items-inactive.png
+
+Result: PASS (lab-on sub-path skipped: production build without ha_custom_component)

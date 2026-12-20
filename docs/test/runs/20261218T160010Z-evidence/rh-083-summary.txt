@@ -1,0 +1,65 @@
+{
+ "testUser": "u02938",
+ "preCount": 2,
+ "preUser": {
+  "username": "u02938",
+  "password": null,
+  "is_valid": true,
+  "rw_shares": [
+   "share",
+   "media"
+  ],
+  "ro_shares": [
+   "config"
+  ]
+ },
+ "selectedHeader": 1,
+ "deleteBtnPresent": 1,
+ "confirm": {
+  "title": [
+   "Delete u02938?"
+  ],
+  "text": "Delete u02938?\n\nDo you really want to delete this user?\n\nI understand that deleting the user will remove it permanently.\nCANCEL\nOK",
+  "buttons": [
+   "CANCEL",
+   "OK"
+  ],
+  "checkboxCount": 1
+ },
+ "cancel": {
+  "dialogGone": true,
+  "noNetworkDelete": true,
+  "stillInApi": true,
+  "selectedKey": "u02938",
+  "stillInTree": 1
+ },
+ "deleteRequest": [
+  {
+   "status": 204,
+   "method": "DELETE",
+   "url": "http://192.168.0.68:3000/api/user/u02938"
+  }
+ ],
+ "snackbar": [
+  "Command failed for unixsamba:pdbedit\n\nOPEN OUTPUT",
+  "User u02938 deleted successfully"
+ ],
+ "post": {
+  "selectedKey": null,
+  "placeholderVisible": true,
+  "treeHasUser": 0,
+  "groupUsers": 0,
+  "apiCount": 1,
+  "apiHasUser": false
+ },
+ "secondDeleteStatus": 404,
+ "adminDeleteBtnCount": 0,
+ "adminPanelExcerpt": [
+  "User u02938 deleted successfully",
+  "Administrators",
+  "Administrator",
+  "This is the administrator account. The admin user can be renamed but not deleted. There can only be one admin user."
+ ],
+ "consoleErrors": [],
+ "actWarnings": []
+}

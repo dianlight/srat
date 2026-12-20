@@ -1,0 +1,82 @@
+{
+ "testAdmin": "adm85155",
+ "prep": {
+  "adminUsername": "admin",
+  "adminCount": 1,
+  "adminRwShares": [
+   "addons",
+   "ssl",
+   "backup",
+   "addon_configs",
+   "app_configs",
+   "config",
+   "share",
+   "media",
+   "local_apps"
+  ],
+  "pdbeditAdmin": [
+   "admin:1001:"
+  ],
+  "collision": false
+ },
+ "details": {
+  "administratorChip": 1,
+  "editBtn": 1,
+  "deleteBtn": 0
+ },
+ "editForm": {
+  "usernameReadonly": false,
+  "helpers": [
+   "Admin username can be changed",
+   "Choose shares with read/write access",
+   "Choose shares with read-only access"
+  ],
+  "passwordEmpty": true,
+  "repeatEmpty": true
+ },
+ "saveEnabled": true,
+ "renamePut": [
+  {
+   "status": 200,
+   "method": "PUT",
+   "url": "http://192.168.0.68:3000/api/useradmin"
+  }
+ ],
+ "renameToast": [
+  "Command failed for unixsamba:pdbedit\n\nOPEN OUTPUT",
+  "Admin adm85155 updated successfully"
+ ],
+ "afterRename": {
+  "adminUsername": "adm85155",
+  "oldPresent": false,
+  "testPresent": true,
+  "treeHasTest": 1,
+  "treeHasOld": 0,
+  "selectedKey": null,
+  "pdbLines": [
+   "adm85155"
+  ],
+  "smbNewPass": true,
+  "smbOldPass": false
+ },
+ "deleteProtection": {
+  "deleteBtnVisible": 0,
+  "panelLines": []
+ },
+ "collisionUser": "tmpu7585",
+ "collisionStatus": 409,
+ "collisionDetail": "cannot rename to tmpu7585, user already exists: User already exists",
+ "adminUnchangedAfterCollision": "adm85155",
+ "restoreStatus": 200,
+ "restore": {
+  "adminUsername": "admin",
+  "testAdminGone": true,
+  "pdbHasAdmin": true,
+  "pdbHasTest": false,
+  "smbOrigPass": true,
+  "smbInterimPass": false
+ },
+ "testparmOk": true,
+ "consoleErrors": [],
+ "actWarnings": []
+}

@@ -1,0 +1,3 @@
+restart_rc=0
+health 200
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl

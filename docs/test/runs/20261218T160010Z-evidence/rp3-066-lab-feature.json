@@ -1,0 +1,7 @@
+{
+  "key": "share_subfolders",
+  "name": "Share subfolders",
+  "description": "Share a folder inside a volume instead of the whole volume, so one volume can carry several shares, each with its own users.",
+  "status": "beta",
+  "available": true
+}

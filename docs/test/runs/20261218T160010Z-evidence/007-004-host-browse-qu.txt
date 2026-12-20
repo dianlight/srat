@@ -1,0 +1,11 @@
+from 192.168.0.68 _smb._tcp.local type=12 ttl=3200 -> HOMEASSISTANT2._smb._tcp.local
+from 192.168.0.68 HOMEASSISTANT2._smb._tcp.local type=33 ttl=3200 -> local-sambanas2.local:445
+from 192.168.0.68 HOMEASSISTANT2._smb._tcp.local type=16 ttl=3200 -> ['\x06path=/']
+from 192.168.0.68 local-sambanas2.local type=1 ttl=120 -> 192.168.0.68
+from 192.168.0.68 local-sambanas2.local type=28 ttl=120 -> fe80::f37b:1e82:994a:52ae
+from 192.168.0.110 _smb._tcp.local type=12 ttl=10 -> M1 MacBook Pro (46165)._smb._tcp.local
+from 192.168.0.110 M1 MacBook Pro (46165)._smb._tcp.local type=33 ttl=10 -> M1-MacBook-Pro-3210.local:445
+from 192.168.0.110 M1 MacBook Pro (46165)._smb._tcp.local type=16 ttl=10 -> []
+from 192.168.0.110 M1 MacBook Pro (46165)._device-info._tcp.local type=16 ttl=10 -> ['\x14model=MacBookPro17,1\nosxvers=26\x08icolor=2']
+from 192.168.0.110 M1-MacBook-Pro-3210.local type=28 ttl=10 -> fe80::1852:bc20:943:2f16
+from 192.168.0.110 M1-MacBook-Pro-3210.local type=1 ttl=10 -> 192.168.0.110

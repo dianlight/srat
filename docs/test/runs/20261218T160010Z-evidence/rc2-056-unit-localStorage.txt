@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /Users/ltarantino/Documents/Sources/srat/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:03:34
+   Duration  306ms (tests 44%, setup 29%, environment 23%, transform 3%, worker 1%, import 1%)
+

@@ -1,0 +1,62 @@
+{
+  "general": {
+    "step0": true,
+    "step1": true,
+    "step2": true,
+    "step3": true,
+    "step4": true,
+    "step5": false,
+    "step6": false,
+    "step7": true,
+    "step8": false,
+    "step9": true
+  },
+  "devices": {
+    "step0": true,
+    "step1": true,
+    "step2": true,
+    "step3": false,
+    "step4": false,
+    "step5": false,
+    "step6": false,
+    "step7": false,
+    "step8": true,
+    "step9": true
+  },
+  "accessControl": {
+    "step0": true,
+    "step1": true,
+    "step2": true,
+    "step3": false,
+    "step4": false,
+    "step5": true,
+    "step6": true,
+    "step7": false,
+    "step8": false,
+    "step9": true
+  },
+  "appConfig": {
+    "step0": true,
+    "step1": true,
+    "step2": true,
+    "step3": false,
+    "step4": false,
+    "step5": false,
+    "step6": false,
+    "step7": false,
+    "step8": false,
+    "step9": false
+  },
+  "generalBottomBar": {
+    "step0": true,
+    "step1": true,
+    "step2": true,
+    "step3": true,
+    "step4": true,
+    "step5": false,
+    "step6": false,
+    "step7": true,
+    "step8": false,
+    "step9": true
+  }
+}

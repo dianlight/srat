@@ -1,0 +1,3 @@
+{"installed":true,"connected":false,"connected_version":null}
+{"installed":true,"connected":false,"connected_version":null}
+{"installed":true,"connected":false,"connected_version":null}

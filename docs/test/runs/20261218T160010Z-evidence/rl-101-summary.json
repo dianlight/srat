@@ -1,0 +1,67 @@
+{
+  "case": "008.005_stale-unread-after-dismiss",
+  "id": 101,
+  "started": "2026-12-19T17:47:52.833Z",
+  "steps": {
+    "wsHelloMs": 302,
+    "baseline": {
+      "badge": {
+        "found": true,
+        "text": "1",
+        "invisible": false
+      },
+      "toasts": ["Addon in Protected Mode"]
+    },
+    "deleteResp": {
+      "status": 204,
+      "text": ""
+    },
+    "getAfterDelete": "404",
+    "badgeDropMs": 1447,
+    "badgeAfterDelete": {
+      "found": true,
+      "text": "0",
+      "invisible": true
+    },
+    "toastGoneMs": 3536,
+    "bellAfterDelete": {
+      "count": 0,
+      "texts": []
+    },
+    "putIgnoreStatus": 200,
+    "ignoredBackend": {
+      "id": 81,
+      "status": "ignored",
+      "ignored": true
+    },
+    "badgeAfterIgnore": {
+      "found": true,
+      "text": "0",
+      "invisible": true
+    },
+    "toastGoneAfterIgnoreMs": 16,
+    "cardVisibleAfterIgnore": false,
+    "bellAfterIgnore": {
+      "count": 0,
+      "texts": []
+    },
+    "putReenableStatus": 200,
+    "badgeAfterReenable": {
+      "found": true,
+      "text": "1",
+      "invisible": false
+    },
+    "toastsAfterReenable": ["Addon in Protected Mode"],
+    "cardVisibleAfterReenable": true,
+    "finalProblem": {
+      "id": 81,
+      "status": "created",
+      "ignored": false
+    },
+    "health": 200
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": "pass",
+  "finished": "2026-12-19T17:48:31.887Z"
+}

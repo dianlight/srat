@@ -1,0 +1,11 @@
+[TEST_SHARE_1797610108]
+	create mask = 0664
+	directory mask = 0775
+	force create mode = 0664
+	force directory mode = 0775
+	force group = root
+	force user = root
+	guest ok = Yes
+	path = /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1
+	read only = No
+	valid users = _ha_mount_user_ admin nobody

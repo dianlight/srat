@@ -1,0 +1,9 @@
+Case 062 (001.010 protected-mode non-internal shares visible)
+Subject: 2026.12.19-dev.1, md5 b0594302f04f71b6bf3a418f2ade8f86 (verified before and after the protection restarts; process ran with -protected-mode while ON)
+protected=true via supervisor /addons/local_sambanas2/security (addon restart); restored false + restart at end.
+protected_mode problem present while ON: {"problem_key":"protected_mode","title":"Addon in Protected Mode","severity":"error","status":"created"} (GET /api/problems), gone after restore.
+Deviation: /media already exposed by the internal media share (POST 409 "Another share already exposes this folder (/media)"), so the test share protvis_1797683196 was created on the internal /homeassistant mount (share==null, type ADDON) with usage media, guest_ok true.
+SMB-live: docker exec app_local_sambanas2 smbclient -L //127.0.0.1 -U guest% -> "PROTVIS_1797683196 Disk".
+UI: visible under "media Shares (2)", selectable, detail pane with Edit affordance; deleted via UI (Delete -> confirm checkbox -> Ok) -> DELETE /api/share/protvis_1797683196 204; API residue 0; smb.conf section removed.
+Console: 57 errors, all "WebSocket connection ... ERR_CONNECTION_REFUSED" during the addon restart (transient expected noise), 0 errors after reconnect.
+Addon logs: no ERROR/panic from share create/delete (only pre-existing WARN hardware/SMART noise).

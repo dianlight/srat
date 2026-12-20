@@ -1,0 +1,12 @@
+lab_features:
+["hdidle","smb_conf","ha_use_nfs","smb_over_quic","addon_mdns"]
+status:
+403
+install:
+403
+upgrade:
+403
+delete:
+403
+problems custom_component keys:
+0

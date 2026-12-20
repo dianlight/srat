@@ -1,0 +1,104 @@
+[
+  {
+    "step": "pre-state",
+    "is_mounted": true,
+    "is_to_mount_at_startup": true,
+    "share": null,
+    "path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1"
+  },
+  {
+    "step": "prep-disable-automount",
+    "api": {
+      "is_to_mount_at_startup": false,
+      "is_mounted": true
+    }
+  },
+  {
+    "step": "step1-actions",
+    "unmount": 3,
+    "forceUnmount": 3,
+    "unmountEnabled": true,
+    "forceEnabled": true
+  },
+  {
+    "step": "step2-dialog",
+    "text": "Unmount SRATLBL01?\n\nDo you really want to unmount the Volume SRATLBL01 (sdd1) mounted at /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1?\n\nPlease confirm this action carefully. Unmounting may lead to data loss or corruption if the volume is in use.\nCANCEL\nUNMOUNT",
+    "checkboxes": 1,
+    "buttons": ["CANCEL", "UNMOUNT"]
+  },
+  {
+    "step": "step2-unmount-enabled-after-check",
+    "enabled": true
+  },
+  {
+    "step": "step3-api",
+    "toast": [],
+    "is_mounted": false,
+    "is_to_mount_at_startup": false,
+    "raw_mp": "{\"disk_label\":\"\",\"path\":\"/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\",\"root\":\"/\",\"type\":\"ADDON\",\"fstype\":\"ext4\",\"flags\":[{\"name\":\"relatime\"},{\"name\":\"rw\"}],\"custom_flags\":[{\"name\":\"rw\"}],\"device_id\":\"ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\",\"is_mounted\":false,\"invalid\":tru"
+  },
+  {
+    "step": "step3-host-lsblk",
+    "lsblk": "NAME MOUNTPOINT\nsdd1"
+  },
+  {
+    "step": "step4-ws",
+    "latency_ms": 2077,
+    "matched": true,
+    "frameCount": 1,
+    "hasIsMountedFalse": true
+  },
+  {
+    "step": "step5-actions-after",
+    "mount": 4,
+    "enableAutomount": 3,
+    "unmount": 1
+  },
+  {
+    "step": "cleanup-mount-dialog-checkboxes",
+    "mountDialogChecks": []
+  },
+  {
+    "step": "cleanup-automatic-mount-switched",
+    "checked": true
+  },
+  {
+    "step": "cleanup-api",
+    "toast": [],
+    "is_mounted": false,
+    "is_to_mount_at_startup": false
+  },
+  {
+    "step": "cleanup-ws",
+    "latency_ms": 2342,
+    "matched": true,
+    "frameCount": 1
+  },
+  {
+    "step": "FATAL",
+    "error": "Error: Command failed: ssh -o ConnectTimeout=10 root@192.168.0.68 -p 22 \"docker exec app_local_sambanas2 sh -c \\\"findmnt -n -o TARGET,SOURCE /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 2>/dev/null || mount | grep ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1\\\"\""
+  },
+  {
+    "step": "dmesg-diff",
+    "before_last": [
+      "[2608564.815983] CIFS: VFS: cifs_mount failed w/return code = -2",
+      "[2608863.062345]  sdb: sdb1 sdb2"
+    ],
+    "after_last": [
+      "[2608970.921356] F2FS-fs (sdb1): f2fs_recover_fsync_data: recovery fsync data, check_only: 0",
+      "[2608970.922786] F2FS-fs (sdb1): Mounted with checkpoint version = 7217876f"
+    ],
+    "newScsiLines": [
+      "[2608962.322977] EXT4-fs (sdd1): unmounting filesystem 8d88fd07-bf85-4322-8b07-eeba9e077239.",
+      "[2608970.921356] F2FS-fs (sdb1): f2fs_recover_fsync_data: recovery fsync data, check_only: 0",
+      "[2608970.922786] F2FS-fs (sdb1): Mounted with checkpoint version = 7217876f"
+    ]
+  },
+  {
+    "step": "console",
+    "messages": [
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.",
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again."
+    ]
+  }
+]

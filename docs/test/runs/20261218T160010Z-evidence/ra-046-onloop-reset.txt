@@ -1,0 +1,8 @@
+restart_rc=0
+health 200
+state=started
+[31m║                       ⚠️  FACTORY RESET IN PROGRESS  ⚠️                       ║[0m
+[12:19:47] WARNING: [33mStarting factory reset process...[0m
+[32m║                      ✅  FACTORY RESET COMPLETED  ✅                         ║[0m
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+{"factory_reset":false,"protected":true}

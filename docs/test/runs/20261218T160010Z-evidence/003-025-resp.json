@@ -1,0 +1,7 @@
+{
+  "partition_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+  "fs_type": "LVM2_member",
+  "http": 400,
+  "detail": "Unsupported filesystem type for this partition",
+  "stable": true
+}

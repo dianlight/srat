@@ -1,0 +1,12 @@
+== 7. DELETE ==
+
+HTTP=204
+0
+PDBEDIT_GONE
+== 8. DELETE AGAIN ==
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Not Found","status":404,"detail":"User not found"}
+
+HTTP=404
+== VALIDATION ==
+user count: 1
+TESTPARM_EXIT=0

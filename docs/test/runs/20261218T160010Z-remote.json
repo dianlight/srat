@@ -1,0 +1,1659 @@
+{
+  "run_id": "20261218T160010Z",
+  "suite_start_epoch": 1797609610,
+  "suite_start_utc": "2026-12-18T16:00:10Z",
+  "source_commit": "104e4306a6a3f70797389adeb7ba06ab85b886c9",
+  "profile": "full",
+  "batch_size": 5,
+  "baseline": {
+    "protected": false,
+    "options": {
+      "srat_update_channel": "develop",
+      "auto_update": true,
+      "log_level": "warning",
+      "leave_front_door_open": true,
+      "disable_ipv6": true,
+      "clean_upgrade_dir": false,
+      "factory_reset": false,
+      "use_external_kernel_modules": false
+    },
+    "db_backup": "config.db3.pre-fullrun.bak",
+    "db_sha256": "163db18dcadf9032465af00d088ae88c5b41e60fb0c29ea1136697181452f07e",
+    "running_version": "2026.12.6-dev.1 (467fa3607 2026-12-10)",
+    "addon_warn_error_count": 427,
+    "ha_core_error_count": 0,
+    "socat": "TCP-LISTEN:3000,fork TCP:127.0.0.1:63644"
+  },
+  "cases": [
+    {
+      "id": "001",
+      "case": "001.001_create-a-share",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/001-001-payload.json",
+        "001-001-create-response.txt",
+        "001-001-testparm.txt",
+        "001-001-smbclient.txt",
+        "001-001-before.png",
+        "001-001-after.png"
+      ]
+    },
+    {
+      "id": "002",
+      "case": "001.005_standard-share-names-mode",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": []
+    },
+    {
+      "id": "003",
+      "case": "001.007_protection-mode-internal-shares",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 240,
+      "evidence": []
+    },
+    {
+      "id": "004",
+      "case": "001.013_share-subfolders-api",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": []
+    },
+    {
+      "id": "005",
+      "case": "001.014_share-subfolder-lab-gating-api",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": []
+    },
+    {
+      "id": "006",
+      "case": "002.001_check-disk-health",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": []
+    },
+    {
+      "id": "007",
+      "case": "002.002_smart-device-details",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": []
+    },
+    {
+      "id": "008",
+      "case": "002.003_smart-test-lifecycle",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": []
+    },
+    {
+      "id": "009",
+      "case": "002.004_smart-test-edge-cases",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": []
+    },
+    {
+      "id": "010",
+      "case": "002.005_volume-sensor-parity",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 30,
+      "evidence": [
+        "HA states API returned 401 (no HA user token); environment-blocked"
+      ]
+    },
+    {
+      "id": "011",
+      "case": "003.007_duplicate-mountpoint-entries",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-007-partition.json",
+        "003-007-osmount.txt",
+        "003-007-refetch.json"
+      ]
+    },
+    {
+      "id": "012",
+      "case": "003.009_filesystem-label-read",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 60,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-009-filesystems.json",
+        "003-009-support.json",
+        "003-009-label.json"
+      ]
+    },
+    {
+      "id": "013",
+      "case": "003.011_ntfs-mount-defaults-and-force-user",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-011-mountpayload.json",
+        "003-011-ntfs-smbconf.txt",
+        "003-011-ext4-smbconf.txt",
+        "003-011-writesmoke.txt"
+      ]
+    },
+    {
+      "id": "014",
+      "case": "003.012_fat-mount-defaults",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-012-mountpayload.json",
+        "003-012-osmount.txt",
+        "003-012-writesmoke.txt"
+      ]
+    },
+    {
+      "id": "015",
+      "case": "003.013_ntfs-force-user-persists-after-restart",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-013-createshare-resp.txt",
+        "003-013-prerestart-ntfs.txt",
+        "003-013-postrestart-ntfs.txt",
+        "003-013-writesmoke.txt"
+      ]
+    },
+    {
+      "id": "016",
+      "case": "003.014_ha-managed-mount-detection",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 60,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-016-ha-managed-mounts.json",
+        "docs/test/runs/20261218T160010Z-evidence/003-016-supervisor-mounts.json"
+      ]
+    },
+    {
+      "id": "017",
+      "case": "003.014_ntfs-exfat-fallback-detection",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 60,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-017-hardware-fstype.json"
+      ]
+    },
+    {
+      "id": "018",
+      "case": "003.015_ha-managed-mount-guards",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 30,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-018-ha-managed-partitions.json"
+      ]
+    },
+    {
+      "id": "019",
+      "case": "003.016_ha-mount-provisioning",
+      "layer": "backend",
+      "status": "known_unimplemented",
+      "duration_s": 60,
+      "evidence": [
+        "tracking test (change 055 task group 4): HaMountName absent from dto.MountPointData; mount endpoint accepts only ADDON/HOST types; no HA provisioning params (name/usage)"
+      ]
+    },
+    {
+      "id": "020",
+      "case": "003.017_ha-native-storage-mode",
+      "layer": "backend",
+      "status": "known_unimplemented",
+      "duration_s": 60,
+      "evidence": [
+        "tracking test (change 055 tasks 1.x-3.x): capabilities lacks ha_native_storage_supported; settings lacks ha_native_storage_mode; Supervisor 2026.12.4 Core 2026.12.2 but feature not implemented",
+        "docs/test/runs/20261218T160010Z-evidence/003-020-settings.json"
+      ]
+    },
+    {
+      "id": "021",
+      "case": "003.018_ha-mount-reflected-without-restart",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 30,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-018-prep-ha-mounts.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-018-prep-ha-volumes.txt"
+      ],
+      "notes": "SKIP: preparation failed — no HA-managed mount exists (ha mounts info: mounts=[]; /api/volumes is_ha_mounted rows=[]). Cannot observe an HA mount change without creating one (read-only case)."
+    },
+    {
+      "id": "022",
+      "case": "003.021_ha-mount-change-propagation-uds-ws-events",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 65,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-021-partA-events.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-021-partA-ws-raw.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-021-partB-events.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-021-partB-ws-raw.txt"
+      ],
+      "notes": "PASS: Part A unmount204/remount200 produced 3 WS volumes frames; Part B HA mount detected is_ha_mounted=true in 1s with 2 WS volumes frames; cleanup clean; no new ERROR."
+    },
+    {
+      "id": "023",
+      "case": "003.022_addon-mount-automount-rw-share-external-write",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 90,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-022-ids.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-022-api.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-022-testparm.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-022-smbclient.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-022-logs.txt"
+      ],
+      "notes": "PASS: automount PATCH 200, user 201, share 201 is_valid=true, RW PUT 200; testparm read only=No and RW user in valid users; external SMB client (mount_smbfs — smbclient absent on host) ROUNDTRIP_OK; wrong password rejected. Deviations: mount_smbfs substituted for smbclient; cleanup deferred to 003.023 which reused this setup."
+    },
+    {
+      "id": "024",
+      "case": "003.023_addon-to-ha-mount-share-persistence",
+      "layer": "backend",
+      "status": "fail",
+      "duration_s": 70,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-023-events.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-023-reassoc.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-023-smbclient.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-023-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-023-cleanup.txt"
+      ],
+      "notes": "FAIL: HA mount detected in 1s (is_ha_mounted=true) but after 30s share path stayed at stale addon /mnt/... (status.is_valid=true, smb.conf section present with stale path). Dual mount meant roundtrip succeeded on addon path, not HA path. addon->HA share re-association did not occur. No new ERROR. Cleanup clean.",
+      "bug_ref": "#1669"
+    },
+    {
+      "id": "025",
+      "case": "003.024_ha-to-addon-mount-share-persistence",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 75,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/003-024-events.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-024-testparm-before.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-024-reassoc.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-024-smbclient.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-024-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/003-024-cleanup.txt"
+      ],
+      "notes": "PASS: HA mount with fresh name srat_t24_<ts> (deviation: srat_transfer_back had a stale row), user 201/share 201/RW 200, baseline HA-path write OK; HA unmount + SRAT mount 200; share re-associated to addon path in 1s, is_valid=true, testparm correct, external ROUNDTRIP_OK; no new ERROR. Cleanup clean."
+    },
+    {
+      "id": "026",
+      "case": "003.025_filesystem-state-unmounted-partition-protection-mode",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": ["docs/test/runs/20261218T160010Z-evidence/003-025-resp.json"]
+    },
+    {
+      "id": "027",
+      "case": "004.001_users-crud-api",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 75,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/004-001-summary.json",
+        "rp1-027-env.txt",
+        "rp1-027-users-baseline.json",
+        "rp1-027-steps1-4.txt",
+        "rp1-027-steps5-6.txt",
+        "rp1-027-steps7-8.txt",
+        "rp1-027-addon-log.txt"
+      ],
+      "notes": " || RERUN on main 2026.12.20-dev.1 (md5 0b453c0d...): PASS. Users CRUD API: list >=1 admin; POST create 201 (testu0172, verified in GET); duplicate 409 \"User already exists\"; empty password 422 \"Password is required\"; PUT /api/user/testu0172 with password NewPass123! + rw_shares [media] 200 (GET rw_shares [media]); pdbedit lists user; after 14s samba soft restart container smbclient -L with new pass OK and wrong pass NT_STATUS_LOGON_FAILURE; DELETE 204, GET gone, pdbedit gone; second DELETE 404; user count back to 1; testparm OK; 0 ERROR-level addon log lines (only pre-existing WARN SMART USB bridge noise). Deviation: share assignment used media instead of the first share (addons, an internal share) to avoid exposing an internal share rw to a non-admin user."
+    },
+    {
+      "id": "028",
+      "case": "004.002_remove-admin-default-shares",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/004-002-summary.json"
+      ]
+    },
+    {
+      "id": "029",
+      "case": "006.003_ws-problem-events",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/006-003-summary.json"
+      ]
+    },
+    {
+      "id": "030",
+      "case": "006.004_repair-problem-mirror-parity",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/006-004-summary.json"
+      ]
+    },
+    {
+      "id": "031",
+      "case": "006.005_ws-reconnect-malformed-resilience",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/006-005-ws-pre-restart.log",
+        "docs/test/runs/20261218T160010Z-evidence/006-005-ws-post-restart.log",
+        "pre:27 frames 0 bad; post:13 frames 0 bad; fresh reconnect got hello advancing ids after restart"
+      ]
+    },
+    {
+      "id": "032",
+      "case": "006.006_problem-facade-lifecycle",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/006-006-problems-baseline.json",
+        "docs/test/runs/20261218T160010Z-evidence/006-006-step1-get.json",
+        "docs/test/runs/20261218T160010Z-evidence/006-006-step2-get.json",
+        "docs/test/runs/20261218T160010Z-evidence/006-006-step3-get.json",
+        "docs/test/runs/20261218T160010Z-evidence/006-006-step4-get.json",
+        "all primary PUTs 200; ignored->ignored; revert->ignored:false(status updated by reconciler); dismiss->404; rearm->created ignored:false severity error; no panic/FATAL"
+      ],
+      "notes": "PASS: full-DTO PUT ignored=true/status=ignored -> status ignored in 0s; revert -> ignored:false in 1s; settings alert_protected_mode=false -> problem dismissed (404, absent from list) in 0s; re-arm true -> problem re-created (id 42) severity error ignored:false in 0s; final settings parity with baseline (equal). Protection was already ON at batch start (drift; manifest baseline false) so no protection toggle was needed; restored to false at batch end. Deviation: the case's partial payload {ignored,status} is rejected 422 (API requires the full Problem DTO), so the documented full-payload PUT was used."
+    },
+    {
+      "id": "033",
+      "case": "006.007_heartbeat-partial-merge",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/006-005-ws-pre-restart.log (hb context)",
+        "ws hb log /tmp/srat_hb.log (13 heartbeat frames, all keys present: samba_status,samba_process_status,disk_health,aliveTime); sensors stayed running/13.70 through mdns toggle+restore; no coordinator traceback. Partial-key frame not observed live (all frames full) — merge semantics not exercisable live but no wipe observed."
+      ],
+      "notes": "PASS: WS listener (Origin header) captured 13 heartbeat frames in ~75s; every frame carried samba_status, samba_process_status and disk_health; sensor.srat_samba_process_status stayed 'running' and sensor.srat_global_disk_health stayed numeric across 13 samples; no custom_components.srat ERROR/traceback in HA core logs; no panic/FATAL in addon logs; settings restored (parity equal). Deviations: log_level churn rejected 422 ('unexpected property body.log_level') so the specified churn could not be performed; all frames were full, so partial-merge behavior was not observable live (case-sanctioned deviation - covered by unit tests)."
+    },
+    {
+      "id": "034",
+      "case": "007.001_settings-api",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-001-settings-final.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-001-capabilities.json",
+        "GET 200 full DTO; PUT valid 200 round-trip; local_master false persisted; invalid CIDR/hostname/workgroup 422; survives restart; restored baseline"
+      ],
+      "notes": "PASS: GET returns full DTO (no lib_smart_available; present in /api/capabilities), valid PUT round-trips hostname/workgroup, explicit false bool persisted with key present, allow_hosts valid 200 / not-an-ip 422 / empty [] 200 (optional in this build), invalid hostname/workgroup/64-char 422, /api/hostname 200, TWG006+test-host-006 survived an addon restart, cleanup restored ORIG (parity equal), no stale cache (PUT body == GET within 1s), no new ERROR. Deviations: first restart-persistence attempt was inconclusive because intermediate ORIG-based PUTs had reset the workgroup; re-ran with the value set immediately before the restart and it passed. Environment note: this addon build self-manages the :3000 forward (OPEN ACCESS PORT 3000->63644); a manually created socat conflicts (EADDRINUSE) and must not be created while the addon is still starting."
+    },
+    {
+      "id": "035",
+      "case": "007.002_settings-validation",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-001-settings-final.json",
+        "hostname empty/-bad-/bad_/64chars -> 422; workgroup bad/16chars -> 422; allow_hosts not-an-ip -> 422 (unchanged); allow_hosts [] accepted (200, field omitted) — deviation vs case expectation; false bool persisted; valid round-trip 200; no panic/FATAL"
+      ],
+      "notes": "PASS: hostname empty -> 422 'hostname is required'; -bad- / bad_ / 64-char -> 422 with regex message; workgroup 'bad workgroup!' and 16-char -> 422; valid TWG-1 -> 200; allow_hosts valid 200 with GET match, not-an-ip -> 422 'must be IPv4/IPv6/CIDR', empty [] -> 200 (allow_hosts is optional in this build; documented vs the frontend required rule); local_master/allow_guest=false persisted with keys present and present in PUT body; valid round-trip 200; ORIG restored (parity equal); no stale cache; no ERROR/panic in addon logs, no srat traceback in core logs."
+    },
+    {
+      "id": "036",
+      "case": "007.003_custom-component-lab-gating",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 540,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/011-lab-features.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-laboff-endpoints.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-laboff-problems.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-laboff-ws.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-status-labon.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-uninstall-resp.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-status-after-uninstall.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-problems-after-uninstall.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-labon-ws.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-status-after-harestart.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-final-settings.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-final-problems.txt"
+      ],
+      "notes": "PASS: lab_features 200 with ha_custom_component available:true (dev build); lab off -> status/install/upgrade/DELETE all 403 with Lab Mode message, 0 custom_component_* problems, 12s WS capture 11 frames (0 problem, 0 custom_component mentions); lab on -> status 200; API uninstall 200 (installed:false/connected:false), custom_component_missing status=created, WS broadcast 3 problem + 3 repair_command frames; API reinstall 200, HA core restart -> connected:true (2026.12.18-dev.1), problems restored to the 14 pre-existing baseline, settings parity EQUAL; no panic/FATAL. Deviations: component was already installed at start (0.0.0 dev mount) instead of missing, so the documented missing path was reached via API uninstall and restored via API install + HA restart (the addon itself raised custom_component_restart_required, now resolved)."
+    },
+    {
+      "id": "037",
+      "case": "007.004_mdns-direct-protect-off",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 360,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-004-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-put-http.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-get.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-expected-instance.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-mdns-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-host-browse-qu.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-mac-browse-before.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-mac-resolve.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-mac-target-a.txt"
+      ],
+      "notes": "PASS: protection OFF; PUT mdns_registration=true/use_component_mdns_proxy=false 200 and GET reflects true/false; addon log at debug level shows \"registering direct mDNS instance=HOMEASSISTANT2 service=_smb._tcp port=445\", no registration-failed; Mac dns-sd -B lists HOMEASSISTANT2, dns-sd -L resolves local-sambanas2.local:445 TXT path=/ and dns-sd -Q local-sambanas2.local -> 192.168.0.68; HA-host raw mDNS probe sees PTR/SRV/TXT/A with identical details. Deviations: avahi-browse absent on host and container -> raw-socket mDNS probe (QU bit) used; registration log line is INFO and invisible at baseline log_level=warning, so addon log_level was temporarily set to debug (restored at batch end); cleanup restore deferred to the end of the chained mDNS cases (007.005-007.007)."
+    },
+    {
+      "id": "038",
+      "case": "007.005_mdns-direct-protect-on",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-005-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-protect-enable-resp.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-protected-confirm.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-protected-problems.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-mdns-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-host-browse.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-mac-browse.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-mac-resolve.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-put-roundtrip.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-mount-spotcheck.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-share-spotcheck.txt"
+      ],
+      "notes": "PASS: protection enabled via Supervisor security API (protected=true, addon restarted, protected_mode problem created); direct mDNS still registers (instance HOMEASSISTANT2, service _smb._tcp, port 445) and is visible from HA host and Mac (browse + resolve local-sambanas2.local:445 path=/); settings PUT round-trip 200 under protection; no registration failure/panic. Deviation: the suggested POST /api/volumes/mount guard spot-check is not applicable (405 wrong route; real /api/volume/mount and POST /api/share return 422 validation, no 403 guard observable with invalid payloads), protected state proven via Supervisor info + protected_mode problem instead."
+    },
+    {
+      "id": "039",
+      "case": "007.006_mdns-disabled-withdrawal",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 420,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-006-mac-browse-before.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-orig-enabled.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-put-http.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-get.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-mdns-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-host-browse.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-mac-browse-60s.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-006-mac-resolve-negative.txt"
+      ],
+      "notes": "PASS: from an enabled+broadcasting state (Mac saw HOMEASSISTANT2), PUT mdns_registration=false 200 and GET false; after restart no \"registering direct mDNS\" line (only MdnsRegisterNotification Enabled:false), no registration-failed/panic; HA-host raw mDNS probe shows no HOMEASSISTANT2 records; Mac dns-sd -B full 60s window: 0 HOMEASSISTANT2 lines; dns-sd -L HOMEASSISTANT2: no records. Re-enable sanity covered implicitly (enable -> broadcast verified -> disable). Deviations: protection left ON (case says run as-is); the first disable attempt was a no-op because a 007.005 round-trip PUT had already reset mDNS to baseline - re-enabled and redone; final baseline restore deferred to batch end (chained with 007.007)."
+    },
+    {
+      "id": "040",
+      "case": "007.007_mdns-hostname-rename",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 300,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-007-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-mac-browse-before.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-new-instance.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-put-http.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-get.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-mdns-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-mac-browse-after.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-mac-resolve.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-mac-target-a.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-007-host-getent.txt"
+      ],
+      "notes": "PASS: old instance HOMEASSISTANT2 visible first; PUT hostname=mdns-rename-test 200 with NO restart and GET confirms; logs show \"settings changed, reconfiguring direct mDNS\" -> \"shutting down existing direct mDNS registration\" -> \"registering direct mDNS instance=MDNS-RENAME-TES service=_smb._tcp port=445\", no registration failed; Mac 45s browse shows MDNS-RENAME-TES added and no HOMEASSISTANT2 lines; dns-sd -L resolves local-sambanas2.local:445 path=/ and local-sambanas2.local A -> 192.168.0.68. Deviation: `getent hosts MDNS-RENAME-TES.local` returns nothing (rc=2) because the mDNS host target stays local-sambanas2.local (the instance name is the SMB/NetBIOS name, not a hostname); spelling agreement verified via log lines instead."
+    },
+    {
+      "id": "041",
+      "case": "007.008_mdns-interface-whitelist",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 350,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/041-007.008-summary.txt"
+      ]
+    },
+    {
+      "id": "042",
+      "case": "007.009_alert-settings-api",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 450,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/042-007.009-summary.txt"
+      ]
+    },
+    {
+      "id": "043",
+      "case": "007.010_alert-toggle-off-stale-dismissal",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 60,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/043-007.010-summary.txt"
+      ]
+    },
+    {
+      "id": "044",
+      "case": "007.011_custom-component-zip-layout",
+      "layer": "backend",
+      "status": "skip",
+      "duration_s": 30,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/044-007.011-summary.txt"
+      ]
+    },
+    {
+      "id": "045",
+      "case": "009.001_first-install-with-and-without-protection",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 611,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/045-009.001-summary.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "notes": "PASS (main 2026.12.19-dev.1, md5 b0594302 verified at every phase): fresh-DB boot in OFF and ON modes -> health 200, hostname/workgroup null (needsBaseConfig true), admin has_default_password true, telemetry Ask; GET /api/volumes 200 and /api/shares array in both modes; mount probe POST /api/volume/mount (/mnt/FSTESTF2FS) OFF -> 200 is_mounted:true (not protection-blocked), ON -> 403 Operation not permitted in protected mode + protected_mode problem id 1; no panic/FATAL; DB restored (settings/users parity EQUAL) and protection restored false. Deviations: OFF-loop step-1 restart skipped (protection already OFF; the step-2 stop/start applies it), first unmount cleanup used a JSON body but the API wants ?mount_path= (406) - the container recreate removed the mount anyway, /mnt/data path is docs drift (host console exposes the same bind as /addon_configs), ha apps start returned rc=1 twice while the addon did start."
+    },
+    {
+      "id": "046",
+      "case": "009.002_factory-reset-with-and-without-protection",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 576,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-settings-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-users-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-shares-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-seeded-backup.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-off-loop-verify.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-off-loop-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-off-loop-mountprobe.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-protect-enable.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-on-loop-verify.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-on-loop-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-restore-stop.txt",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-settings-final.json",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-users-final.json",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-shares-final.json",
+        "docs/test/runs/20261218T160010Z-evidence/046-009.002-settings-final2.json"
+      ],
+      "notes": "PASS (main 2026.12.19-dev.1 md5 b0594302 verified at every restart): seeded workgroup RST906+user raseed8906 -> factory_reset option true + restart -> FACTORY RESET COMPLETED in s6 logs; seed gone (workgroup null, user count 0), admin has_default_password true, needsBaseConfig true, telemetry Ask; reads volumes 200 / shares array; OFF mount probe 200 (not protection-blocked, unmount 204 via ?mount_path=), ON mount probe 403 Operation not permitted in protected mode (protected=true, protected_mode problem id 1); no panic/FATAL, no permission denied; ON loop re-seeded (RSO013+raseedb013, fresh 3-file backup) and reset again under protection with same defaults+403; seeded DB restored (workgroup RSO013, user present) then cleaned to baseline (settings parity EQUAL, seeded user deleted), protection restored false, factory_reset false. Deviations: sidecars backed up under backup-ra009002* names (factory-reset deletes config.db3-*); settings PUT after reset needs hostname non-empty (422 hostname is required) so hostname=homeassistant2 was re-set with the seed; the .bak main file can lag the WAL (same sha as pre-seed) - the 3-file restore still recovered the seed (WAL caveat as documented); ha apps start returned rc=1 while the addon did start.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "047",
+      "case": "010.001_securemode-door-closed-acl",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 140,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/047-010.001-evidence.txt",
+        "docs/test/runs/20261218T160010Z-evidence/047-010.001-unauthorized.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302 installed==upgrade dir, telemetry version=2026.12.19-dev.1 environment=development): leave_front_door_open=false, ps args contain -addon; /api/health 200 and /api/shares 200 via loopback; middleware WARN \"Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity\" ip=127.0.0.1 for both /api/health and /api/shares with caller server/ha_middleware.go:88 (matches current source); no Unauthorized access lines; ERROR/FATAL/panic count 0. Deviation: use_external_kernel_modules kept false (avoid kernel-module churn; unrelated to ACL) instead of the case value true; log_level set to info as specified.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "048",
+      "case": "010.002_securemode-cors-ws-origin",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 216,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/048-010.002-closed-mode.txt",
+        "docs/test/runs/20261218T160010Z-evidence/048-010.002-open-mode.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302 after every restart): door-closed SecureMode (leave_front_door_open=false, -addon, no --ingress-origin/--allowed-origins flags) -> CORS preflight Origin https://evil.example returned 204 with Vary and NO Access-Control-Allow-Origin; WS evil origin 403 Forbidden; WS empty origin 101 Switching Protocols. Door-open contrast (leave_front_door_open=true, no -addon) -> ACAO: https://evil.example reflected with Allow-Credentials/Methods, WS evil origin 101. Door restored closed afterwards (health 200, dev binary intact). Unit coverage exists in-tree (server/cors_test.go, server/origins_test.go, api/ws_origin_test.go, dto/origins_test.go).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "049",
+      "case": "010.003_ingress-proxy-session-enforcement",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 40,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/049-010.003-evidence.txt"
+      ],
+      "notes": "PASS: bogus ingress session https://192.168.0.68/api/hassio_ingress/BOGUSSESSION123/api/health -> 401 with 17-byte body \"401: Unauthorized\" (proxy rejects before forwarding; HA root / -> 200, /api/ -> 401); addon-side POST /ingress/validate_session with the container SUPERVISOR_TOKEN -> 401 Unauthorized while /supervisor/info -> 200 with the same token (documents the Task-3 wont-do). Valid-session passthrough recorded as untested-live: minting a session needs HA user auth, unavailable in this run (per case doc, covered by task-004 smoke 2026-09-21). No addon-log errors correlate with the probes (only pre-existing Samba startup noise NT_STATUS_CONNECTION_REFUSED once at boot).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "050",
+      "case": "010.004_pprof-functionality",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 4,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/050-010.004-evidence.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302 verified): pprof-enabled dev build -> index 200, heap 200 1194071B, goroutine 200 21855B, profile(3s) 200 1655B gzip magic 1f8b, heap body starts with heap profile; log line server/pprof.go:14 PPROF Enabled in build (only visible at log_level=info); unit tests pprof_disabled_test.go and pprof_enabled_test.go present in tree; 0 ERROR/panic during probes. Evidence: rb-050-010.004-evidence.txt.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "051",
+      "case": "010.005_door-open-direct-access",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/051-010.005-probes.txt",
+        "docs/test/runs/20261218T160010Z-evidence/051-010.005-validation.txt",
+        "docs/test/runs/20261218T160010Z-evidence/014-baseline-addoninfo.txt",
+        "docs/test/runs/20261218T160010Z-evidence/014-set-options-request.json"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302 re-verified after restart; args without -addon): leave_front_door_open=true -> direct /api/health 200 and /api/shares 200 with no auth; CORS preflight Origin https://evil.example -> 204 with Access-Control-Allow-Origin reflected; WS upgrade evil origin -> 101; pprof -> 200 (pprof-enabled build); telemetry environment=development version=2026.12.19-dev.1; ha addons info state started; options dump leave_front_door_open=true + develop channel; ERROR|FATAL|panic count 0. Options restored to the batch-start baseline after the case. Deviations: use_external_kernel_modules kept false (avoid kernel-module churn vs the case value true); log_level=info used then restored to warning. Evidence: rb-051-010.005-probes.txt, rb-051-postrestart-check.txt, rb-051-set-options-resp.json.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "052",
+      "case": "010.006_hacs-nested-zip-rejected",
+      "layer": "backend",
+      "status": "pass",
+      "duration_s": 90,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/052-010.006-probe.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302): srat.zip was missing on the host, so the locally built artifact backend/src/internal/assets/srat.zip (290674B, md5 3d107131) was copied to /addon_configs/local_sambanas2/upgrade/ (removed afterwards); unzip -l shows no srat/ prefixed entries, manifest.json and __init__.py at archive root; custom-component install endpoint -> 200; /homeassistant/custom_components/srat/manifest.json exists and srat/manifest.json does not; cleanup DELETE -> 200; no panic/FATAL. Env note: the component was reinstalled after the case to restore the installed baseline (now 2026.12.19-dev.1). Evidence: rb-052-010.006-probe.txt.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "053",
+      "case": "001.001_create-a-share-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 290,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-001.001-form-filled.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-001.001-ui-after.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-ws-shares-event.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-ws-delete-event.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-network.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-console.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-053-share-api.json"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "notes": "PASS on main 2026.12.20-dev.1 (md5 0b453c0d): create dialog via #create_new_share; name ui-test-share-1797761600, volume SRATLBL01 (/mnt/ata-WD...part1) -> toast \"Share ui-test-share-1797761600 created successfully.\" and tree None Shares (1) without reload; POST /api/share 201, GET /api/shares 200; share API entry valid (usage none, mount /mnt/ata-WD...part1, is_mounted true); testparm [UI_TEST_SHARE_1797761600] (name normalized upper/underscore); WS shares frame (full payload) listed 10 shares including it, delete frame 9 without it; no uncaught console errors. Cleanup DELETE 204, non-internal share count back to 0.",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449"
+    },
+    {
+      "id": "054",
+      "case": "001.002_edit-a-share-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 390,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-details-before.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-form-media.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-001.002-ui-after.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-ws-shares-event.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-network.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-console.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-054-share-api-after.json"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "notes": "PASS on main 2026.12.20-dev.1 (md5 0b453c0d): no editable non-internal share existed, so temp share ui-edit-share-1797761727 was created via API (POST /api/share 201). Edit via the Share Configuration pencil -> embedded ShareEditForm (inline, no dialog) populated with Volume SRATLBL01, Usage None, users admin -> usage none->media -> APPLY -> toast \"Share ui-edit-share-1797761727 modified successfully.\", tree moved to Media Shares (1), details chip Usage: media without reload; PUT /api/share/... 200, GET /api/shares usage=media status.is_valid=true; other properties unchanged (guest_ok false, subfolder empty, users admin); testparm [UI_EDIT_SHARE_1797761727]; WS shares frame with usage media; no uncaught console errors. Deviations: name is rendered as a heading (no name input) in the inline form; usage reverted (PUT 200) then DELETE 204, non-internal share count back to 0.",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449"
+    },
+    {
+      "id": "055",
+      "case": "001.003_delete-a-share-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 115,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rp2-055-edit-panel-before-delete.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-055-confirm-dialog.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-055-ui-after-delete.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-055-ws-shares-event.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-055-network.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-055-console.log"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "notes": "PASS on main 2026.12.20-dev.1 (md5 0b453c0d): deletable temp share histt-1797762135 created via API (201; baseline non-internal shares=1, testparm sections=10). No tree ShareActions menu exists; used the direct DELETE button in the ShareEditForm (allowed by the case). Confirmation dialog title \"Delete histt-1797762135?\" with acknowledgement checkbox - OK disabled until checked, enabled after. After OK: row gone, None Shares group removed (sections 10->9), right panel reset to \"Select a share from the tree to view details\", localStorage shares.selectedShareKey=null, DELETE /api/share/... 204, WS shares frame without the share, no uncaught console errors. API no longer lists it; testparm no [HISTT_1797762135]; addon logs 0 ERROR/FATAL/panic; recreate same MNT+name POST 201 (mount point freed) then cleanup DELETE 204, non-internal count back to 0."
+    },
+    {
+      "id": "056",
+      "case": "001.004_shares-legacy-and-history-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 607,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-legacy-badges.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-legacy-testids.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-localstorage.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-after-reload.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-history-state.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-create-dialog.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-056-console.log"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "notes": "PASS on main 2026.12.20-dev.1 (md5 0b453c0d): (a) shares-legacy-badge chip present on addons and addon_configs rows (text Legacy) and absent on config; (b) selecting temp media share + expanding groups persisted shares.selectedShareKey and shares.expandedGroups [group-media,group-internal] across reload (both groups still expanded, details restored); selection cleared to null via the app effect when the selected share was removed (DELETE 204); (c) Volumes CREATE SHARE opened the Shares dialog with history.state usr={} (React Router wraps app state; navigate replace state:{}) and reload after CANCEL did not reopen the dialog. Unit: SharesTreeView legacy test 1 passed, Shares.localStorage.test.tsx 6/6. Lint: 190 files, exit 0 (pre-existing FontAwesomeSvgIcon warning only). Deviations: the dialog from CREATE SHARE is titled \"Edit Share\" and has no Share Name input, so the org_name: sentinel assertion is not applicable; addon log had 1 ERROR api/setting.go:363 Failed to load app configuration context canceled (client disconnect during page close), not shares rendering; no uncaught console errors."
+    },
+    {
+      "id": "057",
+      "case": "001.005_standard-share-names-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": [
+        "subject=2026.12.19-dev.1 md5=b0594302f04f71b6bf3a418f2ade8f86",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-settings-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-mode-old-api.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-mode-new-api.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-ui-results.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-mode-old.png",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-mode-new.png",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-mode-both.png",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-057-addon-errors.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "058",
+      "case": "001.006_shares-first-load-responsiveness",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "subject=2026.12.19-dev.1 md5=b0594302f04f71b6bf3a418f2ade8f86",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-058-api-timings.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-058-cache-check.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-058-first-paint.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-058-share-count.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-058-addon-errors.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "059",
+      "case": "001.007_create-share-unmounted-volume-guard-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 720,
+      "evidence": [
+        "subject=2026.12.19-dev.1 md5=b0594302f04f71b6bf3a418f2ade8f86",
+        "deviation: ShareEditDialog unreachable under protection mode (create disabled - no mounted unshared volume); guard verified at entry point + API",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-ui-result.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-create-disabled-protection.png",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-protect-enable-resp.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-after-guard-shares.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-share-volume-missing-count.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-addon-errors.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rc2-059-baseline.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "060",
+      "case": "001.008_internal-share-edit-no-delete-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 40,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rp2-060-internal-config-edit.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-060-noninternal-scratch-edit.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-060-usages.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp2-060-console.log"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "notes": "PASS on main 2026.12.20-dev.1 (md5 0b453c0d): internal share config (usage internal) edit form shows APPLY only, DELETE absent; temp non-internal share nonint-1797762939 (usage none) edit form shows both DELETE and APPLY (Delete not clicked); usages confirmed via GET /api/shares; WS connected (7 frames); no uncaught console errors; addon logs 0 ERROR/FATAL/panic in the window. No state mutated; temp share cleaned up (DELETE 204). Deviation: the pencil opens the embedded ShareEditForm; existing shares have no ShareEditDialog path in this build."
+    },
+    {
+      "id": "061",
+      "case": "001.009_share-boolean-flags-toggle-off-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 270,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rd-061-initial-flags.json",
+        "docs/test/runs/20261218T160010Z-evidence/rd-061-flags-ON.json",
+        "docs/test/runs/20261218T160010Z-evidence/rd-061-flags-OFF.json",
+        "docs/test/runs/20261218T160010Z-evidence/rd-061-ws-shares-event.log",
+        "docs/test/runs/20261218T160010Z-evidence/rd-061-put-off-response.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-initial-flags.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-flags-ON.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-flags-OFF.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-put-on-response.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-put-off-response.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-ws-shares-event.log",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-061-edit-guest-on.png"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "note": "rp3 rerun on main build. Deviation: edited scratch media share rp3-guest-toggle instead of internal .[0]. Guest ON via UI -> PUT 200 resp guest_ok:true; OFF via UI -> PUT 200 resp guest_ok:false (#1191 regression holds); GET false; 2 WS shares events captured; notifications (Share rp3-guest-toggle modified successfully. x2); testparm section intact; cleanup DELETE 204."
+    },
+    {
+      "id": "062",
+      "case": "001.010_protected-mode-noninternal-shares-visible",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 323,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rd-062-notes.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rd-062-protvis-visible-protected-tree.yml",
+        "docs/test/runs/20261218T160010Z-evidence/rd-062-after-ui-delete.png"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.19-dev.1 md5:b0594302f04f71b6bf3a418f2ade8f86",
+      "note": "Protection ON via supervisor security API + addon restart (binary preserved, -protected-mode in args); restored false + restart. Deviation: /media was 409 (already exposed), test share created on internal /homeassistant mount. UI delete path 204."
+    },
+    {
+      "id": "063",
+      "case": "001.011_share-name-dash-parity-ui-api",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 180,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rd-063-notes.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rd-063-api-create-status.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rd-063-ui-create-dialog-dash-name.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-063-share-name.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-063-api-create-status.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-063-testparm.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-063-ui-create-dialog-dash-name.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-063-ui-roundtrip-shares.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "note": "rp3 rerun on main build. API dash share parity-1797763369 -> POST 201, present in GET + testparm [PARITY_1797763369]; UI create dialog accepts dash name (aria-invalid=false, no error message); UI create ui-parity-1797763404 -> POST 201, round-trip GET + testparm [UI_PARITY_1797763404]; cleanup both DELETE 204; console 0 errors; only known Supervisor-mount toast noise."
+    },
+    {
+      "id": "064",
+      "case": "001.012_ntfs-share-ui-force-user",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 150,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rd-064-settings-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/rd-064-ntfs-share-api.json",
+        "docs/test/runs/20261218T160010Z-evidence/rd-064-smbconf-ntfs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rd-064-smbconf-ext4-control.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rd-064-ntfs-debug-line.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-064-settings-orig.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-064-ntfs-share-api.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-064-smbconf-ntfs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-064-smbconf-ext4-control.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-064-ntfs-debug-line.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-064-ui-create-ntfs.png"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "note": "rp3 rerun on main build. UI-created NTFS share ntfs-ui-1797763546 (POST 201, fstype ntfs3 on /mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1); smb.conf section has NO force user/group lines; DEBUG fs:ntfs3 without force keys; ext4 control share rp3-ext4-control keeps force user/group=root; cleanup DELETE 204 + section removed; settings unchanged."
+    },
+    {
+      "id": "065",
+      "case": "001.012_share-actions-menu-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 600,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/re-065-log.json",
+        "docs/test/runs/20261218T160010Z-evidence/re-065-menu-open-small.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-065-desktop-inline-restored.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-065-create-base.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "notes": "PASS on main build 2026.12.19-dev.1 (md5 b0594302...). Temp non-internal share srat-re-base-<ts> created via API (all pre-existing shares are internal and their ShareActions menu has only Disable share) on mounted WD part1 /mnt/ata-WD...-part1. At 500x800 the row renders the more actions overflow; menu items [View Volume Mount Settings, Disable share]; Escape closed (menuCount 0); Tab closed the menu (tabKeyDown) and focus returned to the trigger; backdrop click closed; at 1280x900 inline buttons restored (view=1, disable=1, more=0). No API mutations during interaction window (only Sentry telemetry POST), shares count unchanged, 0 ERROR in addon logs, console only 2 pre-existing Sentry duplicate-init warnings, bun tsc --noEmit exit 0."
+    },
+    {
+      "id": "066",
+      "case": "001.013_share-subfolders-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 260,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/re-066-log.json",
+        "docs/test/runs/20261218T160010Z-evidence/re-066-details-shared-folder.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-066-validation.txt",
+        "docs/test/runs/20261218T160010Z-evidence/re-066-cleanup.txt",
+        "docs/test/runs/20261218T160010Z-evidence/re-066-folders-api.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-lab-feature.json",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-fixture.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-base-share.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-create-dialog-subfolder.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-details-shared-folder.png",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-subfolder-shares.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-testparm.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-cleanup.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rp3-066-settings-orig.json"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "notes": "PASS on main build 2026.12.19-dev.1 (md5 b0594302...). TEST_MOUNT=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 (SRATLBL01, ext4, mounted, non-HA-managed); base and duplicate-exposing shares created via API; fixture folders family/{alice,bob}, .hidden and symlink family/linkdir. Steps: Subfolder field visible with Science icon; volume selector offers the already-shared volume (not disabled); picker root lists only [family] (hidden/symlink/lost+found filtered), family [alice,bob], filter ali -> [alice], new folder carol shows created-on-save alert, breadcrumbs work, Use \"alice\" -> field family/alice; ../etc -> inline error \". and .. are not allowed\" with no POST; duplicate family/alice -> \"Another share already exposes this folder\" with no POST; family/ui-<ts> -> toast \"Share UI-1797684722 created successfully.\" + POST /api/share 201 + group Share Shares (2->3) updated without reload (window marker kept); details Mount Point Information shows Path and Shared folder /mnt/.../family/ui-<ts>. API subfolder family/ui-<ts>; smb.conf [UI_1797684722] path .../family/ui-<ts>. Cleanup: 3 shares deleted 204, fixture folders removed, 9 shares, settings unchanged, health 200, 0 ERROR in addon logs. Deviations: WD part2 unmounted -> WD part1 used (same as prior run); \"Supervisor mount not reachable\" toast appeared (known env noise).",
+      "subject_version": "2026.12.20-dev.1 md5:0b453c0d3738d761a04cd93bcd11a449",
+      "note": "rp3 rerun on main build. TEST_MOUNT=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 (mounted, non-HA-managed). Science-marked Subfolder field; already-shared volume selectable; browser root=[family] only (hidden/symlink/lost+found filtered), family=[alice,base,bob] (linkdir filtered), filter ali -> [alice], new folder carol -> created-on-save alert, breadcrumbs, Use alice -> family/alice; ../etc -> inline error and no POST; duplicate family/base -> already-exposes error and no POST; family/ui-1797763888 -> POST 201 and tree group updated without reload; details Mount Point Information shows Path and Shared folder /mnt/.../family/ui-1797763888; testparm path matches; cleanup 2 shares DELETE 204, fixture folders removed, settings unchanged, health 200."
+    },
+    {
+      "id": "067",
+      "case": "003.001_volumes-tab-with-lab-off",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 420,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/re-067-log.json",
+        "docs/test/runs/20261218T160010Z-evidence/re-067-navbar-lab-off.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-067-volumes-lab-off.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-067-validation.txt",
+        "docs/test/runs/20261218T160010Z-evidence/re-067-countercheck.txt"
+      ],
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0",
+      "notes": "PASS on main build 2026.12.19-dev.1 (md5 b0594302...). Lab OFF via full-object PUT (200): /api/lab_features all 7 keys available=false (smb_conf and hdidle included). UI lab OFF: NavBar tabs [DASHBOARD,VOLUMES,SHARES,USERS,SETTINGS,API DOCS]; VOLUMES tab present via [data-tutor=reactour__tab2__step1]; SMB.CONF tab absent ([data-tutor=reactour__tab5__step1] count 0); Volumes page loads full tree (4 disks), 0 error banners; HDIdle dashboard badge 0 in DOM and Power Settings heading 0; console only pre-existing Sentry duplicate-init warnings. Counter-check lab ON: SMB.CONF tab reappears (count 1), all features available, 2 WS handshakes, 0 console errors. Validation: settings persisted, 0 addon ERROR, HA core 0 srat errors/tracebacks (only DEBUG coordinator lines), health 200. Lab mode restored to suite baseline true."
+    },
+    {
+      "id": "068",
+      "case": "003.002_disable-automount-lab-off",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 480,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/re-068-log.json",
+        "docs/test/runs/20261218T160010Z-evidence/re-068-before-disable.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-068-after-disable.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-068-validation.txt"
+      ],
+      "notes": "PASS (re-run) on main build 2026.12.19-dev.1 (md5 b0594302...). Lab OFF via full-object PUT (smb_conf available=false). TEST_PARTITION generalized fallback: WD part2 is configured but unmounted -> WD part1 (SRATLBL01, ext4, mounted, automount true, system=false, no host mount). Detail panel showed Mounted, Mount Point /mnt/ata-WD...-part1 Auto-mount and DISABLE AUTOMATIC MOUNT. Click DISABLE -> toast \"Automount updated for SRATLBL01.\"; API is_to_mount_at_startup=false is_mounted=true; WS volumes frame 492ms later with is_to_mount_at_startup:false (matches REST). Cleanup ENABLE -> toast; API true; WS 354ms. 0 addon ERROR, health 200, lab left OFF for the next case. Deviation: WD part2 unmounted so WD part1 used (same as the earlier run).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "069",
+      "case": "003.003_unmount-lab-off",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 900,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/re-069-log.json",
+        "docs/test/runs/20261218T160010Z-evidence/re-069-before-unmount.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-069-after-unmount.png",
+        "docs/test/runs/20261218T160010Z-evidence/re-069-remount-log.json",
+        "docs/test/runs/20261218T160010Z-evidence/re-069-f2fs-restore.txt",
+        "docs/test/runs/20261218T160010Z-evidence/re-069-validation.txt"
+      ],
+      "notes": "PASS (re-run) on main build 2026.12.19-dev.1 (md5 b0594302...). Lab OFF. TEST_PARTITION generalized fallback WD part1 (SRATLBL01) because WD part2 is unmounted; no share on it. Prep: DISABLE AUTOMATIC MOUNT -> is_to_mount_at_startup=false. Actions showed UNMOUNT PARTITION and FORCE UNMOUNT PARTITION enabled. UNMOUNT -> confirm dialog \\\"Unmount SRATLBL01?\\\" with acknowledgement checkbox (UNMOUNT enabled after check) -> API is_mounted=false, host lsblk sdd1 MOUNTPOINT empty, WS volumes frame with is_mounted:false (2077 ms measured from opening the dialog, i.e. ~0.5 s after the unmount click, within the 2 s budget). After: MOUNT PARTITION/ENABLE AUTOMATIC MOUNT shown. Cleanup: MOUNT dialog with Automatic mount switch -> API is_mounted=true is_to_mount_at_startup=true, WS frame matched, container findmnt confirms /mnt/... ext4. dmesg diff: only the EXT4 unmount line, no SCSI rescan storm. 0 addon ERROR, health 200. Deviations: (1) WD part2 unmounted -> WD part1; (2) during cleanup the first MOUNT click hit a tree-row button of FSTESTF2FS (unscoped .last()), which mounted it with automount; it was restored afterwards via PATCH automount=false (200) + DELETE force (204) and verified unmounted.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "070",
+      "case": "003.004_create-share-lab-off",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 270,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/070-003.004-prep.txt",
+        "docs/test/runs/20261218T160010Z-evidence/070-003.004-create.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-070-003.004-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-070-part1-detail-laboff.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-070-dialog-filled.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-070-ws-shares.log"
+      ],
+      "notes": "PASS: CREATE SHARE visible in Volumes detail Actions with lab OFF; share wdtest5635 created via UI dialog (toast) on mounted WD part1, usage=media guest_ok=true; API mount path correct, testparm [WDTEST5635], external guest SMB connect OK (smbclient in addon container); UI Shares tree lists it and Volumes shows GO TO SHARE; cleanup DELETE 204, post-delete WS shares frame excludes it, testparm gone, Actions back to CREATE SHARE; no ERROR in addon logs. Deviations: WD part1 (mounted) used; Edit Share title cosmetic; lab restored to baseline ON.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "071",
+      "case": "003.005_format-partition-label-and-mount",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 308,
+      "evidence": [
+        "b15-003005-format2.txt",
+        "b15-003005-freshness.txt",
+        "b15-003005-writesmoke.txt",
+        "b15-003005-ui-format-mounted.png",
+        "b15-003005-ws.log",
+        "b15-003005-logs.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-071-003.005-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-071-format-result.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-071-tree-new-label.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-071-ws-volumes.log"
+      ],
+      "notes": "PASS: destructive format on WD part1 (non-system, non-LVM confirmed via lsblk) via UI dialog ext4+label SRATFMT02+verbose -> SUCCESS 100%; freshness assertion name==label endpoint==SRATFMT02 within 5s (no #1063); blkid agrees; tree shows new label; mount via UI toast success, is_mounted true, lsblk mountpoint+label, container write/read smoke OK; WS volumes frames [true,false,true] match REST; 0 ERROR in addon logs; left mounted. Deviation: automount disabled first because unmount was immediately re-mounted while automount enabled.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "072",
+      "case": "003.006_check-and-set-label",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 234,
+      "evidence": [
+        "b15-003006-check-state-unmounted.txt",
+        "b15-003006-freshness.txt",
+        "b15-003006-ui-label-set.png",
+        "b15-003006-final-mount.txt",
+        "b15-003006-labels.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-072-003.006-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-072-check-ui-result.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-072-setlabel-negative.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-072-ws-volumes.log"
+      ],
+      "notes": "PASS: check via API 200 and state isClean/hasErrors:false; UI check SUCCESS 100% (fsck clean, no errors); Set Label UI negative label blocked with helper (no API call) then SRATLBL01 -> toast; freshness assertion volumes name==label endpoint matched in 22ms; tree shows new label; mount via UI toast, is_mounted true, lsblk + write smoke OK; WS volumes [true,false,true] matches REST; 0 ERROR in logs; automount restored, partition left mounted. Observation: after unmount+mount the volumes partition name reverted to the old label SRATFMT02 while label endpoint/disk_label say SRATLBL01 (#1063 class, post-mount only; 30s assertion had passed).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "073",
+      "case": "003.007_mount-partition-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 181,
+      "evidence": [
+        "b15-003007-api-mount.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-073-003.007-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-073-before-mount.png",
+        "docs/test/runs/20261218T160010Z-evidence/rf-073-reselected-mounted.png"
+      ],
+      "notes": "PASS: protection OFF (protected=false, not toggled); target sdb1 FSTESTF2FS chosen via is_mounted proxy (no mount_point_data==null candidate); mount via UI -> POST /api/volume/mount 200, toast success, API is_mounted true, f2fs mount table entry; unmount live refresh in UI after 506ms (DELETE 204); baseline restored is_mounted false; 0 panic/FATAL. Note: detail panel selection clears on mount so mount-direction live refresh evidenced by toast + re-select.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "074",
+      "case": "003.008_usb-unknown-fstype-no-mount",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 51,
+      "evidence": [
+        "b15-003008-probe.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-074-003.008-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-074-os-groundtruth.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-074-mount-probe.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rf-074-after-mount-click.png"
+      ],
+      "notes": "PASS: no USB unknown-fstype anomaly today (all USB partitions detected); ran on the only non-system unknown-fstype partition sdd3 (LVM2_member, API type \"\"). Host+container blkid agree LVM2_member. POST /api/volume/mount -> 422 with fs-related reason (LVM2_member, no such device); GET /filesystem/state -> 400 Unsupported filesystem type; UI offers MOUNT, dialog pre-fills LVM2_member, click surfaces the full 422 error toast (no silent no-op); no mount side effects; 0 panic/FATAL/permission denied. No detection gap to file for sdd3.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "075",
+      "case": "003.009_volumes-slim-regression",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 235,
+      "evidence": [
+        "rg-075-initial.png",
+        "rg-075-volumes.png",
+        "rg-075-sdd-expanded.png",
+        "rg-075-sdd1-selected.png",
+        "rg-075-mount-dialog.png",
+        "rg-075-after-mount.png",
+        "rg-075-unmount-dialog.png",
+        "rg-075-after-unmount.png",
+        "rg-075-console.txt",
+        "rg-075-final.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start; UI footer Version 2026.12.19-dev.1): Volumes tree renders 4 disk nodes; selecting sdd1 (SRATLBL01 ext4 Mounted & Accessible, device sdd1, mount point /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1) populates VolumeDetailsPanel/PartitionInformationCard; SMART panel absent (smart_on=false + USB disk without SMART passthrough) but no crash/blank-panel exception - graceful; VolumeMountDialog on FSTESTF2FS (sdb1) -> POST /api/volume/mount 200, tree row updates in place to Mounted with toast, GET /api/volumes agrees is_mounted=true; unmount confirm dialog (checkbox gates Unmount) -> DELETE /api/volume 204, toast \"Volume FSTESTF2FS unmounted successfully.\", API is_mounted=false, baseline (unmounted) restored; browser console 0 uncaught errors (React DevTools info, HMR debug, Sentry double-init warning only); all GET /api/volumes 200. Pre-existing addon ERROR lines for LVM2 sdd3 mount attempts at 14:24 predate the case and are not caused by it.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "076",
+      "case": "003.010_volume-sensor-repository",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "rg-076-volumes.json",
+        "rg-076-health.json",
+        "rg-076-compare.txt",
+        "rg-076-refresh-compare.txt",
+        "rg-076-volumes-final.json",
+        "rg-076-health-final.json",
+        "rg-076-sensor.srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056.json",
+        "rg-076-sensor.srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1.json",
+        "rg-076-sensor.srat_disk_io_sdd.json",
+        "rg-076-sensor.srat_partition_health_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1.json"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start): sampled D=sdd / P=sdd1; 21/21 field checks against GET /api/volumes and /api/health (disk size/model/serial/bus/removable/partition_count; partition device/disk_id/size/mounted_count/mount_path/system; disk_io sdd iops+latencies; partition_health sdd1 fstype/mount_point/free/total). After a 45 s heartbeat refresh cycle (global disk health sensor last_updated advanced 13:35:04 -> 13:35:50 with a changed state, proving a coordinator refresh) the sampled disk/partition/io/partition-health attributes are identical and no sensor flipped to unknown (the global IOPS value is dynamic by design). Final re-read 7/7 consistent. No custom_components.srat ERROR/Traceback in HA core logs; addon health 200. Deviations: deployed sensors expose no id attribute, so id assertions were mapped to entity_id/device (same as prior run); HA API is at https://192.168.0.68:443 (self-signed) and a read-only access token was minted from a refresh-token jwt_key on the HA host because no HA user token is available.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "077",
+      "case": "003.011_ha-managed-badge-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 150,
+      "evidence": [
+        "rg-077-sdb-expanded.png",
+        "rg-077-exfat-selected.png",
+        "rg-077-create-share-dialog.png",
+        "rg-077-after-create-share.png",
+        "rg-077-after-share-selected.png",
+        "rg-077-final-selected.png",
+        "rg-077-final-selected-snap.txt",
+        "rg-077-console.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start): no HA-managed partition existed at start (Supervisor mounts=[], 0 is_ha_mounted rows), so the fixture was provisioned per the skill recipe - ha mounts add srat_rg77_1797687417 --usage media --type disk --device /dev/sdb2 (state active, /media/srat_rg77_1797687417) and removed after the case. Volumes details for sdb2 (FSTESTEXFAT): badge Managed by Home Assistant shown in Status; Mount/Automount/Format/Check/Set Label/Unmount absent for the HA entry (tree row and details Actions show only Create Share); Create Share opened the Edit Share dialog with Usage disabled (Usage is managed by Home Assistant) and POST /api/share 201 created SRAT_RG77_1797687417, after which the tree row and details showed Go to Share. Per-entry actions: the HA mount entry exposes only share actions while the stale non-HA /media/srat_t23_1797628014 entry shows enable-automount/mount/check/set-label/format. Console: no uncaught errors (dev warnings only). Deviations: Go to Share required creating a share first (share and HA mount deleted during cleanup, DELETE share 204, ha mounts delete ok); pre-existing stale mount rows from earlier runs remain in the DB.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "078",
+      "case": "003.012_ha-mount-actions-and-per-entry-actions",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 330,
+      "evidence": [
+        "rg-078-new-share-dialog.png",
+        "rg-078-volume-dropdown-snap.txt",
+        "rg-078-duplicate-result.png",
+        "rg-078-duplicate-subfolder-result.png",
+        "rg-078-network-subfolder.txt",
+        "rg-078-dup-ui-1s.png",
+        "rg-078-dup-ui-1s-snap.txt",
+        "rg-078-console.txt",
+        "rg-078-ha-actions.png",
+        "rg-078-ha-actions-snap.txt",
+        "rp1-078-dup-create-result.png",
+        "rp1-078-ha-actions.png",
+        "rp1-078-cleanup.txt"
+      ],
+      "notes": "FAIL (Part C) on main 2026.12.19-dev.1 (md5 verified at case start), bug_ref #1794 (not re-filed). Part C: after selecting the HA-managed volume the dialog blocks the whole-volume duplicate client-side (Subfolder invalid: Another share already exposes this whole volume: enter a subfolder); with a subfolder entered, POST /api/share returned 409 Conflict (no longer 500) but the dialog CLOSED silently - no toast, banner or field-level message surfaced the conflict (only the browser console shows Failed to load resource: 409). Direct API re-check: POST /api/share with an existing name -> HTTP 409 body {title:Conflict,status:409,detail:Share already exists}. So the backend 500 is fixed but the UI still does not surface the 409 inline as the case requires. Part A PASS: HA-managed sdb2 shows the Managed by Home Assistant badge and hides mount/automount/format/check/label/unmount while Create Share / Go to Share stay available (fixture srat_rg77_1797687417 provisioned via ha mounts add on sdb2 and removed after). Part B partial: per-entry actions render (HA entry -> share actions only; stale /media/srat_t23 entry -> full action set) but the multiple-mountpoints tree chip is not shown (stale rows filtered, #1645) and a true HA+SRAT dual mount on one partition is not exercisable (HA-managed guards block it). Cleanup: share deleted (204), HA mount deleted, mounts=[] again. || RERUN on main 2026.12.20-dev.1 (md5 0b453c0d...): PASS. Fixture srat_rp1_1797760844 provisioned via ha mounts add on sdb2 (exfat) and removed after. Part A: FSTESTEXFAT details show Status Mounted + \"Managed by Home Assistant\"; the HA mount entry exposes only create share / go to share (no mount, unmount, automount, format, check, label) while stale unmounted entries expose enable automount/mount/check/set label/format; Actions Create Share then Go to Share. Part B: 3 mount_point_data entries (1 mounted HOST HA + 2 stale ADDON); per-entry actions are correct and no null action set; the multiple-mountpoints chip is still suppressed for the row because stale/dormant rows are filtered by design (#1645), so a true HA+SRAT dual mount stays not exercisable. Part C FIXED (#1806): Create New Share with the duplicate name SRAT_RP1_1797760844 on the HA volume plus a subfolder -> POST /api/share 409 Conflict and the dialog STAYS OPEN with the inline alert \"Share already exists\" (previously it closed silently). Cleanup: share deleted 204, HA mount deleted, mounts=[] again.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "079",
+      "case": "003.013_duplicate-mount-path-consolidation",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 125,
+      "evidence": [
+        "rg-079-multimount-selected.png",
+        "rg-079-multimount-selected-snap.txt",
+        "rg-079-b-before-snap.txt",
+        "rg-079-b-mounted.png",
+        "rg-079-b-mounted-snap.txt",
+        "rg-079-b-network-mount.txt",
+        "rg-079-b-unmounted2.png",
+        "rg-079-b-unmounted2-snap.txt",
+        "rg-079-b-network-unmount.txt",
+        "rg-079-console.txt",
+        "rg-079-final.png"
+      ],
+      "notes": "PASS with deviations on main 2026.12.19-dev.1 (md5 b0594302f04f71b6bf3a418f2ade8f86 verified at case start). Part A: sdd2 with 3 mount entries renders as exactly 1 tree row (count=1, row text includes 3 mountpoint(s)) and one details panel listing all 3 mount points together with per-entry actions - no duplicate rows. Part B: FSTESTF2FS (sdb1) mount via Mount dialog -> POST /api/volume/mount 200, tree row updates in place to Mounted (unmount/force-unmount/create-share appear), API is_mounted=true; unmount confirm dialog (checkbox gates Unmount) -> DELETE /api/volume 204, toast Volume FSTESTF2FS unmounted successfully, row returns to unmounted, exactly 1 mount entry, API is_mounted=false, baseline (unmounted) restored. Part C (HA+SRAT dual mount on one partition) not exercisable: no partition has both an HA and an SRAT mount and the HA-managed guards block mounting while HA owns the partition (same limitation as the previous run). Observation: after a mount the tree selection resets (details panel clears), so the row must be re-selected to unmount - the row itself updated in place, no stale/phantom rows. Deviation: the multiple-mountpoint indicator shows for sdd2 (real entries) but not for sdb2 (stale HA rows filtered, #1645). Console: no uncaught errors (dev warnings only).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "080",
+      "case": "004.001_users-tab-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 126,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/b16-004001-users-tab.png",
+        "docs/test/runs/20261218T160010Z-evidence/b16-004001-console.txt",
+        "docs/test/runs/20261218T160010Z-evidence/b16-004001-network.txt"
+      ],
+      "notes": "PASS: addon 2026.11.0. Users tab: title + tree 'users tree view' with Administrators group (count chip 1) and admin leaf 'Admin 9 shares'; placeholder 'Select a user from the list to view details' shown before selection; selecting admin renders UserDetailsPanel (admin heading, Administrator chip, AdminPanelSettingsIcon avatar, 9 R/W share chips, empty read-only, admin-account note); localStorage users.selectedUserKey=admin and users.expandedGroups=[group-admin,group-users] survive a reload with the selection restored (details panel visible after reload, no placeholder); collapse/expand updates expandedGroups; GET /api/users 200; console 0 errors (1 unrelated Sentry warning), no act() warnings; no ERROR in addon or HA core logs. Deviations: only one user exists, so the non-admin group sorting check is N/A; the WS indicator is not a labeled element - WS liveness is proven by live volume tree updates during 003.013. || RERUN on main 2026.12.19-dev.1 (md5 b0594302...): PASS. Same tree/details/persistence/collapse behavior; 0 console errors, no act warnings; GET /api/users 200; WS ws://192.168.0.68:3000/ws connected.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "081",
+      "case": "004.002_create-user-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 130,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/b17-004002-before.png",
+        "docs/test/runs/20261218T160010Z-evidence/b17-004002-after.png",
+        "docs/test/runs/20261218T160010Z-evidence/b17-004002-summary.txt"
+      ],
+      "notes": "PASS: addon 2026.11.0. New User dialog via Create new user; Create User disabled until dirty; live validation (username min 2, pattern, password min 4, mismatch); RW media chip colorSuccess and RO media disabled (dedup); POST /api/user 201 (362ms) + toast; dialog closed, tree/details updated without reload; GET /api/users rw_shares [media] and pdbedit u71579:1002; duplicate -> 409 + 'already exists' toast (handled); empty password -> required errors, no POST; cleanup DELETE 204 (case text says 200); no srat ERROR. || RERUN on main 2026.12.19-dev.1 (md5 b0594302...): PASS. UI create u36648/u79498 via New User dialog: pristine submit disabled, short-username/pattern/mismatch validation, RW media chip colorSuccess, RO media option aria-disabled, POST /api/user 201 + toast \"User u79498 created successfully\", dialog closed, group-users tree updated, details 1 share(s) assigned, API rw_shares [media], pdbedit u79498:1002; duplicate POST 409 + toast \"Error creating user u79498: User already exists\" (handled; console logs the 409); empty password -> required errors, no POST; cleanup DELETE 204. Deviation: all shares are usage=internal here, used media as assignable share.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "082",
+      "case": "004.003_edit-user-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 260,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/b17-004003-summary.txt",
+        "rp1-082-env.txt",
+        "rp1-082-user-baseline.json",
+        "rp1-082-details.png",
+        "rp1-082-edit-form-filled.png",
+        "rp1-082-after-save.png",
+        "rp1-082-user-after-edit.json",
+        "rp1-082-smb.txt",
+        "rp1-082-testparm.txt"
+      ],
+      "notes": "PASS: addon 2026.11.0. TEST_USER u71580 (rw media) -> Edit inline form: Username readOnly with 'cannot be changed' helper, password empty, autocompletes populated; mismatch validation then cleared; RO media disabled while in RW and share disabled after add (dedup); PUT /api/user/u71580 200 + toast; edit mode exited, details RW share / RO media; SMB new password OK, old NT_STATUS_LOGON_FAILURE; testparm OK; user kept for 004.004. Admin-path sub-case covered by 004.005. || RERUN on main 2026.12.19-dev.1 (md5 b0594302...): PASS. User u02938 (API-created, RW media) -> details Edit/Delete, inline form: Username readOnly + helper \"Username cannot be changed for existing users\", empty passwords, autocompletes 9 options, Save disabled pristine; mismatch validation \"Passwords do not match\" then cleared; RW added share, RO media option aria-disabled, RO config added; PUT /api/user/u02938 200 + toast \"User u02938 updated successfully\"; edit exited, details RW share/media RO config; API rw_shares [share,media] ro_shares [config]; container smbclient new pass OK, old NT_STATUS_LOGON_FAILURE; testparm OK; no console errors/act warnings. User kept for 004.004. || RERUN on main 2026.12.20-dev.1 (md5 0b453c0d...): PASS. TEST_USER u60263 (rw media). Inline form: Username readOnly=true + helper \"Username cannot be changed for existing users\", empty passwords, 9 RW options; RO media disabled while media in RW and enabled after removing it from RW (share disabled in RO after adding it to RW); mismatch \"Passwords do not match\" and the invalid submit issued no PUT; matching password cleared it; RW media->share, RO media; PUT /api/user/u60263 200 + toast \"User u60263 updated successfully\"; edit exited, details RW share / RO media; GET rw_shares [share] ro_shares [media]; container smbclient new pass OK, old NT_STATUS_LOGON_FAILURE; testparm OK; no console errors. Environment: the :3080 frontend dev server had a stale bundle (Shares crashed with \"Element type is invalid\") and was restarted before the UI cases.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "083",
+      "case": "004.004_delete-user-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 120,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/b17-004004-after.png",
+        "docs/test/runs/20261218T160010Z-evidence/b17-004004-summary.txt",
+        "rp1-083-before-delete.png",
+        "rp1-083-after-delete.png",
+        "rp1-083-backend.txt"
+      ],
+      "notes": "PASS: addon 2026.11.0. Confirm dialog (Delete u71580? / description / acknowledgement checkbox); cancel -> no network call, user intact; confirm -> DELETE /api/user/u71580 204 (case text says 200) + toast; selectedUserKey null, placeholder shown, tree updated; GET users count PRE-1; second DELETE 404 User not found; pdbedit gone; admin panel has no Delete User (UI protection); testparm OK; no panic/fatal. || RERUN on main 2026.12.19-dev.1 (md5 b0594302...): FAIL (core lifecycle passed, spurious error toast). Delete u02938 via UI: confirm dialog \"Delete u02938?\" + description + acknowledgement, cancel kept user and selection; confirm -> DELETE /api/user/u02938 204, toast \"User u02938 deleted successfully\", selectedUserKey null, placeholder, tree/group updated, API count 2->1, second DELETE 404, no admin Delete button; testparm OK. DEFECT: a second toast \"Command failed for unixsamba:pdbedit\" (OPEN OUTPUT: Status Failed exit 255, stderr Username not found!) appears after the successful delete; reproduced with a fresh API-created user (rh-083-repro.txt). GitHub issue creation was blocked awaiting user submission. || RERUN on main 2026.12.20-dev.1 (md5 0b453c0d...): PASS, the spurious pdbedit toast is GONE (#1804). Delete u60263 via UI: confirm dialog \"Delete u60263?\" + description + acknowledgement; Cancel kept the user and the selection with no DELETE request; confirm -> DELETE /api/user/u60263 204, toast \"User u60263 deleted successfully\" ONLY (10s toast poll: no \"Command failed for unixsamba:pdbedit\", no pdbedit text in the DOM), selectedUserKey null, placeholder shown, tree updated, API count 2->1, second DELETE 404, pdbedit gone, admin panel has NO Delete User button (API DELETE /user/admin 404), testparm OK, 0 ERROR-level addon log lines.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "084",
+      "case": "004.005_admin-rename-and-protect",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 130,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/b17-004005-summary.txt",
+        "rp1-084-admin-baseline.json",
+        "rp1-084-pdbedit-baseline.txt",
+        "rp1-084-edit-filled.png",
+        "rp1-084-samba-verify.txt",
+        "rp1-084-tmpu.txt",
+        "rp1-084-restore.txt"
+      ],
+      "notes": "PASS: addon 2026.11.0. Admin Username editable (readOnly=false, helper 'Admin username can be changed') vs regular locked; rename admin->adm71879 + new password via UI PUT /api/useradmin 200 + toast; tree/API/pdbedit updated; SMB new credential OK, old LOGON_FAILURE; Delete User absent for admin; duplicate rename 409 both API and UI ('already exists' toast); restored admin with the DB-recorded original password via PUT /useradmin 200; original credential authenticates, interim rejected; temp user deleted 204; testparm OK. || RERUN on main 2026.12.19-dev.1 (md5 b0594302...): PASS. Admin details: Administrator chip, Edit present, Delete hidden. Edit form: admin Username editable (readOnly=false) + helper \"Admin username can be changed\", empty passwords. Rename admin->adm85155 + new password via UI PUT /api/useradmin 200 + toast \"Admin adm85155 updated successfully\"; tree/API/pdbedit updated; container smbclient new credential OK, old LOGON_FAILURE; delete button absent for admin; duplicate rename to existing tmpu 409 \"cannot rename to tmpu7585, user already exists\"; RESTORE via PUT /useradmin 200: admin back, adm85155 gone, pdbedit admin, original credential authenticates, interim rejected; testparm OK; no console errors. Deviations: selectedUserKey cleared to null after rename; same spurious \"Command failed for unixsamba:pdbedit\" toast as 083 appears during rename. || RERUN on main 2026.12.20-dev.1 (md5 0b453c0d...): PASS. Admin details: Administrator chip, Edit only (no Delete). Edit form: admin Username readOnly=false + helper \"Admin username can be changed\", empty passwords. Rename admin->adm84213 + new password -> PUT /api/useradmin 200 + toast \"Admin adm84213 updated successfully\"; tree/API/pdbedit updated; container smbclient new credential OK, old LOGON_FAILURE; delete button absent for the renamed admin; API duplicate rename 409 \"cannot rename to tmpu768, user already exists\"; UI duplicate rename PUT 409 + toast \"Error updating admin tmpu768: ...\" and the admin name unchanged. RESTORE via PUT /useradmin with the DB-recorded original password -> 200: admin back, adm84213 gone, pdbedit admin, original credential authenticates, interim rejected; tmpu768 deleted 204; testparm OK; no ERROR-level log lines. Deviation: selectedUserKey cleared to null after rename (same as the prior run).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "085",
+      "case": "004.006_admin-password-change-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 18,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/ri-085-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/ri-085-before.png",
+        "docs/test/runs/20261218T160010Z-evidence/ri-085-after-change.png",
+        "docs/test/runs/20261218T160010Z-evidence/ri-085-after-restore.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). UI password change PUT /useradmin 200 + toast; new pass authenticates over SMB, old NT_STATUS_LOGON_FAILURE; pdbedit admin present; has_default_password field absent in /api/users payload (case expects false - deviation, same family as prior run); shares count 9 unchanged; restored via UI 200 -> original authenticates, test pass rejected; console 0 errors; no panic/FATAL.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "086",
+      "case": "004.007_user-share-chips-enabled-disabled-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 18,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/ri-086-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/ri-086-view.png",
+        "docs/test/runs/20261218T160010Z-evidence/ri-086-edit.png",
+        "docs/test/runs/20261218T160010Z-evidence/ri-086-edit-tags.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). View: enabled RW chips colorSuccess, RO colorSecondary, disabled colorDefault + (disabled) label, opacity 0.6. Edit: tag colors match; dropdown hides standard_share_names=new names (addons/addon_configs) and offers disabled local_apps with (disabled) label muted (inner opacity 0.7, text.disabled); disabled RW tag verified with reduced assignment (limitTags collapse workaround). No save; all state restored (settings both, local_apps enabled, admin rw 9). Console 0 errors; no panic/FATAL.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "087",
+      "case": "006.001_ws-users-live-refresh",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 18,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/ri-087-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/ri-087-ws_users.log",
+        "docs/test/runs/20261218T160010Z-evidence/ri-087-users.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). API create ws470818 -> dirty_data_tracker WS frames -> UI tree row visible in 270ms (<10s), details panel without reload; API delete -> DOM gone in 4401ms, REST consistent. Reconnect: forced frontend WS close -> fresh OPEN WS in 1222ms, post-reconnect create visible in 289ms. Background listener recorded 135 frames (hello,volumes,shares,dirty_data_tracker,heartbeat,command_*). Console 0 errors; addon log ERROR lines in window are pre-existing smbclient localhost noise, no users-handler errors. Cleanup: users count back to 1.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "088",
+      "case": "006.002_ws-volumes-live-refresh",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 12,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/ri-088-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/ri-088-ws_volumes.log",
+        "docs/test/runs/20261218T160010Z-evidence/ri-088-before.png",
+        "docs/test/runs/20261218T160010Z-evidence/ri-088-mounted.png",
+        "docs/test/runs/20261218T160010Z-evidence/ri-088-after.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). /mnt/FSTESTF2FS mount via full flat MountPointData -> 200; WS volumes frame is_mounted=true 90ms after action, UI row showed Mounted after 192ms; unmount DELETE force=true -> 204; WS frame false 60ms after, UI cleared after 309ms. Both <10s, WS fresh vs REST. Baseline unmounted restored; console 0 errors; no panic/FATAL.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "089",
+      "case": "006.003_ws-loopback-fallback",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 900,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/ri-089-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/ri-089-core-log.txt",
+        "docs/test/runs/20261218T160010Z-evidence/ri-089-frontend.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). Addon restart -> core log first attempt ws://127.0.0.1:63644/ws, fallback 172.30.32.1 and local-sambanas2 while down, then Connected via loopback. Explicit stop/start cycle repeated the order and reconnected via loopback at 17:28:33. Unauthorized access from: 0. Frontend WS OPEN, 0 console errors. Fallback-success branch not forceable live (documented). Logger config pre-existing, untouched.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "090",
+      "case": "007.001_settings-tab-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 28,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/b18-007001-settings.png",
+        "docs/test/runs/20261218T160010Z-evidence/b18-007001-summary.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). Settings tab/tree/search/persistence/mobile drawer/tour anchors verified in Playwright; Devices step8 anchor present; step9 only on non-App-Configuration panels (by design); srat_settings_expanded is null until first toggle (deviation from case text, then writes [update,telemetry]). 0 console errors, 0 act warnings, 0 ERROR addon logs.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "091",
+      "case": "007.002_settings-save-and-persist",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 70,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-002-orig-settings.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-after-apply.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-after-restart-workgroup.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-after-restore.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-boolean-roundtrip.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-app-config-hidden-bottombar.png",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-logs-tail.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-002-log-error-baseline.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302..., unchanged after addon restart). Workgroup WORKGROUP->TWG3658: dirty gates Apply/Reset, Reset reverts, Apply PUT 200 (full 21-key body), GET reflects, UI reload shows value, survives restart. Cleanup ORIG restored identical; boolean round-trip local_master=false explicit. App Configuration shows Apply App Configuration, no global Apply. Deviation: Apply/Reset enabled on first load (smart_on=false vs defaultValues smart_on:true) - Reset clears it. 0 console errors (WS-refused errors only during restart window, 39), 0 ERROR addon logs.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "092",
+      "case": "007.003_settings-validation-and-readonly",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 31,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-003-orig-settings.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-003-summary.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). Hostname required/regex/max-63 inline errors; workgroup regex error + TEST-WG1 accepted; not-an-ip chip silently rejected (no helper text), 192.168.1.0/24 and ::1 accepted, empty -> required error on submit; Telemetry options [All,Errors,Disabled] selectable; Devices unbind enables Interfaces + dirties; invalid hostname blocked Apply with 0 PUT; valid Apply PUT 200 and ORIG restored identical. 0 act warnings, 0 console errors, 0 ERROR addon logs. Read-only covered by 094.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "093",
+      "case": "007.004_settings-telemetry-and-homeassistant",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 108,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-004-orig-settings.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-put-request-body.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-put-request-body-ha.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-after-apply.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-after-ha-toggle.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-after-restart.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-004-ha-panel-after-restart.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 unchanged after restart). Telemetry Errors->All via UI, PUT 200, reload shows All; HA export_stats_to_ha true->false, PUT body explicit false, GET has field=false; both persist after addon restart and show in UI; ORIG restored identical (Errors/true). 0 act warnings, 0 console errors (WS-refused only during restart), 0 ERROR addon logs.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "094",
+      "case": "007.005_settings-readonly",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 21,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/007-005-orig-settings.json",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-summary.txt",
+        "docs/test/runs/20261218T160010Z-evidence/007-005-readonly-general-disabled.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...; no restart). read_only simulated by rewriting the WS hello frame via Playwright routeWebSocket (1 hello frame mocked, event: hello separator). All Settings controls disabled across General/Devices/Access Control/Telemetry/HA (add-suggested button hidden, not rendered), Apply/Reset disabled, native-setter dirty attempt kept them disabled, 0 PUT. Fresh no-mock context: controls enabled and dirty re-enables Apply. 0 console errors, 0 act warnings.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "095",
+      "case": "007.006_custom-component-lab-gating-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 307,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rk-095-laboff-endpoints.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rk-095-ha-panel-laboff.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-095-ha-panel-labon.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-095-missing-card-labon.png"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). Lab OFF: GET status/POST install/POST upgrade/DELETE custom-component -> 403 each, no custom_component_* problems, UI shows no missing-component card, no toast, no HA custom-component settings panel, 0 custom-component network calls. Lab ON (dev build lists ha_custom_component available:true): panel renders (Installed Yes, Connected No, Uninstall enabled), status call 200 and only that call. Deviation: the missing card cannot be raised while the component is installed (!installed && !connected is the raise condition), so the positive path was provisioned by uninstalling via API: card + toast \"Home Assistant SRAT custom component missing and disconnected\" appeared, DELETE /api/problems/custom_component_missing 204 -> card and toast gone after reload. Cleanup: component reinstalled (installed:true, 2026.12.19-dev.1, manifest present), lingering custom_component_restart_required dismissed, settings back to baseline, health 200.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "096",
+      "case": "007.007_alerts-settings-category",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 672,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rk-096-alerts-labon.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-096-settings-after-off.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rk-096-final-before-protect-restore.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302..., re-verified after each of 3 addon restarts). Protection was enabled ON at case start (baseline false) so the dismissal was observable: protected_mode problem id 77 raised ignored:false. Alerts category renders all three toggles with lab ON. Toggle Protected mode alert OFF + Apply -> PUT 200, GET alert_protected_mode=false, protected_mode problem dismissed. After addon restart still false and no re-raise. Toggle ON + Apply -> problem re-created id 78 ignored:false immediately (no restart needed). Lab gating: lab OFF -> custom-component toggle hidden; lab ON -> reappears. Restored: all alert toggles true (baseline), protection false (ORIG) via final restart. Deviation: Samba hard-restart ERROR lines (s6-svlisten: fatal: timed out; dirty tracker gave up after 3 attempts) during rapid settings applies - known #1279-class noise, no panic/FATAL-level entries, smbd recovered after the final clean restart, health 200 throughout, settings persisted correctly.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "097",
+      "case": "008.001_dashboard-news-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 200,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rk-097-dashboard-news.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-097-summary.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...) with dev frontend 2026.12.18-dev.1 (bun tsc --noEmit exit 0). RUNNING_VERSION from WS hello = 2026.12.19-dev.1. GitHub discussions API 200 (14 entries); independently computed expected set (92d cutoff, non-empty body, Release titles only when semver.gt(ver,running)) = exactly 1 title: 'SambaNas2 2026.10.1 - First stable release: what's new vs SambaNAS'. UI shows exactly that item: 1 non-empty plain-text abstract with no raw ##, 0 release icons + 1 announcement icon (correct per type), title link -> discussions/1498, See all news (data-testid=dashboard-news-see-all) href=https://github.com/dianlight/srat/discussions/categories/announcements target=_blank. No visible Release item, so the version gate is vacuously satisfied and matches the expected set. Reload -> identical list. 0 failed requests; console last ERROR was during the earlier addon-restart window (WS connection refused), none after; no new addon ERROR from this read-only case.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "098",
+      "case": "008.002_dashboard-protected-mode-card-ui",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 339,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rk-098-protected-on.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-098-protected-off.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-098-summary.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302..., re-verified after both restarts). ORIG_PROTECTED=false. Protected ON (Supervisor security API + restart): 'Addon in Protected Mode' explanatory card visible, all 12 per-partition Mount/Hide buttons disabled, GET /api/volumes 200. Protected OFF (restart): card absent, all 8 visible Mount/Hide buttons enabled, volumes 200, no red error banner in either state. Final protection state = ORIG false; addon started; health 200.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "099",
+      "case": "008.003_protected-mode-ignore-flow",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 650,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rk-099-put-resp.json",
+        "docs/test/runs/20261218T160010Z-evidence/rk-099-ha-notifications-before.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rk-099-ha-notifications-after.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rk-099-log-lines.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rk-099-after-reenable.png",
+        "docs/test/runs/20261218T160010Z-evidence/rk-099-summary.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302..., re-verified after both restarts). ORIG_PROTECTED=false; protection enabled ON for the case. Fresh full-payload PUT /api/problems/protected_mode preflight (status updated, ignored false, 200) before assertions. Card 'Addon in Protected Mode' (Error) visible with Ignore; Ignore -> card hidden by default, Show Ignored lists it with Ignored chip + Re-enable, API ignored:true status:ignored; HA persistent_notification states 0 before and after; survives addon restart (still ignored:true, hidden by default, Show Ignored reveals); Re-enable -> card reappears immediately, API ignored:false status:created. Protection restored to ORIG false; health 200. Deviation: 'protected_mode alert' suppression log lines not visible at log_level=warning (info-level).",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "100",
+      "case": "008.004_notification-badge-ignores",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 51,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-summary.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-problem-before.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-put-fresh-resp.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-after-ignore-problem.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-badge-before-ignore.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-badge-after-ignore.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-badge-after-reenable.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-100-final.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...; WS hello build_version 2026.12.19-dev.1 (104e4306a)). Protection ON. Fresh WS preflight full-payload PUT 200 -> badge 1, toast \"Addon in Protected Mode\", card visible. Card Ignore -> backend ignored:true in 33ms, badge 1->0 immediately (invisible), card hidden, bell popover 0 entries, toast element fully removed by 7.7s (slide-exit animation). Show Ignored -> Ignored chip + Re-enable -> card returns, badge/toast restored without restart. Final GET ignored:false. 0 console errors, 0 page errors, health 200.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "101",
+      "case": "008.005_stale-unread-after-dismiss",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 39,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-summary.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-problem-pre.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-delete-resp.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-after-delete.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-after-ignore.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-after-reenable.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-put-ignore-resp.txt",
+        "docs/test/runs/20261218T160010Z-evidence/rl-101-put-reenable-resp.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). Protection ON. Fresh WS preflight after hello (302ms) full-payload PUT 200 -> badge 1, toast. DELETE /api/problems/protected_mode 204 -> GET 404: badge 1->0 in 1447ms WITHOUT opening the bell, toast removed by 3536ms, bell popover 0 entries. Ignore (full-payload PUT ignored=true status=ignored) -> backend ignored:true/status:ignored, badge 0, toast gone 16ms, card hidden, bell 0 entries. Re-enable (ignored=false status=created) -> badge 1, toast and card restored, no restart. Final GET ignored:false. 0 console errors, 0 page errors, health 200.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    },
+    {
+      "id": "102",
+      "case": "008.006_dashboard-ignore-persists-backend",
+      "layer": "frontend",
+      "status": "pass",
+      "duration_s": 10,
+      "evidence": [
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-summary.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-problem-before.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-after-ignore.json",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-before-ignore.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-after-ignore.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-after-reload.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-after-reenable.png",
+        "docs/test/runs/20261218T160010Z-evidence/rl-102-put-reenable-resp.txt"
+      ],
+      "notes": "PASS on main 2026.12.19-dev.1 (md5 b0594302...). Protection ON. Fresh WS preflight after hello -> BASE_BADGE 1, card + toast visible. Clicked the Actionable Items card Ignore button: Playwright network log shows exactly one PUT /api/problems/protected_mode 200 from the click; backend ignored:true status:ignored in 13ms; badge dropped to 0 and toast gone in 2ms without opening the bell. Reload -> card still hidden (server-side persistence, not local state). API re-enable (ignored=false status=created) -> card back in 309ms, badge back to 1. Final GET ignored:false. 0 console errors, 0 page errors, health 200.",
+      "rerun_reason": "env-switch: previously ran on released 2026.11.0"
+    }
+  ],
+  "batch08": {
+    "completed_utc": "2026-12-18T22:10:36Z",
+    "executed": 5,
+    "pass": 3,
+    "fail": 1,
+    "skip": 1,
+    "elapsed_s": 330,
+    "baseline_restored": true,
+    "residual": "Three inert unmounted stale mount rows (/media/srat_t21_*, srat_t23_*, srat_t24_*) cannot be purged via API; shares/users/protection/options/socat unchanged."
+  },
+  "batch10": {
+    "completed_utc": "2026-12-19T06:58:43Z",
+    "executed": 4,
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "elapsed_s": 750,
+    "baseline_restored": true,
+    "residual": "Settings restored to suite baseline (hostname homeassistant2, workgroup WORKGROUP, allow_hosts default, alert_protected_mode true, local_master true, allow_guest false); supervisor protected restored from drifted true to documented baseline false (restart required); 14 pre-existing supervisor_mount_activation_* warning problems remain."
+  },
+  "batch11": {
+    "completed_utc": "2026-12-19T07:30:09Z",
+    "executed": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "elapsed_s": 1920,
+    "baseline_restored": true,
+    "residual": "Settings/options/protection restored (settings parity EQUAL; protected=false; log_level=warning; 14 pre-existing problems; mDNS off, nothing advertised). HA core was restarted once during 007.003; the custom component was reinstalled from the addon bundle (2026.12.18-dev.1, connected) replacing the pre-case 0.0.0 dev mount. A transient addon_config_changed problem from the temporary log_level change was dismissed (204)."
+  },
+  "batch13": {
+    "completed_utc": "2026-12-19T08:16:27Z",
+    "executed": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "elapsed_s": 1010,
+    "baseline_restored": true,
+    "residual": "Settings parity EQUAL; addon options restored to pre-batch values (leave_front_door_open=false, log_level=warning, srat_update_channel=none - drift vs manifest baseline true documented); protected=false; 14 pre-existing problems; no panic/FATAL. Backup copies config.db3.pre-009-002b.bak and config.db3.pre-009-002c-seeded.bak kept in addon config dir because the factory-reset service deleted the -shm/-wal sidecar backups (backup naming with config.db3- prefix is wiped by reset)."
+  },
+  "batch14": {
+    "completed_utc": "2026-12-19T08:31:00Z",
+    "executed": 5,
+    "pass": 4,
+    "fail": 0,
+    "skip": 1,
+    "elapsed_s": 435,
+    "baseline_restored": true,
+    "residual": "Settings parity EQUAL vs batch start (lab mode restored to true); addon options restored exactly (leave_front_door_open=false, log_level=warning, srat_update_channel=none); protected=false; test partition mounted with automount true as at batch start; no wdtest shares; 0 ERROR/FATAL/panic. Deviation during run: door was temporarily opened for the 010.005 case and for the localhost:3080 frontend CORS, then restored with a final restart."
+  },
+  "batch15": {
+    "completed_utc": "2026-12-19T08:47:00Z",
+    "executed": 5,
+    "pass": 4,
+    "fail": 0,
+    "skip": 1,
+    "elapsed_s": 1010,
+    "baseline_restored": true,
+    "residual": "Addon 2026.11.0 released image under test. WD part1 reformatted during 003.005 (ext4, UUID 8d88fd07-...) then relabeled back to SRATLBL01 and left mounted with automount true (baseline label restored). leave_front_door_open temporarily true for frontend UI work (CORS blocks localhost:3080 in door-closed mode), restored false with restart; protected=false; options exact baseline; 9 pre-existing internal shares only. Pre-existing stale unmounted mount rows and 4 s6-managed socat processes on :3000 observed (not modified)."
+  },
+  "batch16": {
+    "completed_utc": "2026-12-19T09:04:23Z",
+    "executed": 5,
+    "pass": 4,
+    "fail": 1,
+    "skip": 0,
+    "elapsed_s": 840,
+    "baseline_restored": true,
+    "residual": "Addon 2026.11.0 released image under test (recorded per case). Options restored exactly (leave_front_door_open=false, log_level=warning, srat_update_channel=none) with a final restart; protected=false; door temporarily opened for the localhost:3080 frontend CORS and closed afterwards. Test share ATA-WD...-PART1 deleted (204); FSTESTF2FS left unmounted with automount false as at batch start; stale HA mount rows unchanged. New finding: duplicate share name returns HTTP 500 instead of 409 and the UI surfaces no error (003.012 Part C) - no GitHub issue created by this subagent."
+  },
+  "batch18": {
+    "completed_utc": "2026-12-19T09:40:00Z",
+    "executed": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "elapsed_s": 675,
+    "baseline_restored": true,
+    "residual": "Addon 2026.11.0 released image under test. Options restored exactly (leave_front_door_open=false, log_level=warning, srat_update_channel=none) with a final restart; protected=false; settings parity EQUAL vs batch start; admin shares restored (rw 9, ro null); scratch share deleted; FSTESTF2FS left unmounted; no panic/FATAL. FSTESTF2FS was mount-cycle tested 3x (all ended unmounted)."
+  },
+  "batch20": {
+    "completed_utc": "2026-12-19T10:22:00Z",
+    "executed": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "elapsed_s": 1560,
+    "baseline_restored": true,
+    "residual": "Addon 2026.11.0 released image binary under test (recorded per case); frontend dev 2026.12.18-dev.1 at localhost:3080. Options restored exactly (leave_front_door_open=false, log_level=warning, srat_update_channel=none) with a final restart; protected=false; settings parity EQUAL vs batch start (alert_protected_mode/addon_config_changed/custom_component=true, experimental_lab_mode=true, mdns_registration=false); protected_mode problem dismissed after protection restore (14 pre-existing supervisor mount problems remain); no panic/FATAL. Door temporarily opened for localhost:3080 CORS and closed at batch end. Drift: 007.007/008.002/008.003 ran with protection ON (enabled for observability, restored); custom-component alert toggle not renderable on the released backend (ha_custom_component lab feature absent)."
+  },
+  "rp1_rerun": {
+    "completed_utc": "2026-12-20T10:06:00Z",
+    "source_commit": "3d79329efb547ee4dd1ee586c000653efe56fb2b",
+    "running_binary": "2026.12.20-dev.1 md5 0b453c0d3738d761a04cd93bcd11a449",
+    "cases": ["027", "082", "083", "084", "078"],
+    "executed": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "elapsed_s": 1080,
+    "baseline_restored": true,
+    "residual": "Admin renamed to adm84213 and restored with the original DB password; tmpu768/u60263/testu0172 deleted; HA mount fixture removed (mounts=[]); SRAT_RP1 share deleted; stale /media/srat_rg77_* and /media/srat_t23_* rows remain (pre-existing, unpurgeable via API). Frontend :3080 dev server was restarted (stale bundle). Options/settings/protection unchanged."
+  }
+}

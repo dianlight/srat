@@ -1,0 +1,25 @@
+# Case 074 / 003.008_usb-unknown-fstype-no-mount
+Run: 20261218T160010Z remote batch F (MAIN)
+Subject: srat-server-musl md5 b0594302f04f71b6bf3a418f2ade8f86, version 2026.12.19-dev.1 (verified at case start)
+Environment: HA 192.168.0.68, addon local_sambanas2, frontend http://localhost:3080 (private Chrome over CDP :9333)
+
+Preparation
+- Addon started; /api/health 200.
+- Selector `filesystem_info.type == ""` returned 6 partitions: 5 HAOS system partitions on sda (excluded - system) and ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3 (sdd3, LVM2_member, non-system). rf-074-unknown-fstype-candidates.txt.
+- DEVIATION: the historical USB anomaly (sdc1: blkid ext4, API "") is NOT reproducible today - all USB data partitions are correctly detected (sdb1 f2fs, sdb2 exfat, sdc1 ntfs3). The only non-system unknown-fstype partition is the LVM2 member sdd3, used here. Note: for an LVM PV an empty filesystem type is arguably correct, so this run verifies the mount-block behavior, not the USB detection gap.
+- OS ground truth (rf-074-os-groundtruth.txt): host and container `blkid /dev/sdd3` both -> TYPE="LVM2_member"; lsblk sdd3 473.9G LVM2_member, unmounted. API partition: {name:sdd3, fs_type:LVM2_member, filesystem_info.type:"", support:null}.
+
+Execution
+1. POST /api/volume/mount (flat payload, device_id=sdd3) -> HTTP 422 "Unprocessable Entity": mount failed, fs type LVM2_member, "no such device", Mount command failed (rf-074-mount-probe.txt) - a 4xx with a filesystem-related reason (not 2xx).
+2. GET /api/filesystem/state?partition_id=sdd3 -> HTTP 400 "Unsupported filesystem type for this partition" (rf-074-state-probe.txt) - 4xx naming the missing filesystem type.
+3. UI: Volumes -> WD disk -> sdd3 detail: "File System LVM2_member", "Not Mounted", Actions = MOUNT PARTITION only (mount offered despite no fs type - known pattern, getPartitionActionItems is not gated on canMount). rf-074-detail-unknown-fstype.png.
+   Mount dialog opened with fstype field pre-filled "LVM2_member"; MOUNT clicked -> visible error toast with the full 422 detail (DeviceId/DevicePath/MountPath/FSType/MountFSType/Error/Detail) - NOT a silent no-op. rf-074-after-mount-click.png.
+4. No mount side effects: API mount_point_data still {} and container `mount | grep sdd3` -> NO-MOUNT.
+
+Validation
+- Addon logs (last 6m): 0 panic/FATAL/permission denied. The 4xx is the expected rejection.
+- Re-fetch /api/volumes: filesystem_info.type still "", mount_point_data {} (unchanged).
+- No blkid-vs-API detection gap to file for sdd3 (OS and API agree there is no filesystem).
+
+Result: PASS.
+Deviations: ran on the LVM2 member (the only non-system unknown-fstype partition); the USB anomaly fixture is absent.

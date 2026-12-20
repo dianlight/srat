@@ -1,0 +1,139 @@
+=== ARIA SNAPSHOT ===
+- banner:
+  - img "SRAT -- Samba Rest Adminitration Tool"
+  - tablist "Section Tabs":
+    - tab "Dashboard"
+    - tab "Volumes" [selected]
+    - tab "Shares"
+    - tab "Users"
+    - tab "Settings"
+    - tab "smb.conf"
+    - tab "API Docs"
+  - button "Start Guided Tour"
+  - button
+  - button
+  - button "Support this project"
+  - button "Notifications"
+  - region "Notifications Alt+T"
+- tabpanel "Volumes":
+  - heading "Volumes" [level=6]
+  - switch "Hide system partitions"
+  - paragraph: Hide system partitions
+  - tree:
+    - treeitem "KINGSTON SV300S37A240G 8 partition(s) 240.1 GB":
+      - heading "KINGSTON SV300S37A240G" [level=6]
+      - text: 8 partition(s) 240.1 GB
+    - treeitem "WD PC SN740 SDDPNQD-512G-2006 3 partition(s) 512.1 GB usb":
+      - heading "WD PC SN740 SDDPNQD-512G-2006" [level=6]
+      - text: 3 partition(s) 512.1 GB usb
+    - treeitem "DISK 3.0 2 partition(s) 2.1 TB usb" [expanded] [selected]:
+      - heading "DISK 3.0" [level=6]
+      - text: 2 partition(s) 2.1 TB usb
+      - group:
+        - treeitem "FSTESTEXFAT 2 TB exfat Mounted go to share":
+          - paragraph: FSTESTEXFAT
+          - text: 2 TB exfat Mounted
+          - button "go to share"
+        - treeitem "FSTESTF2FS 210 MB f2fs enable automatic mount mount partition check filesystem format partition":
+          - paragraph: FSTESTF2FS
+          - text: 210 MB f2fs
+          - button "enable automatic mount"
+          - button "mount partition"
+          - button "check filesystem"
+          - button "format partition"
+    - treeitem "USB FLASH DISK 1 partition(s) 61.9 GB usb":
+      - heading "USB FLASH DISK" [level=6]
+      - text: 1 partition(s) 61.9 GB usb
+  - separator "Resize panels"
+  - button "disk preview"
+  - text: Disk Information
+  - button "show more" [expanded]
+  - heading "Model" [level=6]
+  - paragraph: Disk 3.0
+  - heading "Vendor" [level=6]
+  - paragraph: Flash
+  - heading "Serial" [level=6]
+  - paragraph: "7966051146147389472"
+  - heading "Disk Type" [level=6]
+  - paragraph: Unknown
+  - heading "Size" [level=6]
+  - paragraph: 2.1 TB
+  - heading "Connection" [level=6]
+  - paragraph: usb
+  - heading "Properties" [level=6]
+  - text: Removable 2 Partition(s)
+- contentinfo:
+  - link "Version 2026.12.19-dev.1":
+    - /url: "https://github.com/dianlight/srat/commit/553dead3304f7484dbc629076a0ec8227c4c5618\n"
+  - text: © 2024-2026 Copyright Lucio Tarantino nmbd 3191 | smbd 3143 | wsddn 3206
+
+=== INNER TEXT ===
+DASHBOARD
+VOLUMES
+SHARES
+USERS
+SETTINGS
+SMB.CONF
+API DOCS
+0
+Volumes
+
+Hide system partitions
+
+KINGSTON SV300S37A240G
+8 partition(s)
+240.1 GB
+WD PC SN740 SDDPNQD-512G-2006
+3 partition(s)
+512.1 GB
+usb
+DISK 3.0
+2 partition(s)
+2.1 TB
+usb
+
+FSTESTEXFAT
+
+2 TB
+exfat
+Mounted
+
+FSTESTF2FS
+
+210 MB
+f2fs
+USB FLASH DISK
+1 partition(s)
+61.9 GB
+usb
+Disk Information
+Model
+
+Disk 3.0
+
+Vendor
+
+Flash
+
+Serial
+
+7966051146147389472
+
+Disk Type
+
+Unknown
+
+Size
+
+2.1 TB
+
+Connection
+
+usb
+
+Properties
+Removable
+2 Partition(s)
+Version 2026.12.19-dev.1
+© 2024-2026 Copyright Lucio Tarantino
+nmbd 3191 | smbd 3143 | wsddn 3206

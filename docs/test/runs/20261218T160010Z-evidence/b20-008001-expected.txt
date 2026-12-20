@@ -1,0 +1,2 @@
+SambaNas2 2026.10.1 — First stable release: what's new vs SambaNAS
+Release 2026.12.0

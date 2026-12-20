@@ -1,0 +1,10 @@
+== final addon info ==
+{"state":"started","protected":false,"options":{"srat_update_channel":"none","auto_update":true,"log_level":"warning","leave_front_door_open":false,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false}}
+== final ps ==
+  541 root      0:01 /usr/local/bin/srat-server-musl -port 63644 -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel warning -update-channel none -ip-address 172.30.32.1 -upgrade-data-dir /data/upgrade -auto-update -ipv4-only
+== final volumes (test partition) ==
+{"is_mounted":true,"is_to_mount_at_startup":true}
+== final shares wdtest ==
+0
+== final err count ==
+0

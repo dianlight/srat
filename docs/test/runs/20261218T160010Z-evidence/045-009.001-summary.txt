@@ -1,0 +1,36 @@
+# 009.001 first-install with and without protection - evidence (2026-12-19)
+
+Baseline: protected=false; DB cold-backed up (addon stopped): config.db3.pre-batch12.bak,
+sha256 5c3fa10c40524ef9fcfb48592631cd3a209b6d4aeca230fbb8cb986956a33617 (WAL checkpointed on clean stop,
+so a single-file backup is consistent). API snapshots taken: settings, shares (9), users (admin), volumes.
+
+## OFF loop (protected=false)
+- DB files deleted while container stopped via host SSH port 22222; addon started; health 200.
+- Boot logs: no panic/FATAL (grep exit 1); s6 services incl. srat + socat started.
+- Defaults: hostname=null, workgroup=null, telemetry_mode=Ask, admin has_default_password=true,
+  experimental_lab_mode=false. => SetupWizard needsBaseConfig true.
+- Reads: GET /api/volumes HTTP 200; GET /api/shares -> array.
+- Mount gate probe POST /api/volume/mount
+  {"path":"/mnt/srat_batch12_probe","root":"/","device_id":"batch12-no-such-device","fstype":"ext4","is_mounted":false,"type":"ADDON"}
+  -> HTTP 404 "Device Not Found" (NOT a protected-mode rejection).
+
+## ON loop (protected=true, set via Supervisor security API + restart, confirmed protected: True)
+- DB wiped again while stopped; addon started; health 200.
+- Defaults identical (hostname/workgroup null, telemetry Ask, admin default password true).
+- Reads: volumes 200; shares array.
+- Same mount probe -> HTTP 403
+  {"title":"Forbidden","detail":"Operation not permitted in protected mode",
+   "errors":[{"message":"Operation not permitted in Protected mode"}]}
+- No panic/FATAL after the blocked call.
+
+## Restore
+- Stop -> copy config.db3.pre-batch12.bak over config.db3, rm -shm/-wal ->
+  sha256 == ORIG_DB_SUM (exact match) -> start -> health 200.
+- GET /api/users -> admin present; settings hostname=homeassistant2, workgroup=WORKGROUP,
+  telemetry_mode=Errors, lab=true; shares count 9.
+- protected set back to false via Supervisor security API + restart; confirmed protected: False.
+- Addon logs: no panic/FATAL. HA core logs: only transient custom_components.srat WS reconnect
+  warnings while the addon was restarting, then "Connected to SRAT WebSocket" - no Traceback.
+- Backup removed after verified restore.
+
+RESULT: PASS

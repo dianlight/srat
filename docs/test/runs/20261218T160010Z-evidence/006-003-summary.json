@@ -1,0 +1,6 @@
+{
+  "ws_frames": 4,
+  "ignore_event": true,
+  "rearm_event": true,
+  "dismiss_event": true
+}

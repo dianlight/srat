@@ -1,0 +1,16 @@
+003.012 Part C - duplicate share name (UI Create New Share on FSTESTNTFS with existing name)
+Frontend: http://localhost:3080/ (2026.12.18-dev.1)  Addon: 2026.11.0
+
+POST http://192.168.0.68:3000/api/share  ->  HTTP 500 Internal Server Error
+
+Request body (truncated to identifying fields):
+{"name":"ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1","mount_point_data":{"disk_label":"FSTESTNTFS","path":"/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1","type":"ADDON","is_mounted":true},"users":[],"ro_users":[{"username":"admin"}],"usage":"none"}
+
+Response body:
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Internal Server Error","status":500,"detail":"unexpected error occurred","errors":[{"message":"failed to create share ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1"}]}
+
+Addon log:
+ERROR api/shares.go:127 Failed to create share share_name=ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1 error.message="failed to save share 'ATA-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-PART1' to repository: duplicated key not allowed" (service/share_service.go:384)
+
+Expected per case: 409 Conflict surfaced inline ("Share name already exists").
+Actual: 500, dialog closes, no toast/inline error shown in the UI snapshot taken immediately after the request.

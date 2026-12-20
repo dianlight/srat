@@ -1,0 +1,18 @@
+088 / 006.002_ws-volumes-live-refresh
+SUBJECT: b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl (expected b0594302f04f71b6bf3a418f2ade8f86)
+health: 200
+protected: false
+baseline /mnt/FSTESTF2FS: is_mounted=false device_id=usb-Flash_Disk_3.0_7966051146147389472-0:0-part1 fstype=f2fs flags=[{"name":"relatime"},{"name":"rw"}]
+background WS listener connected: true
+FSTESTF2FS row before: "FSTESTF2FS |  | 210 MB | f2fs"
+POST /api/volume/mount -> 200 
+UI mounted visible after 192ms (<10000 required); row: "FSTESTF2FS |  | 210 MB | f2fs | Mounted"
+freshness mount: WS last volumes is_mounted=true (frame 90ms after mount action) vs REST true
+DELETE /api/volume?mount_path=/mnt/FSTESTF2FS&force=true -> 204
+UI unmounted back after 309ms (<10000 required); row: "FSTESTF2FS |  | 210 MB | f2fs"
+freshness unmount: WS last volumes is_mounted=false (frame 60ms after unmount action) vs REST false
+console errors: none
+WS frames recorded: 17; volumes frames: 3
+addon logs panic/FATAL (15m): 0
+RESULT: {"beforeUnmounted":true,"mountLiveUnder10s":true,"mountFresh":true,"unmountLiveUnder10s":true,"unmountFresh":true,"finalBaseline":true,"noConsoleErrors":true}
+VERDICT: PASS

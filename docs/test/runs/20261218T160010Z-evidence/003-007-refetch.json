@@ -1,0 +1,691 @@
+{
+  "legacy_device_path": "/dev/sda8",
+  "legacy_device_name": "sda8",
+  "device_path": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+  "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+  "uuid": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+  "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+  "fs_type": "ext4",
+  "filesystem_info": {
+    "name": "ext4",
+    "type": "ext4",
+    "description": "EXT4 Filesystem",
+    "custom_mount_flags": [
+      {
+        "name": "data",
+        "description": "Data journaling mode (ordered, writeback, journal)",
+        "needsValue": true,
+        "value_description": "One of: journal, ordered, writeback",
+        "value_validation_regex": "^(journal|ordered|writeback)$"
+      },
+      {
+        "name": "errors",
+        "description": "Behavior on error (remount-ro, continue, panic)",
+        "needsValue": true,
+        "value_description": "One of: continue, remount-ro, panic",
+        "value_validation_regex": "^(continue|remount-ro|panic)$"
+      },
+      {
+        "name": "discard",
+        "description": "Enable discard/TRIM support"
+      },
+      {
+        "name": "barrier",
+        "description": "Enable/disable write barriers (0, 1)",
+        "needsValue": true,
+        "value_description": "0 or 1",
+        "value_validation_regex": "^[01]$"
+      },
+      {
+        "name": "noauto_da_alloc",
+        "description": "Disable delayed allocation"
+      },
+      {
+        "name": "journal_checksum",
+        "description": "Enable journal checksumming"
+      },
+      {
+        "name": "journal_async_commit",
+        "description": "Commit data blocks asynchronously"
+      }
+    ],
+    "support": {
+      "canMount": true,
+      "isExportable": true,
+      "canFormat": true,
+      "canCheck": true,
+      "canSetLabel": true,
+      "canGetState": true,
+      "isFormatReportProgress": false,
+      "isCheckReportProgress": false,
+      "labelRule": "^[^\\x00/]{1,16}$",
+      "alpinePackage": "e2fsprogs"
+    }
+  },
+  "name": "hassos-data",
+  "size": 239326535168,
+  "system": true,
+  "host_mount_point_data": {
+    "/mnt/data": {
+      "path": "/mnt/data",
+      "type": "HOST",
+      "fstype": "ext4",
+      "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true
+    },
+    "/var/lib/docker": {
+      "path": "/var/lib/docker",
+      "type": "HOST",
+      "fstype": "ext4",
+      "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true
+    },
+    "/var/log/journal": {
+      "path": "/var/log/journal",
+      "type": "HOST",
+      "fstype": "ext4",
+      "device_id": "by-id-ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true
+    }
+  },
+  "mount_point_data": {
+    "/app_configs": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/app_configs",
+      "root": "/supervisor/app_configs",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/backup": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/backup",
+      "root": "/supervisor/backup",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/config": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/config",
+      "root": "/supervisor/app_configs/local_sambanas2",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/data": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/data",
+      "root": "/supervisor/apps/data/local_sambanas2",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/etc/hostname": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/etc/hostname",
+      "root": "/docker/containers/5b9519b9172432c807198c309187b881d0917789af8164d4c19d217e2992005f/hostname",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/etc/hosts": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/etc/hosts",
+      "root": "/docker/containers/5b9519b9172432c807198c309187b881d0917789af8164d4c19d217e2992005f/hosts",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/etc/resolv.conf": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/etc/resolv.conf",
+      "root": "/docker/containers/5b9519b9172432c807198c309187b881d0917789af8164d4c19d217e2992005f/resolv.conf",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/homeassistant": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/homeassistant",
+      "root": "/supervisor/homeassistant",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/local_apps": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/local_apps",
+      "root": "/supervisor/apps/local",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/media": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/media",
+      "root": "/supervisor/media",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/run/cid": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/run/cid",
+      "root": "/supervisor/cid_files/app_local_sambanas2.cid",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "ro"
+        },
+        {
+          "name": "ro"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": false,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/share": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/share",
+      "root": "/supervisor/share",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    },
+    "/ssl": {
+      "disk_label": "hassos-data",
+      "disk_size": 235527151616,
+      "path": "/ssl",
+      "root": "/supervisor/ssl",
+      "type": "ADDON",
+      "fstype": "ext4",
+      "flags": [
+        {
+          "name": "relatime"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "relatime"
+        }
+      ],
+      "custom_flags": [
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        },
+        {
+          "name": "commit",
+          "needsValue": true,
+          "value": "30"
+        },
+        {
+          "name": "rw"
+        }
+      ],
+      "device_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "is_mounted": true,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "time_machine_support": "supported",
+      "refresh_version": 12
+    }
+  }
+}

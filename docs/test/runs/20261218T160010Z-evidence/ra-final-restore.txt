@@ -1,0 +1,10 @@
+== safety copy of current DB ==
+d2b8b7e44d8bfeeeea979e64148be8ec022ae6ac4b0de75b82cf66193d1738f1  /config/config.db3
+d2b8b7e44d8bfeeeea979e64148be8ec022ae6ac4b0de75b82cf66193d1738f1  /config/config.db3.pre-finalrestore.bak
+== stop, restore batch-start DB, start ==
+stopped
+start_rc=0
+health 200
+state=started
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+/usr/local/bin/srat-server-musl -port 63644 -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel warning -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only

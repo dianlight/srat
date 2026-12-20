@@ -1,0 +1,8 @@
+ORIG_PROTECTED=false; protection enabled ON for the case
+preflight PUT /api/problems/protected_mode (full payload, status updated, ignored false) -> 200
+Ignore: card hidden by default, Show Ignored lists it with Ignored chip + Re-enable; GET /api/problems/protected_mode ignored:true status:ignored
+HA persistent_notification: [] before and [] after
+after addon restart: still ignored:true, hidden by default, Show Ignored reveals it
+Re-enable: card reappears immediately, GET ignored:false status:created
+restored: protected=false, no -protected-mode flag, health 200, SUT md5 b0594302f04f71b6bf3a418f2ade8f86
+deviation: 'protected_mode alert' suppression log lines not visible at log_level=warning (info-level)

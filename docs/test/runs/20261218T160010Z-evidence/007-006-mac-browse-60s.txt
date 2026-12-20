@@ -1,0 +1,8 @@
+# dns-sd -B 60s absence window 2026-12-19T07:22:50Z
+Browsing for _smb._tcp.local.
+DATE: ---Sat 19 Dec 2026---
+ 8:22:50.300  ...STARTING...
+Timestamp     A/R    Flags  if Domain               Service Type         Instance Name
+ 8:22:50.300  Add        3   1 local.               _smb._tcp.           M1 MacBook Pro (46165)
+ 8:22:50.300  Add        3  12 local.               _smb._tcp.           M1 MacBook Pro (46165)
+ 8:22:50.300  Add        2  27 local.               _smb._tcp.           M1 MacBook Pro (46165)

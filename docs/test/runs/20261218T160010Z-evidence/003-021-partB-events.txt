@@ -1,0 +1,9 @@
+HA_MOUNT_NAME=srat_t21_1797627940
+=== ha mounts add ===
+Command completed successfully.
+=== ha mounts info after add ===
+{"result":"ok","data":{"default_backup_mount":null,"mounts":[{"name":"srat_t21_1797627940","type":"disk","usage":"media","read_only":false,"uuid":"ea09616d-8732-425a-9332-31720f92997d","filesystem":"ext4","state":"active","user_path":"/media/srat_t21_1797627940"}]}}detected after 1s: {"path":"/media/srat_t21_1797627940","is_mounted":true,"is_ha_mounted":true,"type":"HOST"}
+=== WS event count during HA mount ===
+2
+=== cleanup: ha mounts remove ===
+Command completed successfully.

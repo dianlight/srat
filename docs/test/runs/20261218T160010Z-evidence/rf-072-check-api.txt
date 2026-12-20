@@ -1,0 +1,3 @@
+{"$schema":"https://192.168.0.68:3000/schemas/CheckResult.json","success":true,"errorsFound":false,"errorsFixed":false,"message":"Check operation started for /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1","exitCode":0}
+
+HTTP 200

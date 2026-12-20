@@ -1,0 +1,5 @@
+GET status -> 403 : {"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component en
+POST install -> 403 : {"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component en
+POST upgrade -> 403 : {"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component en
+DELETE custom-component -> 405 : 
+DELETE http://192.168.0.68:3000/api/settings/homeassistant/custom-component -> 403 : {"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Home Assistant custom component endpoints require Lab 

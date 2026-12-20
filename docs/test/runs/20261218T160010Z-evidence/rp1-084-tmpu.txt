@@ -1,0 +1,7 @@
+TMPU=tmpu768
+{"username":"tmpu768","password":null,"is_valid":true}
+
+HTTP=201
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Conflict","status":409,"detail":"cannot rename to tmpu768, user already exists: User already exists"}
+
+HTTP=409

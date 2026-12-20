@@ -1,0 +1,502 @@
+[
+  {
+    "id": 73,
+    "problem_key": "supervisor_mount_activation_UI_1797684722",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"UI-1797684722\" could not be activated because the host is not reachable: Mount UI_1797684722 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_UI_1797684722",
+    "translation_placeholders": {
+      "message": "Mount UI_1797684722 is not reachable. Check the Supervisor logs for details",
+      "share": "UI-1797684722"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "UI_1797684722",
+      "share": "UI-1797684722"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount UI_1797684722 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-19T13:52:29.74152852+01:00",
+    "updated_at": "2026-12-19T13:52:29.74152852+01:00"
+  },
+  {
+    "id": 71,
+    "problem_key": "supervisor_mount_activation_srat_re_sub_1797684084",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"srat-re-sub-1797684084\" could not be activated because the host is not reachable: Mount srat_re_sub_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "updated",
+    "repeating": 4,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_srat_re_sub_1797684084",
+    "translation_placeholders": {
+      "message": "Mount srat_re_sub_1797684084 is not reachable. Check the Supervisor logs for details",
+      "share": "srat-re-sub-1797684084"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "srat_re_sub_1797684084",
+      "share": "srat-re-sub-1797684084"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount srat_re_sub_1797684084 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-19T13:44:07.716536617+01:00",
+    "updated_at": "2026-12-19T13:52:29.676941022+01:00"
+  },
+  {
+    "id": 70,
+    "problem_key": "supervisor_mount_activation_srat_re_base_1797684084",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"srat-re-base-1797684084\" could not be activated because the host is not reachable: Mount srat_re_base_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "updated",
+    "repeating": 5,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_srat_re_base_1797684084",
+    "translation_placeholders": {
+      "message": "Mount srat_re_base_1797684084 is not reachable. Check the Supervisor logs for details",
+      "share": "srat-re-base-1797684084"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "srat_re_base_1797684084",
+      "share": "srat-re-base-1797684084"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount srat_re_base_1797684084 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-19T13:41:30.644002074+01:00",
+    "updated_at": "2026-12-19T13:52:29.605120886+01:00"
+  },
+  {
+    "id": 72,
+    "problem_key": "supervisor_mount_activation_UI_1797684084",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"UI-1797684084\" could not be activated because the host is not reachable: Mount UI_1797684084 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_UI_1797684084",
+    "translation_placeholders": {
+      "message": "Mount UI_1797684084 is not reachable. Check the Supervisor logs for details",
+      "share": "UI-1797684084"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "UI_1797684084",
+      "share": "UI-1797684084"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount UI_1797684084 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-19T13:50:09.492252161+01:00",
+    "updated_at": "2026-12-19T13:50:09.492252161+01:00"
+  },
+  {
+    "id": 63,
+    "problem_key": "supervisor_mount_activation_histt_1797681350",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"histt-1797681350\" could not be activated because the host is not reachable: Mount histt_1797681350 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "updated",
+    "repeating": 3,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_histt_1797681350",
+    "translation_placeholders": {
+      "message": "Mount histt_1797681350 is not reachable. Check the Supervisor logs for details",
+      "share": "histt-1797681350"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "histt_1797681350",
+      "share": "histt-1797681350"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount histt_1797681350 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-19T12:55:56.58839318+01:00",
+    "updated_at": "2026-12-19T12:59:53.897626816+01:00"
+  },
+  {
+    "id": 62,
+    "problem_key": "supervisor_mount_activation_ui_edit_share_680429",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"ui-edit-share-680429\" could not be activated because the host is not reachable: Mount ui_edit_share_680429 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_ui_edit_share_680429",
+    "translation_placeholders": {
+      "message": "Mount ui_edit_share_680429 is not reachable. Check the Supervisor logs for details",
+      "share": "ui-edit-share-680429"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "ui_edit_share_680429",
+      "share": "ui-edit-share-680429"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount ui_edit_share_680429 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-19T12:41:53.099178092+01:00",
+    "updated_at": "2026-12-19T12:41:53.099178092+01:00"
+  },
+  {
+    "id": 37,
+    "problem_key": "supervisor_mount_activation_hatransfer_1797628165",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"hatransfer-1797628165\" could not be activated because the host is not reachable: Mount hatransfer_1797628165 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_hatransfer_1797628165",
+    "translation_placeholders": {
+      "message": "Mount hatransfer_1797628165 is not reachable. Check the Supervisor logs for details",
+      "share": "hatransfer-1797628165"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "hatransfer_1797628165",
+      "share": "hatransfer-1797628165"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount hatransfer_1797628165 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T22:10:11.600241624+01:00",
+    "updated_at": "2026-12-18T22:10:11.600241624+01:00"
+  },
+  {
+    "id": 36,
+    "problem_key": "supervisor_mount_activation_rwtest_1797628014",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"rwtest-1797628014\" could not be activated because the host is not reachable: Mount rwtest_1797628014 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "updated",
+    "repeating": 3,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_rwtest_1797628014",
+    "translation_placeholders": {
+      "message": "Mount rwtest_1797628014 is not reachable. Check the Supervisor logs for details",
+      "share": "rwtest-1797628014"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "rwtest_1797628014",
+      "share": "rwtest-1797628014"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount rwtest_1797628014 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T22:07:08.404246087+01:00",
+    "updated_at": "2026-12-18T22:08:05.936578758+01:00"
+  },
+  {
+    "id": 35,
+    "problem_key": "supervisor_mount_activation_sgate_1797611623",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"sgate-1797611623\" could not be activated because the host is not reachable: Mount sgate_1797611623 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_sgate_1797611623",
+    "translation_placeholders": {
+      "message": "Mount sgate_1797611623 is not reachable. Check the Supervisor logs for details",
+      "share": "sgate-1797611623"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "sgate_1797611623",
+      "share": "sgate-1797611623"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount sgate_1797611623 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:34:43.559080538+01:00",
+    "updated_at": "2026-12-18T17:34:43.559080538+01:00"
+  },
+  {
+    "id": 34,
+    "problem_key": "supervisor_mount_activation_sbob_1797611582",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"sbob-1797611582\" could not be activated because the host is not reachable: Mount sbob_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_sbob_1797611582",
+    "translation_placeholders": {
+      "message": "Mount sbob_1797611582 is not reachable. Check the Supervisor logs for details",
+      "share": "sbob-1797611582"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "sbob_1797611582",
+      "share": "sbob-1797611582"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount sbob_1797611582 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:33:11.109625992+01:00",
+    "updated_at": "2026-12-18T17:33:11.109625992+01:00"
+  },
+  {
+    "id": 33,
+    "problem_key": "supervisor_mount_activation_sroot_1797611582",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"sroot-1797611582\" could not be activated because the host is not reachable: Mount sroot_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_sroot_1797611582",
+    "translation_placeholders": {
+      "message": "Mount sroot_1797611582 is not reachable. Check the Supervisor logs for details",
+      "share": "sroot-1797611582"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "sroot_1797611582",
+      "share": "sroot-1797611582"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount sroot_1797611582 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:33:11.038145061+01:00",
+    "updated_at": "2026-12-18T17:33:11.038145061+01:00"
+  },
+  {
+    "id": 32,
+    "problem_key": "supervisor_mount_activation_sfam_1797611582",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"sfam-1797611582\" could not be activated because the host is not reachable: Mount sfam_1797611582 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_sfam_1797611582",
+    "translation_placeholders": {
+      "message": "Mount sfam_1797611582 is not reachable. Check the Supervisor logs for details",
+      "share": "sfam-1797611582"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "sfam_1797611582",
+      "share": "sfam-1797611582"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount sfam_1797611582 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:33:10.964132893+01:00",
+    "updated_at": "2026-12-18T17:33:10.964132893+01:00"
+  },
+  {
+    "id": 31,
+    "problem_key": "supervisor_mount_activation_ntfs_ui_1797611522",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"ntfs-ui-1797611522\" could not be activated because the host is not reachable: Mount ntfs_ui_1797611522 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_ntfs_ui_1797611522",
+    "translation_placeholders": {
+      "message": "Mount ntfs_ui_1797611522 is not reachable. Check the Supervisor logs for details",
+      "share": "ntfs-ui-1797611522"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "ntfs_ui_1797611522",
+      "share": "ntfs-ui-1797611522"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount ntfs_ui_1797611522 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:32:08.15809783+01:00",
+    "updated_at": "2026-12-18T17:32:08.15809783+01:00"
+  },
+  {
+    "id": 30,
+    "problem_key": "supervisor_mount_activation_parity_1797611309",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"parity-1797611309\" could not be activated because the host is not reachable: Mount parity_1797611309 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_parity_1797611309",
+    "translation_placeholders": {
+      "message": "Mount parity_1797611309 is not reachable. Check the Supervisor logs for details",
+      "share": "parity-1797611309"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "parity_1797611309",
+      "share": "parity-1797611309"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount parity_1797611309 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:28:35.548029932+01:00",
+    "updated_at": "2026-12-18T17:28:35.548029932+01:00"
+  },
+  {
+    "id": 29,
+    "problem_key": "supervisor_mount_activation_protvis_1797611265",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"protvis-1797611265\" could not be activated because the host is not reachable: Mount protvis_1797611265 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_protvis_1797611265",
+    "translation_placeholders": {
+      "message": "Mount protvis_1797611265 is not reachable. Check the Supervisor logs for details",
+      "share": "protvis-1797611265"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "protvis_1797611265",
+      "share": "protvis-1797611265"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount protvis_1797611265 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:27:50.861446613+01:00",
+    "updated_at": "2026-12-18T17:27:50.861446613+01:00"
+  },
+  {
+    "id": 28,
+    "problem_key": "supervisor_mount_activation_booltest_1797611169",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"booltest-1797611169\" could not be activated because the host is not reachable: Mount booltest_1797611169 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "updated",
+    "repeating": 3,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_booltest_1797611169",
+    "translation_placeholders": {
+      "message": "Mount booltest_1797611169 is not reachable. Check the Supervisor logs for details",
+      "share": "booltest-1797611169"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "booltest_1797611169",
+      "share": "booltest-1797611169"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount booltest_1797611169 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:26:15.479755141+01:00",
+    "updated_at": "2026-12-18T17:27:33.804162894+01:00"
+  },
+  {
+    "id": 27,
+    "problem_key": "supervisor_mount_activation_nonint_test_1797611127",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"nonint-test-1797611127\" could not be activated because the host is not reachable: Mount nonint_test_1797611127 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_nonint_test_1797611127",
+    "translation_placeholders": {
+      "message": "Mount nonint_test_1797611127 is not reachable. Check the Supervisor logs for details",
+      "share": "nonint-test-1797611127"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "nonint_test_1797611127",
+      "share": "nonint-test-1797611127"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount nonint_test_1797611127 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:25:33.334399313+01:00",
+    "updated_at": "2026-12-18T17:25:33.334399313+01:00"
+  },
+  {
+    "id": 26,
+    "problem_key": "supervisor_mount_activation_prot_test_1797610902",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"prot-test-1797610902\" could not be activated because the host is not reachable: Mount prot_test_1797610902 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_prot_test_1797610902",
+    "translation_placeholders": {
+      "message": "Mount prot_test_1797610902 is not reachable. Check the Supervisor logs for details",
+      "share": "prot-test-1797610902"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "prot_test_1797610902",
+      "share": "prot-test-1797610902"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount prot_test_1797610902 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:21:48.152643721+01:00",
+    "updated_at": "2026-12-18T17:21:48.152643721+01:00"
+  },
+  {
+    "id": 24,
+    "problem_key": "supervisor_mount_activation_ui_test_share_1797610201",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"ui-test-share-1797610201\" could not be activated because the host is not reachable: Mount ui_test_share_1797610201 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "updated",
+    "repeating": 2,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_ui_test_share_1797610201",
+    "translation_placeholders": {
+      "message": "Mount ui_test_share_1797610201 is not reachable. Check the Supervisor logs for details",
+      "share": "ui-test-share-1797610201"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "ui_test_share_1797610201",
+      "share": "ui-test-share-1797610201"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount ui_test_share_1797610201 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:10:43.617272502+01:00",
+    "updated_at": "2026-12-18T17:13:52.437317126+01:00"
+  },
+  {
+    "id": 23,
+    "problem_key": "supervisor_mount_activation_test_share_1797610108",
+    "title": "Supervisor mount not reachable",
+    "description": "Share \"test-share-1797610108\" could not be activated because the host is not reachable: Mount test_share_1797610108 is not reachable. Check the Supervisor logs for details. Check the Supervisor logs for details; SRAT will retry automatically.",
+    "severity": "warning",
+    "status": "created",
+    "repeating": 1,
+    "ignored": false,
+    "translation_key": "supervisor_mount_activation_test_share_1797610108",
+    "translation_placeholders": {
+      "message": "Mount test_share_1797610108 is not reachable. Check the Supervisor logs for details",
+      "share": "test-share-1797610108"
+    },
+    "data": {
+      "error_key": "mount_activation_error",
+      "mount_name": "test_share_1797610108",
+      "share": "test-share-1797610108"
+    },
+    "learn_more_url": "",
+    "is_persistent": true,
+    "last_error": "mount_activation_error: Mount test_share_1797610108 is not reachable. Check the Supervisor logs for details",
+    "created_at": "2026-12-18T17:08:34.412961109+01:00",
+    "updated_at": "2026-12-18T17:08:34.412961109+01:00"
+  }
+]

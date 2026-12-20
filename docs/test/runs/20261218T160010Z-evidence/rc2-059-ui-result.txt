@@ -1,0 +1,8 @@
+Protection mode ON (addon info protected=true, process has -protected-mode, /api/problems has protected_mode).
+All external partitions unmounted (only internal /media /share /ssl /backup /config /local_apps /app_configs etc.).
+Shares tab: "Create new share" button DISABLED, aria-label "No unshared mount points available to create a new share."
+  -> ShareEditDialog (and its Volume selector) is unreachable in this state; guard holds at the entry point.
+API probe: POST /api/share (ui_guard_test, part1 unmounted, protection ON) -> HTTP 422 "Invalid share configuration"; no share created (count stays 9).
+Attempt to mount external volume under protection: POST /api/volume/mount -> 403 "Operation not permitted in protected mode".
+=> No silent success: no is_valid:true (or invalid) share pointing at an unmounted path was created.
+Deviation: execution steps 2-5 (dialog Volume selector Read-Only tags, select unmounted partition) not reachable because the create action is gated on a mounted unshared volume, which cannot exist under protection mode (container restart to apply protection drops mounts and protection blocks new mounts).

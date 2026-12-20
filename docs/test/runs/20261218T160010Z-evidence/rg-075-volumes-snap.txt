@@ -1,0 +1,73 @@
+=== ARIA SNAPSHOT ===
+- banner:
+  - img "SRAT -- Samba Rest Adminitration Tool"
+  - tablist "Section Tabs":
+    - tab "Dashboard"
+    - tab "Volumes" [selected]
+    - tab "Shares"
+    - tab "Users"
+    - tab "Settings"
+    - tab "smb.conf"
+    - tab "API Docs"
+  - button "Start Guided Tour"
+  - button
+  - button
+  - button "Support this project"
+  - button "Notifications"
+  - region "Notifications Alt+T"
+- tabpanel "Volumes":
+  - heading "Volumes" [level=6]
+  - switch "Hide system partitions"
+  - paragraph: Hide system partitions
+  - tree:
+    - treeitem "KINGSTON SV300S37A240G 8 partition(s) 240.1 GB":
+      - heading "KINGSTON SV300S37A240G" [level=6]
+      - text: 8 partition(s) 240.1 GB
+    - treeitem "WD PC SN740 SDDPNQD-512G-2006 3 partition(s) 512.1 GB usb":
+      - heading "WD PC SN740 SDDPNQD-512G-2006" [level=6]
+      - text: 3 partition(s) 512.1 GB usb
+    - treeitem "DISK 3.0 2 partition(s) 2.1 TB usb":
+      - heading "DISK 3.0" [level=6]
+      - text: 2 partition(s) 2.1 TB usb
+    - treeitem "USB FLASH DISK 1 partition(s) 61.9 GB usb":
+      - heading "USB FLASH DISK" [level=6]
+      - text: 1 partition(s) 61.9 GB usb
+  - separator "Resize panels"
+  - heading "Select a partition from the tree to view details" [level=6]
+- contentinfo:
+  - link "Version 2026.12.19-dev.1":
+    - /url: "https://github.com/dianlight/srat/commit/553dead3304f7484dbc629076a0ec8227c4c5618\n"
+  - text: © 2024-2026 Copyright Lucio Tarantino nmbd 3191 | smbd 3143 | wsddn 3206
+
+=== INNER TEXT ===
+DASHBOARD
+VOLUMES
+SHARES
+USERS
+SETTINGS
+SMB.CONF
+API DOCS
+0
+Volumes
+
+Hide system partitions
+
+KINGSTON SV300S37A240G
+8 partition(s)
+240.1 GB
+WD PC SN740 SDDPNQD-512G-2006
+3 partition(s)
+512.1 GB
+usb
+DISK 3.0
+2 partition(s)
+2.1 TB
+usb
+USB FLASH DISK
+1 partition(s)
+61.9 GB
+usb
+Select a partition from the tree to view details
+Version 2026.12.19-dev.1
+© 2024-2026 Copyright Lucio Tarantino
+nmbd 3191 | smbd 3143 | wsddn 3206

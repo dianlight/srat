@@ -1,0 +1,6 @@
+Total messages: 5 (Errors: 0, Warnings: 1)
+Returning 3 messages for level "info"
+
+[INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:366688
+[INFO] [Bun] Hot-module-reloading socket connected, waiting for changes... @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555
+[WARNING] [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again. @ http://localhost:3080/_bun/client/index-00000000c673d4e8.js:135555

@@ -1,0 +1,4 @@
+GET /api/shares -> 200
+DELETE /api/share/histt-1797762135 -> 204
+GET /api/shares -> 200
+GET /api/shares -> 200

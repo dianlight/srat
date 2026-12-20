@@ -1,0 +1,22 @@
+CASE047_START 2026-12-19T11:24:56Z
+== prep: -addon flag ==
+/usr/local/bin/srat-server-musl -port 63644 -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel info -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only
+== prep: binary md5 installed vs upgrade dir ==
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+b0594302f04f71b6bf3a418f2ade8f86  /addon_configs/local_sambanas2/upgrade/srat-server-musl
+== prep: telemetry version line ==
+[2m2026-12-19T12:25:38+01:00[0m [32mINFO[0m [2mservice/telemetry_service.go:303[0m Sentry telemetry configured [2mmode=[0mErrors [2menvironment=[0mdevelopment [2mversion=[0m2026.12.19-dev.1
+== exec 1-2: curls ==
+health:200
+shares:200
+== exec 3-4: middleware lines ==
+[2m2026-12-19T12:26:23+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/health [2mip=[0m127.0.0.1
+[2m2026-12-19T12:26:31+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/health [2mip=[0m127.0.0.1
+[2m2026-12-19T12:26:31+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/shares [2mip=[0m127.0.0.1
+== exec 4: caller line check ==
+[2m2026-12-19T12:26:31+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/health [2mip=[0m127.0.0.1
+[2m2026-12-19T12:26:31+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/shares [2mip=[0m127.0.0.1
+== unauthorized lines? ==
+unauth grep done
+== validation: ERROR/FATAL/panic count ==
+0

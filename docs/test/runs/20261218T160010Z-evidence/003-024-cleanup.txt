@@ -1,0 +1,21 @@
+=== cleanup 003.024 user/share ===
+
+HTTP:204
+
+HTTP:204
+=== restore automount false (exfat) ===
+{"disk_label":"FSTESTEXFAT","disk_size":2096874127360,"path":"/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2","root":"/","type":"ADDON","fstype":"exfat","flags":null,"custom_flags":[{"name":"gid","needsValue":true,"value":"0"},{"name":"uid","needsValue":true,"value":"0"},{"name":"umask","needsValue":true,"value":"000"}],"device_id":"usb-Flash_Disk_3.0_7966051146147389472-0:0-part2","is_mounted":true,"is_to_mount_at_startup":false,"is_write_supported":true,"time_machine_support":"unsupported"}
+
+HTTP:200
+=== unmount addon mounts ===
+
+HTTP:204
+
+HTTP:204
+=== final verification ===
+200
+9
+["addons","ssl","backup","addon_configs","app_configs","config","share","media","local_apps"]
+["admin"]
+[]
+{"protected":false,"options":{"srat_update_channel":"develop","auto_update":true,"log_level":"warning","leave_front_door_open":true,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false}}

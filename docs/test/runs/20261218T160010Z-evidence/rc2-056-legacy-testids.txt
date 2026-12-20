@@ -1,0 +1,11 @@
+DOM scan (SharesTreeView, standard_share_names=both):
+addon_configs  legacyBadge(data-testid=shares-legacy-badge)=true  LegacyLabel=true
+addons         legacyBadge=true  LegacyLabel=true
+app_configs    legacyBadge=false LegacyLabel=false
+backup         legacyBadge=false
+config         legacyBadge=false  (non-legacy control)
+local_apps     legacyBadge=false
+media          legacyBadge=false
+share          legacyBadge=false
+ssl            legacyBadge=false
+API: status.is_valid=true for addons/addon_configs despite mount_point_data.invalid=true -> no error tooltip

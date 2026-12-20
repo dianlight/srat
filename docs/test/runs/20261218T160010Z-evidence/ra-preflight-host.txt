@@ -1,0 +1,11 @@
+== DB backup (3 files) ==
+-rw-r--r--    1 root     root         32768 Dec 19 12:03 /config/backup-ra009-config.db3-shm
+-rw-r--r--    1 root     root         57712 Dec 19 12:03 /config/backup-ra009-config.db3-wal
+-rw-r--r--    1 root     root        208896 Dec 19 12:03 /config/config.db3.pre-ra-009.bak
+6ae1d4c8693cc1cead58571d5e454905c82bb9390166a8872d3b608470870b31  /config/config.db3
+6ae1d4c8693cc1cead58571d5e454905c82bb9390166a8872d3b608470870b31  /config/config.db3.pre-ra-009.bak
+== addon log baseline (since container start) ==
+0
+== version line ==
+== upgrade dir md5 ==
+b0594302f04f71b6bf3a418f2ade8f86  /addon_configs/local_sambanas2/upgrade/srat-server-musl

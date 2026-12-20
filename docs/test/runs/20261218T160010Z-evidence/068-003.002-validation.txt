@@ -1,0 +1,11 @@
+== API after enable ==
+{
+  "is_to_mount_at_startup": true,
+  "is_mounted": true,
+  "path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1"
+}
+== WS volumes frames after enable ==
+{"is_to_mount_at_startup":false,"is_mounted":true}
+{"is_to_mount_at_startup":true,"is_mounted":true}
+== logs ERROR since ==
+0

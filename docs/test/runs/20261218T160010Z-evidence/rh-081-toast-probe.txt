@@ -1,0 +1,16 @@
+{
+ "testUser": "u79498",
+ "snackbarAfterCreate": [
+  "User u79498 created successfully"
+ ],
+ "bodySnippet": [
+  "User u79498 created successfully"
+ ],
+ "snackbarAfterDup": [
+  "User u79498 created successfully",
+  "Error creating user u79498: User already exists"
+ ],
+ "bodyDupLines": [
+  "Error creating user u79498: User already exists"
+ ]
+}

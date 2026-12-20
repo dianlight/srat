@@ -1,0 +1,123 @@
+{
+  "id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+  "mount_point_data_count": 13,
+  "mount_point_data": [
+    {
+      "key": "/app_configs",
+      "path": "/app_configs",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/backup",
+      "path": "/backup",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/config",
+      "path": "/config",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/data",
+      "path": "/data",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/etc/hostname",
+      "path": "/etc/hostname",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/etc/hosts",
+      "path": "/etc/hosts",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/etc/resolv.conf",
+      "path": "/etc/resolv.conf",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/homeassistant",
+      "path": "/homeassistant",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/local_apps",
+      "path": "/local_apps",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/media",
+      "path": "/media",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/run/cid",
+      "path": "/run/cid",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": false,
+      "share": null
+    },
+    {
+      "key": "/share",
+      "path": "/share",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    },
+    {
+      "key": "/ssl",
+      "path": "/ssl",
+      "is_mounted": true,
+      "invalid": null,
+      "is_to_mount_at_startup": false,
+      "is_write_supported": true,
+      "share": null
+    }
+  ]
+}

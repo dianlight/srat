@@ -1,0 +1,67 @@
+086 / 004.007_user-share-chips-enabled-disabled-ui
+SUBJECT: b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl (expected b0594302f04f71b6bf3a418f2ade8f86)
+health: 200
+ORIG standard_share_names=both; shares=9; admin rw=["addons","ssl","backup","addon_configs","app_configs","config","share","media","local_apps"] ro=undefined
+disable local_apps -> 200
+useradmin media rw->ro -> 200
+PREP admin rw=["addons","ssl","backup","addon_configs","app_configs","config","share","local_apps"] ro=["media"]
+settings standard_share_names=new -> 200
+PREP shares: addons(disabled=false,hidden=true) ssl(disabled=undefined,hidden=false) backup(disabled=undefined,hidden=false) addon_configs(disabled=false,hidden=true) app_configs(disabled=false,hidden=false) config(disabled=undefined,hidden=false) share(disabled=undefined,hidden=false) media(disabled=undefined,hidden=false) local_apps(disabled=true,hidden=false)
+header buttons: [{"label":null,"title":null,"text":"DASHBOARD"},{"label":null,"title":null,"text":"VOLUMES"},{"label":null,"title":null,"text":"SHARES"},{"label":null,"title":null,"text":"USERS"},{"label":null,"title":null,"text":"SETTINGS"},{"label":null,"title":null,"text":"SMB.CONF"},{"label":null,"title":null,"text":"API DOCS"},{"label":"Start Guided Tour","title":null,"text":""},{"label":null,"title":null,"text":""},{"label":null,"title":null,"text":""},{"label":"Support this project","title":null,"text":""},{"label":null,"title":null,"text":"0"}]
+--- VIEW MODE chips ---
+{"text":"1","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"1"}
+{"text":"Admin","cls":"MuiChip-colorWarning","color":"rgb(237, 108, 2)","opacity":"1"}
+{"text":"7 shares","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"1"}
+{"text":"Administrator","cls":"MuiChip-colorWarning","color":"rgb(255, 255, 255)","opacity":"1"}
+{"text":"7 share(s) assigned","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"ssl","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"backup","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"app_configs","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"config","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"share","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"local_apps (disabled)","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"0.6"}
+{"text":"media","cls":"MuiChip-colorSecondary","color":"rgb(156, 39, 176)","opacity":"1"}
+VIEW: rw-enabled=success:true ro=secondary:true disabled=default+label+muted:true ({"text":"local_apps (disabled)","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"0.6"})
+VIEW: hidden addons/addon_configs absent: true
+--- EDIT MODE chips ---
+{"text":"1","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"1"}
+{"text":"Admin","cls":"MuiChip-colorWarning","color":"rgb(237, 108, 2)","opacity":"1"}
+{"text":"7 shares","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"1"}
+{"text":"Administrator","cls":"MuiChip-colorWarning","color":"rgb(255, 255, 255)","opacity":"1"}
+{"text":"7 share(s) assigned","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"ssl","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"backup","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"app_configs","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"config","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"share","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"media","cls":"MuiChip-colorSecondary","color":"rgb(156, 39, 176)","opacity":"1"}
+EDIT: rw-enabled=success:true ro=secondary:true; disabled tag present:false (checked in Phase B when not collapsed)
+RW dropdown options (7):
+{"text":"ssl","innerColor":"rgba(0, 0, 0, 0.87)","innerOpacity":"1"}
+{"text":"backup","innerColor":"rgba(0, 0, 0, 0.87)","innerOpacity":"1"}
+{"text":"app_configs","innerColor":"rgba(0, 0, 0, 0.87)","innerOpacity":"1"}
+{"text":"config","innerColor":"rgba(0, 0, 0, 0.87)","innerOpacity":"1"}
+{"text":"share","innerColor":"rgba(0, 0, 0, 0.87)","innerOpacity":"1"}
+{"text":"media","innerColor":"rgba(0, 0, 0, 0.87)","innerOpacity":"1"}
+{"text":"local_apps (disabled)","innerColor":"rgba(0, 0, 0, 0.38)","innerOpacity":"0.7"}
+DROPDOWN: hidden absent:true; disabled offered+muted:true
+useradmin reduced rw=[local_apps,config] ro=[media] -> 200
+--- EDIT MODE chips (reduced assignment) ---
+{"text":"1","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"1"}
+{"text":"Admin","cls":"MuiChip-colorWarning","color":"rgb(237, 108, 2)","opacity":"1"}
+{"text":"3 shares","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"1"}
+{"text":"Administrator","cls":"MuiChip-colorWarning","color":"rgb(255, 255, 255)","opacity":"1"}
+{"text":"3 share(s) assigned","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"config","cls":"MuiChip-colorSuccess","color":"rgb(46, 125, 50)","opacity":"1"}
+{"text":"local_apps (disabled)","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"0.7"}
+{"text":"media","cls":"MuiChip-colorSecondary","color":"rgb(156, 39, 176)","opacity":"1"}
+EDIT(reduced): disabled tag default+label+muted:true ({"text":"local_apps (disabled)","cls":"MuiChip-colorDefault","color":"rgba(0, 0, 0, 0.87)","opacity":"0.7"}); enabled success:true; ro secondary:true
+console errors: none
+API response codes: {"GET /api/settings":200,"GET /api/users":200,"GET /api/shares":200}
+[restore] settings PUT -> 200
+[restore] useradmin PUT -> 200
+[restore] local_apps enable -> 200
+AFTER restore: standard_share_names=both; shares=9; admin rw=9 ro=undefined; local_apps disabled=false
+addon logs panic/FATAL count (15m): 0
+RESULT: {"viewRwEnabledSuccess":true,"viewRoSecondary":true,"viewDisabledDefaultLabeled":true,"viewHiddenAbsent":true,"editRwSuccess":true,"editRoSecondary":true,"dropdownHiddenAbsent":true,"dropdownDisabledOfferedMuted":true,"editDisabledTagDefaultLabeled":true,"editEnabledTagSuccess":true,"editRoTagSecondary":true,"noConsoleErrors":true}
+VERDICT: PASS

@@ -1,0 +1,2 @@
+0
+0 = no [histt055_1797680865] section after soft restart (grep count above)

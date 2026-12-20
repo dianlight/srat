@@ -1,0 +1,20 @@
+[
+  {
+    "username": "admin",
+    "password": null,
+    "is_admin": true,
+    "is_valid": true,
+    "has_default_password": true,
+    "rw_shares": [
+      "addon_configs",
+      "addons",
+      "app_configs",
+      "backup",
+      "config",
+      "local_apps",
+      "media",
+      "share",
+      "ssl"
+    ]
+  }
+]

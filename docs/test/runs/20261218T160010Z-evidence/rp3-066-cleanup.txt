@@ -1,0 +1,4 @@
+total 21
+drwxr-xr-x    3 root     root          4096 Dec 20 11:52 .
+drwxr-xr-x    5 root     root          1024 Dec 19 18:50 ..
+drwx------    2 root     root         16384 Dec 19 14:13 lost+found

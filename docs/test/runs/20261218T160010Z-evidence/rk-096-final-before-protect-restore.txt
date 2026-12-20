@@ -1,0 +1,3 @@
+settings: {"alert_protected_mode":true,"alert_addon_config_changed":true,"alert_custom_component":true,"experimental_lab_mode":true}
+problems protected_mode: [{"problem_key":"protected_mode","id":78,"status":"updated","ignored":false}]
+panic/fatal lines: 7

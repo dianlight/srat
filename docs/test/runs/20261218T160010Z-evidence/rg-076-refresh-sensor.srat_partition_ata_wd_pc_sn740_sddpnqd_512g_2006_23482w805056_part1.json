@@ -1,0 +1,25 @@
+{
+  "entity_id": "sensor.srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1",
+  "state": "mounted",
+  "attributes": {
+    "device": "sdd1",
+    "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+    "friendly_name": "SRAT Partition SRATFMT02",
+    "icon": "mdi:folder",
+    "mount_path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+    "mounted_count": 1,
+    "name": "SRATFMT02",
+    "share_count": 0,
+    "size_bytes": 1127219200,
+    "size_gb": "1.05",
+    "system": false
+  },
+  "last_changed": "2026-12-19T13:19:18.081387+00:00",
+  "last_reported": "2026-12-19T13:19:41.256818+00:00",
+  "last_updated": "2026-12-19T13:19:41.256818+00:00",
+  "context": {
+    "id": "01MA77AJP8T161BK754CXZPMNE",
+    "parent_id": null,
+    "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+  }
+}

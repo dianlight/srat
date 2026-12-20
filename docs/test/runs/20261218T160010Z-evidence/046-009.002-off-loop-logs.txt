@@ -1,0 +1,12 @@
+s6-rc: info: service check-protection-mode successfully started
+s6-rc: info: service clean-config successfully started
+[32m║                      ✅  FACTORY RESET COMPLETED  ✅                         ║[0m
+s6-rc: info: service factory-reset successfully started
+s6-rc: info: service modprobe successfully started
+s6-rc: info: service check-srat-update successfully started
+s6-rc: info: service init-smbd successfully started
+s6-rc: info: service init-nfsd successfully started
+s6-rc: info: service srat successfully started
+s6-rc: info: service socat successfully started
+s6-rc: info: service legacy-services successfully started
+nmbd version 4.23.8 started.

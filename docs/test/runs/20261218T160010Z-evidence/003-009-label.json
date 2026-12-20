@@ -1,0 +1,4 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/Get-filesystem-labelResponse.json",
+  "label": "SRATLBL01"
+}

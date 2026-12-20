@@ -1,0 +1,2800 @@
+[
+  {
+    "entity_id": "update.home_assistant_supervisor_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": true,
+      "display_precision": 0,
+      "installed_version": "2026.12.4",
+      "in_progress": false,
+      "latest_version": "2026.12.4",
+      "release_summary": null,
+      "release_url": "https://github.com/home-assistant/supervisor/releases/tag/2026.12.4",
+      "skipped_version": null,
+      "title": "Home Assistant Supervisor",
+      "update_percentage": null,
+      "entity_picture": "/api/brands/integration/hassio/icon.png?placeholder=no",
+      "friendly_name": "Home Assistant Supervisor Update",
+      "supported_features": 5
+    },
+    "last_changed": "2026-12-19T07:03:31.465208+00:00",
+    "last_reported": "2026-12-19T07:03:31.465208+00:00",
+    "last_updated": "2026-12-19T07:03:31.465208+00:00",
+    "context": {
+      "id": "01MA6HSSW9YKNXG1RK458HDRVX",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.home_assistant_core_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "2026.12.2",
+      "in_progress": false,
+      "latest_version": "2026.12.2",
+      "release_summary": null,
+      "release_url": "https://www.home-assistant.io/latest-release-notes/",
+      "skipped_version": null,
+      "title": "Home Assistant Core",
+      "update_percentage": null,
+      "entity_picture": "/api/brands/integration/homeassistant/icon.png?placeholder=no",
+      "friendly_name": "Home Assistant Core Update",
+      "supported_features": 15
+    },
+    "last_changed": "2026-12-19T07:03:31.465769+00:00",
+    "last_reported": "2026-12-19T07:03:31.465769+00:00",
+    "last_updated": "2026-12-19T07:03:31.465769+00:00",
+    "context": {
+      "id": "01MA6HSSW9NN82YHBAPXNTVZY5",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.home_assistant_operating_system_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "18.3",
+      "in_progress": false,
+      "latest_version": "18.5.rc1",
+      "release_summary": null,
+      "release_url": "https://github.com/home-assistant/operating-system/releases/tag/18.5.rc1",
+      "skipped_version": "18.5.rc1",
+      "title": "Home Assistant Operating System",
+      "update_percentage": null,
+      "entity_picture": "/api/brands/integration/homeassistant/icon.png?placeholder=no",
+      "friendly_name": "Home Assistant Operating System Update",
+      "supported_features": 27
+    },
+    "last_changed": "2026-12-19T07:03:31.466235+00:00",
+    "last_reported": "2026-12-19T07:03:31.466235+00:00",
+    "last_updated": "2026-12-19T07:03:31.466235+00:00",
+    "context": {
+      "id": "01MA6HSSWAWHWFHEZP6JQTV4KQ",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.matter_server_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "9.3.0",
+      "in_progress": false,
+      "latest_version": "9.3.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Matter Server",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/core_matter_server/icon",
+      "friendly_name": "Matter Server Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.466729+00:00",
+    "last_reported": "2026-12-19T07:03:31.466729+00:00",
+    "last_updated": "2026-12-19T07:03:31.466729+00:00",
+    "context": {
+      "id": "01MA6HSSWAJES5QB3Y6G9SYMGR",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.mariadb_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "4.0.0",
+      "in_progress": false,
+      "latest_version": "4.0.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "MariaDB",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/core_mariadb/icon",
+      "friendly_name": "MariaDB Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.467107+00:00",
+    "last_reported": "2026-12-19T07:03:31.467107+00:00",
+    "last_updated": "2026-12-19T07:03:31.467107+00:00",
+    "context": {
+      "id": "01MA6HSSWBQDVQHB95GP6WDX5R",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.studio_code_server_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "7.2.0",
+      "in_progress": false,
+      "latest_version": "7.2.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Studio Code Server",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/a0d7b954_vscode/icon",
+      "friendly_name": "Studio Code Server Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.467432+00:00",
+    "last_reported": "2026-12-19T07:03:31.467432+00:00",
+    "last_updated": "2026-12-19T07:03:31.467432+00:00",
+    "context": {
+      "id": "01MA6HSSWBMEWDDD16Z0GRHQ3H",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.mosquitto_broker_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "7.1.3",
+      "in_progress": false,
+      "latest_version": "7.1.3",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Mosquitto broker",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/core_mosquitto/icon",
+      "friendly_name": "Mosquitto broker Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.467744+00:00",
+    "last_reported": "2026-12-19T07:03:31.467744+00:00",
+    "last_updated": "2026-12-19T07:03:31.467744+00:00",
+    "context": {
+      "id": "01MA6HSSWBVJ0YHEE1PD4E54ME",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.advanced_ssh_web_terminal_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "24.2.1",
+      "in_progress": false,
+      "latest_version": "24.2.1",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Advanced SSH & Web Terminal",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/a0d7b954_ssh/icon",
+      "friendly_name": "Advanced SSH & Web Terminal Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.468068+00:00",
+    "last_reported": "2026-12-19T07:03:31.468068+00:00",
+    "last_updated": "2026-12-19T07:03:31.468068+00:00",
+    "context": {
+      "id": "01MA6HSSWC636M0YMD48EC34K7",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.remote_api_proxy_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1.4.0",
+      "in_progress": false,
+      "latest_version": "1.4.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Remote API proxy",
+      "update_percentage": null,
+      "friendly_name": "Remote API proxy Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.468375+00:00",
+    "last_reported": "2026-12-19T07:03:31.468375+00:00",
+    "last_updated": "2026-12-19T07:03:31.468375+00:00",
+    "context": {
+      "id": "01MA6HSSWCT5FJH2TFXV0TA7EX",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.samba_nas_b_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "12.5.0-nas2.beta146",
+      "in_progress": false,
+      "latest_version": "12.5.0-nas2.beta146",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Samba NAS-β",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/c9a35110_sambanas/icon",
+      "friendly_name": "Samba NAS-β Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.468700+00:00",
+    "last_reported": "2026-12-19T07:03:31.468700+00:00",
+    "last_updated": "2026-12-19T07:03:31.468700+00:00",
+    "context": {
+      "id": "01MA6HSSWCH0NRW964SF8DG3VM",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.samba_nas_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "12.5.0-nas2",
+      "in_progress": false,
+      "latest_version": "12.5.0-nas2",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Samba NAS",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/local_sambanas/icon",
+      "friendly_name": "Samba NAS Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.469058+00:00",
+    "last_reported": "2026-12-19T07:03:31.469058+00:00",
+    "last_updated": "2026-12-19T07:03:31.469058+00:00",
+    "context": {
+      "id": "01MA6HSSWDKFEY7WEANXXDQK9N",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.samba_nas2_b_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "2026.12.0.204",
+      "in_progress": false,
+      "latest_version": "2026.12.0.204",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Samba NAS2-β",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/c9a35110_sambanas2/icon",
+      "friendly_name": "Samba NAS2-β Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.469411+00:00",
+    "last_reported": "2026-12-19T07:03:31.469411+00:00",
+    "last_updated": "2026-12-19T07:03:31.469411+00:00",
+    "context": {
+      "id": "01MA6HSSWDRP62YKG8RE5RF7QN",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.ha_vibecode_agent_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "2.10.51",
+      "in_progress": false,
+      "latest_version": "2.10.51",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "HA Vibecode Agent",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/a22e6bb0_home_assistant_cursor_agent/icon",
+      "friendly_name": "HA Vibecode Agent Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.469774+00:00",
+    "last_reported": "2026-12-19T07:03:31.469774+00:00",
+    "last_updated": "2026-12-19T07:03:31.469774+00:00",
+    "context": {
+      "id": "01MA6HSSWD378YZ2M6046Q885N",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.hassos_ssh_port_22222_configurator_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "0.9.3",
+      "in_progress": false,
+      "latest_version": "0.9.3",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "HassOS SSH port 22222 Configurator",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/1f3d020e_hassos_ssh_configurator_addon/icon",
+      "friendly_name": "HassOS SSH port 22222 Configurator Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.470110+00:00",
+    "last_reported": "2026-12-19T07:03:31.470110+00:00",
+    "last_updated": "2026-12-19T07:03:31.470110+00:00",
+    "context": {
+      "id": "01MA6HSSWESQJ98P5DE6WJJ95R",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.samba_nas2_update_2",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "2026.12.0",
+      "in_progress": false,
+      "latest_version": "2026.12.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Samba NAS2",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/1a32f091_sambanas2/icon",
+      "friendly_name": "Samba NAS2 Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.470419+00:00",
+    "last_reported": "2026-12-19T07:03:31.470419+00:00",
+    "last_updated": "2026-12-19T07:03:31.470419+00:00",
+    "context": {
+      "id": "01MA6HSSWEP66QSGKHJNH2295G",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.duck_dns_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "2.1.0",
+      "in_progress": false,
+      "latest_version": "2.1.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Duck DNS",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/core_duckdns/icon",
+      "friendly_name": "Duck DNS Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.470726+00:00",
+    "last_reported": "2026-12-19T07:03:31.470726+00:00",
+    "last_updated": "2026-12-19T07:03:31.470726+00:00",
+    "context": {
+      "id": "01MA6HSSWEVV2JGNE93SAAA4X9",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.opencode_beta_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "3.6.1b0",
+      "in_progress": false,
+      "latest_version": "3.6.1b0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "OpenCode Beta",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/f5588468_ha_opencode_beta/icon",
+      "friendly_name": "OpenCode Beta Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.471050+00:00",
+    "last_reported": "2026-12-19T07:03:31.471050+00:00",
+    "last_updated": "2026-12-19T07:03:31.471050+00:00",
+    "context": {
+      "id": "01MA6HSSWFYSN64577TF571NDD",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "update.samba_nas2_update",
+    "state": "off",
+    "attributes": {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "2026.11.0",
+      "in_progress": false,
+      "latest_version": "2026.11.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": "Samba NAS2",
+      "update_percentage": null,
+      "entity_picture": "/api/hassio/addons/local_sambanas2/icon",
+      "friendly_name": "Samba NAS2 Update",
+      "supported_features": 29
+    },
+    "last_changed": "2026-12-19T07:03:31.471361+00:00",
+    "last_reported": "2026-12-19T07:03:31.471361+00:00",
+    "last_updated": "2026-12-19T07:03:31.471361+00:00",
+    "context": {
+      "id": "01MA6HSSWFKCJBRE00BKRVXEDW",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "conversation.home_assistant",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Home Assistant",
+      "supported_features": 1
+    },
+    "last_changed": "2026-12-19T07:03:31.849035+00:00",
+    "last_reported": "2026-12-19T07:03:31.849035+00:00",
+    "last_updated": "2026-12-19T07:03:31.849035+00:00",
+    "context": {
+      "id": "01MA6HST89NTFXZHW21Y71H3GE",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "event.backup_automatic_backup",
+    "state": "unknown",
+    "attributes": {
+      "event_types": ["completed", "failed", "in_progress"],
+      "event_type": null,
+      "friendly_name": "Backup Automatic backup"
+    },
+    "last_changed": "2026-12-19T07:03:32.255588+00:00",
+    "last_reported": "2026-12-19T07:03:32.255588+00:00",
+    "last_updated": "2026-12-19T07:03:32.255588+00:00",
+    "context": {
+      "id": "01MA6HSTMZYPN0R19VE51XZ8ST",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.backup_backup_manager_state",
+    "state": "idle",
+    "attributes": {
+      "options": [
+        "idle",
+        "create_backup",
+        "blocked",
+        "receive_backup",
+        "restore_backup"
+      ],
+      "device_class": "enum",
+      "friendly_name": "Backup Backup Manager state"
+    },
+    "last_changed": "2026-12-19T07:03:40.652217+00:00",
+    "last_reported": "2026-12-19T07:03:40.652217+00:00",
+    "last_updated": "2026-12-19T07:03:40.652217+00:00",
+    "context": {
+      "id": "01MA6HT2VCTCSA87VYZG9G171H",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.backup_next_scheduled_automatic_backup",
+    "state": "unknown",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Backup Next scheduled automatic backup"
+    },
+    "last_changed": "2026-12-19T07:03:32.256706+00:00",
+    "last_reported": "2026-12-19T07:03:40.652282+00:00",
+    "last_updated": "2026-12-19T07:03:32.256706+00:00",
+    "context": {
+      "id": "01MA6HSTN0T8384SAEMZRV35CY",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.backup_last_successful_automatic_backup",
+    "state": "unknown",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Backup Last successful automatic backup"
+    },
+    "last_changed": "2026-12-19T07:03:32.257049+00:00",
+    "last_reported": "2026-12-19T07:03:40.652315+00:00",
+    "last_updated": "2026-12-19T07:03:32.257049+00:00",
+    "context": {
+      "id": "01MA6HSTN19BN3389HBA9KX94N",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.backup_last_attempted_automatic_backup",
+    "state": "unknown",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Backup Last attempted automatic backup"
+    },
+    "last_changed": "2026-12-19T07:03:32.257378+00:00",
+    "last_reported": "2026-12-19T07:03:40.652339+00:00",
+    "last_updated": "2026-12-19T07:03:32.257378+00:00",
+    "context": {
+      "id": "01MA6HSTN1S56AG41WZSCH1V7V",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.backup_last_successful_automatic_backup_size",
+    "state": "unknown",
+    "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "MiB",
+      "device_class": "data_size",
+      "friendly_name": "Backup Last successful automatic backup size"
+    },
+    "last_changed": "2026-12-19T07:03:32.257741+00:00",
+    "last_reported": "2026-12-19T07:03:40.652366+00:00",
+    "last_updated": "2026-12-19T07:03:32.257741+00:00",
+    "context": {
+      "id": "01MA6HSTN150K4FB5SZAJ436DA",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "zone.home",
+    "state": "0",
+    "attributes": {
+      "latitude": 45.5245578,
+      "longitude": 9.330925,
+      "radius": 100,
+      "passive": false,
+      "persons": [],
+      "device_trackers": [],
+      "editable": true,
+      "icon": "mdi:home",
+      "friendly_name": "Home"
+    },
+    "last_changed": "2026-12-19T07:03:32.617840+00:00",
+    "last_reported": "2026-12-19T07:03:32.617840+00:00",
+    "last_updated": "2026-12-19T07:03:32.617840+00:00",
+    "context": {
+      "id": "01MA6HSV09GCHFSN36QK7ZS6WY",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "tts.google_translate_en_com",
+    "state": "unknown",
+    "attributes": { "friendly_name": "Google Translate en com" },
+    "last_changed": "2026-12-19T07:03:32.627832+00:00",
+    "last_reported": "2026-12-19T07:03:32.627832+00:00",
+    "last_updated": "2026-12-19T07:03:32.627832+00:00",
+    "context": {
+      "id": "01MA6HSV0K2PXW3BVG1VMH1Z0F",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "person.root",
+    "state": "unknown",
+    "attributes": {
+      "editable": true,
+      "id": "root",
+      "device_trackers": ["device_tracker.iphone12_di_lucio_3"],
+      "in_zones": [],
+      "user_id": "4bbc94ffec23498d95e57cd5c9b9e78c",
+      "friendly_name": "root"
+    },
+    "last_changed": "2026-12-19T07:03:32.659325+00:00",
+    "last_reported": "2026-12-19T07:03:40.608708+00:00",
+    "last_updated": "2026-12-19T07:03:40.608708+00:00",
+    "context": {
+      "id": "01MA6HT2T0GE20Y6VRMAGGXE6V",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "person.admin",
+    "state": "unknown",
+    "attributes": {
+      "editable": true,
+      "id": "admin",
+      "device_trackers": [],
+      "in_zones": [],
+      "user_id": "4a81a0d6874148f2857d6194dec469f7",
+      "friendly_name": "admin"
+    },
+    "last_changed": "2026-12-19T07:03:32.659688+00:00",
+    "last_reported": "2026-12-19T07:03:40.609029+00:00",
+    "last_updated": "2026-12-19T07:03:40.609029+00:00",
+    "context": {
+      "id": "01MA6HT2T1E712RZGVKEQTYKVP",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "person.ha_ai_tester",
+    "state": "unknown",
+    "attributes": {
+      "editable": true,
+      "id": "ha_ai_tester",
+      "device_trackers": [],
+      "in_zones": [],
+      "friendly_name": "ha_ai_tester"
+    },
+    "last_changed": "2026-12-19T07:03:32.659965+00:00",
+    "last_reported": "2026-12-19T07:03:40.609264+00:00",
+    "last_updated": "2026-12-19T07:03:40.609264+00:00",
+    "context": {
+      "id": "01MA6HT2T1JPN56TXRY8ZZCJHJ",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sun.sun",
+    "state": "above_horizon",
+    "attributes": {
+      "next_dawn": "2026-12-20T06:24:31.500071+00:00",
+      "next_dusk": "2026-12-19T16:15:30.699784+00:00",
+      "next_midnight": "2026-12-19T23:20:15+00:00",
+      "next_noon": "2026-12-19T11:19:31+00:00",
+      "next_rising": "2026-12-20T06:59:28.337444+00:00",
+      "next_setting": "2026-12-19T15:40:34.425578+00:00",
+      "elevation": 13.41,
+      "azimuth": 145.54,
+      "rising": true,
+      "friendly_name": "Sun"
+    },
+    "last_changed": "2026-12-19T07:03:34.742490+00:00",
+    "last_reported": "2026-12-19T08:53:35.131413+00:00",
+    "last_updated": "2026-12-19T08:52:13.322196+00:00",
+    "context": {
+      "id": "01MA6R0TWAPZ3FDEA8K4YANHRV",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.sun_next_dawn",
+    "state": "2026-12-20T06:24:31+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next dawn"
+    },
+    "last_changed": "2026-12-19T07:03:34.744325+00:00",
+    "last_reported": "2026-12-19T08:20:13.315052+00:00",
+    "last_updated": "2026-12-19T07:03:34.744325+00:00",
+    "context": {
+      "id": "01MA6HSX2RC00YWB3P05TK2541",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.sun_next_dusk",
+    "state": "2026-12-19T16:15:30+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next dusk"
+    },
+    "last_changed": "2026-12-19T07:03:34.744700+00:00",
+    "last_reported": "2026-12-19T08:20:13.315197+00:00",
+    "last_updated": "2026-12-19T07:03:34.744700+00:00",
+    "context": {
+      "id": "01MA6HSX2RWTPHJJX1H9GGPS5H",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.sun_next_midnight",
+    "state": "2026-12-19T23:20:15+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next midnight"
+    },
+    "last_changed": "2026-12-19T07:03:34.745043+00:00",
+    "last_reported": "2026-12-19T08:20:13.315308+00:00",
+    "last_updated": "2026-12-19T07:03:34.745043+00:00",
+    "context": {
+      "id": "01MA6HSX2S4033V3YN4YN7Q2RE",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.sun_next_noon",
+    "state": "2026-12-19T11:19:31+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next noon"
+    },
+    "last_changed": "2026-12-19T07:03:34.745374+00:00",
+    "last_reported": "2026-12-19T08:20:13.315407+00:00",
+    "last_updated": "2026-12-19T07:03:34.745374+00:00",
+    "context": {
+      "id": "01MA6HSX2SNR7970JHJJFEZK8F",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.sun_next_rising",
+    "state": "2026-12-20T06:59:28+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next rising"
+    },
+    "last_changed": "2026-12-19T07:03:34.745706+00:00",
+    "last_reported": "2026-12-19T08:20:13.315502+00:00",
+    "last_updated": "2026-12-19T07:03:34.745706+00:00",
+    "context": {
+      "id": "01MA6HSX2SRJWN6F6X51EJ3J9H",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.sun_next_setting",
+    "state": "2026-12-19T15:40:34+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next setting"
+    },
+    "last_changed": "2026-12-19T07:03:34.746259+00:00",
+    "last_reported": "2026-12-19T08:20:13.315590+00:00",
+    "last_updated": "2026-12-19T07:03:34.746259+00:00",
+    "context": {
+      "id": "01MA6HSX2TWBSWYPGZW49QJNYV",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "todo.shopping_list",
+    "state": "0",
+    "attributes": {
+      "friendly_name": "Shopping list",
+      "supported_features": 15
+    },
+    "last_changed": "2026-12-19T07:03:39.344073+00:00",
+    "last_reported": "2026-12-19T07:03:39.344073+00:00",
+    "last_updated": "2026-12-19T07:03:39.344073+00:00",
+    "context": {
+      "id": "01MA6HT1JGMTEXBQ1NYH7NRAWY",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "weather.forecast_home",
+    "state": "partlycloudy",
+    "attributes": {
+      "temperature_unit": "°C",
+      "pressure_unit": "hPa",
+      "wind_speed_unit": "km/h",
+      "visibility_unit": "km",
+      "precipitation_unit": "mm",
+      "temperature": 6.1,
+      "dew_point": 5.5,
+      "humidity": 96,
+      "cloud_coverage": 78.1,
+      "uv_index": 0.2,
+      "pressure": 1007.5,
+      "wind_bearing": 284.4,
+      "wind_speed": 4.0,
+      "attribution": "Weather forecast from met.no, delivered by the Norwegian Meteorological Institute.",
+      "friendly_name": "Home",
+      "supported_features": 3
+    },
+    "last_changed": "2026-12-19T08:02:38.778061+00:00",
+    "last_reported": "2026-12-19T08:02:38.778061+00:00",
+    "last_updated": "2026-12-19T08:02:38.778061+00:00",
+    "context": {
+      "id": "01MA6N621T3XVYZKG6RY50YZ22",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "binary_sensor.iphone12_di_lucio_3_focus",
+    "state": "off",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Focus"
+    },
+    "last_changed": "2026-12-19T07:03:39.387708+00:00",
+    "last_reported": "2026-12-19T07:03:39.387708+00:00",
+    "last_updated": "2026-12-19T07:03:39.387708+00:00",
+    "context": {
+      "id": "01MA6HT1KVXRCQYWVBVSP0AQM6",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "binary_sensor.iphone12_di_lucio_3_kiosk_mode",
+    "state": "off",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Kiosk Mode"
+    },
+    "last_changed": "2026-12-19T07:03:39.388145+00:00",
+    "last_reported": "2026-12-19T07:03:39.388145+00:00",
+    "last_updated": "2026-12-19T07:03:39.388145+00:00",
+    "context": {
+      "id": "01MA6HT1KWMKY9N1MDH64N9KTR",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "device_tracker.iphone12_di_lucio_3",
+    "state": "unknown",
+    "attributes": {
+      "tracking_type": "position",
+      "in_zones": [],
+      "source_type": "gps",
+      "battery_level": 75,
+      "friendly_name": "iPhone12 di Lucio (3)"
+    },
+    "last_changed": "2026-12-19T07:03:39.388879+00:00",
+    "last_reported": "2026-12-19T07:03:39.388879+00:00",
+    "last_updated": "2026-12-19T07:03:39.388879+00:00",
+    "context": {
+      "id": "01MA6HT1KWHSQCGAYV40AMZ5NH",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "notify.iphone12_di_lucio_3",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "iPhone12 di Lucio (3)",
+      "supported_features": 1
+    },
+    "last_changed": "2026-12-19T07:03:39.389602+00:00",
+    "last_reported": "2026-12-19T07:03:39.389602+00:00",
+    "last_updated": "2026-12-19T07:03:39.389602+00:00",
+    "context": {
+      "id": "01MA6HT1KXRASWFKKNV444V810",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_distance",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "m",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Distance"
+    },
+    "last_changed": "2026-12-19T07:03:39.390669+00:00",
+    "last_reported": "2026-12-19T07:03:39.390669+00:00",
+    "last_updated": "2026-12-19T07:03:39.390669+00:00",
+    "context": {
+      "id": "01MA6HT1KYB4W9XD0W69NMEPZM",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_activity",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Activity"
+    },
+    "last_changed": "2026-12-19T07:03:39.391169+00:00",
+    "last_reported": "2026-12-19T07:03:39.391169+00:00",
+    "last_updated": "2026-12-19T07:03:39.391169+00:00",
+    "context": {
+      "id": "01MA6HT1KZG0SQPPG0VH6XY197",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_battery_state",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Battery State"
+    },
+    "last_changed": "2026-12-19T07:03:39.391645+00:00",
+    "last_reported": "2026-12-19T07:03:39.391645+00:00",
+    "last_updated": "2026-12-19T07:03:39.391645+00:00",
+    "context": {
+      "id": "01MA6HT1KZAYYX2SGNK6T1R219",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_floors_ascended",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "floors",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Floors Ascended"
+    },
+    "last_changed": "2026-12-19T07:03:39.392065+00:00",
+    "last_reported": "2026-12-19T07:03:39.392065+00:00",
+    "last_updated": "2026-12-19T07:03:39.392065+00:00",
+    "context": {
+      "id": "01MA6HT1M0RRBFKPJ8AR7DN9GK",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_floors_descended",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "floors",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Floors Descended"
+    },
+    "last_changed": "2026-12-19T07:03:39.392457+00:00",
+    "last_reported": "2026-12-19T07:03:39.392457+00:00",
+    "last_updated": "2026-12-19T07:03:39.392457+00:00",
+    "context": {
+      "id": "01MA6HT1M09BY4JQFQFD9XQXX0",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_storage",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "% available",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Storage"
+    },
+    "last_changed": "2026-12-19T07:03:39.393565+00:00",
+    "last_reported": "2026-12-19T07:03:39.393565+00:00",
+    "last_updated": "2026-12-19T07:03:39.393565+00:00",
+    "context": {
+      "id": "01MA6HT1M1792WW9Q4BXQV6NWW",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_steps",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "steps",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Steps"
+    },
+    "last_changed": "2026-12-19T07:03:39.393982+00:00",
+    "last_reported": "2026-12-19T07:03:39.393982+00:00",
+    "last_updated": "2026-12-19T07:03:39.393982+00:00",
+    "context": {
+      "id": "01MA6HT1M1WC9BNSXRP1YF5A3Q",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_battery_level",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "%",
+      "device_class": "battery",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Battery Level"
+    },
+    "last_changed": "2026-12-19T07:03:39.394448+00:00",
+    "last_reported": "2026-12-19T07:03:39.394448+00:00",
+    "last_updated": "2026-12-19T07:03:39.394448+00:00",
+    "context": {
+      "id": "01MA6HT1M2GH2EGE2Z553FTHET",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_ssid",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) SSID"
+    },
+    "last_changed": "2026-12-19T07:03:39.394839+00:00",
+    "last_reported": "2026-12-19T07:03:39.394839+00:00",
+    "last_updated": "2026-12-19T07:03:39.394839+00:00",
+    "context": {
+      "id": "01MA6HT1M23FVD4B8Q0KBYGTCG",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_bssid",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) BSSID"
+    },
+    "last_changed": "2026-12-19T07:03:39.395222+00:00",
+    "last_reported": "2026-12-19T07:03:39.395222+00:00",
+    "last_updated": "2026-12-19T07:03:39.395222+00:00",
+    "context": {
+      "id": "01MA6HT1M32THTERXZX7GR6JB9",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_connection_type",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Connection Type"
+    },
+    "last_changed": "2026-12-19T07:03:39.395586+00:00",
+    "last_reported": "2026-12-19T07:03:39.395586+00:00",
+    "last_updated": "2026-12-19T07:03:39.395586+00:00",
+    "context": {
+      "id": "01MA6HT1M3TZZB3A2M35W2KK5D",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_sim_2",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) SIM 2"
+    },
+    "last_changed": "2026-12-19T07:03:39.395980+00:00",
+    "last_reported": "2026-12-19T07:03:39.395980+00:00",
+    "last_updated": "2026-12-19T07:03:39.395980+00:00",
+    "context": {
+      "id": "01MA6HT1M3BAJ5X3C136P2RCWR",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_sim_1",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) SIM 1"
+    },
+    "last_changed": "2026-12-19T07:03:39.396349+00:00",
+    "last_reported": "2026-12-19T07:03:39.396349+00:00",
+    "last_updated": "2026-12-19T07:03:39.396349+00:00",
+    "context": {
+      "id": "01MA6HT1M4AWZ1VHDM0PSBX7P9",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_geocoded_location",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Geocoded Location"
+    },
+    "last_changed": "2026-12-19T07:03:39.397335+00:00",
+    "last_reported": "2026-12-19T07:03:39.397335+00:00",
+    "last_updated": "2026-12-19T07:03:39.397335+00:00",
+    "context": {
+      "id": "01MA6HT1M5E7ADFV2BQW745Y5P",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_watch_battery_level",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "%",
+      "device_class": "battery",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Watch Battery Level"
+    },
+    "last_changed": "2026-12-19T07:03:39.397872+00:00",
+    "last_reported": "2026-12-19T07:03:39.397872+00:00",
+    "last_updated": "2026-12-19T07:03:39.397872+00:00",
+    "context": {
+      "id": "01MA6HT1M5XJPYZF4Y37JX30WY",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_watch_battery_state",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Watch Battery State"
+    },
+    "last_changed": "2026-12-19T07:03:39.398364+00:00",
+    "last_reported": "2026-12-19T07:03:39.398364+00:00",
+    "last_updated": "2026-12-19T07:03:39.398364+00:00",
+    "context": {
+      "id": "01MA6HT1M6873ADND2A8067HD5",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_audio_output",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Audio Output"
+    },
+    "last_changed": "2026-12-19T07:03:39.398842+00:00",
+    "last_reported": "2026-12-19T07:03:39.398842+00:00",
+    "last_updated": "2026-12-19T07:03:39.398842+00:00",
+    "context": {
+      "id": "01MA6HT1M69VM02QBG6SNXP71P",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_last_update_trigger",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Last Update Trigger"
+    },
+    "last_changed": "2026-12-19T07:03:39.399310+00:00",
+    "last_reported": "2026-12-19T07:03:39.399310+00:00",
+    "last_updated": "2026-12-19T07:03:39.399310+00:00",
+    "context": {
+      "id": "01MA6HT1M71QES13W6MQC4V7M9",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_app_version",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) App Version"
+    },
+    "last_changed": "2026-12-19T07:03:39.399768+00:00",
+    "last_reported": "2026-12-19T07:03:39.399768+00:00",
+    "last_updated": "2026-12-19T07:03:39.399768+00:00",
+    "context": {
+      "id": "01MA6HT1M78ZH2NVV1MTAPW3EC",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_location_permission",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Location permission"
+    },
+    "last_changed": "2026-12-19T07:03:39.400259+00:00",
+    "last_reported": "2026-12-19T07:03:39.400259+00:00",
+    "last_updated": "2026-12-19T07:03:39.400259+00:00",
+    "context": {
+      "id": "01MA6HT1M8RTS5YAT5AB6FH6GF",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_average_active_pace",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "m/s",
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Average Active Pace"
+    },
+    "last_changed": "2026-12-19T07:03:39.400726+00:00",
+    "last_reported": "2026-12-19T07:03:39.400726+00:00",
+    "last_updated": "2026-12-19T07:03:39.400726+00:00",
+    "context": {
+      "id": "01MA6HT1M8DC82MHC0G64VFEE4",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_pressure",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Pressure"
+    },
+    "last_changed": "2026-12-19T07:03:39.401223+00:00",
+    "last_reported": "2026-12-19T07:03:39.401223+00:00",
+    "last_updated": "2026-12-19T07:03:39.401223+00:00",
+    "context": {
+      "id": "01MA6HT1M9HVZC2NWZHV0JECFY",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_kiosk_brightness",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Kiosk Brightness"
+    },
+    "last_changed": "2026-12-19T07:03:39.401674+00:00",
+    "last_reported": "2026-12-19T07:03:39.401674+00:00",
+    "last_updated": "2026-12-19T07:03:39.401674+00:00",
+    "context": {
+      "id": "01MA6HT1M9MXWRFP8VVTZY8E13",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.iphone12_di_lucio_3_kiosk_volume",
+    "state": "unavailable",
+    "attributes": {
+      "icon": "mdi:dots-square",
+      "friendly_name": "iPhone12 di Lucio (3) Kiosk Volume"
+    },
+    "last_changed": "2026-12-19T07:03:39.402260+00:00",
+    "last_reported": "2026-12-19T07:03:39.402260+00:00",
+    "last_updated": "2026-12-19T07:03:39.402260+00:00",
+    "context": {
+      "id": "01MA6HT1MASPCWWA834A0RGK7G",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.srat_samba_status",
+    "state": "idle",
+    "attributes": {
+      "version": "4.23.8",
+      "session_count": 0,
+      "tcon_count": 0,
+      "icon": "mdi:folder-network",
+      "friendly_name": "SRAT Samba Status"
+    },
+    "last_changed": "2026-12-19T08:47:28.186196+00:00",
+    "last_reported": "2026-12-19T08:53:35.152984+00:00",
+    "last_updated": "2026-12-19T08:52:44.131113+00:00",
+    "context": {
+      "id": "01MA6R1RZ3220KNCCHNW7S8ZWS",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.srat_samba_process_status",
+    "state": "running",
+    "attributes": {
+      "nmbd_running": true,
+      "nmbd_pid": 809,
+      "nmbd_cpu_percent": 0.03547750417908517,
+      "nmbd_memory_percent": 0.5136546,
+      "smbd_running": true,
+      "smbd_pid": 764,
+      "smbd_cpu_percent": 0.035312304106800176,
+      "smbd_memory_percent": 0.6843245,
+      "wsddn_running": true,
+      "wsddn_pid": 823,
+      "wsddn_cpu_percent": 0.013649312529134332,
+      "wsddn_memory_percent": 0.100654095,
+      "icon": "mdi:cog",
+      "friendly_name": "SRAT Samba Process Status"
+    },
+    "last_changed": "2026-12-19T08:21:52.036337+00:00",
+    "last_reported": "2026-12-19T08:53:35.153167+00:00",
+    "last_updated": "2026-12-19T08:52:44.131261+00:00",
+    "context": {
+      "id": "01MA6R1RZ3ECM8ZY527KTXW86E",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.srat_volume_status",
+    "state": "4",
+    "attributes": {
+      "disk_count": 4,
+      "partition_count": 14,
+      "icon": "mdi:harddisk",
+      "friendly_name": "SRAT Volume Status"
+    },
+    "last_changed": "2026-12-19T08:46:21.029680+00:00",
+    "last_reported": "2026-12-19T08:51:46.948471+00:00",
+    "last_updated": "2026-12-19T08:46:21.663460+00:00",
+    "context": {
+      "id": "01MA6QP3EZGX4C7B29T5WZ7E7P",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.srat_global_disk_health",
+    "state": "1.90",
+    "attributes": {
+      "device_class": "frequency",
+      "friendly_name": "SRAT Global Disk Health",
+      "icon": "mdi:harddisk-plus",
+      "read_latency_ms": 7,
+      "total_iops": 1.898878646787676,
+      "unit_of_measurement": "IOPS",
+      "write_latency_ms": 5.777777777777778
+    },
+    "last_changed": "2026-12-19T08:53:35.161661+00:00",
+    "last_reported": "2026-12-19T08:53:35.161661+00:00",
+    "last_updated": "2026-12-19T08:53:35.161661+00:00",
+    "context": {
+      "id": "01MA6R3ASSQJEKPYM2SFNFQ5YH",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056",
+    "state": "connected",
+    "attributes": {
+      "device": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "model": "WD PC SN740 SDDPNQD-512G-2006",
+      "vendor": "",
+      "serial": "23482W805056",
+      "size_bytes": 512110190592,
+      "size_gb": 476.94,
+      "connection_bus": null,
+      "removable": true,
+      "partition_count": 3,
+      "icon": "mdi:harddisk",
+      "friendly_name": "SRAT Disk /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056"
+    },
+    "last_changed": "2026-12-19T07:29:16.545707+00:00",
+    "last_reported": "2026-12-19T08:51:46.951146+00:00",
+    "last_updated": "2026-12-19T07:56:26.960279+00:00",
+    "context": {
+      "id": "01MA6MTPYGX5X7KAAP4SHRC40S",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1",
+    "state": "mounted",
+    "attributes": {
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "device": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+      "name": "SRATLBL01",
+      "size_bytes": 1127219200,
+      "size_gb": 1.05,
+      "system": false,
+      "mount_count": 1,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1"
+    },
+    "last_changed": "2026-12-19T08:42:55.030719+00:00",
+    "last_reported": "2026-12-19T08:51:46.951421+00:00",
+    "last_updated": "2026-12-19T08:42:55.030719+00:00",
+    "context": {
+      "id": "01MA6QFSNPM9ZB6X1G9CD3EKS3",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part2",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "device": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+      "name": "",
+      "size_bytes": 2147483648,
+      "size_gb": 2.0,
+      "system": false,
+      "mount_count": 3,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2"
+    },
+    "last_changed": "2026-12-19T07:56:26.960714+00:00",
+    "last_reported": "2026-12-19T08:51:46.951709+00:00",
+    "last_updated": "2026-12-19T08:10:54.550517+00:00",
+    "context": {
+      "id": "01MA6NN66PBRYJWXREE0FE8KAR",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part3",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "device": "/dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+      "name": "sdd3",
+      "size_bytes": 0,
+      "size_gb": 0,
+      "system": false,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3"
+    },
+    "last_changed": "2026-12-19T07:56:26.960963+00:00",
+    "last_reported": "2026-12-19T08:51:46.951974+00:00",
+    "last_updated": "2026-12-19T07:56:26.960963+00:00",
+    "context": {
+      "id": "01MA6MTPYGRCF7MRAMBRP02EKT",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_disk_usb_general_usb_flash_disk_0111607137301461_0_0",
+    "state": "connected",
+    "attributes": {
+      "device": "/dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "model": "USB Flash Disk",
+      "vendor": "General",
+      "serial": "0111607137301461",
+      "size_bytes": 61865984000,
+      "size_gb": 57.62,
+      "connection_bus": null,
+      "removable": true,
+      "partition_count": 1,
+      "icon": "mdi:harddisk",
+      "friendly_name": "SRAT Disk /dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0"
+    },
+    "last_changed": "2026-12-19T07:29:16.553605+00:00",
+    "last_reported": "2026-12-19T08:51:46.952139+00:00",
+    "last_updated": "2026-12-19T07:44:53.375104+00:00",
+    "context": {
+      "id": "01MA6M5HKZC58Q06FEPF0GFK1A",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_usb_general_usb_flash_disk_0111607137301461_0_0_part1",
+    "state": "mounted",
+    "attributes": {
+      "disk_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "device": "/dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+      "name": "FSTESTNTFS",
+      "size_bytes": 61865951744,
+      "size_gb": 57.62,
+      "system": false,
+      "mount_count": 1,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/usb-General_USB_Flash_Disk_0111607137301461-0:0-part1"
+    },
+    "last_changed": "2026-12-19T08:12:07.660937+00:00",
+    "last_reported": "2026-12-19T08:51:46.952349+00:00",
+    "last_updated": "2026-12-19T08:12:07.660937+00:00",
+    "context": {
+      "id": "01MA6NQDKCZHRFQZGCVXKF4VYJ",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_disk_usb_flash_disk_3_0_7966051146147389472_0_0",
+    "state": "connected",
+    "attributes": {
+      "device": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "model": "Disk 3.0",
+      "vendor": "Flash",
+      "serial": "7966051146147389472",
+      "size_bytes": 2097152000000,
+      "size_gb": 1953.12,
+      "connection_bus": null,
+      "removable": true,
+      "partition_count": 2,
+      "icon": "mdi:harddisk",
+      "friendly_name": "SRAT Disk /dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0"
+    },
+    "last_changed": "2026-12-19T07:29:16.558613+00:00",
+    "last_reported": "2026-12-19T08:51:46.952520+00:00",
+    "last_updated": "2026-12-19T07:46:10.600727+00:00",
+    "context": {
+      "id": "01MA6M7X183QMVEGGD5XPJVRPA",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_usb_flash_disk_3_0_7966051146147389472_0_0_part1",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "device": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+      "name": "FSTESTF2FS",
+      "size_bytes": 209715200,
+      "size_gb": 0.2,
+      "system": false,
+      "mount_count": 1,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part1"
+    },
+    "last_changed": "2026-12-19T08:45:18.228348+00:00",
+    "last_reported": "2026-12-19T08:51:46.952739+00:00",
+    "last_updated": "2026-12-19T08:45:18.228348+00:00",
+    "context": {
+      "id": "01MA6QM5GMKK676ZA98E5TT47R",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_usb_flash_disk_3_0_7966051146147389472_0_0_part2",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "device": "/dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+      "name": "FSTESTEXFAT",
+      "size_bytes": 2096940187648,
+      "size_gb": 1952.93,
+      "system": false,
+      "mount_count": 1,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/usb-Flash_Disk_3.0_7966051146147389472-0:0-part2"
+    },
+    "last_changed": "2026-12-19T07:46:10.601078+00:00",
+    "last_reported": "2026-12-19T08:51:46.952926+00:00",
+    "last_updated": "2026-12-19T08:10:54.551258+00:00",
+    "context": {
+      "id": "01MA6NN66QKD94GV6YYQ5DVQ36",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_disk_ata_kingston_sv300s37a240g_50026b77560145cf",
+    "state": "connected",
+    "attributes": {
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "model": "KINGSTON SV300S37A240G",
+      "vendor": "",
+      "serial": "50026B77560145CF",
+      "size_bytes": 240057409536,
+      "size_gb": 223.57,
+      "connection_bus": null,
+      "removable": false,
+      "partition_count": 8,
+      "icon": "mdi:harddisk",
+      "friendly_name": "SRAT Disk /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF"
+    },
+    "last_changed": "2026-12-19T07:29:16.528860+00:00",
+    "last_reported": "2026-12-19T08:51:46.948975+00:00",
+    "last_updated": "2026-12-19T07:46:10.598736+00:00",
+    "context": {
+      "id": "01MA6M7X16W3BESD82RA93GYYZ",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part1",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+      "name": "hassos-boot",
+      "size_bytes": 33554432,
+      "size_gb": 0.03,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1"
+    },
+    "last_changed": "2026-12-19T07:46:10.598933+00:00",
+    "last_reported": "2026-12-19T08:51:46.949251+00:00",
+    "last_updated": "2026-12-19T07:46:10.598933+00:00",
+    "context": {
+      "id": "01MA6M7X16HT0BAY7E7VS94XYF",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part2",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+      "name": "hassos-kernel0",
+      "size_bytes": 25165824,
+      "size_gb": 0.02,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2"
+    },
+    "last_changed": "2026-12-19T07:46:10.599077+00:00",
+    "last_reported": "2026-12-19T08:51:46.949491+00:00",
+    "last_updated": "2026-12-19T07:46:10.599077+00:00",
+    "context": {
+      "id": "01MA6M7X176P8YFJC4734CRWW6",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part3",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+      "name": "hassos-system0",
+      "size_bytes": 268435456,
+      "size_gb": 0.25,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3"
+    },
+    "last_changed": "2026-12-19T07:46:10.599208+00:00",
+    "last_reported": "2026-12-19T08:51:46.949705+00:00",
+    "last_updated": "2026-12-19T07:46:10.599208+00:00",
+    "context": {
+      "id": "01MA6M7X17CPBPZQ88B5Z937F4",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part4",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+      "name": "hassos-kernel1",
+      "size_bytes": 25165824,
+      "size_gb": 0.02,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4"
+    },
+    "last_changed": "2026-12-19T07:46:10.599329+00:00",
+    "last_reported": "2026-12-19T08:51:46.949966+00:00",
+    "last_updated": "2026-12-19T07:46:10.599329+00:00",
+    "context": {
+      "id": "01MA6M7X17C2RGX1QEQB406YRH",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part5",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+      "name": "hassos-system1",
+      "size_bytes": 268435456,
+      "size_gb": 0.25,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5"
+    },
+    "last_changed": "2026-12-19T07:46:10.599450+00:00",
+    "last_reported": "2026-12-19T08:51:46.950195+00:00",
+    "last_updated": "2026-12-19T07:46:10.599450+00:00",
+    "context": {
+      "id": "01MA6M7X171ZRFAT8NNPVSGZGF",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part6",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+      "name": "hassos-bootstate",
+      "size_bytes": 0,
+      "size_gb": 0,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6"
+    },
+    "last_changed": "2026-12-19T07:46:10.599565+00:00",
+    "last_reported": "2026-12-19T08:51:46.950417+00:00",
+    "last_updated": "2026-12-19T07:46:10.599565+00:00",
+    "context": {
+      "id": "01MA6M7X172XCR06PZM7BTYP0M",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part7",
+    "state": "unmounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+      "name": "hassos-overlay",
+      "size_bytes": 100663296,
+      "size_gb": 0.09,
+      "system": true,
+      "mount_count": 0,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7"
+    },
+    "last_changed": "2026-12-19T07:46:10.599686+00:00",
+    "last_reported": "2026-12-19T08:51:46.950648+00:00",
+    "last_updated": "2026-12-19T07:46:10.599686+00:00",
+    "context": {
+      "id": "01MA6M7X17TQ159G10FYM5E7VK",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.kitchen_srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part8",
+    "state": "mounted",
+    "attributes": {
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device": "/dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "name": "hassos-data",
+      "size_bytes": 239326535168,
+      "size_gb": 222.89,
+      "system": true,
+      "mount_count": 13,
+      "share_count": 0,
+      "icon": "mdi:folder",
+      "friendly_name": "SRAT Partition /dev/disk/by-id/ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8"
+    },
+    "last_changed": "2026-12-19T08:10:54.550036+00:00",
+    "last_reported": "2026-12-19T08:51:46.950968+00:00",
+    "last_updated": "2026-12-19T08:10:54.550036+00:00",
+    "context": {
+      "id": "01MA6NN66PP8XQ9M433FA4W7JK",
+      "parent_id": null,
+      "user_id": null
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_io_sdd",
+    "state": "0.00",
+    "attributes": {
+      "device_class": "frequency",
+      "device_description": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "device_name": "sdd",
+      "friendly_name": "SRAT Disk I/O sdd",
+      "icon": "mdi:chart-line",
+      "read_iops": 0,
+      "read_latency_ms": 0,
+      "unit_of_measurement": "IOPS",
+      "write_iops": 0,
+      "write_latency_ms": 0
+    },
+    "last_changed": "2026-12-19T08:46:57.054937+00:00",
+    "last_reported": "2026-12-19T08:46:57.054937+00:00",
+    "last_updated": "2026-12-19T08:46:57.054937+00:00",
+    "context": {
+      "id": "01MA6QQ60YGKA4W5V2PVPYWYGM",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_io_sdc",
+    "state": "0.00",
+    "attributes": {
+      "device_class": "frequency",
+      "device_description": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "device_name": "sdc",
+      "friendly_name": "SRAT Disk I/O sdc",
+      "icon": "mdi:chart-line",
+      "read_iops": 0,
+      "read_latency_ms": 0,
+      "unit_of_measurement": "IOPS",
+      "write_iops": 0,
+      "write_latency_ms": 0
+    },
+    "last_changed": "2026-12-19T08:21:32.062037+00:00",
+    "last_reported": "2026-12-19T08:21:32.062037+00:00",
+    "last_updated": "2026-12-19T08:21:32.062037+00:00",
+    "context": {
+      "id": "01MA6P8MRY53QZEVFKTY2F9Y9H",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_io_sdb",
+    "state": "0.00",
+    "attributes": {
+      "device_class": "frequency",
+      "device_description": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "device_name": "sdb",
+      "friendly_name": "SRAT Disk I/O sdb",
+      "icon": "mdi:chart-line",
+      "read_iops": 0,
+      "read_latency_ms": 0,
+      "unit_of_measurement": "IOPS",
+      "write_iops": 0,
+      "write_latency_ms": 0
+    },
+    "last_changed": "2026-12-19T08:46:57.034297+00:00",
+    "last_reported": "2026-12-19T08:46:57.034297+00:00",
+    "last_updated": "2026-12-19T08:46:57.034297+00:00",
+    "context": {
+      "id": "01MA6QQ60A3HSERHV4SQVY93HB",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_io_sda",
+    "state": "1.90",
+    "attributes": {
+      "device_class": "frequency",
+      "device_description": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "device_name": "sda",
+      "friendly_name": "SRAT Disk I/O sda",
+      "icon": "mdi:chart-line",
+      "read_iops": 0.09994098477852958,
+      "read_latency_ms": 7,
+      "unit_of_measurement": "IOPS",
+      "write_iops": 1.7989376620091464,
+      "write_latency_ms": 5.777777777777778
+    },
+    "last_changed": "2026-12-19T08:53:35.205878+00:00",
+    "last_reported": "2026-12-19T08:53:35.205878+00:00",
+    "last_updated": "2026-12-19T08:53:35.205878+00:00",
+    "context": {
+      "id": "01MA6R3AV5KNN4HJHC94EVCMK0",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part3",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3",
+      "fstype": "erofs",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 268435456,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:42.907915+00:00",
+    "last_reported": "2026-12-19T07:03:42.907915+00:00",
+    "last_updated": "2026-12-19T07:03:42.907915+00:00",
+    "context": {
+      "id": "01MA6HT51VSQS0NMAF3WPJAJ7H",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part8",
+    "state": "186743529472",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "filesystem_state": {
+        "isClean": true,
+        "isMounted": true,
+        "hasErrors": false,
+        "stateDescription": "clean",
+        "additionalInfo": { "maxMountCount": "-1", "mountCount": "44" }
+      },
+      "free_space_bytes": 186743529472,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part8",
+      "fstype": "ext4",
+      "icon": "mdi:folder-information",
+      "mount_point": "/etc/resolv.conf",
+      "total_space_bytes": 235527151616,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "20.71"
+    },
+    "last_changed": "2026-12-19T08:52:39.069808+00:00",
+    "last_reported": "2026-12-19T08:53:35.350559+00:00",
+    "last_updated": "2026-12-19T08:53:35.350559+00:00",
+    "context": {
+      "id": "01MA6R3AZPYPA5GBY6TTPEEK9W",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part2",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2",
+      "fstype": "squashfs",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 25165824,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:42.956896+00:00",
+    "last_reported": "2026-12-19T07:03:42.956896+00:00",
+    "last_updated": "2026-12-19T07:03:42.956896+00:00",
+    "context": {
+      "id": "01MA6HT53C5K3QM9C4E0JB43JE",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part7",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "filesystem_state": {
+        "isClean": true,
+        "isMounted": false,
+        "hasErrors": false,
+        "stateDescription": "clean",
+        "additionalInfo": { "maxMountCount": "-1", "mountCount": "32" }
+      },
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part7",
+      "fstype": "ext4",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 100663296,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:42.969381+00:00",
+    "last_reported": "2026-12-19T08:12:17.111272+00:00",
+    "last_updated": "2026-12-19T08:12:17.111272+00:00",
+    "context": {
+      "id": "01MA6NQPTQAZ7CA0TKPNRE2J9B",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part1",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "filesystem_state": {
+        "isClean": false,
+        "isMounted": false,
+        "hasErrors": true,
+        "stateDescription": "Has errors",
+        "additionalInfo": {
+          "fsckOutput": "fsck.fat 4.2 (2021-01-31)\nDirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n Automatically removing dirty bit.\n\nLeaving filesystem unchanged.\n/dev/sda1: 13 files, 625/16343 clusters"
+        }
+      },
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part1",
+      "fstype": "vfat",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 33554432,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:42.976913+00:00",
+    "last_reported": "2026-12-19T08:12:17.116595+00:00",
+    "last_updated": "2026-12-19T08:12:17.116595+00:00",
+    "context": {
+      "id": "01MA6NQPTWF7KEVQRMZEKPKK1V",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part6",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6",
+      "fstype": "",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 0,
+      "unit_of_measurement": "bytes"
+    },
+    "last_changed": "2026-12-19T07:03:43.003833+00:00",
+    "last_reported": "2026-12-19T07:03:43.003833+00:00",
+    "last_updated": "2026-12-19T07:03:43.003833+00:00",
+    "context": {
+      "id": "01MA6HT54V7TZ9C9NVVFEDF6KP",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part5",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5",
+      "fstype": "erofs",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 268435456,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:43.010897+00:00",
+    "last_reported": "2026-12-19T07:03:43.010897+00:00",
+    "last_updated": "2026-12-19T07:03:43.010897+00:00",
+    "context": {
+      "id": "01MA6HT5521MB0SYFDVP0MTVN0",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_kingston_sv300s37a240g_50026b77560145cf_part4",
+    "state": "0",
+    "attributes": {
+      "device": "ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+      "device_class": "data_size",
+      "disk_name": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4",
+      "fstype": "squashfs",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 25165824,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:43.017285+00:00",
+    "last_reported": "2026-12-19T07:03:43.017285+00:00",
+    "last_updated": "2026-12-19T07:03:43.017285+00:00",
+    "context": {
+      "id": "01MA6HT559DHFNQSHC48C99WGB",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part2",
+    "state": "186743529472",
+    "attributes": {
+      "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+      "device_class": "data_size",
+      "disk_name": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "filesystem_state": {
+        "isClean": true,
+        "isMounted": false,
+        "hasErrors": false,
+        "stateDescription": "clean",
+        "additionalInfo": { "maxMountCount": "-1", "mountCount": "151" }
+      },
+      "free_space_bytes": 186743529472,
+      "friendly_name": "SRAT Partition Health ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part2",
+      "fstype": "ext4",
+      "icon": "mdi:folder-information",
+      "mount_point": "/media/srat_transfer_back",
+      "total_space_bytes": 235527151616,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "20.71"
+    },
+    "last_changed": "2026-12-19T08:52:39.106376+00:00",
+    "last_reported": "2026-12-19T08:52:39.106376+00:00",
+    "last_updated": "2026-12-19T08:52:39.106376+00:00",
+    "context": {
+      "id": "01MA6R1M2208VFF8QNYXWY6X2V",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1",
+    "state": "1072885760",
+    "attributes": {
+      "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+      "device_class": "data_size",
+      "disk_name": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "filesystem_state": {
+        "isClean": true,
+        "isMounted": false,
+        "hasErrors": false,
+        "stateDescription": "clean",
+        "additionalInfo": { "maxMountCount": "-1", "mountCount": "5" }
+      },
+      "free_space_bytes": 1072885760,
+      "friendly_name": "SRAT Partition Health ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+      "fstype": "ext4",
+      "icon": "mdi:folder-information",
+      "mount_point": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+      "total_space_bytes": 1073184768,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "0.03"
+    },
+    "last_changed": "2026-12-19T08:43:00.621352+00:00",
+    "last_reported": "2026-12-19T08:46:31.083308+00:00",
+    "last_updated": "2026-12-19T08:46:31.083308+00:00",
+    "context": {
+      "id": "01MA6QPCNBEGBYTW94864XY19X",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part3",
+    "state": "0",
+    "attributes": {
+      "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+      "device_class": "data_size",
+      "disk_name": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3",
+      "fstype": "LVM2_member",
+      "icon": "mdi:folder-information",
+      "mount_point": "",
+      "total_space_bytes": 0,
+      "unit_of_measurement": "bytes"
+    },
+    "last_changed": "2026-12-19T07:03:43.043751+00:00",
+    "last_reported": "2026-12-19T07:03:43.043751+00:00",
+    "last_updated": "2026-12-19T07:03:43.043751+00:00",
+    "context": {
+      "id": "01MA6HT563DFDQJ7NBZJ3SFDN4",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_usb_general_usb_flash_disk_0111607137301461_0_0_part1",
+    "state": "61795319808",
+    "attributes": {
+      "device": "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+      "device_class": "data_size",
+      "disk_name": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "filesystem_state": {
+        "isClean": false,
+        "isMounted": false,
+        "hasErrors": true,
+        "stateDescription": "Has errors or inconsistencies",
+        "additionalInfo": {
+          "ntfsfixOutput": "Refusing to operate on read-write mounted device /dev/sdc1."
+        }
+      },
+      "free_space_bytes": 61795319808,
+      "friendly_name": "SRAT Partition Health usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+      "fstype": "ntfs",
+      "icon": "mdi:folder-information",
+      "mount_point": "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1",
+      "total_space_bytes": 61865951232,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "0.11"
+    },
+    "last_changed": "2026-12-19T08:12:17.169448+00:00",
+    "last_reported": "2026-12-19T08:12:17.169448+00:00",
+    "last_updated": "2026-12-19T08:12:17.169448+00:00",
+    "context": {
+      "id": "01MA6NQPWHG2CDW6GAKFHSM8GZ",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_usb_flash_disk_3_0_7966051146147389472_0_0_part2",
+    "state": "186743529472",
+    "attributes": {
+      "device": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+      "device_class": "data_size",
+      "disk_name": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "filesystem_state": {
+        "isClean": true,
+        "isMounted": false,
+        "hasErrors": false,
+        "stateDescription": "Clean",
+        "additionalInfo": {
+          "checkOutput": "exfatprogs version : 1.4.1 (2026-05-28)\n/dev/sdb2: clean. directories 5, files 18"
+        }
+      },
+      "free_space_bytes": 186743529472,
+      "friendly_name": "SRAT Partition Health usb-Flash_Disk_3.0_7966051146147389472-0:0-part2",
+      "fstype": "exfat",
+      "icon": "mdi:folder-information",
+      "mount_point": "/media/srat_t23_1797628014",
+      "total_space_bytes": 235527151616,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "20.71"
+    },
+    "last_changed": "2026-12-19T08:52:39.134388+00:00",
+    "last_reported": "2026-12-19T08:52:39.134388+00:00",
+    "last_updated": "2026-12-19T08:52:39.134388+00:00",
+    "context": {
+      "id": "01MA6R1M2YNK5M6VB913FNJMTH",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_health_usb_flash_disk_3_0_7966051146147389472_0_0_part1",
+    "state": "0",
+    "attributes": {
+      "device": "usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+      "device_class": "data_size",
+      "disk_name": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "filesystem_state": {
+        "isClean": true,
+        "isMounted": false,
+        "hasErrors": false,
+        "stateDescription": "Clean",
+        "additionalInfo": {
+          "checkOutput": "Info: [/dev/sdb1] Disk Model: Disk 3.0        \nInfo: MKFS version\n  \"Linux version 6.18.52-haos (builder@9c926cae561c) (x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot -gd2b75e05) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT_DYNAMIC Fri Sep 18 08:21:07 UTC 2026\"\nInfo: FSCK version\n  from \"Linux version 6.18.52-haos (builder@9c926cae561c) (x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot -gd2b75e05) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT_DYNAMIC Fri Sep 18 08:21:07 UTC 2026\"\n    to \"Linux version 6.18.52-haos (builder@9c926cae561c) (x86_64-buildroot-linux-gnu-gcc.br_real (Buildroot -gd2b75e05) 13.4.0, GNU ld (GNU Binutils) 2.43.1) #1 SMP PREEMPT_DYNAMIC Fri Sep 18 08:21:07 UTC 2026\"\nInfo: superblock features = 0 : \nInfo: superblock encrypt level = 0, salt = 00000000000000000000000000000000\nInfo: Segments per section = 1\nInfo: Sections per zone = 1\nInfo: total FS sectors = 409600 (200 MB)\nInfo: CKPT version = 72178763\nInfo: checkpoint state = 45 :  crc compacted_summary unmount\n\n[FSCK] Max image size: 20 MB, Free space: 180 MB\n[FSCK] Unreachable nat entries                        [Ok..] [0x0]\n[FSCK] SIT valid block bitmap checking                [Ok..]\n[FSCK] Hard link checking for regular file            [Ok..] [0x0]\n[FSCK] valid_block_count matching with CP             [Ok..] [0x10]\n[FSCK] valid_node_count matching with CP (de lookup)  [Ok..] [0xf]\n[FSCK] valid_node_count matching with CP (nat lookup) [Ok..] [0xf]\n[FSCK] valid_inode_count matched with CP              [Ok..] [0xa]\n[FSCK] free segment_count matched with CP             [Ok..] [0x56]\n[FSCK] next block offset is free                      [Ok..]\n[FSCK] fixing SIT types\n[FSCK] other corrupted bugs                           [Ok..]\n\nDone: 0.139656 secs"
+        }
+      },
+      "free_space_bytes": 0,
+      "friendly_name": "SRAT Partition Health usb-Flash_Disk_3.0_7966051146147389472-0:0-part1",
+      "fstype": "f2fs",
+      "icon": "mdi:folder-information",
+      "mount_point": "/mnt/FSTESTF2FS",
+      "total_space_bytes": 209715200,
+      "unit_of_measurement": "bytes",
+      "usage_percent": "100.00"
+    },
+    "last_changed": "2026-12-19T07:03:43.070975+00:00",
+    "last_reported": "2026-12-19T08:46:31.010657+00:00",
+    "last_updated": "2026-12-19T08:46:31.010657+00:00",
+    "context": {
+      "id": "01MA6QPCK2PP5V2XCTHY61WAMP",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056",
+    "state": "connected",
+    "attributes": {
+      "connection_bus": "usb",
+      "device": "sdd",
+      "ejectable": false,
+      "friendly_name": "SRAT Disk ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "icon": "mdi:harddisk",
+      "model": "WD PC SN740 SDDPNQD-512G-2006",
+      "partition_count": 3,
+      "removable": true,
+      "serial": "23482W805056",
+      "size_bytes": 512110190592,
+      "size_gb": "476.94",
+      "vendor": ""
+    },
+    "last_changed": "2026-12-19T07:08:00.152513+00:00",
+    "last_reported": "2026-12-19T07:11:51.669863+00:00",
+    "last_updated": "2026-12-19T07:11:51.669863+00:00",
+    "context": {
+      "id": "01MA6J92BNGRC2ZKD9RREKD6HR",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part3",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sdd3",
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "friendly_name": "SRAT Partition sdd3",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "sdd3",
+      "share_count": 0,
+      "system": false
+    },
+    "last_changed": "2026-12-19T07:08:00.173975+00:00",
+    "last_reported": "2026-12-19T07:08:00.173975+00:00",
+    "last_updated": "2026-12-19T07:08:00.173975+00:00",
+    "context": {
+      "id": "01MA6J209DE5WQTQSHNQ1VET79",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part2",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sdd2",
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "friendly_name": "SRAT Partition ",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "",
+      "share_count": 0,
+      "size_bytes": 2147483648,
+      "size_gb": "2.00",
+      "system": false
+    },
+    "last_changed": "2026-12-19T07:08:00.189900+00:00",
+    "last_reported": "2026-12-19T07:08:00.189900+00:00",
+    "last_updated": "2026-12-19T07:08:00.189900+00:00",
+    "context": {
+      "id": "01MA6J209XJSMFYP45YGMKF7SM",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1",
+    "state": "mounted",
+    "attributes": {
+      "device": "sdd1",
+      "disk_id": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+      "friendly_name": "SRAT Partition SRATLBL01",
+      "icon": "mdi:folder",
+      "mount_path": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+      "mounted_count": 1,
+      "name": "SRATLBL01",
+      "share_count": 0,
+      "size_bytes": 1127219200,
+      "size_gb": "1.05",
+      "system": false
+    },
+    "last_changed": "2026-12-19T08:46:20.929373+00:00",
+    "last_reported": "2026-12-19T08:46:20.929373+00:00",
+    "last_updated": "2026-12-19T08:46:20.929373+00:00",
+    "context": {
+      "id": "01MA6QP2R1RPJZVXN2T6R733DK",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_usb_general_usb_flash_disk_0111607137301461_0_0",
+    "state": "connected",
+    "attributes": {
+      "connection_bus": "usb",
+      "device": "sdc",
+      "ejectable": true,
+      "friendly_name": "SRAT Disk usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "icon": "mdi:harddisk",
+      "model": "USB Flash Disk",
+      "partition_count": 1,
+      "removable": true,
+      "serial": "0111607137301461",
+      "size_bytes": 61865984000,
+      "size_gb": "57.62",
+      "vendor": "General"
+    },
+    "last_changed": "2026-12-19T07:08:00.269606+00:00",
+    "last_reported": "2026-12-19T07:08:00.269606+00:00",
+    "last_updated": "2026-12-19T07:08:00.269606+00:00",
+    "context": {
+      "id": "01MA6J20CDTR4TE8MYZHTJTJ8X",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_usb_general_usb_flash_disk_0111607137301461_0_0_part1",
+    "state": "mounted",
+    "attributes": {
+      "device": "sdc1",
+      "disk_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0",
+      "friendly_name": "SRAT Partition FSTESTNTFS",
+      "icon": "mdi:folder",
+      "mount_path": "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1",
+      "mounted_count": 1,
+      "name": "FSTESTNTFS",
+      "share_count": 0,
+      "size_bytes": 61865951744,
+      "size_gb": "57.62",
+      "system": false
+    },
+    "last_changed": "2026-12-19T08:46:20.807993+00:00",
+    "last_reported": "2026-12-19T08:46:20.807993+00:00",
+    "last_updated": "2026-12-19T08:46:20.807993+00:00",
+    "context": {
+      "id": "01MA6QP2M7M02S8K9E6MXFF0MX",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_usb_flash_disk_3_0_7966051146147389472_0_0",
+    "state": "connected",
+    "attributes": {
+      "connection_bus": "usb",
+      "device": "sdb",
+      "ejectable": true,
+      "friendly_name": "SRAT Disk usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "icon": "mdi:harddisk",
+      "model": "Disk 3.0",
+      "partition_count": 2,
+      "removable": true,
+      "serial": "7966051146147389472",
+      "size_bytes": 2097152000000,
+      "size_gb": "1953.12",
+      "vendor": "Flash"
+    },
+    "last_changed": "2026-12-19T07:08:01.520261+00:00",
+    "last_reported": "2026-12-19T07:08:01.520261+00:00",
+    "last_updated": "2026-12-19T07:08:01.520261+00:00",
+    "context": {
+      "id": "01MA6J21KG05DRNQABZTXXFXJH",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_usb_flash_disk_3_0_7966051146147389472_0_0_part2",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sdb2",
+      "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "friendly_name": "SRAT Partition FSTESTEXFAT",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "FSTESTEXFAT",
+      "share_count": 0,
+      "size_bytes": 2096940187648,
+      "size_gb": "1952.93",
+      "system": false
+    },
+    "last_changed": "2026-12-19T07:08:01.526278+00:00",
+    "last_reported": "2026-12-19T07:08:01.526278+00:00",
+    "last_updated": "2026-12-19T07:08:01.526278+00:00",
+    "context": {
+      "id": "01MA6J21KPWK3MTMXJC30AZGTW",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_usb_flash_disk_3_0_7966051146147389472_0_0_part1",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sdb1",
+      "disk_id": "usb-Flash_Disk_3.0_7966051146147389472-0:0",
+      "friendly_name": "SRAT Partition FSTESTF2FS",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "FSTESTF2FS",
+      "share_count": 0,
+      "size_bytes": 209715200,
+      "size_gb": "0.20",
+      "system": false
+    },
+    "last_changed": "2026-12-19T08:45:18.270213+00:00",
+    "last_reported": "2026-12-19T08:45:18.270213+00:00",
+    "last_updated": "2026-12-19T08:45:18.270213+00:00",
+    "context": {
+      "id": "01MA6QM5HY7JPK1E4XSF2H4WY4",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_disk_ata_kingston_sv300s37a240g_50026b77560145cf",
+    "state": "connected",
+    "attributes": {
+      "connection_bus": "",
+      "device": "sda",
+      "ejectable": false,
+      "friendly_name": "SRAT Disk ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "icon": "mdi:harddisk",
+      "model": "KINGSTON SV300S37A240G",
+      "partition_count": 8,
+      "removable": false,
+      "serial": "50026B77560145CF",
+      "size_bytes": 240057409536,
+      "size_gb": "223.57",
+      "vendor": ""
+    },
+    "last_changed": "2026-12-19T07:08:01.538742+00:00",
+    "last_reported": "2026-12-19T07:08:01.538742+00:00",
+    "last_updated": "2026-12-19T07:08:01.538742+00:00",
+    "context": {
+      "id": "01MA6J21M289YK2CJTFJFXZ12D",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part5",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda5",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-system1",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-system1",
+      "share_count": 0,
+      "size_bytes": 268435456,
+      "size_gb": "0.25",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.544534+00:00",
+    "last_reported": "2026-12-19T07:08:01.544534+00:00",
+    "last_updated": "2026-12-19T07:08:01.544534+00:00",
+    "context": {
+      "id": "01MA6J21M83H2XJ7C658XJA8J9",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part4",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda4",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-kernel1",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-kernel1",
+      "share_count": 0,
+      "size_bytes": 25165824,
+      "size_gb": "0.02",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.550611+00:00",
+    "last_reported": "2026-12-19T07:08:01.550611+00:00",
+    "last_updated": "2026-12-19T07:08:01.550611+00:00",
+    "context": {
+      "id": "01MA6J21MEJY8W3SPNCPNA432K",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part3",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda3",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-system0",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-system0",
+      "share_count": 0,
+      "size_bytes": 268435456,
+      "size_gb": "0.25",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.556979+00:00",
+    "last_reported": "2026-12-19T07:08:01.556979+00:00",
+    "last_updated": "2026-12-19T07:08:01.556979+00:00",
+    "context": {
+      "id": "01MA6J21MMJB1AFNKSG9BMQA9Y",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part8",
+    "state": "mounted",
+    "attributes": {
+      "device": "sda8",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-data",
+      "icon": "mdi:folder",
+      "mount_path": "/ssl",
+      "mounted_count": 13,
+      "name": "hassos-data",
+      "share_count": 0,
+      "size_bytes": 239326535168,
+      "size_gb": "222.89",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.562912+00:00",
+    "last_reported": "2026-12-19T08:46:21.023247+00:00",
+    "last_updated": "2026-12-19T08:46:21.023247+00:00",
+    "context": {
+      "id": "01MA6QP2TZ7KP17H88A43HS786",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part2",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda2",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-kernel0",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-kernel0",
+      "share_count": 0,
+      "size_bytes": 25165824,
+      "size_gb": "0.02",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.568572+00:00",
+    "last_reported": "2026-12-19T07:08:01.568572+00:00",
+    "last_updated": "2026-12-19T07:08:01.568572+00:00",
+    "context": {
+      "id": "01MA6J21N0Q7CG140W8WDBDYV0",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part7",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda7",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-overlay",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-overlay",
+      "share_count": 0,
+      "size_bytes": 100663296,
+      "size_gb": "0.09",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.574372+00:00",
+    "last_reported": "2026-12-19T07:08:01.574372+00:00",
+    "last_updated": "2026-12-19T07:08:01.574372+00:00",
+    "context": {
+      "id": "01MA6J21N6KE5VB2A5Y1Z54QNJ",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part1",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda1",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-boot",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-boot",
+      "share_count": 0,
+      "size_bytes": 33554432,
+      "size_gb": "0.03",
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.580183+00:00",
+    "last_reported": "2026-12-19T07:08:01.580183+00:00",
+    "last_updated": "2026-12-19T07:08:01.580183+00:00",
+    "context": {
+      "id": "01MA6J21NCXCT5TNFSKRG42C6E",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  },
+  {
+    "entity_id": "sensor.srat_partition_ata_kingston_sv300s37a240g_50026b77560145cf_part6",
+    "state": "unmounted",
+    "attributes": {
+      "device": "sda6",
+      "disk_id": "ata-KINGSTON_SV300S37A240G_50026B77560145CF",
+      "friendly_name": "SRAT Partition hassos-bootstate",
+      "icon": "mdi:folder",
+      "mounted_count": 0,
+      "name": "hassos-bootstate",
+      "share_count": 0,
+      "system": true
+    },
+    "last_changed": "2026-12-19T07:08:01.586303+00:00",
+    "last_reported": "2026-12-19T07:08:01.586303+00:00",
+    "last_updated": "2026-12-19T07:08:01.586303+00:00",
+    "context": {
+      "id": "01MA6J21NJY00REPJGQ198RAMJ",
+      "parent_id": null,
+      "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+    }
+  }
+]

@@ -1,0 +1,1 @@
+{"experimental_lab_mode":true,"hostname":"homeassistant2","workgroup":"WORKGROUP","telemetry_mode":"Errors","export_stats_to_ha":true}

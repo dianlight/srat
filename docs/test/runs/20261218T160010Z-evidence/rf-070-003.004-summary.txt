@@ -1,0 +1,32 @@
+# Case 070 / 003.004_create-share-lab-off
+Run: 20261218T160010Z remote batch F (MAIN)
+Subject: srat-server-musl md5 b0594302f04f71b6bf3a418f2ade8f86, version 2026.12.19-dev.1 (verified at case start)
+Environment: HA 192.168.0.68, addon local_sambanas2, frontend http://localhost:3080 (private Chrome over CDP :9333)
+Baseline settings (ORIG rf-070-ORIG-settings.json): experimental_lab_mode=true -> set false for the case, restored true at the end (PUT 200).
+
+Preparation
+- lab OFF: PUT /api/settings (full object, one field changed) -> 200; GET shows experimental_lab_mode=false.
+- TEST_PARTITION_ID=ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1, TEST_MOUNT_PATH=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1, is_mounted=true (mounted before the case).
+- No wdtest* share existed (GET /api/shares names: addons ssl backup addon_configs app_configs config share media local_apps).
+- TEST_SHARE=wdtest5635.
+
+Execution (UI)
+- VOLUMES tab -> expand "WD PC SN740 SDDPNQD-512G-2006" -> select leaf SRATLBL01 (part1).
+- Detail Actions with lab OFF include CREATE SHARE (not lab-gated). Both the icon button (aria-label "create share") and the partition-actions-grid button "Create Share" are rendered. Screenshot rf-070-part1-detail-laboff.png.
+- Create Share -> dialog titled "Edit Share" (known cosmetic for create), volume pre-filled SRATLBL01, name field behind pencil toggle.
+- Filled name=wdtest5635, usage=Media, Guest Access checked -> APPLY -> toast "Share wdtest5635 created successfully." Screenshots rf-070-create-share-dialog.png, rf-070-dialog-filled.png, rf-070-after-apply.png.
+
+Verification
+- GET /api/shares: name=wdtest5635, usage=media, guest_ok=true, mount_point_data.path=/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1, device_id=...-part1, is_mounted=true, is_write_supported=true, status.is_valid=true.
+- testparm -s: [WDTEST5635] block present (name uppercased by template, case-sensitive grep for lowercase fails - known).
+- External guest SMB (client inside addon container): `smbclient //192.168.0.68/WDTEST5635 -N -c ls` -> directory listing OK; `-U guest%` -> OK; `smbclient -L` lists WDTEST5635. (Old #1010 guest-denied bug not reproducible.)
+- UI: Shares tab tree shows "Media Shares (1)" -> expanded -> wdtest5635 (rf-070-shares-expanded.png). Volumes detail for part1 now shows GO TO SHARE instead of CREATE SHARE (rf-070-volumes-go-to-share.png).
+
+Cleanup / Validation
+- DELETE /api/share/wdtest5635 -> HTTP 204; GET /api/shares contains 0; testparm occurrence count 0.
+- WS capture (docs/test/ws_listen.py, 8s, origin http://localhost:3080): `shares` frame on connect contains the share; post-delete `shares` frame does NOT contain it (rf-070-ws-shares.log).
+- Volumes detail re-selected: Actions back to CREATE SHARE (rf-070-actions-after-delete.png).
+- Addon logs (last 6 min): no ERROR/panic/FATAL.
+
+Result: PASS.
+Deviations: WD part1 used (mounted) instead of WD part2 (not mounted); dialog title "Edit Share"/APPLY cosmetic (known); lab mode restored to baseline true after the case (the case doc says "leave lab OFF" but the run baseline is lab ON).

@@ -1,0 +1,21 @@
+HA_MOUNT=srat_t23_1797628014
+=== verify device exists ===
+DEVICE_EXISTS
+=== stale row check for HA name ===
+[]
+=== step1: SRAT unmount ===
+
+HTTP:204
+=== post-unmount state ===
+[{"path":"/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2","is_mounted":true,"is_ha_mounted":null,"type":"ADDON"}]
+=== step2: HA mount add ===
+Command completed successfully.
+=== ha mounts info ===
+{"result":"ok","data":{"default_backup_mount":null,"mounts":[{"name":"srat_t23_1797628014","type":"disk","usage":"media","read_only":false,"uuid":"EEF7-D688","filesystem":"exfat","state":"active","user_path":"/media/srat_t23_1797628014"}]}}=== OS mount state for device (host) ===
+=== OS mount state inside addon ===
+1612 1778 0:121 / /media/srat_t23_1797628014 rw,relatime master:652 - autofs systemd-1 rw,fd=129,pgrp=0,timeout=0,minproto=5,maxproto=5,direct
+1693 1612 8:18 / /media/srat_t23_1797628014 rw,relatime master:662 - exfat /dev/sdb2 rw,fmask=0000,dmask=0000,allow_utime=0022,iocharset=utf8,errors=remount-ro
+=== poll API for HA row (up to 30s) ===
+detected after 1s: [{"path":"/media/srat_t23_1797628014","is_mounted":true,"is_ha_mounted":true,"type":"HOST"},{"path":"/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2","is_mounted":true,"is_ha_mounted":null,"type":"ADDON"}]
+=== share state ===
+{"name":"rwtest-1797628014","path":"/mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2","status":{"is_valid":true,"is_hidden":false}}

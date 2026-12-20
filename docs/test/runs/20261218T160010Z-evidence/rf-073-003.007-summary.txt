@@ -1,0 +1,25 @@
+# Case 073 / 003.007_mount-partition-ui
+Run: 20261218T160010Z remote batch F (MAIN)
+Subject: srat-server-musl md5 b0594302f04f71b6bf3a418f2ade8f86, version 2026.12.19-dev.1 (verified at case start)
+Environment: HA 192.168.0.68, addon local_sambanas2, frontend http://localhost:3080 (private Chrome over CDP :9333, viewport set to 1440x900 via CDP Emulation)
+
+Preparation
+- Addon started; /api/health 200.
+- Protection state: addon info protected=false (ORIG_PROTECTED=false) -> OFF branch executed; no toggling needed.
+- Target: no data partition has mount_point_data == null, so the documented is_mounted proxy was used: PART_ID=usb-Flash_Disk_3.0_7966051146147389472-0:0-part1 (FSTESTF2FS, f2fs, 209.7 MB, genuinely unmounted, canMount true). Only non-system paritions with a real filesystem were considered.
+- Frontend loads at 1440x900, Volumes tab visible.
+
+Execution (OFF branch)
+- Volumes -> DISK 3.0 -> FSTESTF2FS: detail Not Mounted, Actions include MOUNT PARTITION (rf-073-before-mount.png).
+- MOUNT PARTITION -> Mount Volume dialog (fstype auto-detect, flags) -> MOUNT -> network: POST /api/volume/mount -> 200 (browser network log). Toast "Volume /mnt/FSTESTF2FS mounted successfully." captured via a MutationObserver hook.
+- GET /api/volumes: is_mounted:true, path /mnt/FSTESTF2FS. Container mount table: /dev/sdb1 on /mnt/FSTESTF2FS type f2fs (rw,...).
+- Live refresh (unmount direction, partition selected in UI): DELETE /api/volume -> 204; UI flipped to Not Mounted after 506 ms without reload. Re-select after mount showed Mounted & Accessible (rf-073-reselected-mounted.png) - the mount direction delivered the toast live, but the detail panel's selection is cleared when the mount completes, so the panel text could not be polled for the mount transition (UI quirk, noted).
+- Baseline restore: final DELETE force -> 204; UI Not Mounted after 506 ms; API is_mounted:false.
+
+Validation
+- GET /api/volumes matches UI after each transition (mounted -> unmounted).
+- Addon logs (last 10m): 0 panic/FATAL.
+- Protection unchanged (false); no other state mutated.
+
+Result: PASS.
+Deviations: target chosen via is_mounted proxy (no mount_point_data==null candidate); mount live-refresh evidenced by toast + re-select instead of panel text because the panel clears on mount.

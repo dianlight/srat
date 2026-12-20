@@ -1,0 +1,16 @@
+== stop for seeded DB restore ==
+stopped
+start_rc=1
+health 200
+state=started
+{"hostname":"homeassistant2","workgroup":"RSO013"}
+{"username":"raseedb013"}
+
+HTTP:204
+settings PUT HTTP:200
+{"result":"ok","data":{}}
+HTTP:200
+{"protected":false}
+health 200
+{"protected":false,"factory_reset":false}
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl

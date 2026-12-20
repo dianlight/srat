@@ -1,0 +1,32 @@
+{
+  "entity_id": "sensor.srat_partition_health_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056_part1",
+  "state": "1072885760",
+  "attributes": {
+    "device": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+    "device_class": "data_size",
+    "disk_name": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+    "filesystem_state": {
+      "isClean": true,
+      "isMounted": false,
+      "hasErrors": false,
+      "stateDescription": "clean",
+      "additionalInfo": { "maxMountCount": "-1", "mountCount": "4" }
+    },
+    "free_space_bytes": 1072885760,
+    "friendly_name": "SRAT Partition Health ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+    "fstype": "ext4",
+    "icon": "mdi:folder-information",
+    "mount_point": "/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1",
+    "total_space_bytes": 1073184768,
+    "unit_of_measurement": "bytes",
+    "usage_percent": "0.03"
+  },
+  "last_changed": "2026-12-19T13:19:25.260114+00:00",
+  "last_reported": "2026-12-19T13:19:25.260114+00:00",
+  "last_updated": "2026-12-19T13:19:25.260114+00:00",
+  "context": {
+    "id": "01MA77A32CDSSSA13BVD0A1DR7",
+    "parent_id": null,
+    "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+  }
+}

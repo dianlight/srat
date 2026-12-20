@@ -1,0 +1,14 @@
+== API admin ===
+adm84213
+old admin present: 0
+== pdbedit ==
+adm84213:1001:
+== smbclient NEW ==
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	ADDON_CONFIGS   Disk      
+== smbclient OLD (admin + original pass from DB) ==
+session setup failed: NT_STATUS_LOGON_FAILURE
+== smbclient OLD with interim pass ==
+session setup failed: NT_STATUS_LOGON_FAILURE

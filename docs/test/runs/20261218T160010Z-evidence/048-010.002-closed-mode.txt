@@ -1,0 +1,20 @@
+== CORS preflight evil origin ==
+HTTP/1.1 204 No Content
+Vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+Date: Sat, 19 Dec 2026 08:13:54 GMT
+
+== WS evil origin ==
+HTTP/1.1 403 Forbidden
+Content-Type: text/plain; charset=utf-8
+Sec-Websocket-Version: 13
+Vary: Origin
+X-Content-Type-Options: nosniff
+Date: Sat, 19 Dec 2026 08:13:54 GMT
+Content-Length: 10
+
+== WS empty origin ==
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+

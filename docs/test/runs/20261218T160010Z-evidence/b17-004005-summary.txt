@@ -1,0 +1,25 @@
+004.005_admin-rename-and-protect — PASS
+addon: 2026.11.0 (released image) | frontend: 2026.12.18-dev.1 | door open | protected=false
+
+Preparation
+- ORIG_ADMIN=admin (single admin), rw_shares 9, ro none. ORIG_ADMIN_PASS read from config DB (samba_users) and verified via container smbclient BEFORE mutation.
+- TEST_ADMIN=adm71879 (unique), NEW_ADMIN_PASS recorded. pdbedit baseline: _ha_mount_user_:1000:, admin:1001:.
+
+Execution
+- Admin details -> Edit User -> inline form: Username input readOnly=false (DOM check) with helper "Admin username can be changed" (vs regular "Username cannot be changed for existing users"), Password/Repeat empty, RW/RO autocompletes present, Save Changes [disabled].
+- Renamed to adm71879 + new password in both fields -> Save Changes -> PUT /api/useradmin => 200 OK; toast "Admin adm71879 updated successfully"; tree "adm71879 Admin 9 shares" under Administrators, old name gone.
+
+Backend / Samba
+- GET /api/users: {"username":"adm71879","is_admin":true,"rw_shares":[9 shares]}.
+- pdbedit: adm71879:1001 (admin gone).
+- smbclient -L //127.0.0.1 -U adm71879%<NEW_PASS> -> shares listed; old admin credential -> NT_STATUS_LOGON_FAILURE.
+
+Protection / negatives
+- adm71879 selected -> details panel exposes only Edit User, NO Delete User button (delete protected).
+- Duplicate rename: tmpu71879 created via POST /api/user (201); API PUT /useradmin username=tmpu71879 -> 409 "cannot rename to tmpu71879, user already exists: User already exists"; same via UI -> PUT 409 + toast "Error updating admin tmpu71879: cannot rename to tmpu71879, user already exists: User already exists"; admin name unchanged.
+
+Cleanup (restored)
+- PUT /useradmin {"username":"admin","password":<ORIG_ADMIN_PASS>,"is_admin":true,"rw_shares":[9]} -> 200.
+- GET /api/users: admin only. pdbedit: admin:1001 (adm71879 gone). Original admin credential authenticates; interim credential rejected. tmpu71879 DELETEd -> 204. testparm -s OK. No panic/fatal in addon logs.
+
+Deviation: none significant; console errors are the intentional 409s.

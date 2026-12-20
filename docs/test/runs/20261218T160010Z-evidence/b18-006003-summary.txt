@@ -1,0 +1,10 @@
+006.003_ws-loopback-fallback — PASS (fallback-success branch not forceable)
+addon: local_sambanas2 2026.11.0; frontend 2026.12.18-dev.1; HA core 2026.12.x on 192.168.0.68
+prep: health 200; custom component manifest present at /homeassistant/custom_components/srat/manifest.json (Dec 19 08:02); frontend up
+config entry status: GET /api/settings/homeassistant/custom-component/status -> 403 'alpha feature not available in release builds' (release image), so BASE_CONNECTED could not be read from the API; connection state taken from HA core logs instead
+debug logging: custom_components.srat + custom_components.srat.websocket_client debug lines were ALREADY present in /config/configuration.yaml (pre-existing, left untouched; no core restart needed)
+reconnect trigger: srat-server process dropped (s6 restarted it) during 006.001
+log sequence: 10:30:27.146 Connecting ws://127.0.0.1:63644/ws -> 10:30:27.149 ws://172.30.32.1:63644/ws -> 10:30:27.153 ws://local-sambanas2:63644/ws (all failed while down) -> 10:30:32.171 retry ws://127.0.0.1:63644/ws -> 10:30:32.175 INFO Connected to SRAT WebSocket at ws://127.0.0.1:63644/ws
+assertions: first attempt targets 127.0.0.1 YES; connection succeeds via loopback YES; 'Unauthorized access from' count core=0 addon=0; frontend WS live (UI volumes/users updates observed, page recorders received frames)
+validation: fallback candidate 172.30.32.1 IS attempted when loopback is down (log above); a SUCCESSFUL gateway fallback cannot be forced live because srat binds *:63644 (both loopback and gateway reachable while running) and blocking 127.0.0.1:63644 would also break the shared :3000 socat forward - not attempted (covered by iter_connection_hosts unit tests)
+normal operation: reconnect goes back to loopback first (10:30:32 sequence)

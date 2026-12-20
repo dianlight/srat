@@ -1,0 +1,10 @@
+== 003.008 probe: unknown-fstype filter (exact case query) ==
+ata-KINGSTON_SV300S37A240G_50026B77560145CF-part2	25165824	/dev/sda2	system=true	support=null
+ata-KINGSTON_SV300S37A240G_50026B77560145CF-part3	268435456	/dev/sda3	system=true	support=null
+ata-KINGSTON_SV300S37A240G_50026B77560145CF-part4	25165824	/dev/sda4	system=true	support=null
+ata-KINGSTON_SV300S37A240G_50026B77560145CF-part5	268435456	/dev/sda5	system=true	support=null
+ata-KINGSTON_SV300S37A240G_50026B77560145CF-part6	null	/dev/sda6	system=true	support={"canMount":false,"isExportable":false,"canFormat":true,"canCheck":false,"canSetLabel":false,"canGetState":false,"isFormatReportProgress":false,"isCheckReportProgress":false,"labelRule":""}
+ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part3	null	/dev/sdd3	system=false	support=null
+
+No data partition has an empty filesystem_info.type: the only matches are Home Assistant OS system partitions (system=true) and an LVM2 member (sdd3). Mounting/probing them is out of scope (destructive/system), so per the case rule "If none exists, this case must be skipped" -> SKIP.
+addon version: version: 2026.11.0

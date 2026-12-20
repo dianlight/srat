@@ -1,0 +1,17 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/Problem.json",
+  "id": 56,
+  "problem_key": "protected_mode",
+  "title": "Addon in Protected Mode",
+  "description": "The addon is currently in protected mode. In this mode, no disks can be mounted to prevent unauthorized access. To disable protected mode, navigate to the addon settings in your Home Assistant interface and toggle the protected mode option off. Ensure you understand the security implications before disabling.",
+  "severity": "error",
+  "status": "updated",
+  "repeating": 3,
+  "ignored": false,
+  "translation_key": "protected_mode",
+  "learn_more_url": "",
+  "is_persistent": true,
+  "last_error": "",
+  "created_at": "2026-12-19T11:13:00.452687292+01:00",
+  "updated_at": "2026-12-19T11:18:05.077992151+01:00"
+}

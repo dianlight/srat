@@ -1,0 +1,4 @@
+hostname=-bad- -> 422
+hostname=bad_ -> 422
+workgroup=bad workgroup! -> 422
+422

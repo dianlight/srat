@@ -1,0 +1,10 @@
+006.001_ws-users-live-refresh — PASS
+addon: local_sambanas2 2026.11.0 (released image binary); frontend 2026.12.18-dev.1 at localhost:3080; API :3000
+prep: health 200; BASE_COUNT=1 (admin only); Users tab open; page-context WS recorder (ws://192.168.0.68:3000/ws) as ground truth
+create: POST /api/user ws72575 -> 201 at epoch_ms 1797672575000; dirty_data_tracker frames at 1797672576138 and 1797672581393 (trigger); UI tree row visible at first poll t=1797672580843 (~5.8s upper bound, <10s); REST /api/users contained ws72575
+details: clicking tree row rendered UserDetailsPanel (heading ws72575, 'No shares assigned', User Type regular) without reload
+delete: DELETE /api/user/ws72575 -> 204; DOM MutationObserver measured disappearance 3964ms (<10s); dirty_data_tracker at 1797672610277; REST users count 0 for the user
+reconnect (W04): srat-server process killed (s6 restarted it); recorder observed 1 reconnect and resumed events (new hello-less frames, mdns_register/dirty_data_tracker/heartbeat) after ~12s; post-reconnect create ws22655 -> 201 and visible with upper bound 7437ms (<10s) without reload; deleted 204; users length back to 1
+console: 1 transient ERROR 'WebSocket handshake ERR_CONNECTION_RESET' during the deliberate server drop (expected), 3 Sentry double-init dev warnings; no uncaught app errors
+addon log: only restart-window noise do_connect NT_STATUS_CONNECTION_REFUSED x4 next to smbd startup; WARN api/ws.go:275 'Ignoring unsupported inbound WebSocket message type type=""' (not ERROR); no user/WS handler ERROR
+cleanup: temp users deleted; GET /api/users length == BASE_COUNT (1)

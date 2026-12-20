@@ -1,0 +1,34 @@
+# Case 072 / 003.006_check-and-set-label
+Run: 20261218T160010Z remote batch F (MAIN)
+Subject: srat-server-musl md5 b0594302f04f71b6bf3a418f2ade8f86, version 2026.12.19-dev.1 (verified at case start)
+Environment: HA 192.168.0.68, addon local_sambanas2, frontend http://localhost:3080 (private Chrome over CDP :9333)
+
+Preparation
+- Addon started; /api/health 200.
+- TEST_PARTITION_ID=ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1 (non-system, ext4).
+- TEST_OLD_LABEL=SRATFMT02 (recorded from GET /filesystem/label), TEST_NEW_LABEL=SRATLBL01. labelRule ^[^\x00/]{1,16}$ verified.
+- support {canCheck:true, canSetLabel:true}.
+- Unmounted via DELETE /api/volume?mount_path=...&force=true -> 204 (automatic mount had been disabled in case 071, so it stayed unmounted).
+- ORIG settings captured (rf-072-ORIG-settings.json); unchanged at the end (diff empty).
+
+Execution
+- UI: Volumes -> WD disk -> select leaf: detail Not Mounted; Actions include CHECK FILESYSTEM, SET LABEL, MOUNT PARTITION, FORMAT PARTITION (rf-072-unmounted-detail.png).
+- API check: POST /api/filesystem/check {partitionId, autoFix:false, force:false, verbose:true} -> 200 success:true "Check operation started". GET /filesystem/state within 5s: isClean:true, hasErrors:false, isMounted:false (rf-072-check-api.txt, rf-072-check-state.json).
+- UI check counter-check: CHECK FILESYSTEM -> dialog with AutoFix OFF -> START -> SUCCESS 100%: "[stdout]SRATFMT02: clean, 12/68832 files, 13265/275200 blocks", "[info]Check completed: no errors found", "[info]Check operation completed successfully" (rf-072-check-ui-result.png).
+- Set Label UI: SET LABEL -> negative check first: label "BAD/LABEL" -> SET LABEL button disabled + helper "Invalid label. Accepted format: ^[^\x00/]{1,16}$" (no API call) (rf-072-setlabel-negative.png). Then SRATLBL01 -> SET LABEL -> toast "Filesystem label updated." (rf-072-setlabel-after.png).
+- Freshness assertion: within the 30s window, GET /api/volumes partition name == GET /filesystem/label -> matched after 22 ms (first poll).
+- Volumes tree re-selected: leaf + detail show SRATLBL01 (rf-072-tree-new-label.png).
+- Mount via UI: MOUNT PARTITION -> Mount Volume dialog -> MOUNT -> toast "Volume /mnt/...-part1 mounted successfully." (rf-072-mounted-ui.png).
+
+Verification after mount
+- GET /api/volumes: {name:SRATLBL01 at that time, fs_type:ext4, is_mounted:true, disk_label:SRATLBL01, path:/mnt/...-part1}.
+- Container lsblk: sdd1 <mountpoint> ext4 SRATLBL01. Write/read smoke: "hello" round-trip, file removed.
+- WS freshness (rf-072-ws-volumes.log): during unmount+mount toggle, volumes frames is_mounted [true,false,true]; final WS state == REST (true).
+
+Validation
+- Addon logs (last 12m): 0 ERROR/panic/FATAL.
+- No shares created; settings unchanged; automatic mount re-enabled via UI ("Automount updated for SRATLBL01.") restoring the baseline volume config; partition left mounted with label SRATLBL01.
+- OBSERVATION (bug class #1063, after the mount cycle): following unmount+mount, GET /api/volumes partition `name` reverted to the previous label SRATFMT02 while GET /filesystem/label and mount_point_data.disk_label still report SRATLBL01. The mandatory 30s post-set-label assertion passed; this reappearance of the stale DiskMap name on the mount path is recorded as evidence for the #1063 class.
+
+Result: PASS.
+Deviations: Check dialog left open by the first attempt had to be closed before the Set Label step (no product impact).

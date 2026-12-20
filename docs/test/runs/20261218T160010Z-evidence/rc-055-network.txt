@@ -1,0 +1,5 @@
+DELETE /api/share/histt055_1797680865 => 204
+GET /api/shares => 200 (refetched after delete)
+localStorage selectedShareKey => null
+recreate POST /api/share same name+MNT => 201 is_valid=true
+cleanup DELETE => 204

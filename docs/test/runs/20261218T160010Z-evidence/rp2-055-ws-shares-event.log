@@ -1,0 +1,5 @@
+event: shares
+data: [{"name":"addons","usage":"internal"},{"name":"ssl","usage":"internal"},{"name":"backup","usage":"internal"},{"name":"addon_configs","usage":"internal"},{"name":"app_configs","usage":"internal"},{"name":"config","usage":"internal"},{"name":"share","usage":"internal"},{"name":"media","usage":"internal"},{"name":"local_apps","usage":"internal"},{"name":"histt-1797762135","usage":"none"}]
+---
+event: shares
+data: [{"name":"addons","usage":"internal"},{"name":"ssl","usage":"internal"},{"name":"backup","usage":"internal"},{"name":"addon_configs","usage":"internal"},{"name":"app_configs","usage":"internal"},{"name":"config","usage":"internal"},{"name":"share","usage":"internal"},{"name":"media","usage":"internal"},{"name":"local_apps","usage":"internal"}]

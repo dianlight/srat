@@ -1,0 +1,5 @@
+TEST_OLD_LABEL=SRATFMT02
+{
+  "canCheck": true,
+  "canSetLabel": true
+}

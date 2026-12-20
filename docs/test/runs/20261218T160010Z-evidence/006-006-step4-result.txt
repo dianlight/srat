@@ -1,0 +1,2 @@
+rearmed=yes after 0s http=200
+{"id":42,"problem_key":"protected_mode","severity":"error","status":"created","ignored":false}

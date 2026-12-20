@@ -1,0 +1,26 @@
+{
+  "entity_id": "sensor.srat_disk_ata_wd_pc_sn740_sddpnqd_512g_2006_23482w805056",
+  "state": "connected",
+  "attributes": {
+    "connection_bus": "usb",
+    "device": "sdd",
+    "ejectable": false,
+    "friendly_name": "SRAT Disk ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+    "icon": "mdi:harddisk",
+    "model": "WD PC SN740 SDDPNQD-512G-2006",
+    "partition_count": 3,
+    "removable": true,
+    "serial": "23482W805056",
+    "size_bytes": 512110190592,
+    "size_gb": "476.94",
+    "vendor": ""
+  },
+  "last_changed": "2026-12-19T07:08:00.152513+00:00",
+  "last_reported": "2026-12-19T11:43:09.362221+00:00",
+  "last_updated": "2026-12-19T11:43:09.362221+00:00",
+  "context": {
+    "id": "01MA71STHJT5AXMNEC0X24EM4J",
+    "parent_id": null,
+    "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+  }
+}

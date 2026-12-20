@@ -1,0 +1,12 @@
+== 010.004 pprof probes (door currently OPEN; build flavour from logs) ==
+(PPROF lines above; none = production build)
+ERROR/panic count (last 150 lines): 0
+index:404
+heap:404 19
+goroutine:404 19
+profile:404 19
+           34  30                                                        
+
+== unit coverage in-tree ==
+-rw-r--r--@ 1 ltarantino  staff  887 Nov  7 18:05 backend/src/server/pprof_disabled_test.go
+-rw-r--r--@ 1 ltarantino  staff  443 Nov  7 18:05 backend/src/server/pprof_enabled_test.go

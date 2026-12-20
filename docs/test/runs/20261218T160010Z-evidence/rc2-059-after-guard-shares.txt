@@ -1,0 +1,2 @@
+share count after guard probe: 9
+['addons', 'ssl', 'backup', 'addon_configs', 'app_configs', 'config', 'share', 'media', 'local_apps']

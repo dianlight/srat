@@ -1,0 +1,1 @@
+hostname=homeassistant2 EXPECTED_INSTANCE=HOMEASSISTANT2

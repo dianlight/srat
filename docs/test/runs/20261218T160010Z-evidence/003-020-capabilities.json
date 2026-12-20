@@ -1,0 +1,10 @@
+{
+  "$schema": "https://192.168.0.68:3000/schemas/SystemCapabilities.json",
+  "supports_quic": true,
+  "has_kernel_module": true,
+  "samba_version": "4.23.8",
+  "samba_version_sufficient": true,
+  "support_nfs": true,
+  "lib_smart_available": true,
+  "smart_backend": "direct"
+}

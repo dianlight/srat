@@ -1,0 +1,13 @@
+total 29
+drwxr-xr-x    5 root     root          4096 Dec 19 13:44 .
+drwxr-xr-x    5 root     root          1024 Dec 19 13:28 ..
+drwxr-xr-x    2 root     root          4096 Dec 19 13:44 .hidden
+drwxr-xr-x    4 root     root          4096 Dec 19 13:44 family
+drwx------    2 root     root         16384 Dec 19 09:37 lost+found
+---
+total 16
+drwxr-xr-x    4 root     root          4096 Dec 19 13:44 .
+drwxr-xr-x    5 root     root          4096 Dec 19 13:44 ..
+drwxr-xr-x    2 root     root          4096 Dec 19 13:44 alice
+drwxr-xr-x    2 root     root          4096 Dec 19 13:44 bob
+lrwxrwxrwx    1 root     root             5 Dec 19 13:44 linkdir -> alice

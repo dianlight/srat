@@ -1,0 +1,10 @@
+id: 0
+event: hello
+data: {"message":"Welcome to SRAT WebSocket","active_clients":9,"supported_events":["hello","updating","volumes","heartbeat","shares","dirty_data_tracker","smart_test_status","filesystem_task","error","repair_command","problem","app_config_changed","mdns_register","command_started","command_output","command_terminated"],"update_channel":"Develop","machine_id":"00dd001fb86e4b3d92588d721fb0dcf0","build_version":"2026.12.19-dev.1 (104e4306a 2026-12-19T11:42:41)","secure_mode":false,"protected_mode":true,"read_only":false,"startTime":1797701915}
+
+
+----
+id: 743
+event: problem
+data: {"id":81,"problem_key":"protected_mode","title":"Addon in Protected Mode","description":"The addon is currently in protected mode. In this mode, no disks can be mounted to prevent unauthorized access. To disable protected mode, navigate to the addon settings in your Home Assistant interface and toggle the protected mode option off. Ensure you understand the security implications before disabling.","severity":"error","status":"updated","repeating":11,"ignored":false,"translation_key":"protected_mode","learn_more_url":"","is_persistent":true,"last_error":"","created_at":"2026-12-19T18:38:35.981891295+01:00","updated_at":"2026-12-19T18:46:55.405985849+01:00"}
+

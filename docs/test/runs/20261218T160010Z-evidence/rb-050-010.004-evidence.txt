@@ -1,0 +1,24 @@
+== Subject check ==
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+expected b0594302f04f71b6bf3a418f2ade8f86
+
+== Prep 2: build flavour from addon log ==
+grep_rc=0
+
+== Execution: pprof endpoints ==
+index    : 200
+heap     : 200 1194071
+goroutine: 200 21855
+profile3s: 200 1655
+cpu.prof magic:            1f  8b                                                        
+
+heap body first line: heap profile: 17: 117024 [348: 4951688] @ heap/1048576
+
+== Unit tests in tree ==
+backend/src/server/pprof_disabled_test.go
+backend/src/server/pprof_enabled_test.go
+
+== Validation: correlated errors ==
+count=0
+
+duration_s=4

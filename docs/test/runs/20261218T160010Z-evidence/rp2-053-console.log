@@ -1,0 +1,7 @@
+[info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[debug] ✅ Hot Module Replacement (HMR) is enabled!
+[debug] 👷‍♂️ Running in development mode
+[info] [Bun] Hot-module-reloading socket connected, waiting for changes...
+[warning] [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.
+[warning] [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.
+[debug] Edit Share {org_name: undefined, name: ui-test-share-1797761600, mount_point_data: Object, users: Array(0), ro_users: Array(1)} null

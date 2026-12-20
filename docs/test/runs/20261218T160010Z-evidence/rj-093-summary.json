@@ -1,0 +1,161 @@
+{
+  "case": "093",
+  "started_at": "2026-12-19T16:51:01.483Z",
+  "finished_at": "2026-12-19T16:52:49.946Z",
+  "duration_s": 108,
+  "checks": [
+    {
+      "name": "prep: API health 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Telemetry heading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "telemetry select has an alternative option",
+      "ok": true,
+      "detail": "before=Errors options=[All,Errors,Disabled]"
+    },
+    {
+      "name": "telemetry change dirties form",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "telemetry Apply PUT 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PUT body contains telemetry_mode",
+      "ok": true,
+      "detail": "body.telemetry_mode=All"
+    },
+    {
+      "name": "after Apply buttons disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET telemetry_mode updated",
+      "ok": true,
+      "detail": "All"
+    },
+    {
+      "name": "UI after reload shows new telemetry mode",
+      "ok": true,
+      "detail": "All"
+    },
+    {
+      "name": "HA panel: Export Stats to HA reflects ORIG",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HA panel: Use NFS reflects ORIG",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "export_stats_to_ha toggle dirties form",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HA Apply PUT 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "PUT body contains export_stats_to_ha explicitly",
+      "ok": true,
+      "detail": "value=false"
+    },
+    {
+      "name": "GET export_stats_to_ha === false (explicit)",
+      "ok": true,
+      "detail": "{\"has\":true,\"v\":false}"
+    },
+    {
+      "name": "post-restart: /api/health 200",
+      "ok": true,
+      "detail": "last=200"
+    },
+    {
+      "name": "post-restart: telemetry_mode persisted",
+      "ok": true,
+      "detail": "All"
+    },
+    {
+      "name": "post-restart: export_stats_to_ha persisted",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "post-restart: subject-under-test md5 unchanged",
+      "ok": true,
+      "detail": "b0594302f04f71b6bf3a418f2ade8f86"
+    },
+    {
+      "name": "UI after restart shows telemetry mode",
+      "ok": true,
+      "detail": "All"
+    },
+    {
+      "name": "UI after restart shows export_stats_to_ha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cleanup: PUT ORIG -> 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "cleanup: GET equals ORIG",
+      "ok": true,
+      "detail": "telemetry_mode=Errors export=true"
+    },
+    {
+      "name": "UI after cleanup shows ORIG telemetry mode",
+      "ok": true,
+      "detail": "Errors"
+    },
+    {
+      "name": "PUT payload telemetry contains export_stats_to_ha",
+      "ok": true,
+      "detail": "body1 export=true"
+    },
+    {
+      "name": "no act warnings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors (excluding WS-refused during restart)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "WS indicator connected before restart",
+      "ok": true,
+      "detail": "[{\"url\":\"ws://localhost:3080/_bun/hmr\",\"closed\":false},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":false},{\"url\":\"ws://localhost:3080/_bun/hmr\",\"closed\":false},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"closed\":true},{\"url\":\"ws://192.168.0.68:3000/ws\",\"clos"
+    },
+    {
+      "name": "addon logs: no ERROR during case",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 29,
+  "failed": 0,
+  "result": "pass",
+  "notes": [
+    "baseline telemetry_mode=Errors export_stats_to_ha=true ha_use_nfs=false",
+    "HA core srat log tail: (none)"
+  ],
+  "version_under_test": "2026.12.19-dev.1 (md5 verified before/after restart)"
+}

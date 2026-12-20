@@ -1,0 +1,56 @@
+[
+  {
+    "step": "navbar-tabs",
+    "tabs": ["DASHBOARD", "VOLUMES", "SHARES", "USERS", "SETTINGS", "API DOCS"]
+  },
+  {
+    "step": "step2-volumes-tab-visible",
+    "count": 1,
+    "visible": true
+  },
+  {
+    "step": "step3-smbconf-tab-hidden",
+    "count": 0,
+    "text": false
+  },
+  {
+    "step": "step4-volumes-page",
+    "errorBanners": 0,
+    "loadingText": false,
+    "textHead": "Volumes\n\nHide system partitions\n\nKINGSTON SV300S37A240G\n8 partition(s)\n240.1 GB\nWD PC SN740 SDDPNQD-512G-2006\n3 partition(s)\n512.1 GB\nusb\nDISK 3.0\n2 partition(s)\n2.1 TB\nusb\nUSB FLASH DISK\n1 partition(s)\n61.9 GB\nusb\nSelect a partition from the tree to view details"
+  },
+  {
+    "step": "step5-hdidle-hidden",
+    "dashboardBadgeInDom": 0,
+    "powerSettingsHeading": 0
+  },
+  {
+    "step": "ws-indicator",
+    "titles": []
+  },
+  {
+    "step": "api-requests",
+    "count": 13,
+    "sample": [
+      "GET /api/settings",
+      "GET /api/problems",
+      "GET /api/issues/template",
+      "GET /api/update",
+      "GET /api/lab_features",
+      "GET /api/users",
+      "GET /api/volumes",
+      "GET /api/hostname",
+      "GET /api/nics",
+      "GET /api/telemetry/internet-connection",
+      "GET /api/health",
+      "GET /api/settings/app-config"
+    ]
+  },
+  {
+    "step": "console",
+    "messages": [
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again.",
+      "warning: [Sentry] `Sentry.init()` was called more than once. The new client replaces the active client, but the active client is not closed, so state from both can mix. Call `Sentry.init()` only once, or call `await Sentry.close()` before you call it again."
+    ]
+  }
+]

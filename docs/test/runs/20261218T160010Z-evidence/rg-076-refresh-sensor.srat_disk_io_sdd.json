@@ -1,0 +1,24 @@
+{
+  "entity_id": "sensor.srat_disk_io_sdd",
+  "state": "0.00",
+  "attributes": {
+    "device_class": "frequency",
+    "device_description": "ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056",
+    "device_name": "sdd",
+    "friendly_name": "SRAT Disk I/O sdd",
+    "icon": "mdi:chart-line",
+    "read_iops": 0,
+    "read_latency_ms": 0,
+    "unit_of_measurement": "IOPS",
+    "write_iops": 0,
+    "write_latency_ms": 0
+  },
+  "last_changed": "2026-12-19T13:24:36.173280+00:00",
+  "last_reported": "2026-12-19T13:24:36.173280+00:00",
+  "last_updated": "2026-12-19T13:24:36.173280+00:00",
+  "context": {
+    "id": "01MA77KJPD9ZHWYZPM3YBMT5HH",
+    "parent_id": null,
+    "user_id": "a98898eee5d04cef9e3cc8c7bae4b85f"
+  }
+}

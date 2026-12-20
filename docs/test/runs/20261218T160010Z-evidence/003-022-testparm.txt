@@ -1,0 +1,11 @@
+[RWTEST_1797628014]
+	create mask = 0664
+	directory mask = 0775
+	force create mode = 0664
+	force directory mode = 0775
+	force group = root
+	force user = root
+	path = /mnt/usb-Flash_Disk_3.0_7966051146147389472-0_0-part2
+	read only = No
+	valid users = _ha_mount_user_ admin rwu28014
+found after 1s

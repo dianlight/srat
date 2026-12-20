@@ -1,0 +1,6 @@
+Counter-check (lab mode re-enabled):
+PUT lab=true: 200
+lab_features available: smb_over_quic,addon_mdns,share_subfolders,hdidle,smb_conf,ha_use_nfs,ha_custom_component
+tabs-with-lab-on: ["DASHBOARD","VOLUMES","SHARES","USERS","SETTINGS","SMB.CONF","API DOCS"]
+smbconf-tab [data-tutor=reactour__tab5__step1]: 1
+ws-connections: 2 ; console-errors: []

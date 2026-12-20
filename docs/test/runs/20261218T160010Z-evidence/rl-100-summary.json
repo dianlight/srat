@@ -1,0 +1,99 @@
+{
+  "case": "008.004_notification-badge-ignores",
+  "id": 100,
+  "started": "2026-12-19T17:44:13.168Z",
+  "build": {},
+  "steps": {
+    "preflightPut": {
+      "status": 200,
+      "body": "{\"$schema\":\"https://192.168.0.68:3000/schemas/Problem.json\",\"id\":81,\"problem_key\":\"protected_mode\",\"title\":\"Addon in Protected Mode\",\"description\":\"The addon is currently in protected mode. In this mode, no disks can be mounted to prevent unauthorized access. To disable protected mode, navigate to t"
+    },
+    "baseline": {
+      "badge": {
+        "found": true,
+        "text": "1",
+        "invisible": false
+      },
+      "toasts": ["Addon in Protected Mode"]
+    },
+    "cardVisibleBefore": true,
+    "badgeBefore": {
+      "found": true,
+      "text": "1",
+      "invisible": false
+    },
+    "toastsBefore": ["Addon in Protected Mode"],
+    "ignoreToBackendMs": 24,
+    "afterIgnoreProblem": {
+      "id": 81,
+      "status": "ignored",
+      "ignored": true
+    },
+    "toastGoneMs": 7746,
+    "badgeAfterIgnore": {
+      "found": true,
+      "text": "0",
+      "invisible": true
+    },
+    "toastsAfterIgnore": [],
+    "cardVisibleAfterIgnore": false,
+    "bellAfterIgnore": {
+      "count": 0,
+      "texts": []
+    },
+    "ignoredChipVisible": true,
+    "cardVisibleWhenShowIgnored": true,
+    "reEnableToBackendMs": 26,
+    "badgeAfterReenable": {
+      "found": true,
+      "text": "1",
+      "invisible": false
+    },
+    "toastsAfterReenable": ["Addon in Protected Mode"],
+    "cardVisibleAfterReenable": true,
+    "finalProblem": {
+      "id": 81,
+      "status": "created",
+      "ignored": false
+    },
+    "health": 200
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "result": "pass",
+  "wsProblemFrames": 4,
+  "wsHello": "id: 0\nevent: hello\ndata: {\"message\":\"Welcome to SRAT WebSocket\",\"active_clients\":7,\"supported_events\":[\"hello\",\"updating\",\"volumes\",\"heartbeat\",\"shares\",\"dirty_data_tracker\",\"smart_test_status\",\"filesystem_task\",\"error\",\"repair_command\",\"problem\",\"app_config_changed\",\"mdns_register\",\"command_started\",\"command_output\",\"command_terminated\"],\"update_channel\":\"Develop\",\"machine_id\":\"00dd001fb86e4b3d92588d721fb0dcf0\",\"build_version\":\"2026.12.19-dev.1 (104e4306a 2026-12-19T11:42:41)\",\"secure_mode\":false,\"protected_mode\":true,\"read_only\":false,\"startTime\":1797701915}\n\n",
+  "networkProblems": [
+    {
+      "method": "GET",
+      "url": "http://192.168.0.68:3000/api/problems",
+      "idx": 0,
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "http://192.168.0.68:3000/api/problems/protected_mode",
+      "idx": 1,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://192.168.0.68:3000/api/problems",
+      "idx": 2,
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "url": "http://192.168.0.68:3000/api/problems/protected_mode",
+      "idx": 3,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://192.168.0.68:3000/api/problems",
+      "idx": 4,
+      "status": 200
+    }
+  ],
+  "finished": "2026-12-19T17:45:04.259Z"
+}

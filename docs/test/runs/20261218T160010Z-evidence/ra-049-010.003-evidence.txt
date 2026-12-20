@@ -1,0 +1,25 @@
+CASE049_START 2026-12-19T11:30:23Z
+== prep 2: HA HTTPS base ==
+HA root:200
+HA /api/:401
+== prep 3: token present ==
+113
+== exec 1: bogus ingress session ==
+401: Unauthorized
+HTTP:401
+== exec 2: addon-side validate_session (expect 401) ==
+401: Unauthorized
+HTTP:401
+== exec 2 control: /supervisor/info with same token (expect 200) ==
+HTTP:200
+== exec 3: valid-session passthrough ==
+UNTESTED-LIVE: minting a valid ingress session needs HA user auth; no HA user credentials available in this run (per case doc, covered by task-004 smoke 2026-09-21)
+== validation: addon-log errors correlate? ==
+do_connect: Connection to localhost failed (Error NT_STATUS_CONNECTION_REFUSED)
+log grep done
+1
+[info] UDP on docker0(v4): starting server
+[info] HTTP on docker0(v4): starting server
+do_connect: Connection to localhost failed (Error NT_STATUS_CONNECTION_REFUSED)
+Anonymous login successful
+

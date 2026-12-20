@@ -1,0 +1,15 @@
+== seed gone + defaults (OFF) ==
+workgroup: null
+seed user count: 0
+admin_default_pw: true
+needsBaseConfig: true
+== reads ==
+volumes:200
+"array"
+== OFF mount probe ==
+{"disk_label":"FSTESTF2FS","disk_size":207618048,"path":"/mnt/FSTESTF2FS","root":"/","type":"ADDON","fstype":"f2fs","flags":[],"custom_flags":[],"device_id":"usb-Flash_Disk_3.0_7966051146147389472-0:0-part1","is_mounted":true,"is_to_mount_at_startup":false,"is_write_supported":true,"time_machine_support":"unknown"}
+
+HTTP:200
+
+HTTP:204
+{"path":"/mnt/FSTESTF2FS","is_mounted":false}

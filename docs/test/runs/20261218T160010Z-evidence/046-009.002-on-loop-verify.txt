@@ -1,0 +1,10 @@
+== post-reset ON (protected) ==
+seed_wg=RST506b
+{"protected":true,"factory_reset":false}
+{"hostname":null,"workgroup":null,"telemetry_mode":"Ask"}
+[true]
+volumes_http:200
+"array"
+{"$schema":"https://192.168.0.68:3000/schemas/ErrorModel.json","title":"Forbidden","status":403,"detail":"Operation not permitted in protected mode","errors":[{"message":"Operation not permitted in Protected mode"}]}
+
+mount_probe_http:403

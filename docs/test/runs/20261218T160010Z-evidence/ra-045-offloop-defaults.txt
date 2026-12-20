@@ -1,0 +1,15 @@
+== defaults after wipe (OFF) ==
+{"hostname":null,"workgroup":null,"telemetry_mode":"Ask","standard_share_names":"both","experimental_lab_mode":true}
+needsBaseConfig: true
+admin_default_pw: true
+telemetry: Ask
+== reads ==
+volumes:200
+"array"
+== users ==
+{"username":"admin","is_admin":true,"has_default_password":true}
+panic/fatal rc=1
+s6-rc: info: service legacy-services successfully started
+smbd version 4.23.8 started.
+nmbd version 4.23.8 started.
+done

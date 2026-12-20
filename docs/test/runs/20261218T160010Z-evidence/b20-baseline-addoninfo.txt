@@ -1,0 +1,1 @@
+{"version":"2026.11.0","state":"started","protected":false,"options":{"srat_update_channel":"none","auto_update":true,"log_level":"warning","leave_front_door_open":false,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false},"ingress_url":"/api/hassio_ingress/LysWe5RT0hXZmDWd31x9L2KOxqa54LBUkB04H-iXpik/index.html"}

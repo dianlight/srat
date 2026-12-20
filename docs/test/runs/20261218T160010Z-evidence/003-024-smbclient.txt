@@ -1,0 +1,5 @@
+=== external write after switch ===
+mount_rc=
+put_rc=0
+get_rc=0
+ROUNDTRIP_OK

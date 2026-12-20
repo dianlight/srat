@@ -1,0 +1,168 @@
+- generic [ref=f34e3]:
+    - banner [ref=f34e4]:
+        - generic [ref=f34e6]:
+            - img "SRAT -- Samba Rest Adminitration Tool" [ref=f34e7]
+            - tablist "Section Tabs" [ref=f34e10]:
+                - tab "Dashboard" [ref=f34e11] [cursor=pointer]
+                - tab "Volumes" [ref=f34e12] [cursor=pointer]
+                - tab "Shares" [selected] [ref=f34e13] [cursor=pointer]
+                - tab "Users" [ref=f34e14] [cursor=pointer]
+                - tab "Settings" [ref=f34e15] [cursor=pointer]
+                - tab "smb.conf" [ref=f34e66] [cursor=pointer]
+                - tab "API Docs" [ref=f34e16] [cursor=pointer]
+            - generic [ref=f34e20]:
+                - generic "Development environment debug" [ref=f34e21]
+                - button "Start Guided Tour" [ref=f34e27] [cursor=pointer]
+                - button [ref=f34e30] [cursor=pointer]
+                - button [ref=f34e34] [cursor=pointer]
+                - button "Support this project" [ref=f34e69] [cursor=pointer]
+                - button [ref=f34e37] [cursor=pointer]:
+                    - generic "Notifications" [ref=f34e38]:
+                        - generic [aria-hidden] [ref=f34e727]: "3"
+                - region "Notifications Alt+T":
+                    - alert [ref=f34e761] [cursor=pointer]:
+                        - text: Supervisor mount not reachable
+                        - button "close" [ref=f34e765]
+    - tabpanel "Shares" [ref=f34e42]:
+        - generic [ref=f34e44]:
+            - generic [ref=f34e46]:
+                - generic [ref=f34e47]:
+                    - heading "Shares" [level=6] [ref=f34e48]
+                    - generic "No unshared mount points available to create a new share." [ref=f34e917]:
+                        - button "No unshared mount points available to create a new share." [disabled]
+                - tree [ref=f34e76]:
+                    - treeitem [expanded] [ref=f34e77]:
+                        - heading "internal Shares (9)" [level=6] [ref=f34e83] [cursor=pointer]
+                        - group [ref=f34e84]:
+                            - generic [ref=f34e86]:
+                                - 'treeitem "addon_configs Legacy Users: 1 disable share" [ref=f34e87]':
+                                    - generic [ref=f34e90] [cursor=pointer]:
+                                        - generic [ref=f34e93]:
+                                            - paragraph [ref=f34e94]: addon_configs
+                                            - generic [ref=f34e95]:
+                                                - generic [ref=f34e96]: Legacy
+                                                - generic [ref=f34e100]: "Users: 1"
+                                        - button "disable share" [ref=f34e105]
+                                - 'treeitem "addons Legacy Users: 1 disable share" [ref=f34e108]':
+                                    - generic [ref=f34e111] [cursor=pointer]:
+                                        - generic [ref=f34e114]:
+                                            - paragraph [ref=f34e115]: addons
+                                            - generic [ref=f34e116]:
+                                                - generic [ref=f34e117]: Legacy
+                                                - generic [ref=f34e121]: "Users: 1"
+                                        - button "disable share" [ref=f34e126]
+                                - 'treeitem "app_configs hassos-data Users: 1 disable share" [ref=f34e129]':
+                                    - generic [ref=f34e132] [cursor=pointer]:
+                                        - generic [ref=f34e135]:
+                                            - paragraph [ref=f34e136]: app_configs
+                                            - generic [ref=f34e137]:
+                                                - generic [ref=f34e138]: hassos-data
+                                                - generic [ref=f34e142]: "Users: 1"
+                                        - button "disable share" [ref=f34e147]
+                                - 'treeitem "backup hassos-data Users: 1 disable share" [ref=f34e150]':
+                                    - generic [ref=f34e153] [cursor=pointer]:
+                                        - generic [ref=f34e156]:
+                                            - paragraph [ref=f34e157]: backup
+                                            - generic [ref=f34e158]:
+                                                - generic [ref=f34e159]: hassos-data
+                                                - generic [ref=f34e163]: "Users: 1"
+                                        - button "disable share" [ref=f34e168]
+                                - 'treeitem "config hassos-data Users: 1 disable share" [ref=f34e171]':
+                                    - generic [ref=f34e174] [cursor=pointer]:
+                                        - generic [ref=f34e177]:
+                                            - paragraph [ref=f34e178]: config
+                                            - generic [ref=f34e179]:
+                                                - generic [ref=f34e180]: hassos-data
+                                                - generic [ref=f34e184]: "Users: 1"
+                                        - button "disable share" [ref=f34e189]
+                                - 'treeitem "local_apps hassos-data Users: 1 disable share" [ref=f34e192]':
+                                    - generic [ref=f34e195] [cursor=pointer]:
+                                        - generic [ref=f34e198]:
+                                            - paragraph [ref=f34e199]: local_apps
+                                            - generic [ref=f34e200]:
+                                                - generic [ref=f34e201]: hassos-data
+                                                - generic [ref=f34e205]: "Users: 1"
+                                        - button "disable share" [ref=f34e210]
+                                - 'treeitem "media hassos-data Users: 1 disable share" [ref=f34e213]':
+                                    - generic [ref=f34e216] [cursor=pointer]:
+                                        - generic [ref=f34e219]:
+                                            - paragraph [ref=f34e220]: media
+                                            - generic [ref=f34e221]:
+                                                - generic [ref=f34e222]: hassos-data
+                                                - generic [ref=f34e226]: "Users: 1"
+                                        - button "disable share" [ref=f34e231]
+                                - 'treeitem "share hassos-data Users: 1 disable share" [ref=f34e234]':
+                                    - generic [ref=f34e237] [cursor=pointer]:
+                                        - generic [ref=f34e240]:
+                                            - paragraph [ref=f34e241]: share
+                                            - generic [ref=f34e242]:
+                                                - generic [ref=f34e243]: hassos-data
+                                                - generic [ref=f34e247]: "Users: 1"
+                                        - button "disable share" [ref=f34e252]
+                                - 'treeitem "ssl hassos-data Users: 1 disable share" [ref=f34e255]':
+                                    - generic [ref=f34e258] [cursor=pointer]:
+                                        - generic [ref=f34e261]:
+                                            - paragraph [ref=f34e262]: ssl
+                                            - generic [ref=f34e263]:
+                                                - generic [ref=f34e264]: hassos-data
+                                                - generic [ref=f34e268]: "Users: 1"
+                                        - button "disable share" [ref=f34e273]
+                    - treeitem [expanded] [ref=f34e918]:
+                        - heading "media Shares (2)" [level=6] [ref=f34e919] [cursor=pointer]
+                        - group [ref=f34e422]:
+                            - generic [ref=f34e424]:
+                                - 'treeitem "protvis_1797683196 hassos-data Users: 1 media view volume mount settings disable share" [ref=f34e920]':
+                                    - generic [ref=f34e923] [cursor=pointer]:
+                                        - generic [ref=f34e926]:
+                                            - paragraph [ref=f34e927]: protvis_1797683196
+                                            - generic [ref=f34e928]:
+                                                - generic [ref=f34e929]: hassos-data
+                                                - generic [ref=f34e933]: "Users: 1"
+                                                - generic [ref=f34e937]: media
+                                        - generic [ref=f34e941]:
+                                            - button "view volume mount settings" [ref=f34e942]
+                                            - button "disable share" [ref=f34e945]
+                                - 'treeitem "srat-d-scratch-1797682823 Users: 1 media delete share" [selected] [ref=f34e948]':
+                                    - generic [ref=f34e428] [cursor=pointer]:
+                                        - generic [ref=f34e431]:
+                                            - paragraph [ref=f34e432]: srat-d-scratch-1797682823
+                                            - generic [ref=f34e433]:
+                                                - generic [ref=f34e438]: "Users: 1"
+                                                - generic [ref=f34e442]: media
+                                        - button "delete share" [ref=f34e949]
+            - separator "Resize panels" [ref=f34e51]
+            - generic [ref=f34e284]:
+                - generic:
+                    - generic: Invalid Mount Point Data
+                    - generic:
+                        - generic:
+                            - button "View mount point details"
+                        - generic:
+                            - generic:
+                                - generic:
+                                    - heading "Mount Point Information" [level=6]
+                        - generic:
+                            - button "show more"
+                - generic [ref=f34e306]:
+                    - generic [ref=f34e307]:
+                        - generic "Edit Share" [ref=f34e896]:
+                            - button [ref=f34e310] [cursor=pointer]
+                        - generic [ref=f34e313]: Share Configuration
+                    - generic [ref=f34e900]:
+                        - generic [ref=f34e901]:
+                            - heading "Share Name" [level=6] [ref=f34e902]
+                            - heading "srat-d-scratch-1797682823" [level=6] [ref=f34e903]
+                        - generic [ref=f34e904]: "Usage: media"
+                        - generic [ref=f34e910]:
+                            - heading "Read/Write Users" [level=6] [ref=f34e911]
+                            - generic [ref=f34e912]: admin
+    - contentinfo [ref=f34e56]:
+        - generic [ref=f34e58]:
+            - generic "2026.12.19-dev.1 (104e4306a 2026-12-19T11:42:41) (remote)" [ref=f34e327]:
+                - link "Version 2026.12.19-dev.1" [ref=f34e60] [cursor=pointer]:
+                    - /url: https://github.com/dianlight/srat/commit/104e4306a6a3f70797389adeb7ba06ab85b886c9
+            - generic [ref=f34e61]: © 2024-2026 Copyright Lucio Tarantino
+            - generic [ref=f34e952]:
+                - generic [ref=f34e953]: nmbd 954
+                - generic [ref=f34e954]: "| smbd 915"
+                - generic [ref=f34e955]: "| wsddn 968"

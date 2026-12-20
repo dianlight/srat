@@ -1,0 +1,29 @@
+[SRAT_D_SCRATCH_1797682823]
+   browseable = yes
+   writeable = yes
+
+   create mask = 0664
+   force create mode = 0664
+   directory mask = 0775
+   force directory mode = 0775
+
+   path = /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1
+   valid users =_ha_mount_user_ admin
+   
+   force user = root
+   force group = root
+
+   
+
+   
+
+
+
+
+# TM:<no value> US:admin  CL:media FS:ext4  
+# Note:"Setting vfs objects in a share will overwrite the globally configured option, it will NOT supplement them."
+   vfs objects = acl_xattr catia fruit
+
+
+
+[SSL]

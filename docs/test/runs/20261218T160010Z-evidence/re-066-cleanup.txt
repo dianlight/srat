@@ -1,0 +1,8 @@
+UI-1797684722:204
+srat-re-sub-1797684084:204
+srat-re-base-1797684084:204
+folders-removed
+shares: 9
+settings: {"experimental_lab_mode":true,"smart_on":false,"standard_share_names":"both","mdns_registration":false}
+health: 200
+addon errors last 20m: 0

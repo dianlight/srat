@@ -1,0 +1,6 @@
+BASE_COUNT 9
+
+	MAC Address = 00-00-00-00-00-00
+
+query_name_response: Multiple (2) responses received for a query on subnet 192.168.0.68 for name WORKGROUP<1d>.
+This response was from IP 192.168.0.250, reporting an IP address of 192.168.0.250.

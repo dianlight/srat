@@ -1,0 +1,87 @@
+{
+  "name": "NTFSTEST",
+  "users": [
+    {
+      "username": "admin",
+      "is_admin": true
+    }
+  ],
+  "timemachine": false,
+  "recycle_bin_enabled": false,
+  "guest_ok": false,
+  "timemachine_max_size": "",
+  "usage": "media",
+  "subfolder": "",
+  "mount_point_data": {
+    "disk_label": "FSTESTNTFS",
+    "disk_size": 61865951232,
+    "path": "/mnt/usb-General_USB_Flash_Disk_0111607137301461-0_0-part1",
+    "root": "/",
+    "type": "ADDON",
+    "fstype": "ntfs3",
+    "flags": [
+      {
+        "name": "rw"
+      },
+      {
+        "name": "relatime"
+      }
+    ],
+    "custom_flags": [
+      {
+        "name": "dmask",
+        "needsValue": true,
+        "value": "000"
+      },
+      {
+        "name": "fmask",
+        "needsValue": true,
+        "value": "000"
+      },
+      {
+        "name": "gid",
+        "needsValue": true,
+        "value": "0"
+      },
+      {
+        "name": "uid",
+        "needsValue": true,
+        "value": "0"
+      },
+      {
+        "name": "rw"
+      },
+      {
+        "name": "uid",
+        "needsValue": true,
+        "value": "0"
+      },
+      {
+        "name": "gid",
+        "needsValue": true,
+        "value": "0"
+      },
+      {
+        "name": "dmask",
+        "needsValue": true,
+        "value": "0000"
+      },
+      {
+        "name": "fmask",
+        "needsValue": true,
+        "value": "0000"
+      },
+      {
+        "name": "iocharset",
+        "needsValue": true,
+        "value": "utf8"
+      }
+    ],
+    "device_id": "usb-General_USB_Flash_Disk_0111607137301461-0:0-part1",
+    "is_mounted": true,
+    "is_to_mount_at_startup": true,
+    "is_write_supported": true,
+    "time_machine_support": "experimental",
+    "refresh_version": 7
+  }
+}

@@ -1,0 +1,10 @@
+== post-restore verification 2026-12-19T11:43:33Z ==
+{"state":"started","options":{"srat_update_channel":"develop","auto_update":true,"log_level":"warning","leave_front_door_open":false,"disable_ipv6":true,"clean_upgrade_dir":false,"factory_reset":false,"use_external_kernel_modules":false},"protected":false}
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+/usr/local/bin/srat-server-musl -port 63644 -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel warning -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only 
+expected md5 b0594302f04f71b6bf3a418f2ade8f86 (args should contain -addon again)
+ERROR|FATAL|panic count: 0
+== settings baseline ==
+{"standard_share_names":"both","smart_on":false,"experimental_lab_mode":true,"mdns_registration":false,"workgroup":"WORKGROUP","hostname":"homeassistant2"}
+== shares count ==
+9

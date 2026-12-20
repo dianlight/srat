@@ -1,0 +1,10 @@
+addons	internal
+ssl	internal
+backup	internal
+addon_configs	internal
+app_configs	internal
+config	internal
+share	internal
+media	internal
+local_apps	internal
+srat-d-scratch-1797682823	media

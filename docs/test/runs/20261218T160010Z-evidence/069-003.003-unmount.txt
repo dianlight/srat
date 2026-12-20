@@ -1,0 +1,12 @@
+== API after unmount ==
+{"mounted":false,"is_to_mount_at_startup":false}
+== host lsblk sdd1 ==
+NAME MOUNTPOINT
+sdd1 
+== WS volumes frames ==
+{"mounted":true}
+{"mounted":false}
+== dmesg diff ==
+[2592418.849325]  sdb: sdb1 sdb2
+[2592419.162920] EXT4-fs (sdd1): mounted filesystem 230e8c19-48a6-4c9c-ab2f-c8c58c047b49 r/w with ordered data mode. Quota mode: none.
+[2592544.467247] EXT4-fs (sdd1): unmounting filesystem 230e8c19-48a6-4c9c-ab2f-c8c58c047b49.

@@ -1,0 +1,24 @@
+# 007.003 settings-validation-and-readonly - summary (batch 19)
+
+Date: 2026-12-19
+Backend: addon local_sambanas2 2026.11.0 (a26410d1 2026-11-16T21:09:47)
+Frontend: http://localhost:3080/ dev build 2026.12.18-dev.1 (104e430)
+Baseline settings: docs/test/runs/20261218T160010Z-evidence/007-003-orig-settings.json
+read_only: false (protected=false; /api/hello is 404 in this build)
+
+Observed:
+- Hostname cleared + blur -> inline "Hostname is required."; Apply click fired NO PUT /api/settings (form mode:onBlur blocks submit).
+  Deviation: Apply button itself stays enabled while invalid (case allowed "Apply stays disabled OR PUT not fired").
+- Hostname "-bad-" -> "Invalid hostname. Use alphanumeric characters and hyphens (not at start/end). Max 63 chars."
+- Hostname 64 chars -> input keeps 64 chars (no browser truncation) and shows "Hostname cannot exceed 63 characters."
+- Workgroup "bad workgroup!" -> "Invalid workgroup name. Use alphanumeric characters and hyphens (not at start/end). Max 15 chars."
+- Workgroup "TEST-WG1" -> no error, Apply enabled.
+- Access Control: chip "not-an-ip" NOT added (raw text stays in input; no helper text shown). Valid chips 192.168.1.0/24 and ::1 added.
+  Deleting all chips -> "Allow Hosts cannot be empty."
+- Telemetry: Telemetry Mode select options All/Errors/Disabled (>=1 selectable).
+- Devices: Bind All Interfaces checkbox checked and Interfaces select disabled while bound; unchecking enables the select and dirties the form (Apply enabled); re-checked afterwards.
+- Apply with valid workgroup TWG1 -> PUT /api/settings 200; GET returned TWG1; then restored ORIG (200, GET identical to ORIG).
+- Read-only part (step 9) was verified in 007.005_settings-readonly (same WS hello mock method); see 007-005-readonly-general-disabled.png and its summary.
+- Addon ERROR log count after: 0.
+
+Result: PASS

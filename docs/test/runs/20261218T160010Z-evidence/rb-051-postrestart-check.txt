@@ -1,0 +1,14 @@
+== post-restart binary/process ==
+b0594302f04f71b6bf3a418f2ade8f86  /usr/local/bin/srat-server-musl
+/usr/local/bin/srat-server-musl -port 63644 -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel info -update-channel develop -ip-address 172.30.32.1 -upgrade-data-dir /config/upgrade -auto-update -ipv4-only 
+expected md5 b0594302f04f71b6bf3a418f2ade8f86
+
+== telemetry/environment lines ==
+[2m2026-12-19T12:35:20+01:00[0m [33mWARN[0m [2mserver/pprof.go:14[0m PPROF Enabled in build
+[2m2026-12-19T12:35:22+01:00[0m [32mINFO[0m [2mservice/telemetry_service.go:303[0m Sentry telemetry configured [2mmode=[0mErrors [2menvironment=[0mdevelopment [2mversion=[0m2026.12.19-dev.1
+
+== :3000 listener (addon-managed) ==
+   36 root      0:00 s6-supervise socat
+  680 root      0:00 socat TCP-LISTEN:3000,fork TCP:127.0.0.1:63644
+  866 root      0:00 socat TCP-LISTEN:3000,fork TCP:127.0.0.1:63644
+  867 root      0:00 socat TCP-LISTEN:3000,fork TCP:127.0.0.1:63644

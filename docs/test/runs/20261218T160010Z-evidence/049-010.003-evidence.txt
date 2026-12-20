@@ -1,0 +1,10 @@
+== bogus session via ingress proxy ==
+401: Unauthorized
+HTTP:401 size:17
+== addon-side validate_session (with valid addon token) ==
+401: Unauthorized
+HTTP:401
+== control: /supervisor/info with same token ==
+HTTP:200
+== step 3 valid-session passthrough ==
+SKIPPED-UNTESTED-LIVE: minting a valid ingress session requires HA user auth; no HA credentials available. Covered by task-004 smoke 2026-09-21 per case doc.

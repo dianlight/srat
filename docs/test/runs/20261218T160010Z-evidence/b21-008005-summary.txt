@@ -1,0 +1,7 @@
+008.005_stale-unread-after-dismiss (addon 2026.11.0, frontend 2026.12.18-dev.1)
+Prep: protected_mode problem id=58 active ignored:false; fresh WS preflight PUT status=updated ignored:false -> PUT 200, badge=1, toast "Addon in Protected Mode" visible, card present.
+Step 1-2 (terminal via DELETE): DELETE /api/problems/protected_mode -> 204; GET -> 404; badge 1 -> 0 (MuiBadge-invisible) immediately without opening the bell; toast list empty; bell popover opened afterwards -> 0 alert entries.
+Step 3 (Ignore): PUT full payload ignored=true status=ignored -> 200; backend GET -> {status:ignored, ignored:true}; badge 0; toast gone; protected card hidden; bell popover -> 0 alert entries.
+Step 4 (Re-enable): PUT full payload ignored=false status=created -> 200; backend GET -> {status:created, ignored:false}; badge restored to 1, toast back, card back - no restart.
+Validation: GET /api/problems/protected_mode -> ignored:false; addon logs tail 0 ERROR/0 FATAL/0 panic; addon started, health 200.
+Console: 0 errors (2 pre-existing Sentry dev warnings).

@@ -1,0 +1,19 @@
+== ps args ==
+/usr/local/bin/srat-server-musl -port 63644 -addon -db /config/config.db3 -out /etc/samba/smb.conf -docker-interface hassio -docker-network 172.30.32.0/23 -loglevel info -update-channel none -ip-address 172.30.32.1 -upgrade-data-dir /data/upgrade -auto-update -ipv4-only
+== binary check ==
+92938d2abdc35a92a06380283cd152b8  /usr/local/bin/srat-server-musl
+total 8
+drwxr-xr-x    2 root     root          4096 Dec 19 09:07 .
+drwxr-xr-x    3 root     root          4096 Dec 19 09:13 ..
+== curls ==
+health:200
+shares:200
+== middleware lines ==
+[2m2026-12-19T09:13:30+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/health [2mip=[0m127.0.0.1
+[2m2026-12-19T09:13:39+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/health [2mip=[0m127.0.0.1
+[2m2026-12-19T09:13:39+01:00[0m [33mWARN[0m [2mserver/ha_middleware.go:88[0m Trusted Home Assistant request missing X-Remote-User-Id header, defaulting to internal identity [2murl=[0m/api/shares [2mip=[0m127.0.0.1
+== version/telemetry ==
+[2m2026-12-19T09:13:20+01:00[0m [32mINFO[0m [2mapi/ws.go:218[0m Home Assistant WebSocket handshake accepted [2mcomponent=[0msrat [2mversion=[0m2026.12.18-dev.1 [2mentry_id=[0m<nil>
+[2m2026-12-19T09:13:20+01:00[0m [32mINFO[0m [2mservice/telemetry_service.go:302[0m Sentry telemetry configured [2mmode=[0mErrors [2menvironment=[0mproduction [2mversion=[0m2026.11.0
+== error count ==
+0

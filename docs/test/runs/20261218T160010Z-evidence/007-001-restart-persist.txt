@@ -1,0 +1,19 @@
+pre_restart_put_http=200
+{"hostname":"test-host-006","workgroup":"TWG006"}
+health_after_restart=000 (waited 60s)
+restore_http=000
+{
+  "equal": false
+}
+health_after_socat=000
+restore_http=000
+{
+  "equal": false
+}
+health=200
+{"hostname":"test-host-006","workgroup":"TWG006"}
+restore_http=200
+{
+  "equal": true,
+  "diff": []
+}

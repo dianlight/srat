@@ -1,0 +1,3 @@
+{"$schema":"https://192.168.0.68:3000/schemas/HomeAssistantCustomComponentStatus.json","component":"srat","install_path":"/homeassistant/custom_components/srat","manifest_path":"/homeassistant/custom_components/srat/manifest.json","installed":true,"installed_version":"0.0.0","latest_version":"2026.12.18-dev.1","connected":true,"connected_version":"0.0.0","can_install":false,"can_upgrade":true,"can_uninstall":true,"connected_at":"2026-12-19T07:57:58.986262527+01:00"}
+
+HTTP:200

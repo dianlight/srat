@@ -1,0 +1,5 @@
+== API subfolder:
+UI-1797684722	family/ui-1797684722	/mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1
+== smb.conf:
+[UI_1797684722]
+   path = /mnt/ata-WD_PC_SN740_SDDPNQD-512G-2006_23482W805056-part1/family/ui-1797684722

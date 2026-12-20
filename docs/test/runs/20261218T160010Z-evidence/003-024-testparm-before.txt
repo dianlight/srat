@@ -1,0 +1,11 @@
+[HATRANSFER_1797628165]
+	create mask = 0664
+	directory mask = 0775
+	force create mode = 0664
+	force directory mode = 0775
+	force group = root
+	force user = root
+	path = /media/srat_t24_1797628165
+	read only = No
+	valid users = _ha_mount_user_ admin htu28165
+

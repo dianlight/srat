@@ -1,0 +1,19 @@
+2026-12-19T12:36:36Z
+== shares:
+addons	null
+ssl	null
+backup	null
+addon_configs	null
+app_configs	null
+config	null
+share	null
+media	null
+local_apps	null
+== lab_features:
+{"key":"ha_custom_component","available":true}
+{"key":"smb_over_quic","available":true}
+{"key":"addon_mdns","available":true}
+{"key":"share_subfolders","available":true}
+{"key":"hdidle","available":true}
+{"key":"smb_conf","available":true}
+{"key":"ha_use_nfs","available":true}

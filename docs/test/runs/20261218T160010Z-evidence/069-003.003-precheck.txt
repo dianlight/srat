@@ -1,0 +1,2 @@
+{"is_to_mount_at_startup":false,"is_mounted":true}
+[2592419.162920] EXT4-fs (sdd1): mounted filesystem 230e8c19-48a6-4c9c-ab2f-c8c58c047b49 r/w with ordered data mode. Quota mode: none.

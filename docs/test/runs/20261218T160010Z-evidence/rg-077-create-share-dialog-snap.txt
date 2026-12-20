@@ -1,0 +1,92 @@
+=== ARIA SNAPSHOT ===
+- dialog "Edit Share":
+  - heading "Edit Share" [level=2]
+  - paragraph: Please enter share properties.
+  - button
+  - heading "SRAT_RG77_1797687417" [level=6]
+  - switch "Enabled"
+  - text: Enabled Volume
+  - paragraph:
+    - text: usb-Flash_Disk_3.0_7966051146147389472-0:0-part2
+    - superscript
+  - combobox "Volume"
+  - button "Open"
+  - text: Usage
+  - combobox "Usage" [disabled]: None
+  - paragraph: Usage is managed by Home Assistant
+  - text: Subfolder
+  - textbox "Subfolder"
+  - button "browse folders"
+  - paragraph: Folder inside the volume to share, e.g. emperor or photos/2024. Browse to pick one; a new folder is created when you save. Leave empty to share the whole volume.
+  - text: Veto Files
+  - textbox "Veto Files":
+    - /placeholder: Type and press enter
+  - button "add suggested default veto files"
+  - paragraph: List of files/patterns to hide (e.g., ._* Thumbs.db). Entries cannot contain '/'.
+  - switch "Support Timemachine Backups"
+  - text: Support Timemachine Backups
+  - switch "Support Recycle Bin"
+  - text: Support Recycle Bin
+  - switch "Guest Access"
+  - text: Guest Access Read and Write users
+  - combobox "Read and Write users"
+  - button "Open"
+  - text: Read Only users
+  - combobox "Read Only users"
+  - button "Open"
+  - button "Cancel"
+  - button "Apply"
+
+=== INNER TEXT ===
+DASHBOARD
+VOLUMES
+SHARES
+USERS
+SETTINGS
+SMB.CONF
+API DOCS
+0
+Shares
+Internal Shares (9)
+Select a share from the tree to view details
+Version 2026.12.19-dev.1
+© 2024-2026 Copyright Lucio Tarantino
+nmbd 3191 | smbd 3143 | wsddn 3206
+Edit Share
+
+Please enter share properties.
+
+SRAT_RG77_1797687417
+Enabled
+
+
+Volume *
+
+usb-Flash_Disk_3.0_7966051146147389472-0:0-part2
+
+Volume *
+Usage *
+None
+Usage *
+
+Usage is managed by Home Assistant
+
+Subfolder
+Subfolder
+
+Folder inside the volume to share, e.g. emperor or photos/2024. Browse to pick one; a new folder is created when you save. Leave empty to share the whole volume.
+
+Veto Files
+Veto Files
+
+List of files/patterns to hide (e.g., ._* Thumbs.db). Entries cannot contain '/'.
+
+Support Timemachine Backups
+Support Recycle Bin
+Guest Access
+Read and Write users
+Read and Write users
+Read Only users
+Read Only users
+CANCEL
+APPLY
