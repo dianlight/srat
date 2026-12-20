@@ -9,6 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { toast } from "react-toastify";
 
 import IssueCard from "../../components/IssueCard";
@@ -279,9 +280,13 @@ export function DashboardActions() {
       status: Status.Ignored,
     };
     // Optimistically dismiss the toast immediately so the badge drops
-    // and the card is hidden before the WS event reconciles.
-    dismissProblemToast(problemToastId(key));
-    setLocalProblemIgnore(key, true, previousProblem.updated_at);
+    // and the card is hidden before the WS event reconciles. flushSync
+    // forces the external-store update to re-render synchronously so the
+    // card disappears on the same tick (avoids CI flakiness under load).
+    flushSync(() => {
+      dismissProblemToast(problemToastId(key));
+      setLocalProblemIgnore(key, true, previousProblem.updated_at);
+    });
     // Keep the REST cache authoritative until the mutation succeeds. The local
     // override hides the card/toast meanwhile; a failed PUT can then roll back
     // the override without the reconciler mistaking our optimistic cache patch
