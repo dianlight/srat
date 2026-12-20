@@ -451,7 +451,7 @@ When testing features that modify backend state (config saves, DB writes) and th
 
 ### Reusable helper — filesystem share end-to-end test script
 
-For the "all supported filesystems on share use" scenario (format → mount → share → smbclient access matrix → cleanup), use the reusable helper below. Deploy it to the host once per session, then invoke with `<fs_type> <partition_id> <label>`:
+For the "all supported filesystems on share use" scenario (format → mount → share → external SMB-client access matrix → cleanup), use the reusable helper below. Deploy it to the host once per session, then invoke with `<fs_type> <partition_id> <label>`:
 
 ```bash
 # Deploy (from local machine):
@@ -463,7 +463,7 @@ ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'chmod +x /mnt/data/supervis
 ssh root@${HOMEASSISTANT_IP:-192.168.0.68} -p 22222 'bash /mnt/data/supervisor/app_configs/local_sambanas2/scratchpad/test_fs.sh <fs> <partition_id> <LABEL>'
 ```
 
-The helper (stored at `docs/test/helpers/test_fs.sh`) performs: format (force), 20s wait, mount with default flags, share creation (admin/fsuser1/fsuser2 rw, fsuser3 ro, guest_ok=false), 10s Samba regen wait, smbclient verification (guest denied, admin rw, user1 rw, user2 rw, user3 ro), and cleanup (test dirs, share, unmount). Supported fs types that pass: ext4, vfat, ntfs, exfat, btrfs, f2fs. Known failures: xfs (mkfs.xfs 7.x incompatibility, false success — see issue #1517). Skip: apfs (no volume), gfs2/hfsplus/reiserfs/zfs (not supported).
+The helper (stored at `docs/test/helpers/test_fs.sh`) performs: format (force), 20s wait, mount with default flags, share creation (admin/fsuser1/fsuser2 rw, fsuser3 ro, guest_ok=false), 10s Samba regen wait, SMB-client verification (guest denied, admin rw, user1 rw, user2 rw, user3 ro), and cleanup (test dirs, share, unmount). It uses the Samba `smbclient` binary inside the addon container (`docker exec app_local_sambanas2 smbclient ...`), so it is independent of host-side client installation. Supported fs types that pass: ext4, vfat, ntfs, exfat, btrfs, f2fs. Known failures: xfs (mkfs.xfs 7.x incompatibility, false success — see issue #1517). Skip: apfs (no volume), gfs2/hfsplus/reiserfs/zfs (not supported).
 
 ### Handling Changes to Test Cases During Execution
 
@@ -589,10 +589,12 @@ Pre-check (Phase 0) before any mount/HA-mount-related case (func-id `003` volume
 - Record which mount paths are HA-owned before choosing a detection strategy: `GET /api/volumes` `is_ha_mounted` flags + `ha mounts info` (Supervisor-managed paths under `/media/`, `/share/`, `/backup/`).
 - Do NOT default to interval-mount-table polling as the fix path; prefer the existing udev event → `SyncPartitionMountData` → EventBus → WS propagation chain, and only add a watcher if HA-initiated mount events cannot be sourced otherwise.
 - If no mount-table/HA-mount change-propagation case exists, suggest adding one via `test-plan` (e.g. `003.021_ha-mount-change-propagation-uds-ws-events`).
-- Stale HA mount rows suppress the MountPointEvent needed for share re-association. Before a case that creates an HA mount, check `GET /api/volumes` for rows matching the planned mount name; if one exists, generate a fresh name (for example `srat_t23_$(date +%s)`) and record the deviation. Existing stale rows cannot be purged through the API.
+- Stale HA mount rows suppress the MountPointEvent needed for share re-association. Before a case that creates an HA mount, check `GET /api/volumes` for rows matching the planned mount name; if one exists, generate a fresh name (for example `srat_t23_$(date +%s)`) and record the deviation. Existing stale rows cannot be purged through the SRAT API, so HA-mount test names must be unique/fresh per run.
 - After a mount or ownership transition, poll the Samba config (`testparm` section) for up to 30 seconds instead of a fixed 12-second wait; Samba's soft restart has taken ~27 seconds on this host.
 - Treat `supervisor_service.go` `Mounting error ... mount_activation_error` (Supervisor CIFS 400) as known environment noise on share-creation cases: it does not affect SMB export or writes, and does not fail the "No new ERROR" assertion.
-- When creating a share on a path that was previously mounted by HA, the `smbclient` binary may only exist inside the addon container; connect to `//192.168.0.68` from there using the exported uppercase name with hyphens replaced by underscores.
+- External SMB client fallback chain: native `smbclient` → mise-managed `smbclient-ng` (`mise install`, binary `smbclient-ng`) → macOS `mount_smbfs` as last resort. When `smbclient` is unavailable on the test host, prefer the mise-managed `smbclient-ng`; note it is an interactive client with different flags than Samba `smbclient`, so adapt commands accordingly. If neither SMB client is usable, use macOS `mount_smbfs` for read/write round-trip checks.
+- HA-mount test names must be unique/fresh per run (for example `srat_t<case>_$(date +%s)`) because stale HA mount rows cannot be purged through the SRAT API and suppress the MountPointEvent needed for share re-association.
+- When creating a share on a path that was previously mounted by HA, the Samba `smbclient` binary may only exist inside the addon container; connect to `//192.168.0.68` from there using the exported uppercase name with hyphens replaced by underscores.
 
 All cases done → Step 9 Summary
 ├── Per-case table + total suite time
@@ -792,3 +794,57 @@ This skill gracefully handles:
 - Deviations from spec (asks user, records decision)
 
 All errors are logged with actionable guidance, and the skill provides clear next steps for resolution.
+## Preflight additions (learned 2026-12-18 full-suite run)
+
+- **SMART preflight**: `smart_on` defaults to `false` in `dto.Settings`. Before any case touching `/api/disk/*/smart/*`, set it with a full-object `PUT /api/settings` (`smart_on:true`), verify `/api/capabilities` → `lib_smart_available:true` and that at least one disk returns 200 on `/api/disk/{id}/smart/health`; restore `smart_on:false` (or the recorded original) at teardown. Without this the endpoints return 409 "SMART integration is disabled in settings".
+- **HA credential preflight**: cases that read HA entity state (`sensor.srat_*`) need a Home Assistant long-lived access token. Ask for it in the startup questions (alongside Samba credentials) and store it as `HA_TOKEN`. If absent, mark those cases `skip` with reason `env-blocked: no HA token` instead of attempting.
+- **Socat listener cleanup**: after every addon (re)start, kill *all* `socat TCP-LISTEN:3000` processes before starting exactly one fresh listener (`pkill -f "socat TCP-LISTEN:3000"` then `nohup socat TCP-LISTEN:3000,fork,reuseaddr TCP:127.0.0.1:<port> &`). Multiple listeners accumulate across restarts and cause inconsistent routing.
+- **Resumable shards**: for suites larger than ~20 cases, split execution into shards of ≤5 cases and persist progress to `docs/test/runs/<stamp>-remote.json` after each shard so a session can be resumed without re-running completed cases.
+
+## Hard rules (2026-12-19 full-suite lessons)
+
+### Test subject invariance (NEVER mix builds)
+The subject under test must be identical for the whole suite. A case that recreates the addon container (factory reset, full restart, protection-mode toggle) re-installs the released image binary and wipes the upgrade dir: after such a case you MUST re-deploy the same dev build, verify the running version (`telemetry configured ... version=` or `strings /usr/local/bin/srat-server-musl`), and only then continue. Record the running version per case in the manifest. If re-deploying is impossible, stop and ask the user; never continue silently on the released binary.
+
+### Environment gaps are never silently accepted
+If a fixture is missing (HA-managed mount, `srat.zip`, NTFS/SMART-capable disk, HA long-lived token), either provision it (recipes below) or ask the user. A skip must carry the exact probe output and the reason.
+
+### srat.zip packaging preflight (before HACS zip cases, e.g. 007.011 / 010.006)
+`mise run //backend:build` embeds the HACS zip at `backend/src/internal/assets/srat.zip`. Before running zip-layout cases:
+1. Probe: `test -f backend/src/internal/assets/srat.zip || test -f /mnt/data/supervisor/app_configs/local_sambanas2/upgrade/srat.zip` on the host.
+2. If missing, regenerate: `rm -f backend/src/internal/assets/srat.zip && mise //custom_components:package-hacs -- --output backend/src/internal/assets/srat.zip --version <ver>` and copy it to the host upgrade dir if the case reads it there.
+3. Verify layout: `unzip -l srat.zip | grep -c "srat/"` must be 0 (no nested dup).
+If the artifact still cannot be produced, ask the user instead of skipping silently.
+
+### HA long-lived token (Phase-0 question)
+Ask once for an HA long-lived access token for cases that read `sensor.srat_*` via `https://<host>/api/states` (e.g. 002.005, 003.010). With no token those cases are blocked-with-reason (see srat#1791), not silently skipped.
+
+### Manifest writes: validated helper only
+Never redirect jq output straight onto the manifest. Use:
+```bash
+.opencode/skills/test-remote-environment/scripts/manifest-patch.sh \
+  docs/test/runs/<stamp>-remote.json \
+  '(.cases[] | select(.id=="042")) |= (.status="pass" | .duration_s=120)'
+```
+It patches a copy, validates JSON and the case count, then moves atomically. An invalid or truncating patch leaves the manifest untouched.
+
+### MUI locator helpers (Playwright)
+
+Reusable recipes for the recurring MUI interaction problems seen in live runs:
+
+```ts
+// Row by visible name inside a MUI tree (names live on p[aria-label], rows nest).
+const rowFor = (page, name) =>
+  page.locator('[role="treeitem"]').filter({ hasText: name }).first();
+
+// Icon button by its MUI svg test id (icons get auto testids such as "DeleteIcon").
+const iconButton = (scope, iconTestId) =>
+  scope.locator(`button:has(svg[data-testid="${iconTestId}"])`);
+
+// Autocomplete poppers intercept nearby clicks: dismiss before submitting.
+await page.keyboard.press("Escape");
+```
+
+- Prefer `getByRole("textbox", { name })` over `getByLabel`: MUI labels also match trailing icon buttons.
+- Hover tooltips intercept pointer events; press `Escape` or use `force: true` deliberately.
+- React Router stores app state under `history.state.usr`; assert on that, not `history.state` directly.

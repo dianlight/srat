@@ -49,6 +49,7 @@ sleep 3
 
 # 4. Samba list
 echo "--- SAMBA LIST ---"
+# Uses Samba smbclient inside the addon container (independent of host-side client install).
 docker exec app_local_sambanas2 smbclient -L //127.0.0.1 -U admin%overnice 2>&1 | grep -i "$SHARE" || echo "SHARE NOT IN SAMBA LIST"
 
 # 5. tests
