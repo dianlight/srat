@@ -147,3 +147,38 @@ def mock_setup_entry() -> Generator[AsyncMock]:
         return_value=True,
     ) as mock_setup:
         yield mock_setup
+
+
+@pytest.fixture(autouse=True, scope="session")
+def mock_bluetooth_adapters() -> Generator[None]:
+    """Override the upstream ``mock_bluetooth_adapters`` fixture.
+
+    The version shipped by ``pytest-homeassistant-custom-component`` patches
+    ``habluetooth.util.recover_adapter``, which no longer exists in newer
+    ``habluetooth`` releases (the attribute moved/renamed). Replicate the
+    upstream fixture but tolerate the missing attribute via ``create=True`` so
+    the suite stays green across dependency upgrades. SRAT does not use
+    Bluetooth, but HA core setup may still touch the scanner code path.
+    """
+    with (
+        patch("habluetooth.util.recover_adapter", create=True),
+        patch("bluetooth_auto_recovery.recover_adapter"),
+        patch("bluetooth_adapters.systems.platform.system", return_value="Linux"),
+        patch("bluetooth_adapters.systems.linux.LinuxAdapters.refresh"),
+        patch(
+            "bluetooth_adapters.systems.linux.LinuxAdapters.adapters",
+            {
+                "hci0": {
+                    "address": "00:00:00:00:00:01",
+                    "hw_version": "usb:v1D6Bp0246d053F",
+                    "passive_scan": False,
+                    "sw_version": "homeassistant",
+                    "manufacturer": "ACME",
+                    "product": "Bluetooth Adapter 5.0",
+                    "product_id": "aa01",
+                    "vendor_id": "cc01",
+                },
+            },
+        ),
+    ):
+        yield
