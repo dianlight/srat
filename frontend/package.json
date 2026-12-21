@@ -68,7 +68,7 @@
     "uuid": "^14.0.1"
   },
   "devDependencies": {
-    "@babel/core": "8.1.8",
+    "@babel/core": "8.1.9",
     "@babel/eslint-parser": "8.1.8",
     "@babel/preset-react": "8.1.5",
     "@babel/preset-typescript": "8.1.8",
@@ -95,7 +95,7 @@
     "fastify-plugin": "6.0.1",
     "msw": "3.0.11",
     "msw-auto-mock": "0.32.1",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2",
     "vitest-browser-react": "2.3.0"
   },
