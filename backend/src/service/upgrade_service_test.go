@@ -6,12 +6,14 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
+	"syscall"
 	"testing"
 	"time"
 
@@ -60,6 +62,9 @@ func TestUpgradeServiceTestSuite(t *testing.T) {
 func (suite *UpgradeServiceTestSuite) SetupTest() {
 	suite.wg = &sync.WaitGroup{}
 	suite.originalVersion = config.Version // Store original config.Version
+
+	// Keep the download retry backoff negligible so retry tests stay fast.
+	suite.T().Cleanup(service.MockDownloadRetryBaseDelay(time.Millisecond))
 
 	// Ensure ALL outbound HTTP calls are intercepted by httpmock.
 	// Any request without an explicit responder will fail the test (prevents real GitHub calls).
@@ -570,6 +575,185 @@ func (suite *UpgradeServiceTestSuite) ContainsProgress(events []dto.UpdateProgre
 		}
 		suite.Failf("Progress event not found", "Expected Status: %s, Progress: %d. Actual events: %s", status, progress, strings.Join(eventSummaries, ", "))
 	}
+}
+
+// newSignedDownloadAsset builds a signed zip asset containing the current
+// executable and returns it with a matching sha256 digest.
+func (suite *UpgradeServiceTestSuite) newSignedDownloadAsset(name string) (dto.BinaryAsset, []byte) {
+	suite.T().Helper()
+	currentExePath, err := os.Executable()
+	suite.Require().NoError(err)
+	zipBuffer, err := createDummyZip(map[string]string{
+		filepath.Base(currentExePath): "fake binary content for main exe",
+	}, 0, &suite.privateKey)
+	suite.Require().NoError(err)
+	return dto.BinaryAsset{
+		Name:               name,
+		BrowserDownloadURL: "https://github.com/" + name,
+		Digest:             fmt.Sprintf("sha256:%x", sha256.Sum256(zipBuffer.Bytes())),
+		Size:               zipBuffer.Len(),
+	}, zipBuffer.Bytes()
+}
+
+// okZipResponse builds an HTTP 200 response carrying zipBytes.
+func okZipResponse(zipBytes []byte) *http.Response {
+	resp := httpmock.NewBytesResponse(http.StatusOK, zipBytes)
+	resp.Header.Set("Content-Type", "application/zip")
+	resp.ContentLength = int64(len(zipBytes)) // Crucial for progress
+	return resp
+}
+
+// transientNetError mimics the dial i/o timeout reported in issue #1818.
+func transientNetError() error {
+	return &net.OpError{Op: "dial", Net: "tcp", Err: os.ErrDeadlineExceeded}
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_RetriesOnTransientError() {
+	asset, zipBytes := suite.newSignedDownloadAsset("retry-transient.zip")
+	attempts := 0
+	httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+		attempts++
+		if attempts == 1 {
+			return nil, transientNetError()
+		}
+		return okZipResponse(zipBytes), nil
+	})
+
+	updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+	suite.Require().NoError(err)
+	suite.Require().NotNil(updatePkg)
+	suite.Equal(2, attempts, "expected exactly one retry after the transient error")
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_RetriesOnServerError() {
+	asset, zipBytes := suite.newSignedDownloadAsset("retry-500.zip")
+	attempts := 0
+	httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+		attempts++
+		if attempts == 1 {
+			return httpmock.NewStringResponse(http.StatusInternalServerError, "temporary server error"), nil
+		}
+		return okZipResponse(zipBytes), nil
+	})
+
+	updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+	suite.Require().NoError(err)
+	suite.Require().NotNil(updatePkg)
+	suite.Equal(2, attempts, "expected exactly one retry after the 500 response")
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_FailsAfterRetriesExhausted() {
+	asset := dto.BinaryAsset{
+		Name:               "always-timeout.zip",
+		BrowserDownloadURL: "https://github.com/always-timeout.zip",
+	}
+	attempts := 0
+	httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+		attempts++
+		return nil, transientNetError()
+	})
+
+	var progressEvents []dto.UpdateProgress
+	mock.When(suite.mockBroadcaster.BroadcastMessage(mock.Any[dto.UpdateProgress]())).ThenAnswer(
+		matchers.Answer(func(args []any) []any {
+			if p, ok := args[0].(dto.UpdateProgress); ok {
+				progressEvents = append(progressEvents, p)
+			}
+			return []any{nil}
+		}),
+	)
+
+	updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+	suite.Require().Error(err)
+	suite.Nil(updatePkg)
+	suite.Contains(err.Error(), "failed to download asset")
+	suite.Equal(3, attempts, "expected the bounded maximum of 3 attempts")
+	suite.Require().NotEmpty(progressEvents)
+	last := progressEvents[len(progressEvents)-1]
+	suite.Equal(dto.UpdateProcessStates.UPDATESTATUSERROR, last.ProgressStatus)
+	suite.Contains(last.ErrorMessage, "failed to download asset")
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_DoesNotRetryOnClientError() {
+	asset := dto.BinaryAsset{
+		Name:               "not-found-retry.zip",
+		BrowserDownloadURL: "https://github.com/not-found-retry.zip",
+	}
+	attempts := 0
+	httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+		attempts++
+		return httpmock.NewStringResponse(http.StatusNotFound, "Not Found"), nil
+	})
+
+	updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+	suite.Require().Error(err)
+	suite.Nil(updatePkg)
+	suite.Contains(err.Error(), "received status code 404")
+	suite.Equal(1, attempts, "4xx responses must not be retried")
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_RetriesOnConnectionReset() {
+	asset, zipBytes := suite.newSignedDownloadAsset("retry-reset.zip")
+	attempts := 0
+	httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+		attempts++
+		if attempts == 1 {
+			return nil, &net.OpError{Op: "read", Net: "tcp", Err: os.NewSyscallError("read", syscall.ECONNRESET)}
+		}
+		return okZipResponse(zipBytes), nil
+	})
+
+	updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+	suite.Require().NoError(err)
+	suite.Require().NotNil(updatePkg)
+	suite.Equal(2, attempts, "expected one retry after the connection reset")
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_DoesNotRetryOnPermanentError() {
+	cases := []struct {
+		name string
+		err  error
+	}{
+		{"context canceled", context.Canceled},
+		{"permanent error", errors.New("permanent failure")},
+	}
+	for _, tc := range cases {
+		asset := dto.BinaryAsset{
+			Name:               "permanent-error.zip",
+			BrowserDownloadURL: "https://github.com/permanent-error.zip",
+		}
+		attempts := 0
+		httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+			attempts++
+			return nil, tc.err
+		})
+
+		updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+		suite.Require().Error(err, tc.name)
+		suite.Nil(updatePkg, tc.name)
+		suite.Contains(err.Error(), "failed to download asset", tc.name)
+		suite.Equal(1, attempts, "%s must not be retried", tc.name)
+	}
+}
+
+func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_StopsRetryingWhenContextCancelled() {
+	asset := dto.BinaryAsset{
+		Name:               "cancelled-retry.zip",
+		BrowserDownloadURL: "https://github.com/cancelled-retry.zip",
+	}
+	attempts := 0
+	httpmock.RegisterResponder("GET", asset.BrowserDownloadURL, func(req *http.Request) (*http.Response, error) {
+		attempts++
+		// Cancel the service context while the retry backoff is about to wait.
+		suite.cancel()
+		return nil, transientNetError()
+	})
+
+	updatePkg, err := suite.upgradeService.DownloadAndExtractBinaryAsset(asset)
+	suite.Require().Error(err)
+	suite.Nil(updatePkg)
+	suite.Contains(err.Error(), "download cancelled while waiting to retry")
+	suite.Equal(1, attempts, "no further attempt after cancellation")
 }
 
 func (suite *UpgradeServiceTestSuite) TestDownloadAndExtractBinaryAsset_DownloadHttpError() {
