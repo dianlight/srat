@@ -189,9 +189,9 @@ func TestBrokerClient_DBKeyPairAndSignedFlow(t *testing.T) {
 	require.Equal(t, "sess-123", sessID)
 
 	// GetSession should sign GET
-	tj, err := client.GetSession(ctx, fake.URL, "sess-123")
+	tok, err := client.GetSession(ctx, fake.URL, "sess-123")
 	require.NoError(t, err)
-	require.Contains(t, tj, "access_token")
+	require.Contains(t, tok.TokenJSON, "access_token")
 }
 
 func TestBrokerClient_DeleteClient(t *testing.T) {

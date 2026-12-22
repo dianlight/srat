@@ -19,12 +19,23 @@ import (
 	"gorm.io/gorm"
 )
 
+// BrokerSessionToken is the single-use payload returned by the broker's
+// session endpoint after the user completed the provider authorization.
+// ClientID/ClientSecret are the broker app credentials the refresh token is
+// bound to; librclone needs them to refresh offline.
+type BrokerSessionToken struct {
+	TokenJSON    string
+	AccountLabel string
+	ClientID     string
+	ClientSecret string
+}
+
 type BrokerClientInterface interface {
 	GetKeyPair(ctx context.Context) (*oauthkeys.KeyPair, errors.E)
 	RegisterClient(ctx context.Context, brokerURL string) errors.E
 	RegisterInstance(ctx context.Context, brokerURL, instanceID, redirectURL string) errors.E
 	StartOAuth(ctx context.Context, brokerURL, provider, callbackURL, instanceID string) (authURL string, sessionID string, errE errors.E)
-	GetSession(ctx context.Context, brokerURL, sessionID string) (tokenJSON string, errE errors.E)
+	GetSession(ctx context.Context, brokerURL, sessionID string) (*BrokerSessionToken, errors.E)
 	DeleteClient(ctx context.Context, brokerURL string) errors.E
 	DeleteClientByID(ctx context.Context, brokerURL, clientID string) errors.E
 }
@@ -234,32 +245,40 @@ func (b *brokerClient) StartOAuth(ctx context.Context, brokerURL, provider, call
 	return out.AuthURL, out.SessionID, nil
 }
 
-func (b *brokerClient) GetSession(ctx context.Context, brokerURL, sessionID string) (string, errors.E) {
+func (b *brokerClient) GetSession(ctx context.Context, brokerURL, sessionID string) (*BrokerSessionToken, errors.E) {
 	kp, errE := b.GetKeyPair(ctx)
 	if errE != nil {
-		return "", errE
+		return nil, errE
 	}
 	url := brokerURL + "/v1/session/" + sessionID
 	resp, errE := b.doSigned(ctx, "GET", url, "", kp)
 	if errE != nil {
-		return "", errE
+		return nil, errE
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
 		bts, _ := io.ReadAll(resp.Body)
-		return "", errors.Errorf("get session failed %d: %s", resp.StatusCode, string(bts))
+		return nil, errors.Errorf("get session failed %d: %s", resp.StatusCode, string(bts))
 	}
 	bts, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return "", errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
 	var out struct {
-		TokenJSON string `json:"token_json"`
+		TokenJSON    string `json:"token_json"`
+		AccountLabel string `json:"account_label"`
+		ClientID     string `json:"client_id"`
+		ClientSecret string `json:"client_secret"`
 	}
 	if err := json.Unmarshal(bts, &out); err != nil {
-		return "", errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
-	return out.TokenJSON, nil
+	return &BrokerSessionToken{
+		TokenJSON:    out.TokenJSON,
+		AccountLabel: out.AccountLabel,
+		ClientID:     out.ClientID,
+		ClientSecret: out.ClientSecret,
+	}, nil
 }
 
 func (b *brokerClient) DeleteClient(ctx context.Context, brokerURL string) errors.E {
