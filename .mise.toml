@@ -42,7 +42,7 @@ markdownlint-cli2 = "0.24.2"
 # Stable 1.5.0 not yet in mise registry; canary is 1.5.0.
 bun = "canary"
 jq = "1.8.2"
-pkl = "0.33.1"
+pkl = "0.33.2"
 biome = "2.4.15"
 taplo = "0.10.0"
 golangci-lint = "2.16.0"
