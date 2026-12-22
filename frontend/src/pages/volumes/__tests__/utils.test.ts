@@ -515,6 +515,112 @@ describe("volumes utils", () => {
         force: false,
       });
     });
+
+    it("classifies busy unmount errors (#1808)", async () => {
+      const { isBusyUnmountError } = await import("../utils");
+
+      // New backend: 409 with the stable busy hint.
+      expect(
+        isBusyUnmountError({
+          message:
+            "Volume is in use: close open files or shares and retry, or use Force Unmount",
+          code: 409,
+          status: 409,
+          errorData: {},
+        }),
+      ).toBe(true);
+      // Legacy backend: 406 with the umount errno text after the flags field
+      // (flags are hexadecimal).
+      expect(
+        isBusyUnmountError({
+          message: `umount "/mnt/HOME" flags 8: device or resource busy`,
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(true);
+      expect(
+        isBusyUnmountError({
+          message: `umount "/mnt/HOME" flags 1a: device or resource busy`,
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(true);
+      // Busy wording from the mount path is not reliable evidence: a generic
+      // failure must keep its diagnostic path.
+      expect(
+        isBusyUnmountError({
+          message:
+            'open "/mnt/device or resource busy/data": permission denied',
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(false);
+      expect(
+        isBusyUnmountError({
+          message: `umount "/mnt/flags 8: device or resource busy" flags 8: invalid argument`,
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(false);
+      expect(
+        isBusyUnmountError({ message: "boom", code: 500, errorData: {} }),
+      ).toBe(false);
+    });
+
+    it("handles a busy unmount with an actionable toast and no Sentry exception (#1808)", async () => {
+      const { toast } = await import("react-toastify");
+      const Sentry = await import("@sentry/react");
+      const { requestUnmountVolume } = await import("../utils");
+
+      const toastError = toast.error as unknown as ReturnType<typeof vi.fn>;
+      const addBreadcrumb = Sentry.addBreadcrumb as unknown as ReturnType<
+        typeof vi.fn
+      >;
+      const captureException = Sentry.captureException as unknown as ReturnType<
+        typeof vi.fn
+      >;
+      vi.mocked(toastError).mockClear();
+      vi.mocked(addBreadcrumb).mockClear();
+      vi.mocked(captureException).mockClear();
+
+      const rtkError = {
+        status: 409,
+        data: {
+          detail:
+            "Volume is in use: close open files or shares and retry, or use Force Unmount",
+        },
+      };
+      const partition = {
+        id: "part-1",
+        name: "HOME",
+        legacy_device_name: "sda1",
+        mount_point_data: { mp0: { path: "/mnt/HOME" } },
+      } as any;
+
+      requestUnmountVolume({
+        confirm: (() => Promise.resolve({ reason: "confirm" })) as any,
+        unmount: (() => ({ unwrap: () => Promise.reject(rtkError) })) as any,
+        partition,
+        isSelected: false,
+        onCleared: () => undefined,
+      });
+
+      await vi.waitFor(() => {
+        expect(toastError).toHaveBeenCalledTimes(1);
+      });
+      expect(String(toastError.mock.calls[0][0])).toContain("Force Unmount");
+      expect(captureException).not.toHaveBeenCalled();
+      expect(addBreadcrumb).toHaveBeenCalledWith(
+        expect.objectContaining({
+          category: "volume.unmount",
+          level: "warning",
+        }),
+      );
+    });
   });
 
   describe("requestAutomountToggle (#1674)", () => {

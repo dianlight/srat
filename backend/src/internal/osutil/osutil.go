@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -339,19 +340,39 @@ type withErrorDetails interface {
 	Details() map[string]interface{}
 }
 
+// quotedErrorSegment matches double-quoted segments in an error message.
+// u-root renders the unmount target with %q, so the target text must be
+// removed before scanning for errno text.
+var quotedErrorSegment = regexp.MustCompile(`"(?:[^"\\]|\\.)*"`)
+
+// IsMountBusyCauseError reports whether err itself (its chain and message,
+// not attached metadata) is the EBUSY busy failure. Prefer it over
+// IsMountBusyError when the error carries details that may embed
+// user-controlled text (e.g. a mount target path) which must not influence
+// classification.
+func IsMountBusyCauseError(err error) bool {
+	if err == nil {
+		return false
+	}
+	// A known errno is authoritative: only EBUSY is a busy failure, whatever
+	// text the message embeds.
+	var errno syscall.Errno
+	if errors.As(err, &errno) {
+		return errno == syscall.EBUSY
+	}
+	// Text fallback for unwrapped messages (`umount /mnt/x: device or resource
+	// busy`), ignoring quoted target paths.
+	msg := strings.ToLower(quotedErrorSegment.ReplaceAllString(err.Error(), `""`))
+	return strings.Contains(msg, "device or resource busy")
+}
+
 // IsMountBusyError reports whether err is the EBUSY mount failure raised when
 // the source device or the target path is already mounted (#1352, #1359).
 // Such failures are expected races and must skip quietly instead of
 // producing Sentry issues. Wrapped errors often keep the OS text in details
 // rather than in Error() itself, so details are scanned as well.
 func IsMountBusyError(err error) bool {
-	if err == nil {
-		return false
-	}
-	if errors.Is(err, syscall.EBUSY) {
-		return true
-	}
-	if strings.Contains(strings.ToLower(err.Error()), "device or resource busy") {
+	if IsMountBusyCauseError(err) {
 		return true
 	}
 	if detailed, ok := err.(withErrorDetails); ok {
