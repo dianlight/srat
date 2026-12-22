@@ -272,19 +272,41 @@ func (suite *VolumeMountManagerTestSuite) TestUnmount_ForceDetachesLazily() {
 	suite.False(md.IsMounted, "successful unmount must mark the mount point as unmounted")
 }
 
-// TestUnmount_NormalBusyErrorPropagates verifies the busy error from the
-// filesystem layer is surfaced to the caller for a normal unmount.
-func (suite *VolumeMountManagerTestSuite) TestUnmount_NormalBusyErrorPropagates() {
+// TestUnmount_GenericErrorPropagates verifies a non-busy error from the
+// filesystem layer is surfaced as ErrorUnmountFail for a normal unmount.
+func (suite *VolumeMountManagerTestSuite) TestUnmount_GenericErrorPropagates() {
 	md := suite.seedMountPoint()
 
 	mock.When(suite.mockFsSvc.UnmountPartition(
 		mock.AnyContext(), mock.Exact(md.Path), mock.Exact("ext4"), mock.Any[bool](), mock.Any[bool](),
 	)).
-		ThenReturn(errors.New("target is busy"))
+		ThenReturn(errors.New("i/o error while unmounting"))
 
 	errE := suite.mounter.Unmount(md, false)
 	suite.Require().Error(errE)
 	suite.ErrorIs(errE, dto.ErrorUnmountFail)
+	suite.NotErrorIs(errE, dto.ErrorUnmountBusy)
+	suite.True(md.IsMounted, "failed unmount must leave the mount point marked as mounted")
+}
+
+// TestUnmount_BusyClassifiedAsUnmountBusy verifies an EBUSY unmount failure
+// is classified as ErrorUnmountBusy with the actionable hint (#1808) instead
+// of the generic ErrorUnmountFail.
+func (suite *VolumeMountManagerTestSuite) TestUnmount_BusyClassifiedAsUnmountBusy() {
+	md := suite.seedMountPoint()
+
+	mock.When(suite.mockFsSvc.UnmountPartition(
+		mock.AnyContext(), mock.Exact(md.Path), mock.Exact("ext4"), mock.Any[bool](), mock.Any[bool](),
+	)).
+		ThenReturn(errors.New(`umount "/mnt/h6" flags 8: device or resource busy`))
+
+	errE := suite.mounter.Unmount(md, false)
+	suite.Require().Error(errE)
+	suite.ErrorIs(errE, dto.ErrorUnmountBusy)
+	suite.NotErrorIs(errE, dto.ErrorUnmountFail)
+	details := errors.Details(errE)
+	suite.Require().NotNil(details)
+	suite.Equal(dto.UnmountBusyHint, details["Detail"])
 	suite.True(md.IsMounted, "failed unmount must leave the mount point marked as mounted")
 }
 

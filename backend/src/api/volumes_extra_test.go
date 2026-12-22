@@ -58,6 +58,40 @@ func (suite *VolumeHandlerSuite) TestUmountVolumeSuccess() {
 	_ = mock.Verify(suite.mockVolumeSvc, matchers.Times(1)).UnmountVolume(mock.Any[string](), mock.Any[bool]())
 }
 
+// TestUmountVolumeBusyReturns409 verifies a busy unmount (#1808) is answered
+// with 409 and the actionable hint instead of a generic 406.
+func (suite *VolumeHandlerSuite) TestUmountVolumeBusyReturns409() {
+	ctrl := mock.NewMockController(suite.T())
+	vmock := mock.Mock[service.VolumeServiceInterface](ctrl)
+	mock.When(vmock.UnmountVolume(mock.Any[string](), mock.Any[bool]())).
+		ThenReturn(errors.WithDetails(dto.ErrorUnmountBusy, "Detail", dto.UnmountBusyHint))
+
+	h := api.NewVolumeHandler(vmock, suite.mockShareSvc, &dto.ContextState{})
+	_, apiInst := humatest.New(suite.T())
+	h.RegisterVolumeHandlers(apiInst)
+
+	resp := apiInst.Delete("/volume?mount_path=/mnt/HOME")
+	suite.Require().Equal(http.StatusConflict, resp.Code, "body: %s", resp.Body.String())
+	suite.Contains(resp.Body.String(), dto.UnmountBusyHint)
+}
+
+// TestUmountVolumeGenericFailureReturns406 keeps the non-busy failure
+// contract unchanged: generic unmount errors stay 406 with the detail.
+func (suite *VolumeHandlerSuite) TestUmountVolumeGenericFailureReturns406() {
+	ctrl := mock.NewMockController(suite.T())
+	vmock := mock.Mock[service.VolumeServiceInterface](ctrl)
+	mock.When(vmock.UnmountVolume(mock.Any[string](), mock.Any[bool]())).
+		ThenReturn(errors.WithDetails(dto.ErrorUnmountFail, "Detail", "boom"))
+
+	h := api.NewVolumeHandler(vmock, suite.mockShareSvc, &dto.ContextState{})
+	_, apiInst := humatest.New(suite.T())
+	h.RegisterVolumeHandlers(apiInst)
+
+	resp := apiInst.Delete("/volume?mount_path=/mnt/HOME")
+	suite.Require().Equal(http.StatusNotAcceptable, resp.Code, "body: %s", resp.Body.String())
+	suite.Contains(resp.Body.String(), "boom")
+}
+
 /*
 func (suite *VolumeHandlerSuite) TestEjectDiskSuccess() {
 	mock.When(suite.mockVolumeSvc.EjectDisk(mock.Any[string]())).ThenReturn(nil)

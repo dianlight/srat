@@ -274,6 +274,21 @@ export function parseVolumeApiError(err: unknown): ParsedVolumeApiError {
 }
 
 /**
+ * Reports whether a parsed unmount error means the volume is still busy
+ * (EBUSY / "device or resource busy", or the backend's busy hint, #1808).
+ * A busy unmount is an expected user condition: actionable message, no
+ * Sentry exception.
+ */
+export function isBusyUnmountError(parsed: ParsedVolumeApiError): boolean {
+  const text = `${parsed.detail ?? ""} ${parsed.message}`.toLowerCase();
+  return (
+    text.includes("device or resource busy") ||
+    text.includes("volume is in use") ||
+    text.includes("target is busy")
+  );
+}
+
+/**
  * Serializes an RTK error for Sentry context without producing "[Object]"
  * placeholders. JSON-safe, truncates long strings, preserves detail/message.
  */
@@ -443,6 +458,29 @@ export function requestUnmountVolume(args: {
       })
       .catch((err) => {
         const parsed = parseVolumeApiError(err);
+        const context = {
+          mountPath,
+          force,
+          device: partition.id ?? partition.legacy_device_name,
+          code: parsed.code,
+        };
+        // #1808: a busy mount is an expected user condition (volume still in
+        // use), not a system fault. Show how to proceed and keep only a
+        // breadcrumb so it does not open a Sentry issue.
+        if (isBusyUnmountError(parsed)) {
+          Sentry.addBreadcrumb({
+            category: "volume.unmount",
+            message: `Unmount busy ${displayName}`,
+            data: context,
+            level: "warning",
+          });
+          console.warn("Unmount blocked: volume is busy", context);
+          toast.error(
+            `Cannot unmount ${displayName}: the volume is in use. Close open files or shares and retry, or use Force Unmount.`,
+            { data: { error: err } },
+          );
+          return;
+        }
         const sentryError = new Error(
           `Unmount failed for ${displayName}: ${parsed.message}`,
         );
@@ -450,20 +488,13 @@ export function requestUnmountVolume(args: {
         Sentry.addBreadcrumb({
           category: "volume.unmount",
           message: `Unmount ${displayName}`,
-          data: {
-            mountPath,
-            force,
-            device: partition.id ?? partition.legacy_device_name,
-            code: parsed.code,
-          },
+          data: context,
           level: "error",
         });
         Sentry.captureException(sentryError, {
           contexts: {
             volume_unmount: {
-              mountPath,
-              force,
-              device: partition.id ?? partition.legacy_device_name,
+              ...context,
               ...serializeErrorForSentry(err),
             },
           },

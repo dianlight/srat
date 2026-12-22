@@ -10,6 +10,12 @@ type ErrorDataModel huma.ErrorModel
 var ErrorNotFound = errors.Base("Not Found")
 var ErrorMountFail = errors.Base("Mount Fail")
 var ErrorUnmountFail = errors.Base("Umount Fail")
+var ErrorUnmountBusy = errors.Base("Umount Busy")
+
+// UnmountBusyHint is the actionable user-facing message returned when a
+// volume cannot be unmounted because it is still in use (EBUSY, #1808).
+const UnmountBusyHint = "Volume is in use: close open files or shares and retry, or use Force Unmount"
+
 var ErrorDeviceNotFound = errors.Base("Device not found")
 var ErrorDeviceAccess = errors.Base("Device access error")
 var ErrorUnknownFilesystem = errors.Base("Unknown filesystem type")

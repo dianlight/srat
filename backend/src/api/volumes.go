@@ -144,6 +144,11 @@ func (self *VolumeHandler) UmountVolume(ctx context.Context, input *struct {
 		if errors.Is(err, dto.ErrorHAManagedVolume) {
 			return nil, huma.Error409Conflict("Volume is managed by Home Assistant; unmount it in Settings > System > Storage", err)
 		}
+		// #1808: busy unmount is an expected user condition -> 409 with an
+		// actionable message instead of a generic 406.
+		if errors.Is(err, dto.ErrorUnmountBusy) {
+			return nil, huma.Error409Conflict(dto.UnmountBusyHint, err)
+		}
 		return nil, huma.Error406NotAcceptable(fmt.Sprintf("%#v", err.Details()["Detail"]), err)
 	}
 

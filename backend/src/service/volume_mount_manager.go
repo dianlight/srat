@@ -259,6 +259,14 @@ func (m *volumeMountManager) Unmount(md *dto.MountPointData, force bool) errors.
 	//   no flags (fails on busy, surfacing the real error), and a force
 	//   unmount detaches lazily (guaranteed to succeed).
 	if unmountErr := m.fsService.UnmountPartition(m.ctx, md.Path, fsType, false, force); unmountErr != nil {
+		// #1808: a busy mount (EBUSY) is an expected user/environment
+		// condition, not a system fault. Classify it so the API can answer
+		// with an actionable message and clients can avoid Sentry noise.
+		if osutil.IsMountBusyError(unmountErr) {
+			slog.WarnContext(m.ctx, "Unmount blocked: volume is busy", "path", md.Path, "err", unmountErr)
+			return errors.WithDetails(dto.ErrorUnmountBusy,
+				"Detail", dto.UnmountBusyHint, "Path", md.Path, "Error", unmountErr)
+		}
 		slog.ErrorContext(m.ctx, "Failed to unmount volume", "path", md.Path, "err", unmountErr)
 		return errors.WithDetails(dto.ErrorUnmountFail,
 			"Detail", unmountErr.Error(), "Path", md.Path, "Error", unmountErr)
