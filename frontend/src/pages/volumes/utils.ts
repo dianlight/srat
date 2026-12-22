@@ -296,6 +296,21 @@ export function isBusyUnmountError(parsed: ParsedVolumeApiError): boolean {
 }
 
 /**
+ * Reports whether a parsed mount error means the target path is already
+ * mounted (#1822). The backend answers HTTP 409 with detail "Volume is
+ * already mounted" (or "Device is already mounted") for this expected,
+ * idempotent condition. Quoted target paths are ignored so a mount path
+ * that merely contains "already mounted" wording is never misclassified.
+ */
+export function isAlreadyMountedError(parsed: ParsedVolumeApiError): boolean {
+  if (parsed.status !== 409) return false;
+  const text = `${parsed.detail ?? ""} ${parsed.message}`
+    .toLowerCase()
+    .replace(QUOTED_ERROR_SEGMENT, '""');
+  return text.includes("already mounted");
+}
+
+/**
  * Serializes an RTK error for Sentry context without producing "[Object]"
  * placeholders. JSON-safe, truncates long strings, preserves detail/message.
  */
