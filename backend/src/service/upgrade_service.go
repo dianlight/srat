@@ -803,8 +803,6 @@ func (self *UpgradeService) downloadAssetWithRetry(asset dto.BinaryAsset) (*http
 		cloned.DialContext = (&net.Dialer{Timeout: downloadDialTimeout, KeepAlive: 30 * time.Second}).DialContext
 		cloned.TLSHandshakeTimeout = downloadTLSHandshakeTimeout
 		cloned.ResponseHeaderTimeout = downloadResponseHeaderTimeout
-		cloned.IdleConnTimeout = 90 * time.Second
-		cloned.ExpectContinueTimeout = time.Second
 		transport = cloned
 	}
 	client := &http.Client{Transport: transport}
@@ -843,8 +841,8 @@ func (self *UpgradeService) downloadAssetWithRetry(asset dto.BinaryAsset) (*http
 			return resp, nil
 		}
 
-		// Drain a little before closing so a retried connection can be reused.
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+		// Do not drain the error body: with no overall client timeout a stalled
+		// body could block forever, and the client is discarded after this call.
 		_ = resp.Body.Close()
 		lastErr = errors.Errorf("received status code %d from %s", resp.StatusCode, asset.BrowserDownloadURL)
 		if !isRetryableDownloadStatus(resp.StatusCode) {
@@ -852,9 +850,6 @@ func (self *UpgradeService) downloadAssetWithRetry(asset dto.BinaryAsset) (*http
 		}
 	}
 
-	if lastErr == nil {
-		lastErr = errors.New("no download attempt was made")
-	}
 	return nil, errors.WithMessage(lastErr, "failed to download asset")
 }
 
