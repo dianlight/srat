@@ -2,13 +2,17 @@ import * as Sentry from "@sentry/react";
 import { useConfirm } from "material-ui-confirm";
 import { useCallback } from "react";
 import { toast } from "react-toastify";
+
 import {
   type MountPointData,
   type Partition,
+  sratApi,
   usePostApiVolumeMountMutation,
 } from "../../../store/sratApi";
+import { useAppDispatch } from "../../../store/store";
 import {
   extractSuggestedMountPath,
+  isAlreadyMountedError,
   parseVolumeApiError,
   serializeErrorForSentry,
 } from "../utils";
@@ -45,6 +49,7 @@ export function useMountVolume({
   onCleared,
 }: UseMountVolumeParams = {}): UseMountVolumeResult {
   const confirm = useConfirm();
+  const dispatch = useAppDispatch();
   const [mountVolume, mountResult] = usePostApiVolumeMountMutation();
 
   const onSubmitMountVolume = useCallback(
@@ -132,6 +137,39 @@ export function useMountVolume({
           .catch((err): Promise<void> => {
             const errorData = err?.data || {};
             const suggested = extractSuggestedMountPath(errorData);
+            // #1822: an already-mounted path is an expected, idempotent state.
+            // Treat it as a non-error: refresh volume state, show an
+            // informational notice, and never capture to Sentry.
+            const alreadyParsed =
+              errorData && typeof errorData === "object"
+                ? parseVolumeApiError({
+                    data: errorData,
+                    status: (err as { status?: unknown })?.status,
+                  })
+                : parseVolumeApiError(err);
+            if (isAlreadyMountedError(alreadyParsed)) {
+              const path = payload.path;
+              Sentry.addBreadcrumb({
+                category: "volume.mount",
+                message: `Mount already active ${path ?? "unknown path"}`,
+                data: {
+                  path,
+                  root: submitData.root,
+                  device: selectedPartition?.id,
+                  code: alreadyParsed.code,
+                },
+                level: "warning",
+              });
+              console.warn("Mount skipped: volume is already mounted", {
+                path,
+                device: selectedPartition?.id,
+              });
+              toast.info(
+                `Volume ${path ?? "unknown path"} is already mounted.`,
+              );
+              dispatch(sratApi.util.invalidateTags(["volume"]));
+              return Promise.resolve();
+            }
             if (
               allowSuggestionRetry &&
               suggested &&
@@ -170,7 +208,7 @@ export function useMountVolume({
         onCleared?.();
       }
     },
-    [confirm, mountVolume, onCleared, selectedPartition],
+    [confirm, dispatch, mountVolume, onCleared, selectedPartition],
   );
 
   return { onSubmitMountVolume, isMounting: mountResult.isLoading };
