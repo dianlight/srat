@@ -35,7 +35,7 @@ bun = "github:oven-sh/bun"
 go = "1.27.5"
 act = "0.2.99"
 vale = "3.32.0"
-markdownlint-cli2 = "0.24.2"
+markdownlint-cli2 = "0.25.0"
 "npm:doctoc" = "2.5.0"
 "npm:@fission-ai/openspec" = "2.4.1"
 # Bun 1.5 (canary channel) ships built-in `bun lint`, `bun fmt` and `bun check`.
