@@ -275,17 +275,17 @@ export function parseVolumeApiError(err: unknown): ParsedVolumeApiError {
 
 /**
  * Reports whether a parsed unmount error means the volume is still busy
- * (EBUSY / "device or resource busy", or the backend's busy hint, #1808).
- * A busy unmount is an expected user condition: actionable message, no
- * Sentry exception.
+ * (#1808). Only reliable evidence counts: the new backend's 409 with the
+ * stable busy hint, or the legacy 406 whose umount errno text follows the
+ * flags field (so a mount path that merely contains busy wording is never
+ * classified as busy and keeps its normal diagnostic path).
  */
 export function isBusyUnmountError(parsed: ParsedVolumeApiError): boolean {
   const text = `${parsed.detail ?? ""} ${parsed.message}`.toLowerCase();
-  return (
-    text.includes("device or resource busy") ||
-    text.includes("volume is in use") ||
-    text.includes("target is busy")
-  );
+  if (parsed.status === 409 && text.includes("volume is in use")) {
+    return true;
+  }
+  return /flags \d+: device or resource busy/.test(text);
 }
 
 /**

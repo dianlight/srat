@@ -310,6 +310,24 @@ func (suite *VolumeMountManagerTestSuite) TestUnmount_BusyClassifiedAsUnmountBus
 	suite.True(md.IsMounted, "failed unmount must leave the mount point marked as mounted")
 }
 
+// TestUnmount_TargetTextDoesNotClassifyBusy verifies the busy classification
+// ignores the mount target metadata: a non-busy failure whose path contains
+// busy wording must stay ErrorUnmountFail (#1808 review).
+func (suite *VolumeMountManagerTestSuite) TestUnmount_TargetTextDoesNotClassifyBusy() {
+	md := suite.seedMountPoint()
+
+	mock.When(suite.mockFsSvc.UnmountPartition(
+		mock.AnyContext(), mock.Exact(md.Path), mock.Exact("ext4"), mock.Any[bool](), mock.Any[bool](),
+	)).
+		ThenReturn(errors.WithDetails(errors.New("permission denied"),
+			"Target", "/mnt/device or resource busy", "Force", false, "Lazy", false))
+
+	errE := suite.mounter.Unmount(md, false)
+	suite.Require().Error(errE)
+	suite.ErrorIs(errE, dto.ErrorUnmountFail)
+	suite.NotErrorIs(errE, dto.ErrorUnmountBusy)
+}
+
 // TestUnmount_NilMountPoint verifies a nil mount point is rejected.
 func (suite *VolumeMountManagerTestSuite) TestUnmount_NilMountPoint() {
 	errE := suite.mounter.Unmount(nil, false)

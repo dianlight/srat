@@ -339,19 +339,28 @@ type withErrorDetails interface {
 	Details() map[string]interface{}
 }
 
-// IsMountBusyError reports whether err is the EBUSY mount failure raised when
-// the source device or the target path is already mounted (#1352, #1359).
-// Such failures are expected races and must skip quietly instead of
-// producing Sentry issues. Wrapped errors often keep the OS text in details
-// rather than in Error() itself, so details are scanned as well.
-func IsMountBusyError(err error) bool {
+// IsMountBusyCauseError reports whether err itself (its chain and message,
+// not attached metadata) is the EBUSY busy failure. Prefer it over
+// IsMountBusyError when the error carries details that may embed
+// user-controlled text (e.g. a mount target path) which must not influence
+// classification.
+func IsMountBusyCauseError(err error) bool {
 	if err == nil {
 		return false
 	}
 	if errors.Is(err, syscall.EBUSY) {
 		return true
 	}
-	if strings.Contains(strings.ToLower(err.Error()), "device or resource busy") {
+	return strings.Contains(strings.ToLower(err.Error()), "device or resource busy")
+}
+
+// IsMountBusyError reports whether err is the EBUSY mount failure raised when
+// the source device or the target path is already mounted (#1352, #1359).
+// Such failures are expected races and must skip quietly instead of
+// producing Sentry issues. Wrapped errors often keep the OS text in details
+// rather than in Error() itself, so details are scanned as well.
+func IsMountBusyError(err error) bool {
+	if IsMountBusyCauseError(err) {
 		return true
 	}
 	if detailed, ok := err.(withErrorDetails); ok {

@@ -262,7 +262,9 @@ func (m *volumeMountManager) Unmount(md *dto.MountPointData, force bool) errors.
 		// #1808: a busy mount (EBUSY) is an expected user/environment
 		// condition, not a system fault. Classify it so the API can answer
 		// with an actionable message and clients can avoid Sentry noise.
-		if osutil.IsMountBusyError(unmountErr) {
+		// Use the cause-only predicate: unmountErr carries the target path
+		// as metadata, and path text must not influence classification.
+		if osutil.IsMountBusyCauseError(unmountErr) {
 			slog.WarnContext(m.ctx, "Unmount blocked: volume is busy", "path", md.Path, "err", unmountErr)
 			return errors.WithDetails(dto.ErrorUnmountBusy,
 				"Detail", dto.UnmountBusyHint, "Path", md.Path, "Error", unmountErr)

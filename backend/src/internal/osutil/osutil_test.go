@@ -142,6 +142,17 @@ func TestIsMountBusyErrorDetails(t *testing.T) {
 		apperrors.New("mount failed"), "Error", apperrors.New("no such device"))))
 }
 
+// TestIsMountBusyCauseError verifies the cause-only predicate ignores
+// metadata text (e.g. a target path) when classifying a busy failure.
+func TestIsMountBusyCauseError(t *testing.T) {
+	assert.False(t, IsMountBusyCauseError(nil))
+	assert.True(t, IsMountBusyCauseError(syscall.EBUSY))
+	assert.True(t, IsMountBusyCauseError(apperrors.New("umount /mnt/x: device or resource busy")))
+	assert.False(t, IsMountBusyCauseError(apperrors.New("permission denied")))
+	assert.False(t, IsMountBusyCauseError(tozderrors.WithDetails(
+		apperrors.New("permission denied"), "Target", "/mnt/device or resource busy")))
+}
+
 func (suite *OsutilSuite) TestParseHelpers() {
 	t := suite.T()
 	opts := parseOptions("rw,noatime,uid=1000")

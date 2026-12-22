@@ -519,21 +519,36 @@ describe("volumes utils", () => {
     it("classifies busy unmount errors (#1808)", async () => {
       const { isBusyUnmountError } = await import("../utils");
 
-      expect(
-        isBusyUnmountError({
-          message: `umount "/mnt/HOME" flags 8: device or resource busy`,
-          code: 406,
-          errorData: {},
-        }),
-      ).toBe(true);
+      // New backend: 409 with the stable busy hint.
       expect(
         isBusyUnmountError({
           message:
             "Volume is in use: close open files or shares and retry, or use Force Unmount",
           code: 409,
+          status: 409,
           errorData: {},
         }),
       ).toBe(true);
+      // Legacy backend: 406 with the umount errno text after the flags field.
+      expect(
+        isBusyUnmountError({
+          message: `umount "/mnt/HOME" flags 8: device or resource busy`,
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(true);
+      // Busy wording from the mount path is not reliable evidence: a generic
+      // failure must keep its diagnostic path.
+      expect(
+        isBusyUnmountError({
+          message:
+            'open "/mnt/device or resource busy/data": permission denied',
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(false);
       expect(
         isBusyUnmountError({ message: "boom", code: 500, errorData: {} }),
       ).toBe(false);
