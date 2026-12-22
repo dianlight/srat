@@ -1,6 +1,7 @@
 package osutil
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"syscall"
@@ -151,6 +152,16 @@ func TestIsMountBusyCauseError(t *testing.T) {
 	assert.False(t, IsMountBusyCauseError(apperrors.New("permission denied")))
 	assert.False(t, IsMountBusyCauseError(tozderrors.WithDetails(
 		apperrors.New("permission denied"), "Target", "/mnt/device or resource busy")))
+
+	// A known errno is authoritative, even when the quoted target embeds
+	// errno-like text (u-root renders the target with %q).
+	assert.False(t, IsMountBusyCauseError(
+		fmt.Errorf(`umount "/mnt/device or resource busy" flags 8: %w`, syscall.EINVAL)))
+	assert.True(t, IsMountBusyCauseError(
+		fmt.Errorf(`umount "/mnt/x" flags 1a: %w`, syscall.EBUSY)))
+	// Text fallback (no errno in the chain) ignores the quoted target.
+	assert.False(t, IsMountBusyCauseError(
+		apperrors.New(`umount "/mnt/device or resource busy" flags 8: permission denied`)))
 }
 
 func (suite *OsutilSuite) TestParseHelpers() {

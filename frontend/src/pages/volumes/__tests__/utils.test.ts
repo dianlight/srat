@@ -529,10 +529,19 @@ describe("volumes utils", () => {
           errorData: {},
         }),
       ).toBe(true);
-      // Legacy backend: 406 with the umount errno text after the flags field.
+      // Legacy backend: 406 with the umount errno text after the flags field
+      // (flags are hexadecimal).
       expect(
         isBusyUnmountError({
           message: `umount "/mnt/HOME" flags 8: device or resource busy`,
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(true);
+      expect(
+        isBusyUnmountError({
+          message: `umount "/mnt/HOME" flags 1a: device or resource busy`,
           code: 406,
           status: 406,
           errorData: {},
@@ -544,6 +553,14 @@ describe("volumes utils", () => {
         isBusyUnmountError({
           message:
             'open "/mnt/device or resource busy/data": permission denied',
+          code: 406,
+          status: 406,
+          errorData: {},
+        }),
+      ).toBe(false);
+      expect(
+        isBusyUnmountError({
+          message: `umount "/mnt/flags 8: device or resource busy" flags 8: invalid argument`,
           code: 406,
           status: 406,
           errorData: {},
