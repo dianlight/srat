@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -15,6 +16,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"github.com/Masterminds/semver/v3"
@@ -738,6 +740,124 @@ func (self *UpgradeService) extractFile(f *zip.File, dest string) (*UpdateFile, 
 	}, errors.WithStack(err)
 }
 
+const (
+	// downloadMaxAttempts bounds how many times one asset download is tried.
+	downloadMaxAttempts = 3
+	// downloadDialTimeout bounds connection establishment for asset downloads.
+	downloadDialTimeout = 30 * time.Second
+	// downloadTLSHandshakeTimeout bounds the TLS handshake.
+	downloadTLSHandshakeTimeout = 30 * time.Second
+	// downloadResponseHeaderTimeout bounds the wait for response headers.
+	downloadResponseHeaderTimeout = 30 * time.Second
+)
+
+// downloadRetryBaseDelay is the initial backoff between asset download
+// attempts; it doubles on each retry. It is a var so tests can shorten it.
+var downloadRetryBaseDelay = 2 * time.Second
+
+// MockDownloadRetryBaseDelay overrides the download retry backoff in tests and
+// returns a function that restores the previous value.
+func MockDownloadRetryBaseDelay(delay time.Duration) (restore func()) {
+	previous := downloadRetryBaseDelay
+	downloadRetryBaseDelay = delay
+	return func() { downloadRetryBaseDelay = previous }
+}
+
+// isRetryableDownloadStatus reports whether an HTTP status is transient and
+// worth retrying: server errors and rate limiting.
+func isRetryableDownloadStatus(statusCode int) bool {
+	return statusCode == http.StatusTooManyRequests || statusCode >= http.StatusInternalServerError
+}
+
+// isRetryableDownloadError reports whether a download error is transient:
+// timeouts and temporary network failures such as connection resets.
+func isRetryableDownloadError(err error) bool {
+	if err == nil || errors.Is(err, context.Canceled) {
+		return false
+	}
+	if errors.Is(err, context.DeadlineExceeded) {
+		return true
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return true
+	}
+	return errors.Is(err, syscall.ECONNRESET) ||
+		errors.Is(err, syscall.ECONNREFUSED) ||
+		errors.Is(err, syscall.ECONNABORTED) ||
+		errors.Is(err, io.ErrUnexpectedEOF)
+}
+
+// downloadAssetWithRetry downloads the asset, retrying transient network
+// failures and retryable HTTP statuses with bounded exponential backoff. On
+// success the returned response has status 200 and the caller must close its
+// body.
+func (self *UpgradeService) downloadAssetWithRetry(asset dto.BinaryAsset) (*http.Response, errors.E) {
+	// Bound the connect/TLS/header phases with transport timeouts. There is
+	// deliberately no overall http.Client.Timeout: a large asset may take a
+	// long time to stream on a slow link. Derive from http.DefaultTransport so
+	// proxy settings and in-process transport overrides keep working.
+	transport := http.DefaultTransport
+	if defaultTransport, ok := transport.(*http.Transport); ok {
+		cloned := defaultTransport.Clone()
+		cloned.DialContext = (&net.Dialer{Timeout: downloadDialTimeout, KeepAlive: 30 * time.Second}).DialContext
+		cloned.TLSHandshakeTimeout = downloadTLSHandshakeTimeout
+		cloned.ResponseHeaderTimeout = downloadResponseHeaderTimeout
+		cloned.IdleConnTimeout = 90 * time.Second
+		cloned.ExpectContinueTimeout = time.Second
+		transport = cloned
+	}
+	client := &http.Client{Transport: transport}
+	defer client.CloseIdleConnections()
+
+	var lastErr error
+	for attempt := 1; attempt <= downloadMaxAttempts; attempt++ {
+		if attempt > 1 {
+			backoff := downloadRetryBaseDelay << (attempt - 2)
+			slog.WarnContext(self.ctx, "Retrying asset download", "asset_name", asset.Name, "attempt", attempt, "max_attempts", downloadMaxAttempts, "backoff", backoff, "err", lastErr)
+			timer := time.NewTimer(backoff)
+			select {
+			case <-self.ctx.Done():
+				timer.Stop()
+				return nil, errors.WithMessage(self.ctx.Err(), "download cancelled while waiting to retry")
+			case <-timer.C:
+			}
+		}
+
+		// Build a fresh request per attempt: an http.Request is single-use.
+		req, err := http.NewRequestWithContext(self.ctx, http.MethodGet, asset.BrowserDownloadURL, nil)
+		if err != nil {
+			return nil, errors.WithMessagef(err, "failed to create request for %s", asset.BrowserDownloadURL)
+		}
+
+		resp, err := client.Do(req) // #nosec G704
+		if err != nil {
+			lastErr = err
+			if !isRetryableDownloadError(err) {
+				break
+			}
+			continue
+		}
+
+		if resp.StatusCode == http.StatusOK {
+			return resp, nil
+		}
+
+		// Drain a little before closing so a retried connection can be reused.
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+		_ = resp.Body.Close()
+		lastErr = errors.Errorf("received status code %d from %s", resp.StatusCode, asset.BrowserDownloadURL)
+		if !isRetryableDownloadStatus(resp.StatusCode) {
+			break
+		}
+	}
+
+	if lastErr == nil {
+		lastErr = errors.New("no download attempt was made")
+	}
+	return nil, errors.WithMessage(lastErr, "failed to download asset")
+}
+
 // DownloadAndExtractBinaryAsset downloads the binary asset from the given URL, extracts it to a UpdateDataDir, and returns the UpdatePackage to the extracted executable.
 func (self *UpgradeService) DownloadAndExtractBinaryAsset(asset dto.BinaryAsset) (*UpdatePackage, errors.E) {
 	slog.InfoContext(self.ctx, "Starting download and extraction", "asset_name", asset.Name, "download_url", asset.BrowserDownloadURL)
@@ -752,26 +872,12 @@ func (self *UpgradeService) DownloadAndExtractBinaryAsset(asset dto.BinaryAsset)
 		return nil, errWrapped
 	}
 
-	req, err := http.NewRequestWithContext(self.ctx, http.MethodGet, asset.BrowserDownloadURL, nil)
-	if err != nil {
-		errWrapped := errors.Wrapf(err, "failed to create request for %s", asset.BrowserDownloadURL)
-		self.notifyClient(dto.UpdateProgress{ProgressStatus: dto.UpdateProcessStates.UPDATESTATUSERROR, ErrorMessage: errWrapped.Error()})
-		return nil, errWrapped
-	}
-
-	resp, err := http.DefaultClient.Do(req) // #nosec G704
-	if err != nil {
-		errWrapped := errors.Wrapf(err, "failed to download asset from %s", asset.BrowserDownloadURL)
-		self.notifyClient(dto.UpdateProgress{ProgressStatus: dto.UpdateProcessStates.UPDATESTATUSERROR, ErrorMessage: errWrapped.Error()})
-		return nil, errWrapped
+	resp, dlErr := self.downloadAssetWithRetry(asset)
+	if dlErr != nil {
+		self.notifyClient(dto.UpdateProgress{ProgressStatus: dto.UpdateProcessStates.UPDATESTATUSERROR, ErrorMessage: dlErr.Error()})
+		return nil, dlErr
 	}
 	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		errWrapped := errors.Errorf("failed to download asset: received status code %d from %s", resp.StatusCode, asset.BrowserDownloadURL)
-		self.notifyClient(dto.UpdateProgress{ProgressStatus: dto.UpdateProcessStates.UPDATESTATUSERROR, ErrorMessage: errWrapped.Error()})
-		return nil, errWrapped
-	}
 
 	size := uint64(resp.ContentLength)
 	tracker := &progressTracker{
