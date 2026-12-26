@@ -155,7 +155,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
-          version: "2026.12.15"
+          version: "2026.12.16"
           install: true
           experimental: true
 
@@ -172,7 +172,7 @@ jobs:
           path: oauth_broker/coverage/lcov.info
 
       - name: Upload to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./oauth_broker/coverage/lcov.info
@@ -229,7 +229,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
-          version: "2026.12.15"
+          version: "2026.12.16"
           install: true
           experimental: true
 
