@@ -34,7 +34,7 @@ bun = "github:oven-sh/bun"
 [tools]
 go = "1.27.5"
 act = "0.2.99"
-vale = "3.32.0"
+vale = "3.33.1"
 markdownlint-cli2 = "0.25.0"
 "npm:doctoc" = "2.5.0"
 "npm:@fission-ai/openspec" = "2.4.2"
