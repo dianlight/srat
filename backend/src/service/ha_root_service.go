@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"log/slog"
 	"sync"
 	"time"
 
@@ -9,6 +10,7 @@ import (
 	"go.uber.org/fx"
 
 	"github.com/dianlight/srat/dto"
+	"github.com/dianlight/srat/events"
 	"github.com/dianlight/srat/homeassistant/root"
 	gocache "github.com/patrickmn/go-cache"
 )
@@ -43,15 +45,43 @@ type HaRootServiceParams struct {
 	ApiContextCancel context.CancelFunc
 	Client           root.ClientWithResponsesInterface `optional:"true"`
 	State            *dto.ContextState
+	EventBus         events.EventBusInterface `optional:"true"`
 }
 
-func NewHaRootService(in HaRootServiceParams) HaRootServiceInterface {
-	return &HaRootService{
+func NewHaRootService(lc fx.Lifecycle, in HaRootServiceParams) HaRootServiceInterface {
+	s := &HaRootService{
 		apiContext:       in.ApiContext,
 		apiContextCancel: in.ApiContextCancel,
 		client:           in.Client,
 		state:            in.State,
 	}
+	if in.EventBus != nil {
+		unsubscribe := s.subscribeVersionRefresh(in.EventBus)
+		lc.Append(fx.Hook{
+			OnStop: func(context.Context) error {
+				unsubscribe()
+				return nil
+			},
+		})
+	}
+	return s
+}
+
+// subscribeVersionRefresh flushes the cached /info response and re-checks the
+// detected versions when Home Assistant reports STARTED. A HA upgrade can flip
+// the HA-native storage capability, and the cache lives 24 hours otherwise.
+// It returns the unsubscribe function.
+func (s *HaRootService) subscribeVersionRefresh(eventBus events.EventBusInterface) func() {
+	return eventBus.OnHomeAssistant(func(ctx context.Context, event events.HomeAssistantEvent) errors.E {
+		if event.Type != events.EventTypes.START {
+			return nil
+		}
+		FlushHaRootSystemInfoCache()
+		if _, err := s.GetSystemInfo(); err != nil {
+			slog.DebugContext(ctx, "ha_root_service: version re-check after HA start failed", "error", err)
+		}
+		return nil
+	})
 }
 
 func (s *HaRootService) GetSystemInfo() (*root.SystemInfo, error) {
@@ -64,6 +94,7 @@ func (s *HaRootService) GetSystemInfo() (*root.SystemInfo, error) {
 
 	// Try cache first
 	if cached, found := getCachedSystemInfo(); found {
+		s.applySystemInfo(cached)
 		return cached, nil
 	}
 	if s.client == nil {
@@ -77,7 +108,27 @@ func (s *HaRootService) GetSystemInfo() (*root.SystemInfo, error) {
 		return nil, errors.Errorf("Error getting system info from ha_root: %d", resp.StatusCode())
 	}
 	setCachedSystemInfo(resp.JSON200.Data)
+	s.applySystemInfo(resp.JSON200.Data)
 	return resp.JSON200.Data, nil
+}
+
+// applySystemInfo stores the Supervisor and Core versions reported by the
+// /info endpoint so capabilities and the storage-mode resolver can gate on
+// them. Missing fields keep the previously known value.
+func (s *HaRootService) applySystemInfo(info *root.SystemInfo) {
+	if s == nil || s.state == nil || info == nil {
+		return
+	}
+	if info.Supervisor != nil {
+		s.state.SupervisorVersion = info.Supervisor
+	}
+	if info.Homeassistant != nil {
+		s.state.HACoreVersion = info.Homeassistant
+	}
+	slog.Debug("ha_root_service: detected Home Assistant versions",
+		"supervisor", s.state.SupervisorVersion,
+		"core", s.state.EffectiveHACoreVersion(),
+		"ha_native_storage_supported", s.state.HaNativeStorageSupported())
 }
 
 func (s *HaRootService) GetAvailableUpdates() ([]root.UpdateItem, error) {
@@ -146,4 +197,11 @@ func getCachedSystemInfo() (*root.SystemInfo, bool) {
 
 func setCachedSystemInfo(info *root.SystemInfo) {
 	haRootSystemInfoCache.Set(haRootSystemInfoCacheKey, info, haRootSystemInfoCacheExpiry)
+}
+
+// FlushHaRootSystemInfoCache drops the cached Supervisor /info response. It is
+// called when Home Assistant reports STARTED so a version upgrade is picked up
+// immediately instead of after the 24-hour expiry.
+func FlushHaRootSystemInfoCache() {
+	haRootSystemInfoCache.Flush()
 }

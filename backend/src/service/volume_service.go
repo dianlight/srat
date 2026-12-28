@@ -90,6 +90,8 @@ type VolumeServiceProps struct {
 	EventBus          events.EventBusInterface
 	Mounter           VolumeMountManagerInterface
 	Disks             *dto.DiskMap
+	SupervisorService SupervisorServiceInterface `optional:"true"`
+	SettingService    SettingServiceInterface    `optional:"true"`
 }
 
 func NewVolumeService(
@@ -112,13 +114,24 @@ func NewVolumeService(
 	mountRepo := repository.NewMountPointPathRepository(in.Db)
 	p.repo = volume.NewMountRepository(in.Ctx, mountRepo, in.Disks, in.EventBus)
 	p.orchestrator = volume.NewMountOrchestrator(volume.OrchestratorParams{
-		Ctx:        in.Ctx,
-		Disks:      in.Disks,
-		Filesystem: in.FilesystemService,
-		Mounter:    in.Mounter,
-		HA:         in.HAService,
-		EventBus:   in.EventBus,
-		Repo:       mountRepo,
+		Ctx:           in.Ctx,
+		Disks:         in.Disks,
+		Filesystem:    in.FilesystemService,
+		Mounter:       in.Mounter,
+		HA:            in.HAService,
+		EventBus:      in.EventBus,
+		Repo:          mountRepo,
+		HAProvisioner: in.SupervisorService,
+		HaNativeStorage: func() (dto.HaNativeStorageMode, bool) {
+			supported := in.State != nil && in.State.HaNativeStorageSupported()
+			mode := dto.HaNativeStorageModeAuto
+			if in.SettingService != nil {
+				if settings, err := in.SettingService.Load(); err == nil && settings != nil {
+					mode = settings.HaNativeStorageMode
+				}
+			}
+			return mode, supported
+		},
 		ProtectedMode: func() bool {
 			return in.State.ProtectedMode
 		},

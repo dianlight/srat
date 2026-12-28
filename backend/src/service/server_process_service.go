@@ -554,7 +554,7 @@ func (self *ServerService) jSONFromDatabase() (tconfig config.Config, err errors
 			continue
 		}
 		if share.MountPointData != nil && share.MountPointData.Partition == nil {
-			enrichSharePartitionFromCache(&share, self.disks)
+			enrichSharePartitionFromCache(&share, self.disks, self.haNativeStorageMode())
 		}
 		dbs := dbom.ExportedShare{}
 		err = self.dbomConv.SharedResourceToExportedShare(share, &dbs)
@@ -736,6 +736,19 @@ func (self *ServerService) writeSambaUsersMapConfig(ctx context.Context) errors.
 	return nil
 }
 
+// haNativeStorageMode resolves the configured storage mode best-effort,
+// defaulting to auto (HA path guard on) when settings are unavailable.
+func (self *ServerService) haNativeStorageMode() dto.HaNativeStorageMode {
+	if self.setting_service == nil {
+		return dto.HaNativeStorageModeAuto
+	}
+	settings, err := self.setting_service.Load()
+	if err != nil || settings == nil {
+		return dto.HaNativeStorageModeAuto
+	}
+	return settings.HaNativeStorageMode
+}
+
 func (self *ServerService) recoverMediaUsageSymlinks(ctx context.Context, linkRoot string) errors.E {
 	if strings.TrimSpace(linkRoot) == "" {
 		return nil
@@ -764,6 +777,22 @@ func (self *ServerService) recoverMediaUsageSymlinks(ctx context.Context, linkRo
 			continue
 		}
 
+		linkPath := filepath.Join(linkRoot, share.Name)
+		// Home Assistant already exposes HA-backed disks under /media; a
+		// symlink left by a previous local mount of the same disk would point
+		// into the HA mount, so skip creation and remove it.
+		if share.MountPointData.IsHAMounted || share.MountPointData.HaMountName != nil ||
+			(share.Status != nil && share.Status.IsHAMounted) {
+			if info, lstatErr := os.Lstat(linkPath); lstatErr == nil && info.Mode()&os.ModeSymlink != 0 {
+				if removeErr := os.Remove(linkPath); removeErr != nil {
+					slog.WarnContext(ctx, "Failed to remove stale media symlink for HA-backed mount", "share", share.Name, "link", linkPath, "err", removeErr)
+				} else {
+					slog.InfoContext(ctx, "Removed stale media symlink for HA-backed mount", "share", share.Name, "link", linkPath)
+				}
+			}
+			continue
+		}
+
 		// A subfolder share (issue #184) links only its folder.
 		targetPath := dto.ShareDirectory(share.MountPointData.Path, share.SubfolderOrRoot())
 		if !filepath.IsAbs(targetPath) {
@@ -776,7 +805,7 @@ func (self *ServerService) recoverMediaUsageSymlinks(ctx context.Context, linkRo
 			continue
 		}
 
-		linkPath := filepath.Join(linkRoot, share.Name)
+		linkPath = filepath.Join(linkRoot, share.Name)
 		if info, lstatErr := os.Lstat(linkPath); lstatErr == nil {
 			if info.Mode()&os.ModeSymlink == 0 {
 				slog.WarnContext(ctx, "Skipping media symlink recovery because destination exists and is not a symlink", "share", share.Name, "link", linkPath)
@@ -1002,7 +1031,7 @@ func (self *ServerService) writeNFSConfig(ctx context.Context) errors.E {
 		path = dto.ShareDirectory(path, share.SubfolderOrRoot())
 
 		if share.MountPointData.Partition == nil {
-			enrichSharePartitionFromCache(&share, self.disks)
+			enrichSharePartitionFromCache(&share, self.disks, self.haNativeStorageMode())
 		}
 
 		// Skip if mount point data fs is not exportable (e.g. apfs)

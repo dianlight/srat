@@ -1,9 +1,12 @@
 import {
+  Alert,
   Box,
+  Chip,
   FormControlLabel,
   Paper,
   Stack,
   Switch,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { useConfirm } from "material-ui-confirm";
@@ -17,10 +20,13 @@ import { type LocationState, TabIDs } from "../../store/locationState";
 import {
   type Disk,
   type FilesystemState,
+  Ha_native_storage_mode,
   type MountPointData,
   type Partition,
   sratApi,
+  type SystemCapabilities,
   useDeleteApiVolumeMutation,
+  useGetApiCapabilitiesQuery,
   usePatchApiVolumeSettingsMutation,
 } from "../../store/sratApi";
 import { useAppDispatch } from "../../store/store";
@@ -53,6 +59,15 @@ export function Volumes({ initialDisks }: { initialDisks?: Disk[] } = {}) {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const volumeHook = useVolume();
+  const { data: capabilities } = useGetApiCapabilitiesQuery();
+  const haStorageSupported = Boolean(
+    (capabilities as SystemCapabilities)?.ha_native_storage_supported,
+  );
+  const haStorageMode =
+    (capabilities as SystemCapabilities)?.ha_native_storage_mode_effective ??
+    Ha_native_storage_mode.Auto;
+  const haStorageUnavailable =
+    haStorageMode === Ha_native_storage_mode.On && !haStorageSupported;
   const sourceDisks = initialDisks ?? volumeHook.disks;
   const isLoading = initialDisks ? false : volumeHook.isLoading;
   const error = initialDisks ? null : volumeHook.error;
@@ -297,6 +312,13 @@ export function Volumes({ initialDisks }: { initialDisks?: Disk[] } = {}) {
         open={sel.showPreview}
         onClose={sel.closePreview}
       />
+      {haStorageUnavailable && (
+        <Alert severity="warning" sx={{ mb: 1 }}>
+          HA-native storage is required by the current setting but is not
+          supported on this Home Assistant version. Nothing can be mounted until
+          the storage mode is changed to Auto or SRAT local only in Settings.
+        </Alert>
+      )}
       <ResizableSplitView
         storageKey="volumes.leftPanelPct"
         containerProps={{
@@ -317,6 +339,22 @@ export function Volumes({ initialDisks }: { initialDisks?: Disk[] } = {}) {
               }}
             >
               <Typography variant="h6">Volumes</Typography>
+              <Tooltip
+                title={
+                  haStorageSupported
+                    ? "Home Assistant native storage is supported by the detected HA version."
+                    : "Home Assistant native storage is not supported by the detected HA version; SRAT mounts locally."
+                }
+              >
+                <Chip
+                  size="small"
+                  variant="outlined"
+                  color={haStorageSupported ? "info" : "default"}
+                  label={
+                    haStorageSupported ? "HA storage" : "Local storage only"
+                  }
+                />
+              </Tooltip>
             </Stack>
             <Stack
               direction="row"

@@ -38,6 +38,8 @@ type ContextState struct {
 	Heartbeat                 int                               // Heartbeat interval in seconds
 	SupervisorURL             string                            // URL of the Supervisor
 	SupervisorToken           string                            // Authentication token for the Supervisor
+	SupervisorVersion         *string                           // Detected Home Assistant Supervisor version (nil until known)
+	HACoreVersion             *string                           // Detected Home Assistant Core version (nil until known)
 	DatabasePath              string                            // Path to the database file
 	StartTime                 time.Time                         // Time when the application started
 	HAWsComponent             *HomeAssistantComponentConnection // Connected Home Assistant custom component metadata for the active /ws session
@@ -52,6 +54,32 @@ type ContextState struct {
 	// SupervisorAllowedIPs lists extra IPs/CIDRs trusted by the HA
 	// middleware on top of the built-in loopback and Supervisor defaults.
 	SupervisorAllowedIPs []string
+}
+
+// EffectiveHACoreVersion returns the best-known Home Assistant Core version:
+// the Supervisor /info value when available, otherwise the version reported by
+// the connected custom component handshake.
+func (s *ContextState) EffectiveHACoreVersion() *string {
+	if s == nil {
+		return nil
+	}
+	if s.HACoreVersion != nil {
+		return s.HACoreVersion
+	}
+	if s.HAWsComponent != nil {
+		return s.HAWsComponent.HAVersion
+	}
+	return nil
+}
+
+// HaNativeStorageSupported reports whether the detected Supervisor and Core
+// versions support Home Assistant native local-disk storage. It is false until
+// both versions are known.
+func (s *ContextState) HaNativeStorageSupported() bool {
+	if s == nil {
+		return false
+	}
+	return IsHaNativeStorageSupported(s.SupervisorVersion, s.EffectiveHACoreVersion())
 }
 
 // ParseCommaList splits a comma-separated flag/env value into trimmed,

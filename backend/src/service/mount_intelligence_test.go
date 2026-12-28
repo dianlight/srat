@@ -110,7 +110,7 @@ func TestEnrichSharePartitionFromCache_PopulatesPartitionAndFsType(t *testing.T)
 	disks := dto.NewDiskMapFrom(&disk)
 
 	share := dto.SharedResource{MountPointData: &dto.MountPointData{DeviceId: partitionID}}
-	enrichSharePartitionFromCache(&share, disks)
+	enrichSharePartitionFromCache(&share, disks, dto.HaNativeStorageModeAuto)
 
 	require.NotNil(t, share.MountPointData.Partition)
 	require.NotNil(t, share.MountPointData.FSType)
@@ -133,7 +133,7 @@ func TestEnrichSharePartitionFromCache_NormalizedPathVariant(t *testing.T) {
 	disks := dto.NewDiskMapFrom(&disk)
 
 	share := dto.SharedResource{MountPointData: &dto.MountPointData{Path: "/mnt/Media Drive", DeviceId: partitionID, IsMounted: false, IsInvalid: true}}
-	enrichSharePartitionFromCache(&share, disks)
+	enrichSharePartitionFromCache(&share, disks, dto.HaNativeStorageModeAuto)
 
 	assert.Equal(t, "/mnt/Media_Drive", share.MountPointData.Path)
 	assert.True(t, share.MountPointData.IsMounted)
@@ -147,7 +147,7 @@ func TestEnrichSharePartitionFromCache_CacheMissMountedStaysValid(t *testing.T) 
 		IsMounted: true,
 		IsInvalid: true,
 	}}
-	enrichSharePartitionFromCache(&share, disks)
+	enrichSharePartitionFromCache(&share, disks, dto.HaNativeStorageModeAuto)
 	assert.True(t, share.MountPointData.IsMounted)
 	assert.False(t, share.MountPointData.IsInvalid)
 }

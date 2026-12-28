@@ -1,6 +1,11 @@
 /* eslint-disable */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const capabilitiesMock = vi.hoisted(() => ({
+  supported: false,
+  mode: "auto",
+}));
+
 // Mock the sratApi hooks and types used by VolumeMountDialog and related components
 vi.mock("../../../../store/sratApi", () => {
   const fakeReducer = (state: any = {}, _action: any) => state;
@@ -62,8 +67,18 @@ vi.mock("../../../../store/sratApi", () => {
       isLoading: false,
       error: null,
     }),
+    useGetApiCapabilitiesQuery: () => ({
+      data: {
+        ha_native_storage_supported: capabilitiesMock.supported,
+        ha_native_storage_mode_effective: capabilitiesMock.mode,
+      },
+      isLoading: false,
+      error: null,
+    }),
     // Export enums that might be needed by other components
-    Type: { System: "system", Data: "data" },
+    Type: { System: "system", Data: "data", Host: "HOST", Addon: "ADDON" },
+    Ha_usage: { Backup: "backup", Media: "media", Share: "share" },
+    Ha_native_storage_mode: { Auto: "auto", On: "on", Off: "off" },
     Usage: {
       None: "none",
       Backup: "backup",
@@ -128,6 +143,8 @@ describe("VolumeMountDialog Component", () => {
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
+    capabilitiesMock.supported = false;
+    capabilitiesMock.mode = "auto";
   });
 
   afterEach(() => {
@@ -554,5 +571,71 @@ describe("VolumeMountDialog Component", () => {
     } finally {
       consoleError.mockRestore();
     }
+  });
+
+  it("offers the Home Assistant backend when native storage is supported", async () => {
+    capabilitiesMock.supported = true;
+    capabilitiesMock.mode = "auto";
+    const React = await import("react");
+    const { render, screen } = await import("@testing-library/react");
+    const { Provider } = await import("react-redux");
+    const { VolumeMountDialog } = await import("../VolumeMountDialog");
+    const { createTestStore } = await import("/test/testing");
+
+    const store = await createTestStore();
+
+    render(
+      React.createElement(Provider, {
+        store,
+        children: React.createElement(VolumeMountDialog as any, {
+          open: true,
+          onClose: () => {},
+          objectToEdit: {
+            id: "part-ha",
+            name: "ha-part",
+            mount_point_data: {},
+          },
+        }),
+      }),
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "Home Assistant" }),
+    ).toBeInTheDocument();
+    // Auto mode preselects the HA backend, so its fields are shown.
+    expect(
+      await screen.findByText(/Home Assistant mounts the disk/),
+    ).toBeInTheDocument();
+  });
+
+  it("shows the not-supported state when the mode requires an unsupported HA", async () => {
+    capabilitiesMock.supported = false;
+    capabilitiesMock.mode = "on";
+    const React = await import("react");
+    const { render, screen } = await import("@testing-library/react");
+    const { Provider } = await import("react-redux");
+    const { VolumeMountDialog } = await import("../VolumeMountDialog");
+    const { createTestStore } = await import("/test/testing");
+
+    const store = await createTestStore();
+
+    render(
+      React.createElement(Provider, {
+        store,
+        children: React.createElement(VolumeMountDialog as any, {
+          open: true,
+          onClose: () => {},
+          objectToEdit: {
+            id: "part-ha",
+            name: "ha-part",
+            mount_point_data: {},
+          },
+        }),
+      }),
+    );
+
+    expect(
+      await screen.findByText(/not supported on this Home Assistant version/i),
+    ).toBeInTheDocument();
   });
 });

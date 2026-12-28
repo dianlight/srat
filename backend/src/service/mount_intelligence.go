@@ -12,7 +12,7 @@ import (
 	"github.com/dianlight/srat/service/volume"
 )
 
-func enrichSharePartitionFromCache(share *dto.SharedResource, disks *dto.DiskMap) {
+func enrichSharePartitionFromCache(share *dto.SharedResource, disks *dto.DiskMap, haMode dto.HaNativeStorageMode) {
 	if share == nil || share.MountPointData == nil || disks == nil {
 		return
 	}
@@ -82,7 +82,7 @@ func enrichSharePartitionFromCache(share *dto.SharedResource, disks *dto.DiskMap
 		}
 		if ok && mp != nil {
 			share.MountPointData.Path = path
-			share.MountPointData.IsHAMounted = mp.IsHAMounted || volume.IsHAManagedMountPath(path)
+			share.MountPointData.IsHAMounted = mp.IsHAMounted || volume.IsHAManagedMountPathForMode(path, haMode)
 			share.MountPointData.IsMounted = mp.IsMounted
 			share.MountPointData.IsInvalid = mp.IsInvalid
 			if mp.IsWriteSupported != nil {
@@ -121,7 +121,7 @@ func enrichSharePartitionFromCache(share *dto.SharedResource, disks *dto.DiskMap
 			}
 			// Cache miss: still derive HA ownership from the path so a share
 			// on an HA-managed mount is never misclassified.
-			if volume.IsHAManagedMountPath(share.MountPointData.Path) {
+			if volume.IsHAManagedMountPathForMode(share.MountPointData.Path, haMode) {
 				share.MountPointData.IsHAMounted = true
 				if share.MountPointData.Type == "" || share.MountPointData.Type == "ADDON" {
 					share.MountPointData.Type = "HOST"

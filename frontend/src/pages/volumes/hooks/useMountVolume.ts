@@ -54,7 +54,13 @@ export function useMountVolume({
 
   const onSubmitMountVolume = useCallback(
     async (data?: MountPointData, setError?: MountFormSetError) => {
-      if (!selectedPartition || !data?.path || !data.root) {
+      const isHABackend = Boolean(data?.ha_mount_backend);
+      if (
+        !selectedPartition ||
+        !data ||
+        (!isHABackend && !data.path) ||
+        !data.root
+      ) {
         const message = "Cannot mount: Invalid selection or missing data.";
         toast.error(message);
         console.error("Mount validation failed:", {
@@ -67,6 +73,7 @@ export function useMountVolume({
 
       const submitData: MountPointData = {
         ...data,
+        is_mounted: data.is_mounted ?? false,
         device_id: selectedPartition.id,
       };
 

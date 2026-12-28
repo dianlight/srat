@@ -139,6 +139,11 @@ type SupervisorServiceInterface interface {
 	NetworkGetAllMounted(ctx context.Context) (mounts map[string]mount.Mount, err errors.E)
 	NetworkMountAllShares(ctx context.Context) errors.E
 	NetworkUnmountAllShares(ctx context.Context) errors.E
+	// CreateDiskMount provisions a local disk as a Home Assistant "disk"
+	// mount and returns the Supervisor mount name and user path.
+	CreateDiskMount(ctx context.Context, req dto.HAMountBackendRequest) (mountName string, userPath string, err errors.E)
+	// RemoveDiskMount removes a Home Assistant mount by name.
+	RemoveDiskMount(ctx context.Context, mountName string) errors.E
 }
 
 type SupervisorService struct {
@@ -416,7 +421,7 @@ func (self *SupervisorService) networkMountShareWithRetry(ctx context.Context, s
 	}
 
 	rmount, ok := mounts[sanitizeSupervisorMountName(share.Name)]
-	enrichSharePartitionFromCache(&share, self.disks)
+	enrichSharePartitionFromCache(&share, self.disks, self.haNativeStorageMode())
 	nfsWanted := *useNfs && isShareNFSExportable(ctx, share)
 	if !ok {
 		// new mount
@@ -817,4 +822,106 @@ func (self *SupervisorService) NetworkUnmountAllShares(ctx context.Context) (err
 		}
 	}
 	return err
+}
+
+// haNativeStorageMode resolves the configured storage mode best-effort,
+// defaulting to auto (guard on) when settings are unavailable.
+func (self *SupervisorService) haNativeStorageMode() dto.HaNativeStorageMode {
+	if self.settingService == nil {
+		return dto.HaNativeStorageModeAuto
+	}
+	settings, err := self.settingService.Load()
+	if err != nil || settings == nil {
+		return dto.HaNativeStorageModeAuto
+	}
+	return settings.HaNativeStorageMode
+}
+
+// CreateDiskMount provisions a local disk as a Home Assistant "disk" mount
+// through the Supervisor mount API (POST /mounts). The Supervisor owns the
+// mount; the returned user path is where Home Assistant exposes it. SRAT
+// records the mount name as the ownership marker so it can remove it later.
+func (self *SupervisorService) CreateDiskMount(ctx context.Context, req dto.HAMountBackendRequest) (string, string, errors.E) {
+	_supervisor_api_mutex.Lock()
+	defer _supervisor_api_mutex.Unlock()
+
+	if self.mount_client == nil {
+		return "", "", errors.New("HA Supervisor mount client is not initialized")
+	}
+	name := strings.TrimSpace(req.Name)
+	if name == "" {
+		return "", "", errors.New("mount name is required")
+	}
+	usage := mount.MountUsage(string(req.HaUsage))
+	if !usage.Valid() {
+		return "", "", errors.Errorf("invalid mount usage %q", req.HaUsage)
+	}
+	mountType := mount.Disk
+	rmount := mount.Mount{
+		Name:     &name,
+		Type:     &mountType,
+		Usage:    &usage,
+		ReadOnly: &req.ReadOnly,
+	}
+	if uuid := strings.TrimSpace(req.UUID); uuid != "" {
+		rmount.Uuid = &uuid
+	} else if device := strings.TrimSpace(req.Device); device != "" {
+		rmount.Device = &device
+	} else {
+		return "", "", errors.New("either uuid or device is required to create a HA disk mount")
+	}
+
+	resp, err := self.mount_client.CreateMountWithResponse(ctx, rmount)
+	if err != nil {
+		return "", "", errors.Errorf("Error creating HA disk mount: %w", err)
+	}
+	if resp.StatusCode() != 200 || resp.JSON200 == nil || resp.JSON200.Data == nil {
+		if targetPath, ok := parseSupervisorMountTargetNotEmpty(resp.Body); ok {
+			self.handleSupervisorMountTargetNotEmpty(ctx, name, name, targetPath)
+		} else if isSupervisorMountActivationError(resp.Body) {
+			_, message := parseSupervisorMountError(resp.Body)
+			self.handleSupervisorMountActivationError(ctx, name, name, message)
+		}
+		if isSupervisorShutdownError(resp.StatusCode(), resp.Body) {
+			return "", "", errors.WithMessagef(errSupervisorShutdown, "Error creating HA disk mount: %d %s", resp.StatusCode(), string(resp.Body))
+		}
+		return "", "", errors.Errorf("Error creating HA disk mount: %d %s", resp.StatusCode(), string(resp.Body))
+	}
+
+	self.dismissSupervisorMountProblems(ctx, name)
+	mountName := name
+	if resp.JSON200.Data.Name != nil {
+		mountName = *resp.JSON200.Data.Name
+	}
+	userPath := ""
+	if resp.JSON200.Data.UserPath != nil {
+		userPath = *resp.JSON200.Data.UserPath
+	}
+	slog.InfoContext(ctx, "Created HA disk mount", "name", mountName, "usage", req.HaUsage, "user_path", userPath, "read_only", req.ReadOnly)
+	return mountName, userPath, nil
+}
+
+// RemoveDiskMount removes a Home Assistant mount by name (DELETE
+// /mounts/{name}). A 404 is treated as success: the mount is already gone.
+func (self *SupervisorService) RemoveDiskMount(ctx context.Context, mountName string) errors.E {
+	_supervisor_api_mutex.Lock()
+	defer _supervisor_api_mutex.Unlock()
+
+	name := strings.TrimSpace(mountName)
+	if name == "" {
+		return errors.New("mount name is required")
+	}
+	if self.mount_client == nil {
+		return errors.New("HA Supervisor mount client is not initialized")
+	}
+	resp, err := self.mount_client.RemoveMountWithResponse(ctx, name)
+	if err != nil {
+		return errors.Errorf("Error removing HA mount %s: %w", name, err)
+	}
+	if resp.StatusCode() != 200 && resp.StatusCode() != 404 {
+		return errors.Errorf("Error removing HA mount %s: %d", name, resp.StatusCode())
+	}
+	self.dismissSupervisorMountProblems(ctx, name)
+	slog.InfoContext(ctx, "Removed HA mount", "name", name)
+	return nil
 }

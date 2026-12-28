@@ -16,7 +16,7 @@ import (
 type MountToDto interface {
 	// goverter:update target
 	// goverter:useZeroValueOnPointerInconsistency
-	// goverter:ignore Share InvalidError Warnings RefreshVersion IsToMountAtStartup IsHAMounted
+	// goverter:ignore Share InvalidError Warnings RefreshVersion IsToMountAtStartup IsHAMounted HaMountName HAMountBackend
 	// goverter:map Data CustomFlags | stringToMountFlags
 	// goverter:map Path Type | pathToType
 	// goverter:map Device DeviceId | deviceToDeviceId

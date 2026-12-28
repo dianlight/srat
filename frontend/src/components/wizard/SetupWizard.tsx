@@ -26,6 +26,7 @@ import { useHealth } from "../../hooks/healthHook";
 import {
   type DataDirtyTracker,
   type Disk,
+  Ha_native_storage_mode,
   type InterfaceStat,
   type MountPointData,
   type Settings,
@@ -374,6 +375,7 @@ export function SetupWizard({
           : {
               smart_on: false,
               standard_share_names: Standard_share_names.Both,
+              ha_native_storage_mode: Ha_native_storage_mode.Auto,
               telemetry_mode: Telemetry_mode.Errors,
             }),
         ...(allData.security?.hostname !== undefined && {

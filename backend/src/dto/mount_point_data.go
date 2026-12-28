@@ -17,12 +17,21 @@ type MountPointData struct {
 	// IsHAMounted marks a mount point created and managed by Home Assistant
 	// (2026.11+ local disk storage). SRAT must never mount, unmount, format or
 	// relabel the underlying volume; it only manages shares over the path.
-	IsHAMounted        bool                `json:"is_ha_mounted,omitempty" read-only:"true"`
-	IsToMountAtStartup *bool               `json:"is_to_mount_at_startup,omitempty"`              // If true, mount point should be mounted at startup.
-	IsWriteSupported   *bool               `json:"is_write_supported,omitempty" read-only:"true"` // If true, write operations are supported on this mount point.
-	TimeMachineSupport *TimeMachineSupport `json:"time_machine_support,omitempty" read-only:"true" enum:"unsupported,supported,experimental,unknown"`
-	InvalidError       *string             `json:"invalid_error,omitempty" read-only:"true"`
-	Warnings           *string             `json:"warnings,omitempty" read-only:"true"`
-	Share              *SharedResource     `json:"share,omitempty" read-only:"true"` // Shares that are mounted on this mount point.
-	RefreshVersion     uint32              `json:"refresh_version,omitempty" readonly:"true"`
+	IsHAMounted bool `json:"is_ha_mounted,omitempty" read-only:"true"`
+	// HaMountName is the Supervisor mount name when SRAT provisioned this
+	// mount through the Home Assistant mount API. It is the ownership marker
+	// that allows SRAT to remove the HA mount again; foreign HA mounts leave
+	// it nil. Persisted.
+	HaMountName *string `json:"ha_mount_name,omitempty" read-only:"true"`
+	// HAMountBackend, when set on a mount request, provisions the disk through
+	// the Home Assistant mount API instead of mounting it locally. Transient:
+	// consumed by MountVolume and never persisted.
+	HAMountBackend     *HAMountBackendRequest `json:"ha_mount_backend,omitempty" read-only:"true"`
+	IsToMountAtStartup *bool                  `json:"is_to_mount_at_startup,omitempty"`              // If true, mount point should be mounted at startup.
+	IsWriteSupported   *bool                  `json:"is_write_supported,omitempty" read-only:"true"` // If true, write operations are supported on this mount point.
+	TimeMachineSupport *TimeMachineSupport    `json:"time_machine_support,omitempty" read-only:"true" enum:"unsupported,supported,experimental,unknown"`
+	InvalidError       *string                `json:"invalid_error,omitempty" read-only:"true"`
+	Warnings           *string                `json:"warnings,omitempty" read-only:"true"`
+	Share              *SharedResource        `json:"share,omitempty" read-only:"true"` // Shares that are mounted on this mount point.
+	RefreshVersion     uint32                 `json:"refresh_version,omitempty" readonly:"true"`
 }

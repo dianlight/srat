@@ -31,7 +31,7 @@ type ConfigToDtoConverter interface {
 	// g.overter:update target
 	// g.overter:ignore  Flags CustomFlags IsInvalid InvalidError Warnings Share IsToMountAtStartup
 	// goverter:ignore Flags CustomFlags InvalidError Warnings Share RefreshVersion Root
-	// goverter:ignore Partition IsHAMounted
+	// goverter:ignore Partition IsHAMounted HaMountName HAMountBackend
 	// goverter:map Path IsMounted | github.com/dianlight/srat/internal/osutil:IsMounted
 	// goverter:map IsInvalid | falseConst
 	// goverter:map IsToMountAtStartup | truePConst
@@ -70,7 +70,7 @@ type ConfigToDtoConverter interface {
 	// goverter:update:ignoreZeroValueField no
 	// goverter:map TelemetryMode TelemetryMode | github.com/dianlight/srat/dto:ParseTelemetryMode
 	// goverter:map . SmartOn | configSmartOnFromConfig
-	// goverter:ignore HASmbPassword ExperimentalLabMode StandardShareNames EnableHaDiscovery AlertProtectedMode AlertAddonConfigChanged AlertCustomComponent
+	// goverter:ignore HASmbPassword ExperimentalLabMode StandardShareNames HaNativeStorageMode EnableHaDiscovery AlertProtectedMode AlertAddonConfigChanged AlertCustomComponent
 	ConfigToSettings(source config.Config, target *dto.Settings) error
 
 	// g.overter:update target

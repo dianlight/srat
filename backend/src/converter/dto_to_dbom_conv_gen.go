@@ -129,6 +129,9 @@ func (c *DtoToDbomConverterImpl) MountPointDataToMountPointPath(source dto.Mount
 	if source.IsToMountAtStartup != nil {
 		target.IsToMountAtStartup = source.IsToMountAtStartup
 	}
+	if source.HaMountName != nil {
+		target.HaMountName = source.HaMountName
+	}
 	pDbomExportedShare, err := c.pDtoSharedResourceToPDbomExportedShare(source.Share)
 	if err != nil {
 		return err
@@ -188,6 +191,9 @@ func (c *DtoToDbomConverterImpl) MountPointPathToMountPointData(source dbom.Moun
 			return err
 		}
 		target.IsInvalid = xbool2
+	}
+	if source.HaMountName != nil {
+		target.HaMountName = source.HaMountName
 	}
 	if source.IsToMountAtStartup != nil {
 		target.IsToMountAtStartup = source.IsToMountAtStartup
@@ -428,6 +434,7 @@ func (c *DtoToDbomConverterImpl) mountPointDataToMountPointPath(source dto.Mount
 	dbomMountPointPath.Flags = c.pDtoMountFlagsToPDbomMounDataFlags(source.Flags)
 	dbomMountPointPath.Data = c.pDtoMountFlagsToPDbomMounDataFlags(source.CustomFlags)
 	dbomMountPointPath.IsToMountAtStartup = source.IsToMountAtStartup
+	dbomMountPointPath.HaMountName = source.HaMountName
 	pDbomExportedShare, err := c.pDtoSharedResourceToPDbomExportedShare(source.Share)
 	if err != nil {
 		return dbomMountPointPath, err
@@ -468,6 +475,7 @@ func (c *DtoToDbomConverterImpl) mountPointPathToMountPointData(source dbom.Moun
 		return dtoMountPointData, err
 	}
 	dtoMountPointData.IsInvalid = xbool2
+	dtoMountPointData.HaMountName = source.HaMountName
 	dtoMountPointData.IsToMountAtStartup = source.IsToMountAtStartup
 	dtoMountPointData.IsWriteSupported = isWriteSupported(source.Path)
 	dtoMountPointData.TimeMachineSupport = TimeMachineSupportFromFS(source.FSType)

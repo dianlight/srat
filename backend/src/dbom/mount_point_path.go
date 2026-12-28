@@ -22,7 +22,11 @@ type MountPointPath struct {
 	UpdatedAt          time.Time
 	DeletedAt          gorm.DeletedAt `gorm:"index"`
 	IsToMountAtStartup *bool          `gorm:"not null;default:false"` // If true, mount point should be mounted at startup.
-	ExportedShare      *ExportedShare `gorm:"foreignKey:MountPointDataPath,MountPointDataRoot;references:Path,Root"`
+	// HaMountName is set when SRAT provisioned this mount through the Home
+	// Assistant Supervisor mount API; it is the ownership marker used to
+	// allow removal (DELETE /mounts/{name}) of SRAT-created HA mounts only.
+	HaMountName   *string        `gorm:"index"`
+	ExportedShare *ExportedShare `gorm:"foreignKey:MountPointDataPath,MountPointDataRoot;references:Path,Root"`
 }
 
 // invalidPathCharsRegex defines characters that are NOT allowed in a path.

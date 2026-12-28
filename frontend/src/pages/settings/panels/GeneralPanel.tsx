@@ -14,6 +14,7 @@ import { SelectElement, TextFieldElement } from "react-hook-form-mui";
 
 import { TabIDs } from "../../../store/locationState";
 import {
+  Ha_native_storage_mode,
   type Settings as ApiSettings,
   Standard_share_names,
   type SystemCapabilities,
@@ -28,8 +29,18 @@ type GeneralPanelProps = {
 };
 
 export function GeneralPanel({ readOnly }: GeneralPanelProps) {
-  const { control, setValue } = useFormContext<ApiSettings>();
+  const { control, setValue, watch } = useFormContext<ApiSettings>();
+  const experimentalLabMode = Boolean(watch("experimental_lab_mode"));
   const { data: capabilities } = useGetApiCapabilitiesQuery();
+  const haNativeStorageSupported = Boolean(
+    (capabilities as SystemCapabilities)?.ha_native_storage_supported,
+  );
+  const labLabel = (text: string) => (
+    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+      <Typography component="span">{text}</Typography>
+      <ScienceOutlinedIcon color="warning" fontSize="small" />
+    </Stack>
+  );
   const smartBackend =
     (capabilities as SystemCapabilities)?.smart_backend ?? "legacy";
   const {
@@ -323,6 +334,46 @@ export function GeneralPanel({ readOnly }: GeneralPanelProps) {
           {...commonProps}
         />
       </Tooltip>
+
+      {experimentalLabMode ? (
+        <Tooltip
+          title={
+            <>
+              <Typography variant="h6" component="div">
+                HA Native Storage
+              </Typography>
+              <Typography variant="body2">
+                Chooses the backend for local disks. <strong>Auto</strong>{" "}
+                offers both backends when the Home Assistant version supports
+                native storage (HA preselected) and keeps HA mount detection on.{" "}
+                <strong>Home Assistant only</strong> requires support; nothing
+                can be mounted without it. <strong>SRAT local only</strong>{" "}
+                disables HA mount detection and always mounts under /mnt.
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 1 }}>
+                Detected HA version support:{" "}
+                {haNativeStorageSupported ? "yes" : "no"}.
+              </Typography>
+            </>
+          }
+        >
+          <SelectElement
+            label={labLabel("HA Native Storage")}
+            name="ha_native_storage_mode"
+            size="small"
+            fullWidth
+            options={[
+              { id: Ha_native_storage_mode.Auto, label: "Auto (recommended)" },
+              {
+                id: Ha_native_storage_mode.On,
+                label: "Home Assistant only",
+              },
+              { id: Ha_native_storage_mode.Off, label: "SRAT local only" },
+            ]}
+            {...commonProps}
+          />
+        </Tooltip>
+      ) : null}
     </Stack>
   );
 }

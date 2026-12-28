@@ -22,6 +22,7 @@ type SystemHanlerParams struct {
 	CommandExecutor commandexec.Executor
 	ApiCtx          *dto.ContextState                   `optional:"true"`
 	Broadcaster     service.BroadcasterServiceInterface `optional:"true"`
+	SettingService  service.SettingServiceInterface     `optional:"true"`
 }
 
 type SystemHanler struct {
@@ -29,6 +30,7 @@ type SystemHanler struct {
 	command_executor commandexec.Executor
 	apiCtx           *dto.ContextState
 	broadcaster      service.BroadcasterServiceInterface
+	setting_service  service.SettingServiceInterface
 }
 
 func NewSystemHanler(in SystemHanlerParams) *SystemHanler {
@@ -37,6 +39,7 @@ func NewSystemHanler(in SystemHanlerParams) *SystemHanler {
 	p.command_executor = in.CommandExecutor
 	p.apiCtx = in.ApiCtx
 	p.broadcaster = in.Broadcaster
+	p.setting_service = in.SettingService
 	return p
 }
 
@@ -227,6 +230,20 @@ func (handler *SystemHanler) GetCapabilitiesHandler(ctx context.Context, input *
 	capabilities.SmartBackend = "legacy"
 	if capabilities.LibSmartAvailable {
 		capabilities.SmartBackend = "direct"
+	}
+
+	// HA-native local-disk storage: the capability is derived from the
+	// detected Supervisor/Core versions, the mode from the persisted setting.
+	capabilities.HaNativeStorageModeEffective = dto.HaNativeStorageModeAuto
+	if handler.apiCtx != nil {
+		capabilities.HaNativeStorageSupported = handler.apiCtx.HaNativeStorageSupported()
+	}
+	if handler.setting_service != nil {
+		if settings, err := handler.setting_service.Load(); err != nil {
+			slog.WarnContext(ctx, "Failed to load settings for capabilities", "error", err)
+		} else if settings != nil {
+			capabilities.HaNativeStorageModeEffective = settings.HaNativeStorageMode.Normalized()
+		}
 	}
 
 	return &struct{ Body dto.SystemCapabilities }{Body: capabilities}, nil

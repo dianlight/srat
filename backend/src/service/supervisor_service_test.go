@@ -2334,3 +2334,76 @@ func (suite *SupervisorServiceSuite) TestNetworkMountAllShares_LostSharesSkipsDi
 	_, _ = mock.Verify(suite.mountClient, matchers.Times(1)).CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())
 	_, _ = mock.Verify(suite.mountClient, matchers.Times(1)).RemoveMountWithResponse(mock.Any[context.Context](), mock.Any[string]())
 }
+
+func (suite *SupervisorServiceSuite) TestCreateDiskMount_Success() {
+	name := "ha_disk"
+	userPath := "/media/ha_disk"
+	captor := mock.Captor[mount.Mount]()
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), captor.Capture())).
+		ThenReturn(&mount.CreateMountResponse{
+			HTTPResponse: &http.Response{StatusCode: 200},
+			JSON200: &struct {
+				Data   *mount.Mount                `json:"data,omitempty"`
+				Result *mount.CreateMount200Result `json:"result,omitempty"`
+			}{Data: &mount.Mount{Name: &name, UserPath: &userPath}},
+		}, nil)
+
+	gotName, gotPath, err := suite.supervisorService.CreateDiskMount(context.Background(), dto.HAMountBackendRequest{
+		Name:     "ha_disk",
+		HaUsage:  dto.HAMountBackendUsageMedia,
+		Device:   "/dev/sda1",
+		ReadOnly: true,
+	})
+
+	suite.Require().NoError(err)
+	suite.Equal(name, gotName)
+	suite.Equal(userPath, gotPath)
+	captured := captor.Last()
+	suite.Require().NotNil(captured.Type)
+	suite.Equal(mount.Disk, *captured.Type)
+	suite.Require().NotNil(captured.Device)
+	suite.Equal("/dev/sda1", *captured.Device)
+	suite.Require().NotNil(captured.ReadOnly)
+	suite.True(*captured.ReadOnly)
+}
+
+func (suite *SupervisorServiceSuite) TestCreateDiskMount_RequiresDevice() {
+	_, _, err := suite.supervisorService.CreateDiskMount(context.Background(), dto.HAMountBackendRequest{
+		Name:    "ha_disk",
+		HaUsage: dto.HAMountBackendUsageMedia,
+	})
+
+	suite.Require().Error(err)
+	suite.Contains(err.Error(), "either uuid or device")
+}
+
+func (suite *SupervisorServiceSuite) TestCreateDiskMount_SupervisorError() {
+	mock.When(suite.mountClient.CreateMountWithResponse(mock.Any[context.Context](), mock.Any[mount.Mount]())).
+		ThenReturn(&mount.CreateMountResponse{
+			HTTPResponse: &http.Response{StatusCode: 400},
+			Body:         []byte(`{"error_key":"other_error","message":"boom"}`),
+		}, nil)
+
+	_, _, err := suite.supervisorService.CreateDiskMount(context.Background(), dto.HAMountBackendRequest{
+		Name:    "ha_disk",
+		HaUsage: dto.HAMountBackendUsageMedia,
+		UUID:    "1234-ABCD",
+	})
+
+	suite.Require().Error(err)
+	suite.Contains(err.Error(), "400")
+}
+
+func (suite *SupervisorServiceSuite) TestRemoveDiskMount_Success() {
+	mock.When(suite.mountClient.RemoveMountWithResponse(mock.Any[context.Context](), mock.Exact("ha_disk"))).
+		ThenReturn(&mount.RemoveMountResponse{HTTPResponse: &http.Response{StatusCode: 200}}, nil)
+
+	suite.Require().NoError(suite.supervisorService.RemoveDiskMount(context.Background(), "ha_disk"))
+}
+
+func (suite *SupervisorServiceSuite) TestRemoveDiskMount_Error() {
+	mock.When(suite.mountClient.RemoveMountWithResponse(mock.Any[context.Context](), mock.Exact("ha_disk"))).
+		ThenReturn(&mount.RemoveMountResponse{HTTPResponse: &http.Response{StatusCode: 500}}, nil)
+
+	suite.Require().Error(suite.supervisorService.RemoveDiskMount(context.Background(), "ha_disk"))
+}

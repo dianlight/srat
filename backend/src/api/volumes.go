@@ -64,7 +64,7 @@ func (self *VolumeHandler) MountVolume(ctx context.Context, input *struct {
 
 	mount_data := input.Body
 
-	if mount_data.Path == "" || mount_data.Root == "" {
+	if mount_data.Root == "" || (mount_data.Path == "" && mount_data.HAMountBackend == nil) {
 		return nil, huma.Error409Conflict("Inconsistent MountPath provided in the request")
 	}
 

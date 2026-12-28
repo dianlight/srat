@@ -134,6 +134,9 @@ type ShareService struct {
 	// Load on every request. It is refreshed from SettingEvents emitted by
 	// UpdateSettings; an empty cache falls back to a single Load.
 	stdShareNamesMode atomic.Value // stores dto.StandardShareNamesMode
+	// haNativeStorageMode caches the ha_native_storage_mode setting so the HA
+	// path guard does not pay for a settings Load on every annotation.
+	haNativeStorageMode atomic.Value // stores dto.HaNativeStorageMode
 	//defaultConfig    *config.DefaultConfig
 }
 
@@ -224,6 +227,7 @@ func NewShareService(lc fx.Lifecycle, in ShareServiceParams) ShareServiceInterfa
 	unsubscribeSetting := s.eventBus.OnSetting(func(_ context.Context, event events.SettingEvent) errors.E {
 		if event.Setting != nil {
 			s.setStandardShareNamesMode(event.Setting.StandardShareNames)
+			s.setHaNativeStorageMode(event.Setting.HaNativeStorageMode)
 		}
 		return nil
 	})
@@ -882,7 +886,7 @@ func (s *ShareService) ReassociateShareMount(shareName, path, root, deviceID str
 		}
 		if existing == 0 {
 			mountType := "ADDON"
-			if volume.IsHAManagedMountPath(path) {
+			if volume.IsHAManagedMountPathForMode(path, s.currentHaNativeStorageMode()) {
 				mountType = "HOST"
 			}
 			newMount := dbom.MountPointPath{
@@ -1070,6 +1074,28 @@ func (s *ShareService) setStandardShareNamesMode(mode dto.StandardShareNamesMode
 	s.stdShareNamesMode.Store(mode)
 }
 
+// currentHaNativeStorageMode loads the storage mode best-effort; failures and
+// a missing setting service default to auto so the HA path guard stays on.
+func (s *ShareService) currentHaNativeStorageMode() dto.HaNativeStorageMode {
+	if cached, ok := s.haNativeStorageMode.Load().(dto.HaNativeStorageMode); ok {
+		return cached
+	}
+	if s.settingService == nil {
+		return dto.HaNativeStorageModeAuto
+	}
+	settings, err := s.settingService.Load()
+	if err != nil || settings == nil {
+		return dto.HaNativeStorageModeAuto
+	}
+	s.haNativeStorageMode.Store(settings.HaNativeStorageMode)
+	return settings.HaNativeStorageMode
+}
+
+// setHaNativeStorageMode refreshes the cached storage mode from SettingEvents.
+func (s *ShareService) setHaNativeStorageMode(mode dto.HaNativeStorageMode) {
+	s.haNativeStorageMode.Store(mode)
+}
+
 // annotateStandardShareHiddenWithMode marks mode-hidden standard shares.
 func (s *ShareService) annotateStandardShareHiddenWithMode(share *dto.SharedResource, mode dto.StandardShareNamesMode) {
 	if share == nil {
@@ -1102,8 +1128,8 @@ func (s *ShareService) VerifyShare(share *dto.SharedResource) errors.E {
 
 	// HA ownership and live mount state are derived from the volume cache;
 	// keep the share annotation in sync before validating it.
-	enrichSharePartitionFromCache(share, s.disks)
-	share.Status.IsHAMounted = share.MountPointData != nil && (share.MountPointData.IsHAMounted || (share.MountPointData.Path != "" && volume.IsHAManagedMountPath(share.MountPointData.Path)))
+	enrichSharePartitionFromCache(share, s.disks, s.currentHaNativeStorageMode())
+	share.Status.IsHAMounted = share.MountPointData != nil && (share.MountPointData.IsHAMounted || (share.MountPointData.Path != "" && volume.IsHAManagedMountPathForMode(share.MountPointData.Path, s.currentHaNativeStorageMode())))
 
 	// For shares on HA-managed (host) mounts, Usage is owned by Home
 	// Assistant: derive it from the Supervisor mount's usage instead of

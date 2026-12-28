@@ -430,7 +430,7 @@ func (h *UdevHandler) HandlePartitionUdevAddEvent(devName string) bool {
 		if probe.Partition == nil {
 			probe.Partition = partition
 		}
-		if ShouldSkipAutomount(&probe) {
+		if h.orchestrator.ShouldSkipAutomount(&probe) {
 			slog.DebugContext(h.ctx, "Skipping automount for system/non-mountable filesystem",
 				"devname", devName, "path", mountPoint.Path)
 			h.orchestrator.ClearAutomountRetry(mountPoint.Path)
@@ -613,6 +613,16 @@ func (h *UdevHandler) HandlePartitionEvent(ctx context.Context, e events.Partiti
 // https://contributors.home-assistant.io/apps/supervisor-api/models/#mount
 var haUsageMountPrefixes = []string{"/share/", "/media/", "/backup/"}
 
+// IsHAManagedMountPathForMode applies the HA path heuristic only when the
+// storage mode enables it: explicit "off" disables detection, while auto/on
+// keep the fail-safe on (even when the version cannot be verified).
+func IsHAManagedMountPathForMode(path string, mode dto.HaNativeStorageMode) bool {
+	if !mode.GuardEnabled() {
+		return false
+	}
+	return IsHAManagedMountPath(path)
+}
+
 // IsHAManagedMountPath reports whether path is a mount point owned by Home
 // Assistant rather than SRAT. The trailing slash keeps the bare usage roots
 // (/share, /media, /backup) out: those are native bind mounts, not disks.
@@ -723,7 +733,7 @@ func (h *UdevHandler) SyncPartitionMountData(ctx context.Context, disk *dto.Disk
 	tlog.TraceContext(ctx, "Synchronizing mount points for partition", "disk_id", *disk.Id, "partition_id", *part.Id, "mount_data_count", len(mountData), "procfs_mounts_count", len(mountInfos))
 	for _, prtstate := range mountInfos {
 		iw := osutil.IsWritable(prtstate.MountPoint)
-		isHAManaged := IsHAManagedMountPath(prtstate.MountPoint)
+		isHAManaged := IsHAManagedMountPath(prtstate.MountPoint) && h.orchestrator.HAPathGuardEnabled()
 		if mountPoint, ok := h.disks.GetMountPoint(*part.DiskId, *part.Id, prtstate.MountPoint); ok {
 			tlog.TraceContext(ctx, "Found existing mount point in cache for partition, updating state", "disk_id", *disk.Id, "partition_id", *part.Id, "mount_path", mountPoint.Path, "is_mounted", mountPoint.IsMounted)
 			oldstate := mountPoint.IsMounted
@@ -891,7 +901,7 @@ func (h *UdevHandler) HandleMountPointEvent(ctx context.Context, e events.MountP
 		// but never attempt mount(2): skip quietly without retry
 		// accounting, notifications, or error-level logging (which would
 		// double-report to Sentry alongside the mount layer).
-		if ShouldSkipAutomount(e.MountPoint) {
+		if h.orchestrator.ShouldSkipAutomount(e.MountPoint) {
 			slog.DebugContext(ctx, "Skipping automount for system/non-mountable filesystem",
 				"mount_point", e.MountPoint.Path, "device_id", e.MountPoint.DeviceId)
 			h.orchestrator.ClearAutomountRetry(e.MountPoint.Path)

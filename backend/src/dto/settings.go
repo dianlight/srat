@@ -40,6 +40,11 @@ type Settings struct {
 	// "old" (addons, addon_configs), "new" (local_apps, app_configs), or
 	// "both". Defaults to both for backward compatibility.
 	StandardShareNames StandardShareNamesMode `json:"standard_share_names" enum:"old,new,both" default:"both"`
+	// HaNativeStorageMode selects the backend used for local disks: "off"
+	// (SRAT local mounts only, HA-path detection disabled), "on" (Home
+	// Assistant native storage only) or "auto" (both when the detected HA
+	// versions support it, HA preselected). Defaults to auto.
+	HaNativeStorageMode HaNativeStorageMode `json:"ha_native_storage_mode" enum:"off,on,auto" default:"auto"`
 	// AlertProtectedMode enables the protected_mode problem/HA repair alert.
 	// Nil means "missing" and defaults to true. Setting it to false
 	// permanently suppresses the alert until re-enabled.

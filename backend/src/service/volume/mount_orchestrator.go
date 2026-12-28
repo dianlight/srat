@@ -40,6 +40,13 @@ type Mounter interface {
 	Unmount(md *dto.MountPointData, force bool) errors.E
 }
 
+// HAProvisioner creates and removes Home Assistant disk mounts through the
+// Supervisor mount API (implemented by service.SupervisorService).
+type HAProvisioner interface {
+	CreateDiskMount(ctx context.Context, req dto.HAMountBackendRequest) (mountName string, userPath string, err errors.E)
+	RemoveDiskMount(ctx context.Context, mountName string) errors.E
+}
+
 // Notifier raises Home Assistant persistent notifications (nil-allowed).
 type Notifier interface {
 	CreatePersistentNotification(notificationID, title, message string) error
@@ -56,18 +63,24 @@ type automountRetryState struct {
 // OrchestratorParams wires a MountOrchestrator. HA may be nil (notifications
 // are skipped). ResetAfter zero disables retry-budget reset (used by tests).
 type OrchestratorParams struct {
-	Ctx           context.Context
-	Disks         *dto.DiskMap
-	Filesystem    FilesystemOps
-	Mounter       Mounter
-	HA            Notifier
-	EventBus      events.EventBusInterface
-	Repo          repository.MountPointPathRepositoryInterface
-	ProtectedMode func() bool
-	Volumes       func() ([]*dto.Disk, errors.E)
-	BackoffBase   time.Duration
-	MaxAttempts   int
-	ResetAfter    time.Duration
+	Ctx        context.Context
+	Disks      *dto.DiskMap
+	Filesystem FilesystemOps
+	Mounter    Mounter
+	HA         Notifier
+	EventBus   events.EventBusInterface
+	Repo       repository.MountPointPathRepositoryInterface
+	// HAProvisioner provisions local disks through the Home Assistant mount
+	// API when the user picks the HA backend (nil disables that backend).
+	HAProvisioner HAProvisioner
+	// HaNativeStorage reports the effective HA-native storage mode and whether
+	// the detected HA versions support it. Nil defaults to auto/unsupported.
+	HaNativeStorage func() (dto.HaNativeStorageMode, bool)
+	ProtectedMode   func() bool
+	Volumes         func() ([]*dto.Disk, errors.E)
+	BackoffBase     time.Duration
+	MaxAttempts     int
+	ResetAfter      time.Duration
 }
 
 // MountOrchestrator owns mount/unmount operations, the automount retry guard
@@ -83,8 +96,10 @@ type MountOrchestrator struct {
 	repo     repository.MountPointPathRepositoryInterface
 	conv     converter.DtoToDbomConverterImpl
 
-	protectedMode func() bool
-	volumes       func() ([]*dto.Disk, errors.E)
+	protectedMode   func() bool
+	volumes         func() ([]*dto.Disk, errors.E)
+	haProvisioner   HAProvisioner
+	haNativeStorage func() (dto.HaNativeStorageMode, bool)
 
 	// Automount retry guard: bounds repeated mount attempts for the same
 	// mount path. When the OS-level mount succeeds but the converter or
@@ -125,6 +140,8 @@ func NewMountOrchestrator(in OrchestratorParams) *MountOrchestrator {
 		ha:                   in.HA,
 		eventBus:             in.EventBus,
 		repo:                 in.Repo,
+		haProvisioner:        in.HAProvisioner,
+		haNativeStorage:      in.HaNativeStorage,
 		protectedMode:        in.ProtectedMode,
 		volumes:              in.Volumes,
 		automountBackoffBase: backoff,
@@ -160,6 +177,12 @@ func (o *MountOrchestrator) MountVolume(md *dto.MountPointData) errors.E {
 		)
 	}
 
+	// HA backend: provision the disk through the Supervisor instead of
+	// mounting it locally. The path is assigned from the Supervisor response.
+	if md.HAMountBackend != nil {
+		return o.mountHAVolume(md)
+	}
+
 	if md.Path == "" {
 		return errors.WithDetails(dto.ErrorInvalidParameter,
 			"DeviceId", md.DeviceId,
@@ -173,14 +196,24 @@ func (o *MountOrchestrator) MountVolume(md *dto.MountPointData) errors.E {
 	// a persisted HA-usage path must become mountable again once HA has
 	// unmounted it and the refresh cleared the cached flag (#1658).
 	haManaged := md.IsHAMounted
-	if !haManaged {
+	mode, supported := o.resolveHaNativeStorage()
+	if mode == dto.HaNativeStorageModeOn && !supported {
+		return errors.WithDetails(dto.ErrorHAManagedVolume,
+			"Operation", "MountVolume",
+			"Path", md.Path,
+			"Detail", "HA-native storage is required by the current mode but not supported on this Home Assistant version.",
+		)
+	}
+	// The path-prefix guard stays on for auto/on (fail-safe when the version
+	// cannot be verified) and is disabled only in explicit off mode.
+	if !haManaged && mode.GuardEnabled() {
 		if mp, ok := o.disks.GetMountPointByPath(md.Path); ok && mp.IsHAMounted {
 			haManaged = true
 		}
 	}
 	// A live HA mount may not have reached the cache yet. The OS mount table
 	// is authoritative for whether HA still owns an HA-usage path.
-	if !haManaged && IsHAManagedMountPath(md.Path) {
+	if !haManaged && mode.GuardEnabled() && IsHAManagedMountPath(md.Path) {
 		if mounted, err := osutil.IsMounted(md.Path); err == nil && mounted {
 			haManaged = true
 		}
@@ -461,6 +494,11 @@ func (o *MountOrchestrator) UnmountVolume(path string, force bool) errors.E {
 
 	// Look up mount point data from in-memory cache first
 	md, ok := o.disks.GetMountPointByPath(path)
+	// An HA mount SRAT provisioned may be removed through the Supervisor API;
+	// ownership is the persisted marker, never the path.
+	if ok && md.HaMountName != nil {
+		return o.removeHAMount(md)
+	}
 	if (ok && md.IsHAMounted) || IsHAManagedMountPath(path) {
 		return errors.WithDetails(dto.ErrorHAManagedVolume,
 			"Operation", "UnmountVolume",
@@ -624,12 +662,27 @@ func shouldSkipMountRequest(md *dto.MountPointData) bool {
 // pseudo-filesystem has no kernel mount module so mount(2) always fails
 // with ENODEV ("no such device") (#1342).
 func ShouldSkipAutomount(md *dto.MountPointData) bool {
+	return shouldSkipAutomount(md, dto.HaNativeStorageModeAuto)
+}
+
+// ShouldSkipAutomount honors the effective HA-native storage mode: in off
+// mode the HA path-prefix heuristic is disabled (HA ownership from live state
+// is still respected).
+func (o *MountOrchestrator) ShouldSkipAutomount(md *dto.MountPointData) bool {
+	mode, _ := o.resolveHaNativeStorage()
+	return shouldSkipAutomount(md, mode)
+}
+
+func shouldSkipAutomount(md *dto.MountPointData, mode dto.HaNativeStorageMode) bool {
 	if md == nil {
 		return true
 	}
 	// HA-managed mounts are brought up by Home Assistant; SRAT must not
 	// attempt its own mount, even when a startup flag is set.
-	if md.IsHAMounted || IsHAManagedMountPath(md.Path) {
+	if md.IsHAMounted {
+		return true
+	}
+	if mode.GuardEnabled() && IsHAManagedMountPath(md.Path) {
 		return true
 	}
 	if IsSystemMountPath(md.Path) {
@@ -779,4 +832,111 @@ func (o *MountOrchestrator) dismissAutomountNotification(deviceID string, notifi
 	} else {
 		slog.DebugContext(o.ctx, "Dismissed automount notification", "mount_path", deviceID, "notification_type", notificationType, "notification_id", notificationID)
 	}
+}
+
+// haNativeStorage resolves the current HA-native storage mode and version
+// support. It defaults to auto/unsupported when the gate is not wired (tests,
+// standalone use), which keeps the 054 path guard on.
+func (o *MountOrchestrator) resolveHaNativeStorage() (dto.HaNativeStorageMode, bool) {
+	if o == nil || o.haNativeStorage == nil {
+		return dto.HaNativeStorageModeAuto, false
+	}
+	mode, supported := o.haNativeStorage()
+	return mode.Normalized(), supported
+}
+
+// HAPathGuardEnabled reports whether the HA path-prefix heuristic is active
+// for the effective storage mode (disabled only in explicit "off" mode).
+func (o *MountOrchestrator) HAPathGuardEnabled() bool {
+	mode, _ := o.resolveHaNativeStorage()
+	return mode.GuardEnabled()
+}
+
+// mountHAVolume provisions a disk through the Home Assistant mount API and
+// records the returned user path as an HA-owned mount point. The Supervisor
+// mount name is persisted as the ownership marker; on any failure the HA
+// mount is removed again so a retry starts clean.
+func (o *MountOrchestrator) mountHAVolume(md *dto.MountPointData) errors.E {
+	mode, supported := o.resolveHaNativeStorage()
+	if !mode.OffersHABackend(supported) {
+		return errors.WithDetails(dto.ErrorInvalidParameter,
+			"Operation", "MountVolume",
+			"Detail", "Home Assistant storage backend is not available (check the storage mode and HA version).",
+		)
+	}
+	if o.haProvisioner == nil {
+		return errors.New("Home Assistant mount backend is not available")
+	}
+
+	req := *md.HAMountBackend
+	partition := md.Partition
+	if partition == nil && md.DeviceId != "" {
+		if found, _, ok := o.disks.GetPartitionByID(md.DeviceId); ok {
+			partition = found
+		}
+	}
+	if partition != nil && md.Partition == nil {
+		md.Partition = partition
+	}
+	if req.UUID == "" && req.Device == "" && partition != nil {
+		if partition.Uuid != nil {
+			req.UUID = *partition.Uuid
+		}
+		if req.UUID == "" {
+			req.Device = o.disks.GetPartitionDevicePath(partition)
+		}
+	}
+	name, userPath, err := o.haProvisioner.CreateDiskMount(o.ctx, req)
+	if err != nil {
+		return errors.WithStack(err)
+	}
+	if userPath == "" {
+		_ = o.haProvisioner.RemoveDiskMount(o.ctx, name)
+		return errors.New("Home Assistant returned no user path for the disk mount")
+	}
+
+	md.Path = userPath
+	if md.Root == "" {
+		md.Root = "/"
+	}
+	md.HaMountName = &name
+	md.IsHAMounted = true
+	md.IsMounted = true
+	md.Type = "HOST"
+	md.IsInvalid = false
+	if md.IsToMountAtStartup == nil {
+		md.IsToMountAtStartup = new(true)
+	}
+	if err := o.repo.Upsert(o.ctx, *md); err != nil {
+		_ = o.haProvisioner.RemoveDiskMount(o.ctx, name)
+		return errors.WithStack(err)
+	}
+	if md.Partition != nil && md.Partition.DiskId != nil && md.Partition.Id != nil {
+		if cacheErr := o.disks.AddOrUpdateMountPoint(*md.Partition.DiskId, *md.Partition.Id, *md); cacheErr != nil {
+			slog.WarnContext(o.ctx, "Failed to update HA mount point in cache", "err", cacheErr)
+		}
+	}
+	return nil
+}
+
+// removeHAMount deletes an HA mount SRAT owns through the Supervisor API and
+// then removes the local row and cache entry.
+func (o *MountOrchestrator) removeHAMount(md *dto.MountPointData) errors.E {
+	if o.haProvisioner == nil {
+		return errors.New("Home Assistant mount backend is not available")
+	}
+	if err := o.haProvisioner.RemoveDiskMount(o.ctx, *md.HaMountName); err != nil {
+		return errors.WithStack(err)
+	}
+	root := md.Root
+	if root == "" {
+		root = "/"
+	}
+	if err := o.repo.DeleteHard(o.ctx, md.Path, root); err != nil {
+		slog.WarnContext(o.ctx, "Failed to delete local row for removed HA mount", "path", md.Path, "err", err)
+	}
+	if md.Partition != nil && md.Partition.DiskId != nil && md.Partition.Id != nil {
+		o.disks.RemoveMountPoint(*md.Partition.DiskId, *md.Partition.Id, md.Path)
+	}
+	return nil
 }
