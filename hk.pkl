@@ -84,7 +84,7 @@ local linters = new Mapping<String, Step> {
 
     ["yamllint"] {
         glob = "**/*.{yaml,yml}"
-        check = "yamllint ."
+        check = "yamllint {{files}}"
     }
 
 }

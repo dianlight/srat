@@ -10,6 +10,7 @@ ignore:
   - .vale/
   - .playwright-mcp/
   - frontend/.playwright-mcp/
+  - .playwright-cli/
 
 rules:
   # GitHub Actions YAML often has long lines (action refs, expressions).
