@@ -89,3 +89,11 @@ The system SHALL require Lab Mode (`share_subfolders`, beta) to set or change a 
 
 - **WHEN** Lab Mode is off and a share that already uses a subfolder is updated without changing it
 - **THEN** the update succeeds and the subfolder is kept
+
+### Requirement: Usage chip reflects HA ownership
+
+The system SHALL color the usage chip as primary when the share is HA-managed.
+
+#### Scenario: primary color
+- **WHEN** a share's `status.is_ha_mounted` is `true`
+- **THEN** the usage chip uses the primary color

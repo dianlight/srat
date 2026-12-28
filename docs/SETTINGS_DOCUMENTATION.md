@@ -225,6 +225,18 @@ This document provides detailed information about all SRAT settings available in
 - **UI Location**: Settings → HomeAssistant → Use NFS for HA
 - **API Field**: `ha_use_nfs` (boolean)
 
+### HA Native Storage Mode (Lab)
+
+- **Type**: Enum (`off`, `on`, `auto`)
+- **Default**: `auto`
+- **Status**: ⚠️ **Lab feature** (shown only when Experimental Lab Mode is on)
+- **Description**: Chooses the backend used for local disks. `auto` offers both the SRAT local mount and the Home Assistant mount API when the detected HA version supports native local-disk storage (HA preselected) and keeps HA mount detection on. `on` offers only the Home Assistant backend and requires version support; when unsupported, nothing can be mounted and the volumes page shows a "not supported on this HA version" warning. `off` offers only the SRAT local backend and disables HA path detection.
+- **Requirements**: The Home Assistant backend requires Supervisor >= 2026.10.1 and Home Assistant Core >= 2026.11.0. The capability is detected at runtime and defaults to unsupported until both versions are known.
+- **Related capability**: `GET /api/capabilities` reports `ha_native_storage_supported` (boolean) and `ha_native_storage_mode_effective` (the configured mode after defaults).
+- **Ownership**: Disks mounted through Home Assistant are recorded with `ha_mount_name`; SRAT can unmount only those. Format, check and relabel stay blocked for every HA-backed mount point.
+- **UI Location**: Settings → General → HA Native Storage (lab)
+- **API Field**: `ha_native_storage_mode` (enum)
+
 ### Configuration Change Detection
 
 - **Purpose**: Automatically detects when the addon's configuration has changed externally and notifies the user

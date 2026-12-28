@@ -48,3 +48,6 @@ Change 054 introduced a compatibility layer that detects HA-managed local disks 
 - Should format/check/label on an HA-backed row ever be allowed, or always require removing the HA mount first? (Current plan: blocked; require removal.)
 - Does the switch-backend flow (local mount converted to an HA mount) belong in this change, or stay out of scope with a block? (Current plan: out of scope; block mounting a disk that already has a local mount.)
 - Does the Supervisor `/info` endpoint return Core version in all installation types (Container, Supervised)? Need to verify; fall back to the custom-component handshake version when missing.
+- Does `GET /mounts` report `user_path` for `share` and `backup` usage as well as `media`? (Documented example is `/media/nas`.) Carried over from change 054.
+- Does nested mount propagation make a disk mounted under the host `/share` visible inside the addon's `map: share` after container start? Carried over from change 054; verify with a live HA instance.
+- Does `/hardware/info` list a filesystem whose partition is mounted by HA (needed to correlate the raw device for SMART)? If not, correlation must fall back to `/host/disks`. Carried over from change 054.

@@ -59,9 +59,10 @@ The chosen direction is a **compatibility layer first**: detect HA-mounted local
 
 ### Open questions
 
-- Does `GET /mounts` report `user_path` for `share` and `backup` usage as well as `media`? (Documented example is `/media/nas`.)
-- Does nested mount propagation make a disk mounted under the host `/share` visible inside the addon's `map: share` after container start? Network storage is documented to work; verify with a live HA instance.
-- Does `/hardware/info` list a filesystem whose partition is mounted by HA (needed to correlate the raw device for SMART)? If not, correlation must fall back to `/host/disks`.
+Live-verification open questions were moved to change
+`openspec/changes/2026-11-07-055-ha-native-storage-version-gating/design.md`
+(version gating, HA provisioning and ownership build on this compatibility
+layer).
 
 ## 🔗 Code References & TODOs
 
