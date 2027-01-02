@@ -1,0 +1,7 @@
+schema: spec-driven
+created: 2027-01-02
+x-task-type: FEAT
+x-tracker: "srat#(TBD)"
+x-depends-on:
+  - 057-srat-runtime-service-manager-abstraction
+  - 058-srat-minimal-dbus-agent

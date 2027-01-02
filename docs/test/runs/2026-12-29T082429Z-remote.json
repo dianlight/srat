@@ -1,0 +1,38 @@
+{
+  "schema": "srat-remote-test-run/v1",
+  "started_at": "2026-12-29T082429Z",
+  "profile": "api-safe",
+  "environment": {
+    "homeassistant_ip": "192.168.0.68",
+    "addon": "local_sambanas2",
+    "srat_version": "v2026.12.29-dev.1",
+    "ha_core": "2026.12.2",
+    "supervisor": "2026.12.4",
+    "deploy": "mise //backend:build:remote --variant musl --version 2026.12.29-dev.1 (watcher install, in-container restart, port 63644, socat :3000)"
+  },
+  "manifest": ["docs/test/backend/003.017_ha-native-storage-mode.md"],
+  "cases": [
+    {
+      "id": "003.017",
+      "status": "pass",
+      "steps": {
+        "1_capability": "pass - GET /api/capabilities ha_native_storage_supported=true (Supervisor 2026.12.4 >= 2026.10.1, Core 2026.12.2 >= 2026.11.0)",
+        "2_default": "pass - GET /api/settings ha_native_storage_mode=auto",
+        "3_off": "pass - PUT off -> 200, GET off, capabilities effective=off",
+        "4_on": "pass - PUT on -> 200, GET on (unsupported-version UI assertion N/A: version is supported)",
+        "5_bogus": "pass - PUT bogus -> 422 validation failed",
+        "6_restore": "pass - PUT original -> 200, GET auto"
+      },
+      "ui": "partial - live Volumes page chip shows 'HA storage' on :3000; mount-dialog HA backend not clicked live (covered by VolumeMountDialog.test.tsx)",
+      "logs": "pass - no new ERROR/FATAL: count 2, both pre-existing from 2026-12-20/21"
+    }
+  ],
+  "deviations": [
+    "Subagent dispatch unavailable (provider HTTP 404); test executed inline in the parent session.",
+    "HA mount provisioning not exercised live: no disposable spare partition confirmed for a mount/remove round-trip without touching system disks."
+  ],
+  "notes": [
+    "srat_update_channel was already 'develop'; addon options untouched.",
+    "Deploy subject verified: md5 staged == installed, ps etime fresh, embedded version v2026.12.29-dev.1."
+  ]
+}
