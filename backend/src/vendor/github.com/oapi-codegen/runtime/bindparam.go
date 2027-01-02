@@ -152,6 +152,10 @@ func BindStyledParameterWithOptions(style string, paramName string, value string
 
 	// If the destination implements encoding.TextUnmarshaler we use it for binding
 	if tu, ok := dest.(encoding.TextUnmarshaler); ok {
+		value, err := trimScalarStylePrefix(style, opts.Explode, paramName, value)
+		if err != nil {
+			return err
+		}
 		if err := tu.UnmarshalText([]byte(value)); err != nil {
 			return fmt.Errorf("error unmarshaling '%s' text as %T: %w", value, dest, err)
 		}
@@ -202,42 +206,49 @@ func BindStyledParameterWithOptions(style string, paramName string, value string
 		return bindSplitPartsToDestinationArray(parts, dest)
 	}
 
-	// For primitive types, only label and matrix styles carry a prefix that
-	// has to be stripped. The value is never split: a scalar's value is data,
-	// so a delimiter inside it (which the encoder percent-escapes and the
-	// router decodes before we see it) must survive binding. Splitting here
-	// rejected valid values such as "big,red" or "big.red", see
-	// https://github.com/oapi-codegen/runtime/issues/114 and
-	// https://github.com/oapi-codegen/runtime/issues/175.
-	switch style {
-	case "label":
-		// Both exploded and non-exploded labels are ".value".
-		if !strings.HasPrefix(value, ".") {
-			return fmt.Errorf("error splitting parameter '%s': invalid format for label parameter '%s', should start with '.'", paramName, paramName)
-		}
-		value = value[1:]
-	case "matrix":
-		// Both exploded and non-exploded matrix scalars are ";name=value".
-		prefix := ";" + paramName + "="
-		if opts.Explode {
-			// The exploded splitter has always tolerated a missing "name="
-			// on a value, so only the leading ';' is required here.
-			if !strings.HasPrefix(value, ";") {
-				return fmt.Errorf("error splitting parameter '%s': invalid format for matrix parameter '%s', should start with ';'", paramName, paramName)
-			}
-			value = strings.TrimPrefix(value[1:], paramName+"=")
-		} else {
-			if !strings.HasPrefix(value, prefix) {
-				return fmt.Errorf("error splitting parameter '%s': expected parameter '%s' to start with %s", paramName, paramName, prefix)
-			}
-			value = strings.TrimPrefix(value, prefix)
-		}
+	value, err = trimScalarStylePrefix(style, opts.Explode, paramName, value)
+	if err != nil {
+		return err
 	}
 	return BindStringToObjectWithOptions(value, dest, BindStringToObjectOptions{
 		Type:   opts.Type,
 		Format: opts.Format,
 		Types:  opts.Types,
 	})
+}
+
+// trimScalarStylePrefix removes the prefix which the style puts on a scalar
+// value. Only label and matrix styles carry one. The value is never split: a
+// scalar's value is data, so a delimiter inside it (which the encoder
+// percent-escapes and the router decodes before we see it) must survive
+// binding. Splitting here rejected valid values such as "big,red" or
+// "big.red", see https://github.com/oapi-codegen/runtime/issues/114 and
+// https://github.com/oapi-codegen/runtime/issues/175.
+func trimScalarStylePrefix(style string, explode bool, paramName string, value string) (string, error) {
+	switch style {
+	case "label":
+		// Both exploded and non-exploded labels are ".value".
+		if !strings.HasPrefix(value, ".") {
+			return "", fmt.Errorf("error splitting parameter '%s': invalid format for label parameter '%s', should start with '.'", paramName, paramName)
+		}
+		return value[1:], nil
+	case "matrix":
+		// Both exploded and non-exploded matrix scalars are ";name=value".
+		prefix := ";" + paramName + "="
+		if explode {
+			// The exploded splitter has always tolerated a missing "name="
+			// on a value, so only the leading ';' is required here.
+			if !strings.HasPrefix(value, ";") {
+				return "", fmt.Errorf("error splitting parameter '%s': invalid format for matrix parameter '%s', should start with ';'", paramName, paramName)
+			}
+			return strings.TrimPrefix(value[1:], paramName+"="), nil
+		}
+		if !strings.HasPrefix(value, prefix) {
+			return "", fmt.Errorf("error splitting parameter '%s': expected parameter '%s' to start with %s", paramName, paramName, prefix)
+		}
+		return strings.TrimPrefix(value, prefix), nil
+	}
+	return value, nil
 }
 
 // unescapeStyledParameterValue removes the escaping which the location of a
@@ -1000,7 +1011,19 @@ func BindRawQueryParameter(style string, explode bool, required bool, paramName 
 		// on commas. Per the OpenAPI specification, explode has no effect on
 		// primitive types. Comma splitting is only meaningful for array and
 		// object types.
-		if k != reflect.Slice && k != reflect.Struct && k != reflect.Map {
+		isScalar := k != reflect.Slice && k != reflect.Struct && k != reflect.Map
+		if k == reflect.Struct {
+			// Structs such as types.Date and time.Time are bound from a
+			// single string, not decomposed into key-value pairs.
+			switch output.(type) {
+			case Binder, encoding.TextUnmarshaler:
+				isScalar = true
+			default:
+				isScalar = t.ConvertibleTo(reflect.TypeFor[time.Time]()) ||
+					t.ConvertibleTo(reflect.TypeFor[types.Date]())
+			}
+		}
+		if isScalar {
 			decoded, err := url.QueryUnescape(rawValues[0])
 			if err != nil {
 				return fmt.Errorf("error decoding query parameter '%s' value %q: %w", paramName, rawValues[0], err)
@@ -1099,6 +1122,9 @@ func bindParamsToExplodedObject(paramName string, values url.Values, dest interf
 		// Find the json annotation on the field, and use the json specified
 		// name if available, otherwise, just the field name.
 		tag := fieldT.Tag.Get("json")
+		if tag == "-" {
+			continue
+		}
 		fieldName := fieldT.Name
 		if tag != "" {
 			tagParts := strings.Split(tag, ",")
